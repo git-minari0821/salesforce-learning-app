@@ -35,8 +35,20 @@ export async function getActiveActor(): Promise<Actor | null> {
 }
 
 export async function requireActiveUser() {
-  const actor = await getActiveActor();
-  if (!actor) redirect("/login?error=AccountDisabled");
+  const session = await auth();
+  if (!session?.user?.id) redirect("/login");
+  const actor = await db.user.findUnique({
+    where: { id: session.user.id },
+    select: {
+      id: true,
+      name: true,
+      email: true,
+      role: true,
+      isActive: true,
+      version: true,
+    },
+  });
+  if (!actor?.isActive) redirect("/login?error=AccountDisabled");
   return actor;
 }
 
