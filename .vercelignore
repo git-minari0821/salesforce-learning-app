@@ -1,0 +1,8 @@
+.env*
+*.log
+.next
+node_modules
+test-results
+playwright-report
+coverage
+src/generated/prisma
