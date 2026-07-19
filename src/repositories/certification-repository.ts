@@ -1,0 +1,83 @@
+import { db } from "@/lib/db";
+
+export async function listPublishedCertifications(userId: string) {
+  const certifications = await db.certification.findMany({
+    where: { isPublished: true },
+    orderBy: [{ sortOrder: "asc" }, { name: "asc" }],
+    include: {
+      _count: {
+        select: {
+          questions: { where: { status: "PUBLISHED", deletedAt: null } },
+        },
+      },
+    },
+  });
+  const answers = await db.answer.findMany({
+    where: {
+      userId,
+      question: { certificationId: { in: certifications.map(({ id }) => id) } },
+    },
+    select: {
+      questionId: true,
+      question: { select: { certificationId: true } },
+    },
+  });
+  const answered = new Map<string, Set<string>>();
+  for (const answer of answers) {
+    const set =
+      answered.get(answer.question.certificationId) ?? new Set<string>();
+    set.add(answer.questionId);
+    answered.set(answer.question.certificationId, set);
+  }
+  return certifications.map((certification) => ({
+    ...certification,
+    publishedQuestionCount: certification._count.questions,
+    answeredQuestionCount: answered.get(certification.id)?.size ?? 0,
+  }));
+}
+
+export async function getPublishedCertificationDetail(
+  id: string,
+  userId: string,
+) {
+  const certification = await db.certification.findFirst({
+    where: { id, isPublished: true },
+    include: {
+      categories: {
+        where: { isPublished: true },
+        orderBy: [{ sortOrder: "asc" }, { name: "asc" }],
+        include: {
+          _count: {
+            select: {
+              questions: { where: { status: "PUBLISHED", deletedAt: null } },
+            },
+          },
+        },
+      },
+    },
+  });
+  if (!certification) return null;
+  const answers = await db.answer.findMany({
+    where: { userId, question: { certificationId: id } },
+    select: { isCorrect: true, question: { select: { categoryId: true } } },
+  });
+  return {
+    ...certification,
+    categories: certification.categories.map((category) => {
+      const categoryAnswers = answers.filter(
+        ({ question }) => question.categoryId === category.id,
+      );
+      const correct = categoryAnswers.filter(
+        ({ isCorrect }) => isCorrect,
+      ).length;
+      return {
+        ...category,
+        publishedQuestionCount: category._count.questions,
+        answerCount: categoryAnswers.length,
+        accuracy: categoryAnswers.length
+          ? Math.round((correct / categoryAnswers.length) * 100)
+          : null,
+      };
+    }),
+  };
+}

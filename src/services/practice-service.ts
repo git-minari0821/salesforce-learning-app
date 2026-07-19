@@ -1,0 +1,395 @@
+import type { Prisma } from "@/generated/prisma/client";
+import { isExactMatch } from "@/lib/answer-matcher";
+import { db } from "@/lib/db";
+import { fisherYatesShuffle } from "@/lib/shuffle";
+import type {
+  CreatePracticeSessionInput,
+  CreateReviewSessionInput,
+  SubmitAnswerInput,
+} from "@/schemas/practice";
+
+export type PracticeErrorCode =
+  | "CERTIFICATION_NOT_FOUND"
+  | "INVALID_CATEGORIES"
+  | "NO_QUESTIONS_AVAILABLE"
+  | "SESSION_NOT_FOUND"
+  | "FORBIDDEN"
+  | "SESSION_NOT_ACTIVE"
+  | "QUESTION_NOT_FOUND"
+  | "INVALID_POSITION"
+  | "INVALID_SELECTION_COUNT"
+  | "INVALID_CHOICE"
+  | "ALREADY_ANSWERED";
+
+export class PracticeServiceError extends Error {
+  constructor(public readonly code: PracticeErrorCode) {
+    super(code);
+    this.name = "PracticeServiceError";
+  }
+}
+
+export async function createSession(
+  userId: string,
+  input: CreatePracticeSessionInput,
+) {
+  const certification = await db.certification.findFirst({
+    where: { id: input.certificationId, isPublished: true },
+    select: { id: true },
+  });
+  if (!certification) throw new PracticeServiceError("CERTIFICATION_NOT_FOUND");
+
+  if (input.categoryIds.length) {
+    const categoryCount = await db.category.count({
+      where: {
+        id: { in: input.categoryIds },
+        certificationId: input.certificationId,
+        isPublished: true,
+      },
+    });
+    if (
+      categoryCount !== new Set(input.categoryIds).size ||
+      categoryCount !== input.categoryIds.length
+    )
+      throw new PracticeServiceError("INVALID_CATEGORIES");
+  }
+
+  const where: Prisma.QuestionWhereInput = {
+    certificationId: input.certificationId,
+    categoryId: input.categoryIds.length
+      ? { in: input.categoryIds }
+      : undefined,
+    status: "PUBLISHED",
+    deletedAt: null,
+  };
+  if (input.target === "UNANSWERED") where.answers = { none: { userId } };
+  if (input.target === "INCORRECT")
+    where.answers = { some: { userId, isCorrect: false } };
+  if (input.target === "FAVORITE") where.favorites = { some: { userId } };
+
+  const candidates = await db.question.findMany({
+    where,
+    select: { id: true },
+    orderBy: [{ createdAt: "asc" }, { id: "asc" }],
+  });
+  const ordered =
+    input.order === "RANDOM" ? fisherYatesShuffle(candidates) : candidates;
+  const selected = ordered.slice(0, input.count);
+  if (!selected.length)
+    throw new PracticeServiceError("NO_QUESTIONS_AVAILABLE");
+
+  const session = await db.$transaction(async (tx) =>
+    tx.practiceSession.create({
+      data: {
+        userId,
+        certificationId: input.certificationId,
+        target: input.target,
+        order: input.order,
+        requestedCount: input.count,
+        categoryFilters: input.categoryIds.length
+          ? { create: input.categoryIds.map((categoryId) => ({ categoryId })) }
+          : undefined,
+        questions: {
+          create: selected.map(({ id: questionId }, position) => ({
+            questionId,
+            position: position + 1,
+          })),
+        },
+      },
+      select: { id: true, _count: { select: { questions: true } } },
+    }),
+  );
+  return {
+    sessionId: session.id,
+    questionCount: session._count.questions,
+    firstQuestionUrl: `/practice/session/${session.id}`,
+  };
+}
+
+export async function createReviewSession(
+  userId: string,
+  input: CreateReviewSessionInput,
+) {
+  const requestedIds = [...new Set(input.questionIds)];
+  const userCondition =
+    input.target === "INCORRECT"
+      ? { answers: { some: { userId, isCorrect: false } } }
+      : input.target === "FAVORITE"
+        ? { favorites: { some: { userId } } }
+        : {
+            mockExamQuestions: {
+              some: {
+                mockExamSessionId: input.mockExamSessionId,
+                mockExamSession: {
+                  userId,
+                  status: { not: "IN_PROGRESS" as const },
+                },
+                answer: { isCorrect: false },
+              },
+            },
+          };
+  const eligible = await db.question.findMany({
+    where: {
+      id: { in: requestedIds },
+      certificationId: input.certificationId,
+      status: "PUBLISHED",
+      deletedAt: null,
+      certification: { isPublished: true },
+      ...userCondition,
+    },
+    select: { id: true },
+  });
+  const eligibleIds = new Set(eligible.map(({ id }) => id));
+  const selected = requestedIds.filter((id) => eligibleIds.has(id));
+  if (!selected.length)
+    throw new PracticeServiceError("NO_QUESTIONS_AVAILABLE");
+  const session = await db.practiceSession.create({
+    data: {
+      userId,
+      certificationId: input.certificationId,
+      target: input.target,
+      order: "SEQUENTIAL",
+      requestedCount: selected.length,
+      questions: {
+        create: selected.map((questionId, index) => ({
+          questionId,
+          position: index + 1,
+        })),
+      },
+    },
+    select: { id: true, _count: { select: { questions: true } } },
+  });
+  return {
+    sessionId: session.id,
+    questionCount: session._count.questions,
+    firstQuestionUrl: `/practice/session/${session.id}`,
+  };
+}
+
+export async function getSessionQuestion(
+  userId: string,
+  sessionId: string,
+  position = 1,
+) {
+  return db.practiceSessionQuestion.findFirst({
+    where: {
+      practiceSessionId: sessionId,
+      position,
+      practiceSession: { userId, status: "IN_PROGRESS" },
+    },
+    select: {
+      id: true,
+      position: true,
+      practiceSession: {
+        select: {
+          id: true,
+          _count: { select: { questions: true } },
+          certification: { select: { name: true } },
+        },
+      },
+      question: {
+        select: {
+          id: true,
+          questionText: true,
+          questionType: true,
+          correctChoiceCount: true,
+          category: { select: { name: true } },
+          favorites: {
+            where: { userId },
+            select: { userId: true },
+          },
+          choices: {
+            orderBy: { sortOrder: "asc" },
+            select: { id: true, choiceText: true, sortOrder: true },
+          },
+        },
+      },
+    },
+  });
+}
+
+export async function getCurrentSessionQuestion(
+  userId: string,
+  sessionId: string,
+) {
+  const session = await db.practiceSession.findUnique({
+    where: { id: sessionId },
+    select: { userId: true, status: true, currentIndex: true },
+  });
+  if (!session) throw new PracticeServiceError("SESSION_NOT_FOUND");
+  if (session.userId !== userId) throw new PracticeServiceError("FORBIDDEN");
+  if (session.status !== "IN_PROGRESS")
+    throw new PracticeServiceError("SESSION_NOT_ACTIVE");
+  const item = await getSessionQuestion(
+    userId,
+    sessionId,
+    session.currentIndex + 1,
+  );
+  if (!item) throw new PracticeServiceError("QUESTION_NOT_FOUND");
+  return item;
+}
+
+export async function submitAnswer(
+  userId: string,
+  sessionId: string,
+  input: SubmitAnswerInput,
+) {
+  try {
+    return await db.$transaction(async (tx) => {
+      const session = await tx.practiceSession.findUnique({
+        where: { id: sessionId },
+        select: {
+          userId: true,
+          status: true,
+          currentIndex: true,
+          _count: { select: { questions: true } },
+        },
+      });
+      if (!session) throw new PracticeServiceError("SESSION_NOT_FOUND");
+      if (session.userId !== userId)
+        throw new PracticeServiceError("FORBIDDEN");
+      if (session.status !== "IN_PROGRESS")
+        throw new PracticeServiceError("SESSION_NOT_ACTIVE");
+      const sessionQuestion = await tx.practiceSessionQuestion.findUnique({
+        where: { id: input.practiceSessionQuestionId },
+        include: {
+          answer: { select: { id: true } },
+          question: { include: { choices: { orderBy: { sortOrder: "asc" } } } },
+        },
+      });
+      if (!sessionQuestion || sessionQuestion.practiceSessionId !== sessionId)
+        throw new PracticeServiceError("QUESTION_NOT_FOUND");
+      if (sessionQuestion.answer)
+        throw new PracticeServiceError("ALREADY_ANSWERED");
+      if (sessionQuestion.position !== session.currentIndex + 1)
+        throw new PracticeServiceError("INVALID_POSITION");
+      const selectedChoiceIds = [...new Set(input.selectedChoiceIds)];
+      if (
+        selectedChoiceIds.length !== sessionQuestion.question.correctChoiceCount
+      )
+        throw new PracticeServiceError("INVALID_SELECTION_COUNT");
+      const validChoiceIds = new Set(
+        sessionQuestion.question.choices.map(({ id }) => id),
+      );
+      if (selectedChoiceIds.some((id) => !validChoiceIds.has(id)))
+        throw new PracticeServiceError("INVALID_CHOICE");
+      const correctChoiceIds = sessionQuestion.question.choices
+        .filter(({ isCorrect }) => isCorrect)
+        .map(({ id }) => id);
+      const isCorrect = isExactMatch(selectedChoiceIds, correctChoiceIds);
+      const isLastQuestion =
+        sessionQuestion.position === session._count.questions;
+      const answer = await tx.answer.create({
+        data: {
+          userId,
+          questionId: sessionQuestion.questionId,
+          practiceSessionQuestionId: sessionQuestion.id,
+          isCorrect,
+          responseTimeMs: input.responseTimeMs,
+          selectedChoices: {
+            create: selectedChoiceIds.map((choiceId) => ({ choiceId })),
+          },
+        },
+        select: { id: true },
+      });
+      await tx.practiceSession.update({
+        where: { id: sessionId },
+        data: {
+          currentIndex: sessionQuestion.position,
+          status: isLastQuestion ? "COMPLETED" : "IN_PROGRESS",
+          completedAt: isLastQuestion ? new Date() : undefined,
+        },
+      });
+      return {
+        answerId: answer.id,
+        isCorrect,
+        correctChoiceIds,
+        selectedChoiceIds,
+        explanation: sessionQuestion.question.explanation,
+        sourceUrl: sessionQuestion.question.sourceUrl,
+        choices: sessionQuestion.question.choices.map((choice) => ({
+          id: choice.id,
+          isCorrect: choice.isCorrect,
+          explanation: choice.explanation,
+        })),
+        isLastQuestion,
+        nextPosition: isLastQuestion ? null : sessionQuestion.position + 1,
+      };
+    });
+  } catch (error) {
+    if (error instanceof PracticeServiceError) throw error;
+    if (
+      typeof error === "object" &&
+      error &&
+      "code" in error &&
+      error.code === "P2002"
+    )
+      throw new PracticeServiceError("ALREADY_ANSWERED");
+    throw error;
+  }
+}
+
+export async function getSessionResult(userId: string, sessionId: string) {
+  const session = await db.practiceSession.findUnique({
+    where: { id: sessionId },
+    select: {
+      id: true,
+      userId: true,
+      status: true,
+      startedAt: true,
+      completedAt: true,
+      certification: { select: { id: true, name: true } },
+      questions: {
+        orderBy: { position: "asc" },
+        select: {
+          position: true,
+          question: {
+            select: {
+              id: true,
+              questionText: true,
+              category: { select: { id: true, name: true } },
+            },
+          },
+          answer: { select: { isCorrect: true } },
+        },
+      },
+    },
+  });
+  if (!session) throw new PracticeServiceError("SESSION_NOT_FOUND");
+  if (session.userId !== userId) throw new PracticeServiceError("FORBIDDEN");
+  if (session.status !== "COMPLETED")
+    throw new PracticeServiceError("SESSION_NOT_ACTIVE");
+  const correctCount = session.questions.filter(
+    ({ answer }) => answer?.isCorrect,
+  ).length;
+  const categories = new Map<
+    string,
+    { name: string; total: number; correct: number }
+  >();
+  for (const item of session.questions) {
+    const category = categories.get(item.question.category.id) ?? {
+      name: item.question.category.name,
+      total: 0,
+      correct: 0,
+    };
+    category.total += 1;
+    if (item.answer?.isCorrect) category.correct += 1;
+    categories.set(item.question.category.id, category);
+  }
+  return {
+    ...session,
+    total: session.questions.length,
+    correctCount,
+    accuracy: session.questions.length
+      ? Math.round((correctCount / session.questions.length) * 100)
+      : 0,
+    categories: [...categories.values()],
+    incorrectQuestions: session.questions
+      .filter(({ answer }) => !answer?.isCorrect)
+      .map(({ position, question }) => ({
+        position,
+        id: question.id,
+        text: question.questionText,
+        categoryName: question.category.name,
+      })),
+  };
+}

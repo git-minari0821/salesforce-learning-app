@@ -1,0 +1,428 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum UserRole {
+  USER
+  EDITOR
+  ADMIN
+}
+
+enum UserAuditActionType {
+  ROLE_CHANGED
+  USER_DISABLED
+  USER_ENABLED
+  ADMIN_PROMOTED
+  ADMIN_DEMOTED
+}
+
+enum QuestionType {
+  SINGLE
+  MULTIPLE
+}
+
+enum Difficulty {
+  EASY
+  MEDIUM
+  HARD
+}
+
+enum QuestionStatus {
+  DRAFT
+  IN_REVIEW
+  PUBLISHED
+  ARCHIVED
+}
+
+enum PracticeTarget {
+  ALL
+  UNANSWERED
+  INCORRECT
+  FAVORITE
+  SELECTED
+}
+
+enum PracticeOrder {
+  RANDOM
+  SEQUENTIAL
+}
+
+enum PracticeSessionStatus {
+  IN_PROGRESS
+  COMPLETED
+  ABANDONED
+}
+
+enum MockExamSessionStatus {
+  IN_PROGRESS
+  SUBMITTED
+  AUTO_SUBMITTED
+  ABANDONED
+}
+
+enum GenerationSource {
+  MANUAL
+  AI
+  CSV
+}
+
+model User {
+  id                  String              @id @default(cuid())
+  name                String?
+  email               String?             @unique
+  emailVerified       DateTime?
+  image               String?
+  role                UserRole            @default(USER)
+  isActive            Boolean             @default(true)
+  lastLoginAt         DateTime?
+  version             Int                 @default(1)
+  updatedById         String?
+  updatedBy           User?               @relation("UserUpdatedBy", fields: [updatedById], references: [id], onDelete: SetNull)
+  updatedUsers        User[]              @relation("UserUpdatedBy")
+  roleChangesMade     UserRoleChangeLog[] @relation("RoleChangeActor")
+  roleChangesReceived UserRoleChangeLog[] @relation("RoleChangeTarget")
+  accounts            Account[]
+  sessions            Session[]
+  practiceSessions    PracticeSession[]
+  answers             Answer[]
+  favorites           FavoriteQuestion[]
+  aiTutorUsages       AiTutorUsage[]
+  mockExamSessions    MockExamSession[]
+  createdAt           DateTime            @default(now())
+  updatedAt           DateTime            @updatedAt
+}
+
+model UserRoleChangeLog {
+  id               String              @id @default(cuid())
+  actorUserId      String
+  targetUserId     String
+  actionType       UserAuditActionType
+  previousRole     UserRole
+  newRole          UserRole
+  previousIsActive Boolean
+  newIsActive      Boolean
+  note             String?             @db.Text
+  requestId        String?
+  createdAt        DateTime            @default(now())
+  actor            User                @relation("RoleChangeActor", fields: [actorUserId], references: [id], onDelete: Restrict)
+  target           User                @relation("RoleChangeTarget", fields: [targetUserId], references: [id], onDelete: Restrict)
+
+  @@index([targetUserId, createdAt])
+  @@index([actorUserId, createdAt])
+}
+
+model Account {
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String? @db.Text
+  access_token      String? @db.Text
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String? @db.Text
+  session_state     String?
+  user              User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([provider, providerAccountId])
+}
+
+model Session {
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model VerificationToken {
+  identifier String
+  token      String
+  expires    DateTime
+
+  @@id([identifier, token])
+}
+
+model Certification {
+  id                  String            @id @default(cuid())
+  slug                String            @unique
+  name                String
+  description         String?
+  isPublished         Boolean           @default(false)
+  sortOrder           Int               @default(0)
+  examDurationMinutes Int?
+  examQuestionCount   Int?
+  passingScorePercent Int?
+  officialUrl         String?
+  outlineVerifiedAt   DateTime?
+  mockExamEnabled     Boolean           @default(false)
+  categories          Category[]
+  questions           Question[]
+  sessions            PracticeSession[]
+  mockExamSessions    MockExamSession[]
+  createdAt           DateTime          @default(now())
+  updatedAt           DateTime          @updatedAt
+}
+
+model Category {
+  id                String                    @id @default(cuid())
+  certificationId   String
+  slug              String
+  name              String
+  description       String?
+  sortOrder         Int                       @default(0)
+  isPublished       Boolean                   @default(true)
+  examWeightPercent Int?
+  outlineVerifiedAt DateTime?
+  certification     Certification             @relation(fields: [certificationId], references: [id], onDelete: Restrict)
+  questions         Question[]
+  sessionCategories PracticeSessionCategory[]
+  createdAt         DateTime                  @default(now())
+  updatedAt         DateTime                  @updatedAt
+
+  @@unique([certificationId, slug])
+  @@index([certificationId, sortOrder])
+}
+
+model Question {
+  id                      String                    @id @default(cuid())
+  certificationId         String
+  categoryId              String
+  questionText            String                    @db.Text
+  questionType            QuestionType
+  correctChoiceCount      Int
+  difficulty              Difficulty                @default(MEDIUM)
+  explanation             String                    @db.Text
+  sourceUrl               String?
+  sourceNote              String?
+  verifiedAt              DateTime?
+  generationSource        GenerationSource          @default(MANUAL)
+  generatedAt             DateTime?
+  reviewedAt              DateTime?
+  reviewedById            String?
+  aiModel                 String?
+  generationPromptVersion String?
+  status                  QuestionStatus            @default(DRAFT)
+  version                 Int                       @default(1)
+  createdById             String?
+  updatedById             String?
+  deletedAt               DateTime?
+  isMockExamEligible      Boolean                   @default(false)
+  mockExamWeight          Int                       @default(1)
+  certification           Certification             @relation(fields: [certificationId], references: [id], onDelete: Restrict)
+  category                Category                  @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  choices                 Choice[]
+  sessionQuestions        PracticeSessionQuestion[]
+  answers                 Answer[]
+  favorites               FavoriteQuestion[]
+  mockExamQuestions       MockExamSessionQuestion[]
+  tags                    QuestionTag[]
+  createdAt               DateTime                  @default(now())
+  updatedAt               DateTime                  @updatedAt
+
+  @@index([certificationId, status])
+  @@index([categoryId, status])
+  @@index([verifiedAt])
+}
+
+model Choice {
+  id             String                         @id @default(cuid())
+  questionId     String
+  choiceText     String                         @db.Text
+  isCorrect      Boolean                        @default(false)
+  explanation    String?                        @db.Text
+  sortOrder      Int
+  question       Question                       @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  selectedBy     AnswerSelectedChoice[]
+  mockSelectedBy MockExamAnswerSelectedChoice[]
+  createdAt      DateTime                       @default(now())
+  updatedAt      DateTime                       @updatedAt
+
+  @@unique([questionId, sortOrder])
+  @@index([questionId])
+}
+
+model MockExamSession {
+  id                  String                    @id @default(cuid())
+  userId              String
+  certificationId     String
+  status              MockExamSessionStatus     @default(IN_PROGRESS)
+  startedAt           DateTime                  @default(now())
+  expiresAt           DateTime
+  submittedAt         DateTime?
+  questionCount       Int
+  durationMinutes     Int
+  passingScorePercent Int
+  score               Float?
+  correctCount        Int?
+  unansweredCount     Int?
+  elapsedSeconds      Int?
+  version             Int                       @default(1)
+  user                User                      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  certification       Certification             @relation(fields: [certificationId], references: [id], onDelete: Restrict)
+  questions           MockExamSessionQuestion[]
+  createdAt           DateTime                  @default(now())
+  updatedAt           DateTime                  @updatedAt
+
+  @@index([userId, status])
+  @@index([userId, startedAt])
+  @@index([certificationId, startedAt])
+}
+
+model MockExamSessionQuestion {
+  id                String          @id @default(cuid())
+  mockExamSessionId String
+  questionId        String
+  position          Int
+  isMarked          Boolean         @default(false)
+  mockExamSession   MockExamSession @relation(fields: [mockExamSessionId], references: [id], onDelete: Cascade)
+  question          Question        @relation(fields: [questionId], references: [id], onDelete: Restrict)
+  answer            MockExamAnswer?
+
+  @@unique([mockExamSessionId, position])
+  @@unique([mockExamSessionId, questionId])
+  @@index([questionId])
+}
+
+model MockExamAnswer {
+  id                        String                         @id @default(cuid())
+  mockExamSessionQuestionId String                         @unique
+  isCorrect                 Boolean?
+  savedAt                   DateTime                       @default(now())
+  updatedAt                 DateTime                       @updatedAt
+  sessionQuestion           MockExamSessionQuestion        @relation(fields: [mockExamSessionQuestionId], references: [id], onDelete: Cascade)
+  selectedChoices           MockExamAnswerSelectedChoice[]
+}
+
+model MockExamAnswerSelectedChoice {
+  mockExamAnswerId String
+  choiceId         String
+  answer           MockExamAnswer @relation(fields: [mockExamAnswerId], references: [id], onDelete: Cascade)
+  choice           Choice         @relation(fields: [choiceId], references: [id], onDelete: Restrict)
+
+  @@id([mockExamAnswerId, choiceId])
+  @@index([choiceId])
+}
+
+model PracticeSession {
+  id              String                    @id @default(cuid())
+  userId          String
+  certificationId String
+  target          PracticeTarget
+  order           PracticeOrder
+  requestedCount  Int
+  currentIndex    Int                       @default(0)
+  status          PracticeSessionStatus     @default(IN_PROGRESS)
+  startedAt       DateTime                  @default(now())
+  completedAt     DateTime?
+  user            User                      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  certification   Certification             @relation(fields: [certificationId], references: [id], onDelete: Restrict)
+  questions       PracticeSessionQuestion[]
+  categoryFilters PracticeSessionCategory[]
+  createdAt       DateTime                  @default(now())
+  updatedAt       DateTime                  @updatedAt
+
+  @@index([userId, status])
+  @@index([userId, startedAt])
+}
+
+model PracticeSessionCategory {
+  practiceSessionId String
+  categoryId        String
+  practiceSession   PracticeSession @relation(fields: [practiceSessionId], references: [id], onDelete: Cascade)
+  category          Category        @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+
+  @@id([practiceSessionId, categoryId])
+}
+
+model PracticeSessionQuestion {
+  id                String          @id @default(cuid())
+  practiceSessionId String
+  questionId        String
+  position          Int
+  practiceSession   PracticeSession @relation(fields: [practiceSessionId], references: [id], onDelete: Cascade)
+  question          Question        @relation(fields: [questionId], references: [id], onDelete: Restrict)
+  answer            Answer?
+
+  @@unique([practiceSessionId, position])
+  @@unique([practiceSessionId, questionId])
+  @@index([questionId])
+}
+
+model Answer {
+  id                        String                  @id @default(cuid())
+  userId                    String
+  questionId                String
+  practiceSessionQuestionId String                  @unique
+  isCorrect                 Boolean
+  responseTimeMs            Int?
+  answeredAt                DateTime                @default(now())
+  user                      User                    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  question                  Question                @relation(fields: [questionId], references: [id], onDelete: Restrict)
+  practiceSessionQuestion   PracticeSessionQuestion @relation(fields: [practiceSessionQuestionId], references: [id], onDelete: Cascade)
+  selectedChoices           AnswerSelectedChoice[]
+  aiTutorUsages             AiTutorUsage[]
+
+  @@index([userId, answeredAt])
+  @@index([userId, questionId])
+  @@index([questionId, isCorrect])
+}
+
+model AiTutorUsage {
+  id                String   @id @default(cuid())
+  userId            String
+  answerId          String
+  model             String
+  inputTokens       Int      @default(0)
+  outputTokens      Int      @default(0)
+  totalTokens       Int      @default(0)
+  cachedInputTokens Int      @default(0)
+  reasoningTokens   Int      @default(0)
+  createdAt         DateTime @default(now())
+  user              User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  answer            Answer   @relation(fields: [answerId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+  @@index([createdAt])
+}
+
+model AnswerSelectedChoice {
+  answerId String
+  choiceId String
+  answer   Answer @relation(fields: [answerId], references: [id], onDelete: Cascade)
+  choice   Choice @relation(fields: [choiceId], references: [id], onDelete: Restrict)
+
+  @@id([answerId, choiceId])
+}
+
+model FavoriteQuestion {
+  userId     String
+  questionId String
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  question   Question @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  createdAt  DateTime @default(now())
+
+  @@id([userId, questionId])
+  @@index([userId, createdAt])
+}
+
+model Tag {
+  id        String        @id @default(cuid())
+  name      String        @unique
+  questions QuestionTag[]
+  createdAt DateTime      @default(now())
+}
+
+model QuestionTag {
+  questionId String
+  tagId      String
+  question   Question @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  tag        Tag      @relation(fields: [tagId], references: [id], onDelete: Cascade)
+
+  @@id([questionId, tagId])
+}

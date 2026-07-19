@@ -1,0 +1,138 @@
+import Link from "next/link";
+import { Button } from "@/components/ui/button";
+import { requireEditorOrAdmin } from "@/lib/permissions";
+import { getAdminDashboard } from "@/services/admin-service";
+export default async function AdminPage() {
+  const user = await requireEditorOrAdmin();
+  const stats = await getAdminDashboard({ id: user.id, role: user.role });
+  const cards = [
+    ["公開問題", stats.published],
+    ["下書き", stats.draft],
+    ["レビュー待ち", stats.review],
+    ["要更新", stats.stale],
+  ];
+  return (
+    <main className="mx-auto w-full max-w-6xl flex-1 overflow-x-hidden px-4 py-8 sm:px-6">
+      <h1 className="text-2xl font-bold sm:text-3xl">管理ダッシュボード</h1>
+      <div className="mt-6 grid grid-cols-2 gap-3 lg:grid-cols-4">
+        {cards.map(([label, count]) => (
+          <div key={String(label)} className="rounded-xl border bg-white p-4">
+            <p className="text-sm text-gray-600">{label}</p>
+            <p className="mt-2 text-3xl font-bold">{count}</p>
+          </div>
+        ))}
+      </div>
+      {user.role === "ADMIN" && (
+        <section className="mt-6 rounded-xl border bg-white p-4 sm:p-5">
+          <h2 className="font-semibold">AI補助解説の利用量</h2>
+          <div className="mt-3 grid grid-cols-2 gap-3 text-sm sm:grid-cols-3">
+            <p>
+              質問回数{" "}
+              <strong className="block text-lg">
+                {stats.aiTutorUsage._count.id}
+              </strong>
+            </p>
+            <p>
+              入力トークン{" "}
+              <strong className="block text-lg">
+                {stats.aiTutorUsage._sum.inputTokens ?? 0}
+              </strong>
+            </p>
+            <p>
+              出力トークン{" "}
+              <strong className="block text-lg">
+                {stats.aiTutorUsage._sum.outputTokens ?? 0}
+              </strong>
+            </p>
+            <p>
+              合計トークン{" "}
+              <strong className="block text-lg">
+                {stats.aiTutorUsage._sum.totalTokens ?? 0}
+              </strong>
+            </p>
+            <p>
+              キャッシュ入力{" "}
+              <strong className="block text-lg">
+                {stats.aiTutorUsage._sum.cachedInputTokens ?? 0}
+              </strong>
+            </p>
+            <p>
+              Reasoning{" "}
+              <strong className="block text-lg">
+                {stats.aiTutorUsage._sum.reasoningTokens ?? 0}
+              </strong>
+            </p>
+          </div>
+        </section>
+      )}
+      <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+        {user.role === "ADMIN" && (
+          <Button
+            className="h-11"
+            variant="outline"
+            render={<Link href="/admin/questions/csv" />}
+          >
+            CSVインポート・エクスポート
+          </Button>
+        )}
+        {user.role === "ADMIN" && (
+          <Button
+            className="h-11"
+            variant="secondary"
+            render={<Link href="/admin/questions/ai-generate" />}
+          >
+            AIで問題案を生成
+          </Button>
+        )}
+        <Button className="h-11" render={<Link href="/admin/questions/new" />}>
+          問題を登録
+        </Button>
+        <Button
+          className="h-11"
+          variant="outline"
+          render={<Link href="/admin/questions" />}
+        >
+          問題一覧
+        </Button>
+        {user.role === "ADMIN" && (
+          <Button
+            className="h-11"
+            variant="outline"
+            render={<Link href="/admin/users" />}
+          >
+            ユーザー管理
+          </Button>
+        )}
+        <Button
+          className="h-11"
+          variant="outline"
+          render={<Link href="/admin/certifications" />}
+        >
+          資格管理
+        </Button>
+        <Button
+          className="h-11"
+          variant="outline"
+          render={<Link href="/admin/categories" />}
+        >
+          カテゴリ管理
+        </Button>
+      </div>
+      <section className="mt-8">
+        <h2 className="text-lg font-semibold">最近更新された問題</h2>
+        <div className="mt-3 space-y-2">
+          {stats.recent.map((item) => (
+            <Link
+              key={item.id}
+              href={`/admin/questions/${item.id}/edit`}
+              className="block min-w-0 rounded-lg border p-4 hover:bg-gray-50"
+            >
+              <span className="mr-2 text-xs text-gray-600">{item.status}</span>
+              <span className="text-sm break-words">{item.questionText}</span>
+            </Link>
+          ))}
+        </div>
+      </section>
+    </main>
+  );
+}

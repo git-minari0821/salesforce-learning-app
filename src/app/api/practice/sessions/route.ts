@@ -1,0 +1,47 @@
+import { NextResponse } from "next/server";
+import { getActiveActor } from "@/lib/permissions";
+import { createPracticeSessionSchema } from "@/schemas/practice";
+import {
+  createSession,
+  PracticeServiceError,
+} from "@/services/practice-service";
+
+export async function POST(request: Request) {
+  const actor = await getActiveActor();
+  if (!actor)
+    return NextResponse.json(
+      { error: { code: "UNAUTHORIZED", message: "ログインが必要です。" } },
+      { status: 401 },
+    );
+  const parsed = createPracticeSessionSchema.safeParse(
+    await request.json().catch(() => null),
+  );
+  if (!parsed.success)
+    return NextResponse.json(
+      {
+        error: { code: "BAD_REQUEST", message: "演習条件を確認してください。" },
+      },
+      { status: 400 },
+    );
+  try {
+    return NextResponse.json(await createSession(actor.id, parsed.data), {
+      status: 201,
+    });
+  } catch (error) {
+    if (error instanceof PracticeServiceError) {
+      const noQuestions = error.code === "NO_QUESTIONS_AVAILABLE";
+      return NextResponse.json(
+        {
+          error: {
+            code: error.code,
+            message: noQuestions
+              ? "条件に該当する問題がありません。"
+              : "指定された資格またはカテゴリを確認してください。",
+          },
+        },
+        { status: noQuestions ? 422 : 400 },
+      );
+    }
+    throw error;
+  }
+}

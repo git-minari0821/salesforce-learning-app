@@ -1,0 +1,123 @@
+# Salesforce Learning Platform 仕様書一式
+
+## Phase 12追加機能
+
+- Salesforce認定 Platform App Builder / Platform Developer Iを資格マスタへ追加
+- 資格別の試験設定・カテゴリ比率を管理画面で編集
+- 通常演習と分離した模試（固定問題順、途中保存、見直し、サーバータイマー、サーバー採点）
+- AI問題案生成、CSV、問題管理、学習分析の複数資格対応を維持
+
+試験時間・問題数・合格基準など未確認の値は推測せず、管理者が確認後に設定して模試を有効化します。Phase 12のDB変更はbuild時に適用せず、承認後に`prisma migrate deploy`を明示実行します。
+
+## 1. このリポジトリの目的
+
+Salesforce認定資格の学習を支援するWebアプリケーションを、Codexが設計意図を理解したうえで段階的に実装できるようにするための仕様書一式です。
+
+初期リリースでは「Salesforce 認定アドミニストレーター」を対象とし、以下を提供します。
+
+- 分野別問題演習
+- ランダム問題演習
+- 単一選択・複数選択
+- 回答の正誤判定
+- 問題・選択肢ごとの解説
+- 学習履歴
+- 間違えた問題の復習
+- お気に入り
+- 管理者による問題管理
+- AIによる追加解説
+
+## 2. ドキュメント一覧
+
+| ファイル                   | 内容                             |
+| -------------------------- | -------------------------------- |
+| `01_REQUIREMENTS.md`       | 要件定義書                       |
+| `02_BASIC_DESIGN.md`       | 基本設計書                       |
+| `03_SCREEN_SPEC.md`        | 画面仕様書                       |
+| `04_DATABASE_DESIGN.md`    | DB設計書                         |
+| `05_API_SPEC.md`           | API仕様書                        |
+| `06_DETAILED_DESIGN.md`    | 詳細設計書                       |
+| `07_AI_SPEC.md`            | AI機能仕様書                     |
+| `08_SECURITY_TEST.md`      | セキュリティ・非機能・テスト仕様 |
+| `09_TASKS.md`              | Codex実装タスク                  |
+| `10_CODEX_INSTRUCTIONS.md` | Codex向け作業指示                |
+| `.env.example`             | 環境変数例                       |
+| `DEPLOYMENT.md`            | Vercel・Supabase本番デプロイ手順 |
+| `OPERATIONS.md`            | 日常運用・監視・バックアップ     |
+| `SECURITY.md`              | セキュリティ境界と公開前監査     |
+| `RUNBOOK.md`               | 障害対応・復旧手順               |
+| `RELEASE_NOTES.md`         | 初回リリース内容と既知の制約     |
+
+## 3. 想定技術スタック
+
+- Next.js 15+
+- React 19+
+- TypeScript
+- App Router
+- Tailwind CSS
+- shadcn/ui
+- PostgreSQL
+- Prisma
+- Auth.js
+- OpenAI API
+- Zod
+- Vitest
+- Playwright
+- Vercel
+- Supabase PostgreSQL
+
+## 4. 実装開始方法
+
+### ローカル起動
+
+Node.js 22を使用します。
+
+```bash
+npm install
+cp .env.example .env
+npm run prisma:generate
+npm run prisma:migrate
+npm run prisma:seed
+npm run dev
+```
+
+`.env`へ実値を設定してから実行してください。接続情報やAPIキーはコミットしません。本番手順は`DEPLOYMENT.md`を参照してください。
+
+Codexには最初に以下を指示してください。
+
+```text
+このプロジェクト直下のREADME.mdおよび01〜10の設計書、.env.exampleをすべて読んでください。
+内容を要約し、矛盾・不足・実装上のリスクを列挙してください。
+その後、09_TASKS.mdのPhase 0から順番に実装してください。
+
+各Phaseでは以下を必ず実施してください。
+1. 対象タスクを確認する
+2. 既存コードを調査する
+3. 実装する
+4. テストを追加する
+5. npm run lint
+6. npm run type-check
+7. npm run test
+8. npm run build
+9. 変更ファイル、実装内容、確認方法、残課題を報告する
+
+不明点があっても、設計書の目的と既存仕様から妥当な判断ができる場合は作業を止めずに進めてください。
+破壊的変更、課金が発生する操作、秘密情報の入力が必要な操作のみ確認してください。
+```
+
+## 5. MVPの完了条件
+
+以下がすべて満たされたとき、MVP完了とします。
+
+- 一般ユーザーがログインできる
+- 資格・カテゴリを選択できる
+- 問題に回答できる
+- 単一選択・複数選択を正しく判定できる
+- 正解、不正解、解説を確認できる
+- 回答履歴が保存される
+- 間違えた問題を復習できる
+- お気に入り登録・解除ができる
+- ダッシュボードで学習状況を確認できる
+- 管理者が問題・選択肢を登録、編集、非公開化できる
+- AI追加解説が利用できる
+- 一般ユーザーが管理画面へアクセスできない
+- lint、型チェック、テスト、buildが成功する
