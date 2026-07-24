@@ -164,7 +164,7 @@ test("Phase22.5 Administrator模試設定と20問演習を利用できる", asyn
   ).toBe(200);
   const administratorOption = page
     .getByLabel("編集対象")
-    .locator("option", { hasText: "Salesforce 認定アドミニストレーター" });
+    .locator("option", { hasText: "Salesforce Certified Administrator" });
   const administratorId = await administratorOption.getAttribute("value");
   expect(administratorId).toBeTruthy();
   await page.getByLabel("編集対象").selectOption(administratorId!);
@@ -202,7 +202,7 @@ test("Phase12模試の開始・途中保存・提出・結果", async ({ page })
     page.getByText("Salesforce 認定 Platform App Builder"),
   ).toBeVisible();
   await expect(
-    page.getByText("Salesforce 認定 Platform Developer I"),
+    page.getByText("Salesforce 認定 Platform Developer I", { exact: true }),
   ).toBeVisible();
 
   const started = await page.request.post("/api/mock-exams", {

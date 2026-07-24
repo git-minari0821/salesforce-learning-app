@@ -317,3 +317,12 @@ Official references checked on 2026-07-24:
   60問模試の要件は満たす。
 - Prisma 7.9.0は新規High advisoryを導入したためグループ単位で7.8.0へ戻した。
   安全性が確認できたNext/Auth/fast-uri更新だけを採用する。
+## Phase28: 資格ポータルの拡張構造
+
+- 資格の表示分類は`Certification.portalCategory`で管理し、UIへ資格名ベースの
+  分岐を増やさず、今後の資格追加をDBレコードだけで反映できる構造とする。
+- 公開状態は既存の`isPublished`を正とし、非公開資格は問題0・模試未対応の
+  Coming Soonカードとして表示する。
+- 学習・模試ポータルは同じカードコンポーネントを再利用し、公開3資格だけに
+  学習開始・模試操作を表示する。
+- 未公開資格の公式リンクはSalesforce Trailheadの認定資格一覧を使用する。

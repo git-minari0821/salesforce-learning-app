@@ -1,0 +1,368 @@
+"use client";
+
+import { useMemo, useState } from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import {
+  ArrowUpRight,
+  BookOpen,
+  CheckCircle2,
+  Clock3,
+  FileQuestion,
+  GraduationCap,
+  Search,
+  Sparkles,
+  Target,
+} from "lucide-react";
+import { Button, buttonVariants } from "@/components/ui/button";
+import { useToast } from "@/components/ui/toast";
+import { cn } from "@/lib/utils";
+
+export const CERTIFICATION_CATEGORIES = [
+  "Associate",
+  "Administrator",
+  "Developer",
+  "Architect",
+  "Consultant",
+  "Marketing",
+  "AI",
+  "Data",
+  "Designer",
+] as const;
+
+export type CertificationPortalItem = {
+  id: string;
+  name: string;
+  japaneseName: string | null;
+  slug: string;
+  description: string | null;
+  category: string;
+  officialUrl: string | null;
+  isPublished: boolean;
+  mockExamEnabled: boolean;
+  updatedAt: string;
+  publishedQuestionCount: number;
+  answeredQuestionCount: number;
+  examQuestionCount: number | null;
+  examDurationMinutes: number | null;
+  passingScorePercent: number | null;
+};
+
+const dateLabel = (value: string) =>
+  new Intl.DateTimeFormat("ja-JP", {
+    year: "numeric",
+    month: "short",
+    day: "numeric",
+  }).format(new Date(value));
+
+export function CertificationPortal({
+  items,
+}: {
+  items: CertificationPortalItem[];
+  mode: "learning" | "mock";
+}) {
+  const router = useRouter();
+  const toast = useToast();
+  const [query, setQuery] = useState("");
+  const [category, setCategory] = useState("すべて");
+  const [confirming, setConfirming] = useState<CertificationPortalItem>();
+  const [pending, setPending] = useState(false);
+  const filtered = useMemo(() => {
+    const needle = query.trim().toLocaleLowerCase("ja");
+    return items.filter(
+      (item) =>
+        (category === "すべて" || item.category === category) &&
+        (!needle ||
+          `${item.name} ${item.japaneseName ?? ""}`
+            .toLocaleLowerCase("ja")
+            .includes(needle)),
+    );
+  }, [category, items, query]);
+  const groups = CERTIFICATION_CATEGORIES.map((name) => ({
+    name,
+    items: filtered.filter((item) => item.category === name),
+  })).filter(({ items: grouped }) => grouped.length);
+
+  async function startMockExam() {
+    if (!confirming || pending) return;
+    setPending(true);
+    try {
+      const response = await fetch("/api/mock-exams", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ certificationId: confirming.id }),
+      });
+      const body = await response.json();
+      if (!response.ok) throw new Error();
+      router.push(`/mock-exams/${body.id}`);
+    } catch {
+      toast(
+        "模試を開始できませんでした。時間をおいて再度お試しください。",
+        "error",
+      );
+      setPending(false);
+    }
+  }
+
+  return (
+    <>
+      <section className="rounded-3xl border border-sky-100 bg-gradient-to-br from-sky-50 via-white to-blue-50 p-5 shadow-sm sm:p-7">
+        <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
+          <label className="block">
+            <span className="mb-2 block text-sm font-semibold text-slate-700">
+              資格名で検索
+            </span>
+            <span className="relative block">
+              <Search className="absolute top-1/2 left-4 size-5 -translate-y-1/2 text-slate-400" />
+              <input
+                value={query}
+                onChange={(event) => setQuery(event.target.value)}
+                placeholder="Administrator、Developer など"
+                className="min-h-12 w-full rounded-xl border border-slate-200 bg-white pr-4 pl-12 outline-none focus:border-sky-500 focus:ring-4 focus:ring-sky-100"
+              />
+            </span>
+          </label>
+          <div>
+            <p className="mb-2 text-sm font-semibold text-slate-700">
+              カテゴリ
+            </p>
+            <div className="flex max-w-full gap-2 overflow-x-auto pb-1">
+              {["すべて", ...CERTIFICATION_CATEGORIES].map((value) => (
+                <button
+                  key={value}
+                  type="button"
+                  onClick={() => setCategory(value)}
+                  aria-pressed={category === value}
+                  className={cn(
+                    "min-h-11 shrink-0 rounded-full border px-4 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600",
+                    category === value
+                      ? "border-blue-700 bg-blue-700 text-white"
+                      : "border-slate-200 bg-white text-slate-700 hover:bg-sky-50",
+                  )}
+                >
+                  {value}
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div className="mt-10 space-y-12">
+        {groups.map((group) => (
+          <section key={group.name} aria-labelledby={`group-${group.name}`}>
+            <div className="mb-5 flex items-center gap-3">
+              <span className="flex size-10 items-center justify-center rounded-xl bg-blue-700 text-white">
+                <GraduationCap className="size-5" />
+              </span>
+              <div>
+                <h2
+                  id={`group-${group.name}`}
+                  className="text-xl font-bold text-slate-950 sm:text-2xl"
+                >
+                  {group.name}
+                </h2>
+                <p className="text-sm text-slate-500">
+                  {group.items.length}資格
+                </p>
+              </div>
+            </div>
+            <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-4">
+              {group.items.map((item) => {
+                const progress = item.publishedQuestionCount
+                  ? Math.min(
+                      100,
+                      Math.round(
+                        (item.answeredQuestionCount /
+                          item.publishedQuestionCount) *
+                          100,
+                      ),
+                    )
+                  : 0;
+                const available =
+                  item.isPublished && item.publishedQuestionCount > 0;
+                return (
+                  <article
+                    key={item.id}
+                    className="flex min-h-[35rem] min-w-0 flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-0.5 hover:border-sky-200 hover:shadow-lg"
+                  >
+                    <div className="h-1.5 bg-gradient-to-r from-blue-700 via-sky-500 to-cyan-400" />
+                    <div className="flex flex-1 flex-col p-5">
+                      <div className="flex items-start justify-between gap-2">
+                        <span className="rounded-full bg-sky-50 px-3 py-1 text-xs font-bold text-sky-800">
+                          {item.category}
+                        </span>
+                        <span
+                          className={cn(
+                            "rounded-full px-3 py-1 text-xs font-bold",
+                            available
+                              ? "bg-emerald-50 text-emerald-800"
+                              : "bg-slate-100 text-slate-600",
+                          )}
+                        >
+                          {available ? "公開中" : "Coming Soon"}
+                        </span>
+                      </div>
+                      <BookOpen className="mt-5 size-7 text-blue-700" />
+                      <h3 className="mt-3 text-lg leading-6 font-bold break-words text-slate-950">
+                        {item.name}
+                      </h3>
+                      {item.japaneseName && item.japaneseName !== item.name && (
+                        <p className="mt-1 text-sm font-medium text-slate-600">
+                          {item.japaneseName}
+                        </p>
+                      )}
+                      <p className="mt-3 line-clamp-3 text-sm leading-6 text-slate-500">
+                        {item.description}
+                      </p>
+                      <dl className="mt-5 grid grid-cols-2 gap-2 text-sm">
+                        <div className="rounded-xl bg-slate-50 p-3">
+                          <dt className="flex items-center gap-1.5 text-xs text-slate-500">
+                            <FileQuestion className="size-4" /> 問題数
+                          </dt>
+                          <dd className="mt-1 font-bold">
+                            {item.publishedQuestionCount}問
+                          </dd>
+                        </div>
+                        <div className="rounded-xl bg-slate-50 p-3">
+                          <dt className="flex items-center gap-1.5 text-xs text-slate-500">
+                            <Clock3 className="size-4" /> 模試
+                          </dt>
+                          <dd className="mt-1 font-bold">
+                            {item.mockExamEnabled && available
+                              ? "対応"
+                              : "未対応"}
+                          </dd>
+                        </div>
+                      </dl>
+                      <div className="mt-4">
+                        <div className="flex justify-between text-xs font-medium text-slate-600">
+                          <span>学習進捗</span>
+                          <span>{progress}%</span>
+                        </div>
+                        <div
+                          className="mt-2 h-2 overflow-hidden rounded-full bg-slate-100"
+                          role="progressbar"
+                          aria-label={`${item.name}の学習進捗`}
+                          aria-valuenow={progress}
+                          aria-valuemin={0}
+                          aria-valuemax={100}
+                        >
+                          <div
+                            className="h-full rounded-full bg-gradient-to-r from-blue-700 to-sky-400"
+                            style={{ width: `${progress}%` }}
+                          />
+                        </div>
+                      </div>
+                      <div className="mt-4 flex items-center justify-between gap-2 text-xs text-slate-500">
+                        <span>更新 {dateLabel(item.updatedAt)}</span>
+                        <a
+                          href={
+                            item.officialUrl ??
+                            "https://trailhead.salesforce.com/credentials"
+                          }
+                          target="_blank"
+                          rel="noreferrer"
+                          className="inline-flex min-h-11 items-center gap-1 font-semibold text-blue-700 hover:underline"
+                        >
+                          公式試験ガイド
+                          <ArrowUpRight className="size-3.5" />
+                        </a>
+                      </div>
+                      <div className="mt-auto grid gap-2 pt-5">
+                        {available ? (
+                          <>
+                            <Link
+                              href={`/certifications/${item.id}`}
+                              className={buttonVariants({
+                                className: "min-h-11 w-full",
+                              })}
+                            >
+                              学習開始
+                            </Link>
+                            <Button
+                              variant="outline"
+                              className="min-h-11 w-full"
+                              disabled={!item.mockExamEnabled}
+                              onClick={() => setConfirming(item)}
+                            >
+                              <Target className="size-4" />
+                              模試
+                            </Button>
+                          </>
+                        ) : (
+                          <div className="flex min-h-11 items-center justify-center gap-2 rounded-xl bg-slate-100 px-4 text-sm font-semibold text-slate-600">
+                            <Sparkles className="size-4" />
+                            Coming Soon
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+          </section>
+        ))}
+      </div>
+
+      {!groups.length && (
+        <div className="mt-10 rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center">
+          <Search className="mx-auto size-8 text-slate-400" />
+          <p className="mt-3 font-semibold text-slate-700">
+            条件に一致する資格がありません
+          </p>
+          <button
+            type="button"
+            className="mt-3 min-h-11 text-sm font-semibold text-blue-700 underline"
+            onClick={() => {
+              setQuery("");
+              setCategory("すべて");
+            }}
+          >
+            検索条件をクリア
+          </button>
+        </div>
+      )}
+
+      {confirming && (
+        <div
+          className="fixed inset-0 z-50 flex items-end justify-center bg-slate-950/50 p-4 sm:items-center"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="mock-confirm-title"
+        >
+          <div className="w-full max-w-md rounded-2xl bg-white p-6 shadow-2xl">
+            <CheckCircle2 className="size-8 text-blue-700" />
+            <h2 id="mock-confirm-title" className="mt-3 text-xl font-bold">
+              模試を開始しますか？
+            </h2>
+            <p className="mt-2 text-sm leading-6 text-slate-600">
+              {confirming.japaneseName ?? confirming.name}：
+              {confirming.examQuestionCount ?? 60}問・
+              {confirming.examDurationMinutes ?? 105}分・合格基準
+              {confirming.passingScorePercent ?? "—"}%
+            </p>
+            <div className="mt-6 grid gap-2 sm:grid-cols-2">
+              <Button
+                variant="outline"
+                className="min-h-11"
+                disabled={pending}
+                onClick={() => setConfirming(undefined)}
+              >
+                キャンセル
+              </Button>
+              <Button
+                className="min-h-11"
+                disabled={pending}
+                onClick={startMockExam}
+              >
+                {pending ? "開始中…" : "模試を開始"}
+              </Button>
+            </div>
+          </div>
+        </div>
+      )}
+    </>
+  );
+}

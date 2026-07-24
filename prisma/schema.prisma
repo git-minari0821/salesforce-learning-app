@@ -213,6 +213,8 @@ model Certification {
   id                  String                    @id @default(cuid())
   slug                String                    @unique
   name                String
+  japaneseName        String?
+  portalCategory      String                    @default("Administrator")
   description         String?
   isPublished         Boolean                   @default(false)
   sortOrder           Int                       @default(0)

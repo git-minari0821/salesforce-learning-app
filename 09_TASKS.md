@@ -393,3 +393,11 @@
 - [x] 問題単位の公開監査ログ
 - [x] 3資格の60問模試を実データで検証
 - [ ] GitHub main / Vercel Production反映と本番スモークテスト
+## Phase28: Salesforce資格ポータル
+
+- [x] 資格カテゴリ・日本語名を資格マスタへ追加
+- [x] 予定資格をComing Soonとして登録
+- [x] 資格一覧・模試一覧の共通カードUI
+- [x] 資格検索・カテゴリフィルター
+- [x] 1列 / 2列 / 4列レスポンシブ
+- [x] 本番migration・GitHub・Vercel反映

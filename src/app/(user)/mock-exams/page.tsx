@@ -1,20 +1,24 @@
-import { MockExamCatalog } from "@/features/mock-exam/mock-exam-catalog";
+import { CertificationPortal } from "@/features/certifications/certification-portal";
 import { requireUser } from "@/lib/permissions";
-import { listMockExamCatalog } from "@/services/mock-exam-service";
+import { listCertificationPortal } from "@/repositories/certification-repository";
 
 export default async function MockExamsPage() {
-  await requireUser();
-  const items = await listMockExamCatalog();
+  const user = await requireUser();
+  const items = await listCertificationPortal(user.id);
   return (
-    <main className="mx-auto w-full max-w-6xl min-w-0 flex-1 overflow-x-hidden px-4 py-8 sm:px-6">
-      <p className="text-sm font-semibold text-sky-700">本番試験形式</p>
-      <h1 className="mt-1 text-2xl font-bold sm:text-3xl">模試モード</h1>
-      <p className="mt-3 max-w-3xl text-sm leading-6 text-gray-600">
-        制限時間内に全問題へ挑戦します。問題・解説はオリジナル学習コンテンツであり、実際の試験問題や試験ダンプではありません。
-      </p>
-      <div className="mt-6">
-        <MockExamCatalog items={items} />
+    <main className="mx-auto w-full max-w-[92rem] min-w-0 flex-1 overflow-x-hidden px-4 py-8 sm:px-6 lg:px-8">
+      <div className="mb-8 max-w-3xl">
+        <p className="text-sm font-bold tracking-wide text-blue-700">
+          CERTIFICATION MOCK EXAMS
+        </p>
+        <h1 className="mt-2 text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl">
+          本番を想定した模試に挑戦
+        </h1>
+        <p className="mt-4 text-base leading-7 text-slate-600">
+          公開済み問題から資格別に60問を出題します。開始後はサーバー時刻を基準に制限時間を計測します。
+        </p>
       </div>
+      <CertificationPortal items={items} mode="mock" />
     </main>
   );
 }

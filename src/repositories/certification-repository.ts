@@ -36,6 +36,53 @@ export async function listPublishedCertifications(userId: string) {
   }));
 }
 
+export async function listCertificationPortal(userId: string) {
+  const certifications = await db.certification.findMany({
+    orderBy: [{ sortOrder: "asc" }, { name: "asc" }],
+    include: {
+      _count: {
+        select: {
+          questions: { where: { status: "PUBLISHED", deletedAt: null } },
+        },
+      },
+    },
+  });
+  const answers = await db.answer.findMany({
+    where: {
+      userId,
+      question: { certificationId: { in: certifications.map(({ id }) => id) } },
+    },
+    select: {
+      questionId: true,
+      question: { select: { certificationId: true } },
+    },
+  });
+  const answered = new Map<string, Set<string>>();
+  for (const answer of answers) {
+    const set =
+      answered.get(answer.question.certificationId) ?? new Set<string>();
+    set.add(answer.questionId);
+    answered.set(answer.question.certificationId, set);
+  }
+  return certifications.map((certification) => ({
+    id: certification.id,
+    name: certification.name,
+    japaneseName: certification.japaneseName,
+    slug: certification.slug,
+    description: certification.description,
+    category: certification.portalCategory,
+    officialUrl: certification.officialUrl,
+    isPublished: certification.isPublished,
+    mockExamEnabled: certification.mockExamEnabled,
+    updatedAt: certification.updatedAt.toISOString(),
+    publishedQuestionCount: certification._count.questions,
+    answeredQuestionCount: answered.get(certification.id)?.size ?? 0,
+    examQuestionCount: certification.examQuestionCount,
+    examDurationMinutes: certification.examDurationMinutes,
+    passingScorePercent: certification.passingScorePercent,
+  }));
+}
+
 export async function getPublishedCertificationDetail(
   id: string,
   userId: string,

@@ -94,3 +94,10 @@
 - 公開操作の問題単位監査情報を追加
 - Next.js、Auth.js、fast-uriのセキュリティ更新
 - Prisma 7.9.0は新規advisory検出のため7.8.0を維持
+## Phase28
+
+- 資格一覧と模試一覧をSalesforce資格ポータルとして全面刷新
+- Associate / Administrator / Developer / Architect / Consultant /
+  Marketing / AI / Data / Designerのカテゴリ表示
+- 予定資格をComing Soonとして追加
+- 資格名検索、カテゴリフィルター、統一カード、学習進捗表示を追加
