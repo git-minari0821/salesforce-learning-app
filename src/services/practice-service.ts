@@ -22,10 +22,31 @@ export type PracticeErrorCode =
   | "ALREADY_ANSWERED";
 
 export class PracticeServiceError extends Error {
-  constructor(public readonly code: PracticeErrorCode) {
+  constructor(
+    public readonly code: PracticeErrorCode,
+    public readonly details?: { requested: number; available: number },
+  ) {
     super(code);
     this.name = "PracticeServiceError";
   }
+}
+
+export function selectPracticeQuestions<T>(
+  candidates: T[],
+  count: number,
+  order: "RANDOM" | "SEQUENTIAL",
+  random: () => number = Math.random,
+) {
+  if (candidates.length < count)
+    throw new PracticeServiceError("NO_QUESTIONS_AVAILABLE", {
+      requested: count,
+      available: candidates.length,
+    });
+  const ordered =
+    order === "RANDOM"
+      ? fisherYatesShuffle(candidates, random)
+      : [...candidates];
+  return ordered.slice(0, count);
 }
 
 export async function createSession(
@@ -71,11 +92,11 @@ export async function createSession(
     select: { id: true },
     orderBy: [{ createdAt: "asc" }, { id: "asc" }],
   });
-  const ordered =
-    input.order === "RANDOM" ? fisherYatesShuffle(candidates) : candidates;
-  const selected = ordered.slice(0, input.count);
-  if (!selected.length)
-    throw new PracticeServiceError("NO_QUESTIONS_AVAILABLE");
+  const selected = selectPracticeQuestions(
+    candidates,
+    input.count,
+    input.order,
+  );
 
   const session = await db.$transaction(async (tx) =>
     tx.practiceSession.create({

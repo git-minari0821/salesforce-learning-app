@@ -71,21 +71,62 @@ enum GenerationSource {
   CSV
 }
 
+enum GenerationBatchStatus {
+  PLANNED
+  RUNNING
+  PAUSED
+  COMPLETED
+  FAILED
+}
+
+enum GenerationUnitStatus {
+  PENDING
+  GENERATING
+  REVIEWING
+  COMPLETED
+  PAUSED
+  FAILED
+}
+
+enum GenerationCallType {
+  GENERATE
+  REVIEW
+}
+
+enum AiQualityReviewStatus {
+  NOT_REVIEWED
+  PASSED
+  REJECTED
+}
+
+enum QuestionManualReviewStatus {
+  PENDING
+  ACCEPTED
+  NEEDS_REVISION
+  ON_HOLD
+  EXCLUDED
+}
+
+enum QuestionAuditActionType {
+  REVIEW_DECISION_CHANGED
+  PUBLISHED_FOR_MOCK_EXAM
+}
+
 model User {
-  id                  String              @id @default(cuid())
+  id                  String                    @id @default(cuid())
   name                String?
-  email               String?             @unique
+  email               String?                   @unique
   emailVerified       DateTime?
   image               String?
-  role                UserRole            @default(USER)
-  isActive            Boolean             @default(true)
+  role                UserRole                  @default(USER)
+  isActive            Boolean                   @default(true)
   lastLoginAt         DateTime?
-  version             Int                 @default(1)
+  version             Int                       @default(1)
   updatedById         String?
-  updatedBy           User?               @relation("UserUpdatedBy", fields: [updatedById], references: [id], onDelete: SetNull)
-  updatedUsers        User[]              @relation("UserUpdatedBy")
-  roleChangesMade     UserRoleChangeLog[] @relation("RoleChangeActor")
-  roleChangesReceived UserRoleChangeLog[] @relation("RoleChangeTarget")
+  updatedBy           User?                     @relation("UserUpdatedBy", fields: [updatedById], references: [id], onDelete: SetNull)
+  updatedUsers        User[]                    @relation("UserUpdatedBy")
+  roleChangesMade     UserRoleChangeLog[]       @relation("RoleChangeActor")
+  roleChangesReceived UserRoleChangeLog[]       @relation("RoleChangeTarget")
   accounts            Account[]
   sessions            Session[]
   practiceSessions    PracticeSession[]
@@ -93,8 +134,11 @@ model User {
   favorites           FavoriteQuestion[]
   aiTutorUsages       AiTutorUsage[]
   mockExamSessions    MockExamSession[]
-  createdAt           DateTime            @default(now())
-  updatedAt           DateTime            @updatedAt
+  generationBatches   QuestionGenerationBatch[]
+  questionReviews     Question[]                 @relation("QuestionManualReviewer")
+  questionAuditLogs   QuestionPublicationAudit[]
+  createdAt           DateTime                  @default(now())
+  updatedAt           DateTime                  @updatedAt
 }
 
 model UserRoleChangeLog {
@@ -149,24 +193,25 @@ model VerificationToken {
 }
 
 model Certification {
-  id                  String            @id @default(cuid())
-  slug                String            @unique
+  id                  String                    @id @default(cuid())
+  slug                String                    @unique
   name                String
   description         String?
-  isPublished         Boolean           @default(false)
-  sortOrder           Int               @default(0)
+  isPublished         Boolean                   @default(false)
+  sortOrder           Int                       @default(0)
   examDurationMinutes Int?
   examQuestionCount   Int?
   passingScorePercent Int?
   officialUrl         String?
   outlineVerifiedAt   DateTime?
-  mockExamEnabled     Boolean           @default(false)
+  mockExamEnabled     Boolean                   @default(false)
   categories          Category[]
   questions           Question[]
   sessions            PracticeSession[]
   mockExamSessions    MockExamSession[]
-  createdAt           DateTime          @default(now())
-  updatedAt           DateTime          @updatedAt
+  generationBatches   QuestionGenerationBatch[]
+  createdAt           DateTime                  @default(now())
+  updatedAt           DateTime                  @updatedAt
 }
 
 model Category {
@@ -182,6 +227,7 @@ model Category {
   certification     Certification             @relation(fields: [certificationId], references: [id], onDelete: Restrict)
   questions         Question[]
   sessionCategories PracticeSessionCategory[]
+  generationUnits   QuestionGenerationUnit[]
   createdAt         DateTime                  @default(now())
   updatedAt         DateTime                  @updatedAt
 
@@ -214,6 +260,14 @@ model Question {
   deletedAt               DateTime?
   isMockExamEligible      Boolean                   @default(false)
   mockExamWeight          Int                       @default(1)
+  generationBatchId       String?
+  generationBatchNumber   Int?
+  qualityScore            Int?
+  aiQualityReviewStatus   AiQualityReviewStatus     @default(NOT_REVIEWED)
+  manualReviewStatus      QuestionManualReviewStatus @default(PENDING)
+  manualReviewNote        String?                    @db.Text
+  manualReviewedAt        DateTime?
+  manualReviewedById      String?
   certification           Certification             @relation(fields: [certificationId], references: [id], onDelete: Restrict)
   category                Category                  @relation(fields: [categoryId], references: [id], onDelete: Restrict)
   choices                 Choice[]
@@ -221,6 +275,9 @@ model Question {
   answers                 Answer[]
   favorites               FavoriteQuestion[]
   mockExamQuestions       MockExamSessionQuestion[]
+  generationBatch         QuestionGenerationBatch?  @relation(fields: [generationBatchId], references: [id], onDelete: SetNull)
+  manualReviewedBy        User?                      @relation("QuestionManualReviewer", fields: [manualReviewedById], references: [id], onDelete: SetNull)
+  publicationAuditLogs    QuestionPublicationAudit[]
   tags                    QuestionTag[]
   createdAt               DateTime                  @default(now())
   updatedAt               DateTime                  @updatedAt
@@ -228,6 +285,112 @@ model Question {
   @@index([certificationId, status])
   @@index([categoryId, status])
   @@index([verifiedAt])
+  @@index([generationBatchId, generationBatchNumber])
+  @@index([generationBatchId, manualReviewStatus])
+}
+
+model QuestionPublicationAudit {
+  id                         String                  @id @default(cuid())
+  actorUserId                String
+  questionId                 String
+  actionType                 QuestionAuditActionType
+  previousStatus             QuestionStatus
+  newStatus                  QuestionStatus
+  previousVerifiedAt         DateTime?
+  newVerifiedAt              DateTime?
+  previousIsMockExamEligible Boolean
+  newIsMockExamEligible      Boolean
+  createdAt                  DateTime                @default(now())
+  actor                      User                    @relation(fields: [actorUserId], references: [id], onDelete: Restrict)
+  question                   Question                @relation(fields: [questionId], references: [id], onDelete: Restrict)
+
+  @@index([questionId, createdAt])
+  @@index([actorUserId, createdAt])
+}
+
+model QuestionGenerationBatch {
+  id                     String                   @id @default(cuid())
+  certificationId        String
+  createdById            String
+  status                 GenerationBatchStatus    @default(PLANNED)
+  targetCount            Int
+  acceptedCount          Int                      @default(0)
+  rejectedCount          Int                      @default(0)
+  duplicateCount         Int                      @default(0)
+  supplementCount        Int                      @default(0)
+  maxApiCalls            Int
+  apiCallCount           Int                      @default(0)
+  budgetMicrosUsd        Int
+  estimatedCostMicrosUsd Int                      @default(0)
+  inputTokens            Int                      @default(0)
+  outputTokens           Int                      @default(0)
+  totalTokens            Int                      @default(0)
+  cachedInputTokens      Int                      @default(0)
+  reasoningTokens        Int                      @default(0)
+  model                  String
+  promptVersion          String
+  leaseOwner             String?
+  leaseUntil             DateTime?
+  lastErrorCode          String?
+  version                Int                      @default(1)
+  startedAt              DateTime?
+  completedAt            DateTime?
+  certification          Certification            @relation(fields: [certificationId], references: [id], onDelete: Restrict)
+  createdBy              User                     @relation(fields: [createdById], references: [id], onDelete: Restrict)
+  units                  QuestionGenerationUnit[]
+  calls                  QuestionGenerationCall[]
+  questions              Question[]
+  createdAt              DateTime                 @default(now())
+  updatedAt              DateTime                 @updatedAt
+
+  @@index([certificationId, createdAt])
+  @@index([status, leaseUntil])
+}
+
+model QuestionGenerationUnit {
+  id               String                  @id @default(cuid())
+  batchId          String
+  batchNumber      Int
+  status           GenerationUnitStatus    @default(PENDING)
+  plan             Json
+  generatedPayload Json?
+  reviewPayload    Json?
+  acceptedCount    Int                     @default(0)
+  rejectedCount    Int                     @default(0)
+  duplicateCount   Int                     @default(0)
+  attempt          Int                     @default(0)
+  lastErrorCode    String?
+  category         Category?               @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  categoryId       String?
+  batch            QuestionGenerationBatch @relation(fields: [batchId], references: [id], onDelete: Cascade)
+  createdAt        DateTime                @default(now())
+  updatedAt        DateTime                @updatedAt
+
+  @@unique([batchId, batchNumber])
+  @@index([batchId, status])
+}
+
+model QuestionGenerationCall {
+  id                     String                  @id @default(cuid())
+  batchId                String
+  unitId                 String?
+  callNumber             Int
+  callType               GenerationCallType
+  model                  String
+  inputTokens            Int                     @default(0)
+  outputTokens           Int                     @default(0)
+  totalTokens            Int                     @default(0)
+  cachedInputTokens      Int                     @default(0)
+  reasoningTokens        Int                     @default(0)
+  estimatedCostMicrosUsd Int                     @default(0)
+  responseId             String?
+  succeeded              Boolean
+  errorCode              String?
+  batch                  QuestionGenerationBatch @relation(fields: [batchId], references: [id], onDelete: Cascade)
+  createdAt              DateTime                @default(now())
+
+  @@unique([batchId, callNumber])
+  @@index([batchId, createdAt])
 }
 
 model Choice {

@@ -134,6 +134,48 @@ test("USER演習・履歴・復習・所有者分離", async ({ page }) => {
   expect(errors).toEqual([]);
 });
 
+test("Phase22.5 Administrator模試設定と20問演習を利用できる", async ({
+  page,
+}) => {
+  await authenticate(page, state.adminToken);
+  const errors: string[] = [];
+  page.on("console", (message) => {
+    if (message.type() === "error") errors.push(message.text());
+  });
+
+  expect(
+    (
+      await page.goto("/admin/certifications", {
+        waitUntil: "networkidle",
+      })
+    )?.status(),
+  ).toBe(200);
+  const administratorOption = page
+    .getByLabel("編集対象")
+    .locator("option", { hasText: "Salesforce 認定アドミニストレーター" });
+  const administratorId = await administratorOption.getAttribute("value");
+  expect(administratorId).toBeTruthy();
+  await page.getByLabel("編集対象").selectOption(administratorId!);
+  await expect(page.getByLabel("問題数")).toHaveValue("60");
+  await expect(page.getByLabel("制限時間（分）")).toHaveValue("105");
+  await expect(page.getByLabel("合格基準（%）")).toHaveValue("65");
+
+  const practice = await page.request.post("/api/practice/sessions", {
+    data: {
+      certificationId: administratorId,
+      categoryIds: [],
+      target: "ALL",
+      order: "SEQUENTIAL",
+      count: 20,
+    },
+  });
+  expect(practice.status()).toBe(201);
+  const body = await practice.json();
+  expect(body.questionCount).toBe(20);
+  expect(body.firstQuestionUrl).toContain("/practice/session/");
+  expect(errors).toEqual([]);
+});
+
 test("Phase12模試の開始・途中保存・提出・結果", async ({ page }) => {
   await authenticate(page, state.userToken);
   const errors: string[] = [];
@@ -352,6 +394,7 @@ test("ADMIN問題管理・CSV・AI画面", async ({ page }) => {
     "/admin/questions",
     "/admin/questions/ai-generate",
     "/admin/questions/csv",
+    "/admin/questions/phase20",
   ])
     expect(
       (await page.goto(path, { waitUntil: "networkidle" }))?.status(),

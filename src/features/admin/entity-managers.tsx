@@ -31,6 +31,7 @@ export function CertificationForm({
   const [selected, setSelected] = useState("");
   const [dirty, setDirty] = useState(false);
   const item = items.find(({ id }) => id === selected);
+  const isAdministrator = item?.slug === "salesforce-certified-administrator";
   const [state, action, pending] = useActionState(saveCertificationAction, {});
   const toast = useToast();
   useUnsavedChanges(dirty && !pending);
@@ -100,37 +101,77 @@ export function CertificationForm({
           defaultValue={item?.sortOrder ?? 0}
         />
       </label>
-      <label className="text-sm font-medium">
-        模試時間（分）
-        <input
-          className={`${field} mt-1`}
-          type="number"
-          min={1}
-          name="examDurationMinutes"
-          defaultValue={item?.examDurationMinutes ?? ""}
-        />
-      </label>
-      <label className="text-sm font-medium">
-        模試問題数
-        <input
-          className={`${field} mt-1`}
-          type="number"
-          min={1}
-          name="examQuestionCount"
-          defaultValue={item?.examQuestionCount ?? ""}
-        />
-      </label>
-      <label className="text-sm font-medium">
-        合格基準（%）
-        <input
-          className={`${field} mt-1`}
-          type="number"
-          min={1}
-          max={100}
-          name="passingScorePercent"
-          defaultValue={item?.passingScorePercent ?? ""}
-        />
-      </label>
+      {isAdministrator ? (
+        <fieldset className="grid gap-4 rounded-xl border border-sky-200 bg-sky-50/50 p-4 sm:col-span-2 sm:grid-cols-2">
+          <legend className="px-2 font-semibold">Administrator 模試設定</legend>
+          <label className="text-sm font-medium">
+            問題数
+            <input
+              className={`${field} mt-1`}
+              type="number"
+              min={1}
+              name="examQuestionCount"
+              defaultValue={item.examQuestionCount ?? 60}
+              required
+            />
+          </label>
+          <label className="text-sm font-medium">
+            制限時間（分）
+            <input
+              className={`${field} mt-1`}
+              type="number"
+              min={1}
+              name="examDurationMinutes"
+              defaultValue={item.examDurationMinutes ?? 105}
+              required
+            />
+          </label>
+          <label className="text-sm font-medium">
+            合格基準（%）
+            <input
+              className={`${field} mt-1`}
+              type="number"
+              min={1}
+              max={100}
+              name="passingScorePercent"
+              defaultValue={item.passingScorePercent ?? 65}
+              required
+            />
+          </label>
+          <label className="flex min-h-11 items-center gap-2 self-end">
+            <input
+              type="checkbox"
+              name="mockExamEnabled"
+              defaultChecked={item.mockExamEnabled}
+            />
+            模試を有効化
+          </label>
+        </fieldset>
+      ) : (
+        <>
+          <input
+            type="hidden"
+            name="examQuestionCount"
+            value={item?.examQuestionCount ?? ""}
+          />
+          <input
+            type="hidden"
+            name="examDurationMinutes"
+            value={item?.examDurationMinutes ?? ""}
+          />
+          <input
+            type="hidden"
+            name="passingScorePercent"
+            value={item?.passingScorePercent ?? ""}
+          />
+          {item?.mockExamEnabled && (
+            <input type="hidden" name="mockExamEnabled" value="on" />
+          )}
+          <p className="rounded-lg bg-gray-50 p-3 text-sm text-gray-600 sm:col-span-2">
+            Phase21の模試設定対象はSalesforce Administratorのみです。
+          </p>
+        </>
+      )}
       <label className="text-sm font-medium">
         出題範囲確認日
         <input
@@ -158,14 +199,6 @@ export function CertificationForm({
           defaultChecked={item?.isPublished}
         />
         公開
-      </label>
-      <label className="flex min-h-11 items-center gap-2 self-end">
-        <input
-          type="checkbox"
-          name="mockExamEnabled"
-          defaultChecked={item?.mockExamEnabled}
-        />
-        模試を有効化
       </label>
       {state.error && (
         <div className="sm:col-span-2">

@@ -121,6 +121,10 @@ async function main() {
       name: "Salesforce 認定アドミニストレーター",
       description: "Salesforce管理者向け認定資格の学習コース",
       isPublished: true,
+      examQuestionCount: 60,
+      examDurationMinutes: 105,
+      passingScorePercent: 65,
+      mockExamEnabled: true,
     },
   });
 

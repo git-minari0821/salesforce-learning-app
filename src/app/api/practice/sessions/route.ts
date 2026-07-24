@@ -35,7 +35,9 @@ export async function POST(request: Request) {
           error: {
             code: error.code,
             message: noQuestions
-              ? "条件に該当する問題がありません。"
+              ? error.details
+                ? `指定した${error.details.requested}問に対して、利用可能な公開問題は${error.details.available}問です。問題数または条件を変更してください。`
+                : "条件に該当する問題がありません。"
               : "指定された資格またはカテゴリを確認してください。",
           },
         },

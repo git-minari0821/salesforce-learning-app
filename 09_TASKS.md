@@ -264,3 +264,65 @@
 - [x] 新資格・カテゴリseed実行（既存データ不変）
 - [x] 実DB E2E・レスポンシブ・Console確認
 - [x] format / lint / type-check / test / test:e2e / build / validate / status / audit
+
+---
+
+## Phase 20: Administrator問題拡充（第1段階）
+
+- [x] 100問の公式カテゴリ・難易度計画
+- [x] バッチ、API usage、品質結果、leaseの非破壊schema/migration
+- [x] 生成とAIレビューの分離
+- [x] コード検証・重複類似検出・DRAFT固定
+- [x] 最大24 API calls・2ドル予算の前後検査
+- [x] 中断・再開・完了単位の二重実行防止
+- [x] 不合格分の補充単位作成
+- [x] ADMIN専用進捗・品質確認画面
+- [x] migration適用と不足3カテゴリ追加
+- [x] Administrator第1段階実API生成（97件採用、24回上限で安全停止）
+- [x] 生成後の品質・件数・usage検証
+
+---
+
+## Phase 21: 既存機能の品質改善
+
+- [x] Administrator模試設定（60問・105分・65%・有効）の非破壊migration
+- [x] 管理画面のAdministrator専用模試設定UI
+- [x] 演習の20・30・50問指定を正確に扱う選択処理
+- [x] 公開問題不足時に部分セッションを作らず不足件数を表示
+- [x] AI生成プロンプトの選択肢品質条件を強化
+- [x] コード・AIレビューで選択肢重複、意味重複、長さ偏りを検査
+- [x] 単体テストとPlaywright E2Eを追加
+- [ ] 接続中DBへのPhase21 migration適用
+- [ ] Administrator模試対象の公開・検証済み問題を60件以上準備
+- [ ] 実データで60問模試の開始確認
+
+---
+
+## Phase 22: Administrator問題レビュー・公開・模試有効化
+
+- [x] 問題別の採用・要修正・保留・除外レビューUI
+- [x] 選択肢、正解、総合・選択肢別解説、品質情報の一覧表示
+- [x] 明示ID・資格・AIレビュー・手動採用・versionの公開前再検証
+- [x] 確認画面を経由する限定IDトランザクション公開
+- [x] 問題レビュー・公開監査ログの非破壊migration
+- [x] ADMIN再認証をServer Action・API・Serviceで実施
+- [x] 60問候補のカテゴリ・難易度配分を作成
+- [ ] Phase22 migration適用
+- [ ] 60候補の手動採用判定をDBへ保存
+- [ ] 承認後に限定60 IDだけを公開・検証済み・模試対象化
+- [ ] 実データ60問模試E2Eとテストセッション削除
+
+---
+
+## Phase 22.5: Administrator latest-exam final quality assurance
+
+- [x] 2026 current Administrator exam blueprint and official sources reviewed
+- [x] All 97 Phase20 questions partitioned into explicit review outcomes
+- [x] 60-question publication allowlist reselected after current-spec checks
+- [x] Category distribution aligned to the current 8-section blueprint
+- [x] Uncertain, ambiguous, retired, and unsupported behavior excluded from publication
+- [x] Classification overlap/count regression test added
+- [x] Apply Phase22 non-destructive migration after approval
+- [x] Persist 60 accepted / 6 needs revision / 27 hold / 4 excluded decisions
+- [x] Publish only the approved 60 explicit IDs after approval
+- [x] Verify audit logs and the real-data 60-question mock exam

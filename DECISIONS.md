@@ -160,3 +160,77 @@ EDITORは問題のDRAFT保存とレビュー待ちへの変更まで許可し、
 ### 理由
 
 通常演習の即時採点・一問一答という不変条件を壊さず、模試固有の途中保存、戻る操作、タイマー、自動提出、未回答を独立して扱うため。nullable設定と模試無効を組み合わせることで、不確かな試験情報を推測して公開しない。公式に確認できたカテゴリ構成だけをseedへ追加し、既存資格・問題は更新または削除しない。
+
+## 2026-07-21: Phase 20 Administratorカテゴリ対応と生成予算
+
+### 決定
+
+Phase 20の生成対象はSalesforce Administratorだけとする。既存カテゴリは名称と内容を照合し、`configuration-setup`をConfiguration and Setup、`object-manager`をObject Manager and Lightning App Builder、`sales-marketing`をSales and Marketing Applications、`service-support`をService and Support Applications、`productivity-collaboration`をProductivity and Collaborationへ対応付ける。既存レコードの名称、slug、既存問題の所属は変更しない。Data and Analytics Management、Automation、Agentforceだけを新規カテゴリとして追加する。
+
+100問の生成計画は15/15/10/10/10/17/15/8、難易度は20/60/20とする。生成とAIレビューを別API呼び出しにし、最大24回、承認予算2ドルで停止する。モデル単価環境変数がない場合も予算判定できるよう、承認済み実績に基づく生成1バッチ10セント、レビュー1バッチ5セントを最低予約額として扱い、usageから計算できる費用がこれを上回る場合は高い方を採用する。
+
+### 理由
+
+既存学習データを壊さず公式8領域を扱い、API呼び出しの前後で二重に上限を検査するため。生成途中のJSON、レビュー判定、usage、leaseをバッチDBへ保存し、停止やRate Limit後も完了済み単位を再課金せず再開できるようにする。
+
+## 2026-07-24: Phase 21 模試初期値と演習件数の完全性
+
+### 決定
+
+Administrator資格だけに60問・105分・合格基準65%・模試有効の初期値を設定する。App BuilderとPlatform Developer Iのnullable設定は変更しない。模試対象条件（PUBLISHED・未削除・検証済み・模試対象フラグ）は緩和しない。
+
+通常演習は、指定件数より候補が少ない場合に部分セッションを作成せず、要求件数と利用可能件数を返す。20・30・50問の選択は、十分な公開問題がある場合に指定どおり作成する。
+
+AI生成は選択肢の意味、具体性、長さを揃える指示を追加し、コード検証とAIレビューの両方で同一・意味的重複・長さ偏りを拒否する。
+
+### 理由
+
+10件しかない公開問題から20問指定時に10問セッションを作る挙動は、利用者の選択と保存内容が一致しないため。問題不足を明示することで、件数の完全性を保証する。模試条件を緩和して未レビューDRAFTを出題すると、Phase20の公開前レビュー原則と矛盾するため、60件の適格問題が揃うまでは開始不可を維持する。
+
+## 2026-07-24: Phase 22の二段階レビューと限定公開
+
+### 決定
+
+AI品質判定と管理者レビューを分離し、管理者判定はPENDING、ACCEPTED、NEEDS_REVISION、ON_HOLD、EXCLUDEDでQuestionに保存する。採用判定だけでは公開せず、候補チェック、確認画面、明示Question IDとversionを含む確定操作の順で公開する。
+
+公開ServiceはAdministrator資格、Phase20生成バッチ、DRAFT、AIレビュー合格、手動ACCEPTED、未削除、候補allowlist、version一致をすべて再検証する。成功時だけSerializable transaction内でPUBLISHED、verifiedAt、reviewedAt、reviewedById、isMockExamEligibleを更新し、問題単位の監査ログを作成する。
+
+### 理由
+
+AIスコアだけによる一括公開、別資格や未選定IDの混入、確認画面表示後の競合更新を防ぐため。レビュー判定履歴と公開監査をユーザーロール監査から分離し、問題本文・選択肢を変更せず公開判断だけを追跡可能にする。
+
+## 2026-07-24: Phase 22.5 latest-exam quality gate
+
+### Decision
+
+The publication allowlist is reviewed against the Salesforce Certified Platform
+Administrator blueprint effective December 15, 2025 and current in 2026. The
+official section weights are 15/15/10/10/10/17/15/8 for Configuration and
+Setup, Object Manager and Lightning App Builder, Sales and Marketing
+Applications, Service and Support Applications, Productivity and
+Collaboration, Data and Analytics Management, Automation, and Agentforce.
+Salesforce Exam Guide, Trailhead, Help, and GA documentation take precedence
+over generated explanations.
+
+Questions that depend on uncertain UI wording, retired automation, unsupported
+schedule frequency, or an ambiguous feature prerequisite are not publishable.
+In particular, a schedule-triggered flow supports once, daily, or weekly
+frequency; a question requiring native monthly/first-business-day scheduling is
+classified NEEDS_REVISION. Current Flow terminology uses scheduled paths.
+
+### References
+
+- https://admin.salesforce.com/blog/2026/what-the-salesforce-certified-platform-administrator-exam-update-means-for-admins
+- https://help.salesforce.com/s/articleView?id=005298966&type=1&language=en_US
+- https://help.salesforce.com/articleView?id=flow_concepts_trigger_schedule.htm&type=5
+- https://help.salesforce.com/s/articleView?id=flow_concepts_trigger_scheduled_path.htm&type=5
+
+### Result before DB approval
+
+The explicit 97-question partition is 60 ACCEPTED, 6 NEEDS_REVISION, 27
+ON_HOLD, and 4 EXCLUDED. After explicit user approval, the Phase22 migration
+and all decisions were applied atomically on 2026-07-24. Only the fixed 60-ID
+allowlist was published and enabled for mock exams. Revalidate the allowlist
+whenever Salesforce publishes a new Platform Administrator exam blueprint,
+changes section weights, retires or materially changes a tested feature, or
+releases documentation that conflicts with an explanation.

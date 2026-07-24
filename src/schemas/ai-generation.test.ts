@@ -57,6 +57,28 @@ describe("AI question validation", () => {
     );
     expect(results.map((item) => item.success)).toEqual([true, false]);
   });
+  it("rejects duplicate choices and large choice-length bias", () => {
+    const duplicate = {
+      ...base,
+      choices: base.choices.map((choice, index) => ({
+        ...choice,
+        choiceText: index < 2 ? "同じ選択肢" : choice.choiceText,
+      })),
+    };
+    expect(validateGeneratedQuestion(duplicate, context).success).toBe(false);
+
+    const biased = {
+      ...base,
+      choices: base.choices.map((choice, index) => ({
+        ...choice,
+        choiceText:
+          index === 0
+            ? "正解だけが不自然に長く具体的な説明を含む選択肢になっています"
+            : `短${index}`,
+      })),
+    };
+    expect(validateGeneratedQuestion(biased, context).success).toBe(false);
+  });
   it("rejects zero generation count and instructions over 1000 characters", () => {
     expect(
       aiGenerateRequestSchema.safeParse({

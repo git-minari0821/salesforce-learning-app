@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { questionInputSchema } from "@/schemas/admin";
 
-export const AI_PROMPT_VERSION = "salesforce-question-v2-cost-optimized";
+export const AI_PROMPT_VERSION = "salesforce-question-v3-choice-quality";
 export const AI_SOURCE_NOTE = "AI生成。公開前に公式資料で要確認";
 
 export const aiGenerateRequestSchema = z.object({
@@ -20,15 +20,40 @@ const generatedChoiceSchema = z.object({
   sortOrder: z.number().int().min(1).max(8),
 });
 
-export const generatedQuestionSchema = z.object({
-  questionText: z.string().min(1).max(10000),
-  questionType: z.enum(["SINGLE", "MULTIPLE"]),
-  correctChoiceCount: z.number().int().min(1).max(8),
-  difficulty: z.enum(["EASY", "MEDIUM", "HARD"]),
-  explanation: z.string().min(1).max(20000),
-  choices: z.array(generatedChoiceSchema).length(4),
-  tags: z.array(z.string().min(1).max(50)).max(20),
-});
+export const generatedQuestionSchema = z
+  .object({
+    questionText: z.string().min(1).max(10000),
+    questionType: z.enum(["SINGLE", "MULTIPLE"]),
+    correctChoiceCount: z.number().int().min(1).max(8),
+    difficulty: z.enum(["EASY", "MEDIUM", "HARD"]),
+    explanation: z.string().min(1).max(20000),
+    choices: z.array(generatedChoiceSchema).length(4),
+    tags: z.array(z.string().min(1).max(50)).max(20),
+  })
+  .superRefine((question, context) => {
+    const normalized = question.choices.map((choice) =>
+      choice.choiceText
+        .normalize("NFKC")
+        .toLowerCase()
+        .replace(/[\s\p{P}\p{S}]/gu, ""),
+    );
+    if (new Set(normalized).size !== normalized.length)
+      context.addIssue({
+        code: "custom",
+        path: ["choices"],
+        message: "選択肢に同一内容が含まれています。",
+      });
+    const lengths = question.choices.map(
+      (choice) => choice.choiceText.trim().length,
+    );
+    const shortest = Math.max(1, Math.min(...lengths));
+    if (Math.max(...lengths) > Math.max(24, shortest * 2.5))
+      context.addIssue({
+        code: "custom",
+        path: ["choices"],
+        message: "選択肢の長さに大きな偏りがあります。",
+      });
+  });
 
 export function validateGeneratedQuestion(
   value: unknown,

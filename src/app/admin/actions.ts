@@ -18,6 +18,14 @@ import {
   saveCertification,
   updateAdminQuestion,
 } from "@/services/admin-service";
+import {
+  phase22PublishSchema,
+  phase22ReviewDecisionSchema,
+} from "@/schemas/phase22-review";
+import {
+  publishPhase22Questions,
+  setPhase22ReviewDecision,
+} from "@/services/phase22-review-service";
 
 export type AdminActionState = {
   error?: string;
@@ -132,4 +140,31 @@ export async function saveQuestionAction(
 export async function archiveQuestionAction(form: FormData) {
   await archiveAdminQuestion(await adminActor(), value(form, "id"));
   revalidatePath("/admin/questions");
+}
+
+export async function savePhase22ReviewDecisionAction(form: FormData) {
+  const parsed = phase22ReviewDecisionSchema.safeParse({
+    questionId: value(form, "questionId"),
+    version: Number(value(form, "version")),
+    decision: value(form, "decision"),
+    note: value(form, "note"),
+  });
+  if (!parsed.success) throw new Error("INVALID_REVIEW_DECISION");
+  await setPhase22ReviewDecision(await adminActor(), parsed.data);
+  revalidatePath("/admin/questions/phase20");
+}
+
+export async function publishPhase22QuestionsAction(form: FormData) {
+  let raw: unknown;
+  try {
+    raw = JSON.parse(value(form, "payload"));
+  } catch {
+    throw new Error("INVALID_PUBLISH_PAYLOAD");
+  }
+  const parsed = phase22PublishSchema.safeParse(raw);
+  if (!parsed.success) throw new Error("INVALID_PUBLISH_PAYLOAD");
+  await publishPhase22Questions(await adminActor(), parsed.data);
+  revalidatePath("/admin/questions/phase20");
+  revalidatePath("/mock-exams");
+  redirect("/admin/questions/phase20?published=1");
 }
