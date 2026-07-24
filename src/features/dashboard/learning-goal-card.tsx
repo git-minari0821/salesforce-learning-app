@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { CheckCircle2, Clock3, Flame, Target } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/components/ui/toast";
 
@@ -41,12 +42,14 @@ export function LearningGoalCard({
   }
   return (
     <section
-      className="rounded-2xl border border-blue-100 bg-gradient-to-br from-blue-50 to-white p-5 shadow-sm"
+      className="rounded-3xl border border-blue-100 bg-gradient-to-br from-blue-50 via-white to-sky-50 p-5 shadow-sm sm:p-7"
       aria-labelledby="today-learning"
     >
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <p className="text-sm font-bold text-blue-700">TODAY</p>
+          <p className="text-xs font-bold tracking-[0.16em] text-blue-700">
+            TODAY
+          </p>
           <h2 id="today-learning" className="mt-1 text-2xl font-bold">
             今日の学習
           </h2>
@@ -64,73 +67,87 @@ export function LearningGoalCard({
           className="mt-5 rounded-xl bg-emerald-100 px-4 py-3 font-bold text-emerald-900"
           role="status"
         >
-          🎉 今日の目標達成！
+          ✅ 今日の目標達成！
         </p>
       )}
-      <dl className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-5">
+      <div className="mt-6 flex flex-wrap items-end justify-between gap-3">
         <div>
-          <dt className="text-xs text-slate-500">回答</dt>
-          <dd className="text-2xl font-bold">{today.answers}問</dd>
+          <p className="text-sm font-semibold text-slate-500">今日の目標</p>
+          <p className="mt-1 text-3xl font-black tracking-tight">
+            {today.answers}
+            <span className="mx-1 text-base font-medium text-slate-400">/</span>
+            <span className="text-xl">{goal.dailyQuestionTarget}問</span>
+          </p>
         </div>
-        <div>
-          <dt className="text-xs text-slate-500">正解</dt>
-          <dd className="text-2xl font-bold">{today.correct}問</dd>
+        <div className="rounded-full bg-white px-4 py-2 text-sm font-bold text-blue-800 shadow-sm ring-1 ring-blue-100">
+          達成率 {percent}%
         </div>
-        <div>
-          <dt className="text-xs text-slate-500">正答率</dt>
-          <dd className="text-2xl font-bold">
-            {today.answers
-              ? Math.round((today.correct / today.answers) * 100)
-              : 0}
-            %
-          </dd>
-        </div>
-        <div>
-          <dt className="text-xs text-slate-500">学習時間</dt>
-          <dd className="text-2xl font-bold">
-            {today.minutes}分<span className="text-xs">（推定）</span>
-          </dd>
-        </div>
-        <div>
-          <dt className="text-xs text-slate-500">連続 / 最長</dt>
-          <dd className="text-2xl font-bold">
-            {currentStreak}
-            <span className="text-xs">日 / {longestStreak}日</span>
-          </dd>
-        </div>
-      </dl>
+      </div>
       {goal.enabled && (
         <div className="mt-5">
-          <div className="flex justify-between text-sm font-semibold">
-            <span>
-              {today.answers} / {goal.dailyQuestionTarget}問
-            </span>
-            <span>達成率 {percent}%</span>
-          </div>
           <div
-            className="mt-3 grid grid-cols-8 gap-1"
+            className="h-3 overflow-hidden rounded-full bg-slate-200"
             role="progressbar"
             aria-label={`今日の学習目標 ${percent}%達成`}
             aria-valuenow={percent}
             aria-valuemin={0}
             aria-valuemax={100}
           >
-            {Array.from({ length: 8 }, (_, index) => (
-              <span
-                key={index}
-                className={`h-3 rounded-sm ${
-                  index < Math.ceil((percent / 100) * 8)
-                    ? "bg-blue-700"
-                    : "bg-slate-200"
-                }`}
-              />
-            ))}
+            <span
+              className="block h-full rounded-full bg-gradient-to-r from-blue-700 to-sky-400 transition-[width]"
+              style={{ width: `${percent}%` }}
+            />
           </div>
-          <p className="mt-2 text-sm text-slate-600">
+          <p className="mt-2 text-right text-sm font-semibold text-slate-600">
             {remaining > 0 ? `残り${remaining}問` : "目標を達成しました"}
           </p>
         </div>
       )}
+      <dl className="mt-6 grid grid-cols-2 gap-3 md:grid-cols-4">
+        {[
+          {
+            label: "学習時間",
+            value: `${today.minutes}分`,
+            note: "推定",
+            icon: Clock3,
+          },
+          {
+            label: "正答率",
+            value: `${
+              today.answers
+                ? Math.round((today.correct / today.answers) * 100)
+                : 0
+            }%`,
+            note: `${today.correct}問正解`,
+            icon: Target,
+          },
+          {
+            label: "連続学習",
+            value: `${currentStreak}日`,
+            note: "継続中",
+            icon: Flame,
+          },
+          {
+            label: "最長記録",
+            value: `${longestStreak}日`,
+            note: "自己ベスト",
+            icon: CheckCircle2,
+          },
+        ].map(({ label, value, note, icon: Icon }) => (
+          <div key={label} className="rounded-2xl bg-white/80 p-4 shadow-sm">
+            <dt className="flex items-center gap-2 text-xs font-semibold text-slate-500">
+              <Icon className="size-4 text-blue-700" />
+              {label}
+            </dt>
+            <dd className="mt-2 text-xl font-bold">
+              {value}
+              <span className="ml-2 text-xs font-normal text-slate-400">
+                {note}
+              </span>
+            </dd>
+          </div>
+        ))}
+      </dl>
       {editing && (
         <div className="mt-5 grid gap-3 rounded-xl border bg-white p-4 sm:grid-cols-3">
           <label className="flex min-h-11 items-center gap-2">

@@ -298,7 +298,7 @@ export function CertificationPortal({
                           <ArrowUpRight className="size-3.5" />
                         </a>
                       )}
-                      <div className="mt-auto grid grid-cols-2 gap-2 pt-5">
+                      <div className="mt-auto grid grid-cols-2 gap-2 pt-5 sm:grid-cols-5">
                         {available ? (
                           <>
                             <Link
@@ -338,7 +338,7 @@ export function CertificationPortal({
                             </Link>
                             <Button
                               variant="outline"
-                              className="col-span-2 min-h-11 w-full"
+                              className="col-span-2 min-h-11 w-full sm:col-span-1"
                               disabled={!item.mockExamEnabled}
                               onClick={() => setConfirming(item)}
                             >
@@ -347,7 +347,7 @@ export function CertificationPortal({
                             </Button>
                           </>
                         ) : (
-                          <div className="col-span-2 flex min-h-11 items-center justify-center gap-2 rounded-xl bg-slate-100 px-4 text-sm font-semibold text-slate-600">
+                          <div className="col-span-2 flex min-h-11 items-center justify-center gap-2 rounded-xl bg-slate-100 px-4 text-sm font-semibold text-slate-600 sm:col-span-5">
                             <Sparkles className="size-4" />
                             Coming Soon
                           </div>

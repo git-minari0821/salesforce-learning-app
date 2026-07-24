@@ -43,7 +43,11 @@ async function main() {
   await page.goto(`${baseUrl}/dashboard`, { waitUntil: "networkidle" });
   const hasOverflow = await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth);
   await page.screenshot({ path: "test-results/phase29/dashboard-375.png", fullPage: true });
-  console.log(JSON.stringify({ consoleErrors: errors.length, horizontalOverflow375: hasOverflow }));
+  await page.setViewportSize({ width: 768, height: 1024 });
+  await page.goto(`${baseUrl}/dashboard`, { waitUntil: "networkidle" });
+  const hasOverflow768 = await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth);
+  await page.screenshot({ path: "test-results/phase29/dashboard-768.png", fullPage: true });
+  console.log(JSON.stringify({ consoleErrors: errors.length, horizontalOverflow375: hasOverflow, horizontalOverflow768: hasOverflow768 }));
   await browser.close();
 }
 

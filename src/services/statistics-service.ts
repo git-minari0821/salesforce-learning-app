@@ -57,7 +57,18 @@ export async function getDashboardStats(userId: string, now = new Date()) {
       include: {
         categories: {
           where: { isPublished: true },
-          select: { id: true, name: true, examWeightPercent: true },
+          select: {
+            id: true,
+            name: true,
+            examWeightPercent: true,
+            _count: {
+              select: {
+                questions: {
+                  where: { status: "PUBLISHED", deletedAt: null },
+                },
+              },
+            },
+          },
         },
         _count: {
           select: {
@@ -156,6 +167,7 @@ export async function getDashboardStats(userId: string, now = new Date()) {
         learning: states.filter((state) => state === "LEARNING").length,
         reviewRequired: states.filter((state) => state === "REVIEW_REQUIRED")
           .length,
+        unlearned: Math.max(0, category._count.questions - states.length),
         heatmap: heatmapLevel(accuracyValue, rows.length),
       };
     });
@@ -260,6 +272,7 @@ export async function getDashboardStats(userId: string, now = new Date()) {
       correct: number;
       sessions: number;
       reviewSessions: number;
+      mockExams: number;
       minutes: number;
       certifications: Set<string>;
     }
@@ -273,6 +286,7 @@ export async function getDashboardStats(userId: string, now = new Date()) {
       correct: 0,
       sessions: 0,
       reviewSessions: 0,
+      mockExams: 0,
       minutes: 0,
       certifications: new Set(),
     });
@@ -299,6 +313,14 @@ export async function getDashboardStats(userId: string, now = new Date()) {
               60_000,
           ),
         );
+    }
+  }
+  for (const session of mockSessions) {
+    if (!session.submittedAt) continue;
+    const row = calendarMap.get(dayKey(session.submittedAt));
+    if (row) {
+      row.mockExams += 1;
+      row.certifications.add(session.certificationId);
     }
   }
   const calendar = [...calendarMap.values()].map((row) => ({
