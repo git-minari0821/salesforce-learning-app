@@ -1,5 +1,16 @@
 # Release Notes
 
+## Salesforce Learning Platform v1.3.1
+
+Phase33では学習カレンダーだけを改善し、GitHub Contribution風の一覧性と、日付を直感的に把握できるカレンダー表現を両立しました。
+
+- 月曜始まりの曜日・日付・週開始日表示
+- 今日の青いRingと今日の簡易統計
+- 0問、1〜5問、6〜15問、16〜30問、30問以上の凡例
+- PCのHover／Focus、モバイルのTapによる学習詳細
+- 学習なしTooltipと模試受験日アイコン
+- DB、Prisma、API、URL、認証、採点・模試ロジックの変更なし
+
 ## Salesforce Learning Platform v1.3.0
 
 Phase32では、毎日開きたくなる学習体験を目指してダッシュボードの情報設計と視覚表現を刷新しました。

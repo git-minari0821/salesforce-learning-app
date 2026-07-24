@@ -10,7 +10,6 @@ import {
   Sparkles,
   Target,
 } from "lucide-react";
-import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 type CertificationInsight = {
@@ -127,6 +126,45 @@ function ReadyRing({ score }: { score: number }) {
   );
 }
 
+const weekdayLabels = ["月", "火", "水", "木", "金", "土", "日"];
+
+function parseCalendarDate(value: string) {
+  return new Date(`${value}T00:00:00+09:00`);
+}
+
+function mondayKey(value: string) {
+  const date = parseCalendarDate(value);
+  const offset = (date.getDay() + 6) % 7;
+  date.setDate(date.getDate() - offset);
+  return new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Asia/Tokyo",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).format(date);
+}
+
+function dayColumn(value: string) {
+  return (parseCalendarDate(value).getDay() + 6) % 7;
+}
+
+function formatMinutes(minutes: number) {
+  if (minutes < 60) return `${minutes}分`;
+  const hours = Math.floor(minutes / 60);
+  const rest = minutes % 60;
+  return rest ? `${hours}時間${rest}分` : `${hours}時間`;
+}
+
+function formatDayLabel(value: string) {
+  return new Intl.DateTimeFormat("ja-JP", {
+    timeZone: "Asia/Tokyo",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+    weekday: "short",
+  }).format(parseCalendarDate(value));
+}
+
 export function LearningInsights({
   certifications,
   calendar,
@@ -141,11 +179,29 @@ export function LearningInsights({
   );
   const [days, setDays] = useState(84);
   const [selectedDay, setSelectedDay] = useState<CalendarDay>();
-  const [showLegend, setShowLegend] = useState(false);
+  const [hoveredDay, setHoveredDay] = useState<CalendarDay>();
   const certification =
     certifications.find(({ id }) => id === certificationId) ??
     certifications[0];
   const visibleDays = useMemo(() => calendar.slice(-days), [calendar, days]);
+  const todayKey = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Asia/Tokyo",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).format(new Date());
+  const today = calendar.find(({ date }) => date === todayKey);
+  const activeDay = selectedDay ?? hoveredDay ?? today ?? visibleDays.at(-1);
+  const calendarWeeks = useMemo(() => {
+    const grouped = new Map<string, (CalendarDay | undefined)[]>();
+    for (const day of visibleDays) {
+      const key = mondayKey(day.date);
+      const week = grouped.get(key) ?? Array<CalendarDay | undefined>(7);
+      week[dayColumn(day.date)] = day;
+      grouped.set(key, week);
+    }
+    return [...grouped.entries()].map(([start, week]) => ({ start, week }));
+  }, [visibleDays]);
   const totalQuestions = Object.values(certification.masteryCounts).reduce(
     (sum, count) => sum + count,
     0,
@@ -375,7 +431,7 @@ export function LearningInsights({
         className="mt-10 rounded-3xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6"
         aria-labelledby="contribution-calendar"
       >
-        <div className="flex flex-wrap items-end justify-between gap-4">
+        <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
             <div className="flex items-center gap-2">
               <CalendarDays className="size-5 text-blue-700" />
@@ -384,145 +440,210 @@ export function LearningInsights({
               </h2>
             </div>
             <p className="mt-2 text-sm text-slate-500">
-              色が濃いほど、その日の学習量が多いことを示します。
+              曜日と日付を確認しながら、毎日の積み重ねを振り返れます。
             </p>
           </div>
-          <div className="grid grid-cols-4 gap-1 rounded-xl bg-slate-100 p-1">
+          <div className="flex flex-wrap items-center gap-3">
+            {today && (
+              <div className="rounded-2xl border border-blue-100 bg-blue-50 px-4 py-3 text-right">
+                <p className="text-xs font-bold text-blue-700">今日</p>
+                <p className="mt-1 text-sm font-black text-slate-900">
+                  {today.answers}問
+                  <span className="mx-2 text-slate-300">/</span>
+                  {today.answers
+                    ? Math.round((today.correct / today.answers) * 100)
+                    : 0}
+                  %<span className="mx-2 text-slate-300">/</span>
+                  {formatMinutes(today.minutes)}
+                </p>
+              </div>
+            )}
+            <div className="grid grid-cols-4 gap-1 rounded-xl bg-slate-100 p-1">
+              {[
+                [30, "1か月"],
+                [84, "3か月"],
+                [168, "6か月"],
+                [365, "1年"],
+              ].map(([value, label]) => (
+                <button
+                  key={value}
+                  type="button"
+                  onClick={() => setDays(Number(value))}
+                  className={cn(
+                    "min-h-11 rounded-lg px-2 text-xs font-bold sm:px-3",
+                    days === value
+                      ? "bg-blue-700 text-white shadow-sm"
+                      : "text-slate-600 hover:bg-white",
+                  )}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        {activeDay && (
+          <div
+            className="mt-5 grid gap-3 rounded-2xl border border-blue-100 bg-gradient-to-r from-blue-50 to-white p-4 sm:grid-cols-[minmax(10rem,1.35fr)_repeat(6,minmax(4rem,1fr))]"
+            role="status"
+            aria-live="polite"
+          >
+            <div>
+              <p className="text-xs font-bold text-blue-700">
+                {activeDay.date === todayKey ? "今日の学習" : "学習詳細"}
+              </p>
+              <p className="mt-1 font-bold">{formatDayLabel(activeDay.date)}</p>
+              {activeDay.answers === 0 && (
+                <p className="mt-1 text-xs font-semibold text-slate-500">
+                  学習なし
+                </p>
+              )}
+            </div>
             {[
-              [30, "1か月"],
-              [84, "3か月"],
-              [168, "6か月"],
-              [365, "1年"],
-            ].map(([value, label]) => (
-              <button
-                key={value}
-                type="button"
-                onClick={() => setDays(Number(value))}
-                className={cn(
-                  "min-h-11 rounded-lg px-2 text-xs font-bold sm:px-3",
-                  days === value
-                    ? "bg-blue-700 text-white shadow-sm"
-                    : "text-slate-600 hover:bg-white",
-                )}
+              ["回答", `${activeDay.answers}問`],
+              ["正解", `${activeDay.correct}問`],
+              [
+                "正答率",
+                `${
+                  activeDay.answers
+                    ? Math.round((activeDay.correct / activeDay.answers) * 100)
+                    : 0
+                }%`,
+              ],
+              ["時間", formatMinutes(activeDay.minutes)],
+              ["資格", `${activeDay.certifications}資格`],
+              ["復習", `${activeDay.reviewSessions}回`],
+            ].map(([label, value]) => (
+              <div key={label}>
+                <p className="text-xs text-slate-500">{label}</p>
+                <p className="mt-1 text-sm font-bold">{value}</p>
+              </div>
+            ))}
+            <div className="sm:col-start-7">
+              <p className="text-xs text-slate-500">模試</p>
+              <p className="mt-1 text-sm font-bold">
+                {activeDay.mockExams ? `🏆 ${activeDay.mockExams}回` : "なし"}
+              </p>
+            </div>
+          </div>
+        )}
+
+        <div className="mt-5 rounded-2xl border border-slate-200 bg-slate-50/60 p-2 sm:p-4">
+          <div className="grid grid-cols-[2.5rem_repeat(7,minmax(0,1fr))] gap-1.5 sm:grid-cols-[3.75rem_repeat(7,minmax(0,1fr))] sm:gap-2">
+            <span aria-hidden="true" />
+            {weekdayLabels.map((label) => (
+              <span
+                key={label}
+                className="pb-1 text-center text-[10px] font-bold text-slate-500 sm:text-xs"
               >
                 {label}
-              </button>
+              </span>
             ))}
+            {calendarWeeks.flatMap(({ start, week }) => [
+              <span
+                key={`${start}-label`}
+                className="flex min-h-10 items-center text-[9px] font-bold text-slate-500 sm:min-h-12 sm:text-xs"
+              >
+                {new Intl.DateTimeFormat("ja-JP", {
+                  timeZone: "Asia/Tokyo",
+                  month: "numeric",
+                  day: "numeric",
+                }).format(parseCalendarDate(start))}
+              </span>,
+              ...week.map((day, index) => {
+                if (!day)
+                  return (
+                    <span
+                      key={`${start}-${index}`}
+                      className="min-h-10 rounded-lg border border-transparent sm:min-h-12"
+                    />
+                  );
+                const tone =
+                  day.answers === 0
+                    ? "bg-slate-100 text-slate-500 hover:bg-slate-200"
+                    : day.answers <= 5
+                      ? "bg-sky-200 text-sky-950 hover:bg-sky-300"
+                      : day.answers <= 15
+                        ? "bg-sky-400 text-sky-950 hover:bg-sky-500"
+                        : day.answers < 30
+                          ? "bg-blue-600 text-white hover:bg-blue-700"
+                          : "bg-blue-900 text-white hover:bg-blue-950";
+                const isToday = day.date === todayKey;
+                const tooltip =
+                  day.answers === 0
+                    ? `${formatDayLabel(day.date)}：学習なし`
+                    : `${formatDayLabel(day.date)}：${day.answers}問回答、${day.correct}問正解`;
+                return (
+                  <button
+                    key={day.date}
+                    type="button"
+                    title={tooltip}
+                    onMouseEnter={() => setHoveredDay(day)}
+                    onMouseLeave={() => setHoveredDay(undefined)}
+                    onFocus={() => setHoveredDay(day)}
+                    onBlur={() => setHoveredDay(undefined)}
+                    onClick={() =>
+                      setSelectedDay((current) =>
+                        current?.date === day.date ? undefined : day,
+                      )
+                    }
+                    aria-label={`${tooltip}${isToday ? "、今日" : ""}${day.mockExams ? `、模試${day.mockExams}回` : ""}`}
+                    aria-pressed={selectedDay?.date === day.date}
+                    className={cn(
+                      "relative min-h-10 rounded-lg p-1 text-left transition duration-150 hover:z-10 hover:scale-105 hover:shadow-md focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 sm:min-h-12 sm:p-1.5",
+                      tone,
+                      isToday &&
+                        "ring-2 ring-blue-700 ring-offset-2 ring-offset-slate-50",
+                    )}
+                  >
+                    <span className="text-[9px] font-black sm:text-xs">
+                      {Number(day.date.slice(-2))}
+                    </span>
+                    {isToday && (
+                      <span className="absolute right-0.5 bottom-0.5 rounded bg-white/90 px-1 text-[7px] font-black text-blue-800 sm:text-[9px]">
+                        今日
+                      </span>
+                    )}
+                    {day.mockExams > 0 && (
+                      <span
+                        className="absolute top-0.5 right-0.5 text-[9px] sm:text-xs"
+                        aria-hidden="true"
+                      >
+                        🏆
+                      </span>
+                    )}
+                  </button>
+                );
+              }),
+            ])}
           </div>
         </div>
-        <div className="mt-5 grid grid-cols-7 gap-1.5 sm:grid-cols-14 md:grid-cols-21">
-          {visibleDays.map((day) => {
-            const tone =
-              day.answers === 0
-                ? "bg-slate-100 hover:bg-slate-200"
-                : day.answers < 10
-                  ? "bg-sky-200 hover:bg-sky-300"
-                  : day.answers < 30
-                    ? "bg-sky-400 hover:bg-sky-500"
-                    : day.answers < 60
-                      ? "bg-blue-600 hover:bg-blue-700"
-                      : "bg-blue-900 hover:bg-blue-950";
-            return (
-              <button
-                key={day.date}
-                type="button"
-                onClick={() => setSelectedDay(day)}
-                aria-label={`${day.date}、${day.answers}回答`}
-                className={`aspect-square min-h-6 rounded-md transition ${tone} focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700`}
-              />
-            );
-          })}
-        </div>
+
         <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-2 text-xs text-slate-500">
-            <span>少ない</span>
-            {[
-              "bg-slate-100",
-              "bg-sky-200",
-              "bg-sky-400",
-              "bg-blue-600",
-              "bg-blue-900",
-            ].map((tone) => (
-              <span key={tone} className={`size-4 rounded ${tone}`} />
-            ))}
-            <span>多い</span>
-          </div>
-          <button
-            type="button"
-            onClick={() => setShowLegend(!showLegend)}
-            className="inline-flex min-h-11 items-center gap-2 text-sm font-bold text-blue-700 hover:underline"
+          <div
+            className="grid w-full grid-cols-2 gap-2 text-[10px] text-slate-600 sm:flex sm:w-auto sm:flex-wrap sm:items-center sm:text-xs"
+            aria-label="学習量の凡例"
           >
+            {[
+              ["0問", "bg-slate-100"],
+              ["1〜5問", "bg-sky-200"],
+              ["6〜15問", "bg-sky-400"],
+              ["16〜30問", "bg-blue-600"],
+              ["30問以上", "bg-blue-900"],
+            ].map(([label, tone]) => (
+              <span key={label} className="flex items-center gap-1.5">
+                <span className={`size-4 shrink-0 rounded ${tone}`} />
+                {label}
+              </span>
+            ))}
+          </div>
+          <span className="inline-flex min-h-11 items-center gap-2 text-sm font-bold text-blue-700">
             カレンダーの見方
             <Info className="size-4" />
-          </button>
+          </span>
         </div>
-        {showLegend && (
-          <p className="rounded-xl bg-slate-50 p-4 text-sm leading-6 text-slate-600">
-            未学習、1〜9問、10〜29問、30〜59問、60問以上の5段階です。セルを選ぶと、その日の学習詳細を確認できます。
-          </p>
-        )}
       </section>
-
-      {selectedDay && (
-        <div
-          className="fixed inset-0 z-50 flex items-end justify-center bg-slate-950/40 p-4 backdrop-blur-sm sm:items-center"
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="day-detail-title"
-          onClick={() => setSelectedDay(undefined)}
-        >
-          <div
-            className="w-full max-w-md rounded-3xl bg-white p-6 shadow-2xl"
-            onClick={(event) => event.stopPropagation()}
-          >
-            <div className="flex items-center gap-3">
-              <span className="flex size-11 items-center justify-center rounded-xl bg-blue-50">
-                <CalendarDays className="size-5 text-blue-700" />
-              </span>
-              <div>
-                <p className="text-xs font-bold text-blue-700">DAILY DETAIL</p>
-                <h2 id="day-detail-title" className="font-bold">
-                  {selectedDay.date}
-                </h2>
-              </div>
-            </div>
-            <dl className="mt-5 grid grid-cols-2 gap-3 text-sm">
-              {[
-                ["回答数", `${selectedDay.answers}問`],
-                ["正解数", `${selectedDay.correct}問`],
-                [
-                  "正答率",
-                  `${
-                    selectedDay.answers
-                      ? Math.round(
-                          (selectedDay.correct / selectedDay.answers) * 100,
-                        )
-                      : 0
-                  }%`,
-                ],
-                ["学習時間", `${selectedDay.minutes}分（推定）`],
-                ["学習資格", `${selectedDay.certifications}資格`],
-                ["復習回数", `${selectedDay.reviewSessions}回`],
-                [
-                  "模試",
-                  selectedDay.mockExams ? `${selectedDay.mockExams}回` : "なし",
-                ],
-              ].map(([label, value]) => (
-                <div key={label} className="rounded-xl bg-slate-50 p-3">
-                  <dt className="text-xs text-slate-500">{label}</dt>
-                  <dd className="mt-1 font-bold">{value}</dd>
-                </div>
-              ))}
-            </dl>
-            <Button
-              className="mt-6 min-h-11 w-full"
-              onClick={() => setSelectedDay(undefined)}
-            >
-              閉じる
-            </Button>
-          </div>
-        </div>
-      )}
     </>
   );
 }
