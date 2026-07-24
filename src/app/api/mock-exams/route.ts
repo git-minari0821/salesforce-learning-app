@@ -19,7 +19,11 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "INVALID_INPUT" }, { status: 400 });
   try {
     return NextResponse.json(
-      await createMockExamSession(actor.id, parsed.data.certificationId),
+      await createMockExamSession(
+        actor.id,
+        parsed.data.certificationId,
+        parsed.data.mode,
+      ),
       { status: 201 },
     );
   } catch (error) {

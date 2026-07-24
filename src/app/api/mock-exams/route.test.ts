@@ -40,7 +40,11 @@ describe("POST /api/mock-exams", () => {
     async (role) => {
       mocks.actor.mockResolvedValue({ id: "actor", role, isActive: true });
       expect((await POST(request())).status).toBe(201);
-      expect(mocks.create).toHaveBeenCalledWith("actor", "certification");
+      expect(mocks.create).toHaveBeenCalledWith(
+        "actor",
+        "certification",
+        "FULL",
+      );
     },
   );
 

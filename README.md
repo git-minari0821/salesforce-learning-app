@@ -1,5 +1,13 @@
 # Salesforce Learning Platform 仕様書一式
 
+## v1.0
+
+Salesforce Administrator、Platform App Builder、Platform Developer Iを各120問収録し、通常演習、復習、学習分析、60問模試を提供します。問題はAI支援と多段階レビューで作成したオリジナル教材で、試験ダンプ・公式問題の転載ではありません。
+
+本サービスはSalesforce非公式の学習支援サービスであり、Salesforce, Inc.との提携・承認関係はありません。試験要項や製品仕様は変更されるため、最終確認にはSalesforce公式情報を利用してください。
+
+今後は資格追加、更新差分レビュー、推薦精度、アクセシビリティ、運用分析を継続的に改善します。
+
 ## Phase 12追加機能
 
 - Salesforce認定 Platform App Builder / Platform Developer Iを資格マスタへ追加

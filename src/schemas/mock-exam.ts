@@ -2,6 +2,9 @@ import { z } from "zod";
 
 export const createMockExamSchema = z.object({
   certificationId: z.string().min(1).max(100),
+  mode: z
+    .enum(["FULL", "QUICK", "WEAK_CATEGORY", "UNANSWERED", "LAST_INCORRECT"])
+    .default("FULL"),
 });
 
 export const saveMockExamAnswerSchema = z.object({

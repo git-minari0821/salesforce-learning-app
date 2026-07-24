@@ -26,6 +26,8 @@ import {
   publishPhase22Questions,
   setPhase22ReviewDecision,
 } from "@/services/phase22-review-service";
+import { feedbackStatusSchema } from "@/schemas/question-feedback";
+import { updateQuestionFeedbackStatus } from "@/services/question-feedback-service";
 
 export type AdminActionState = {
   error?: string;
@@ -56,7 +58,11 @@ export async function saveCertificationAction(
     examQuestionCount: value(form, "examQuestionCount"),
     passingScorePercent: value(form, "passingScorePercent"),
     officialUrl: value(form, "officialUrl"),
+    trailheadUrl: value(form, "trailheadUrl"),
     outlineVerifiedAt: value(form, "outlineVerifiedAt"),
+    releaseName: value(form, "releaseName"),
+    updateMemo: value(form, "updateMemo"),
+    showUpdateBadge: form.get("showUpdateBadge") === "on",
     mockExamEnabled: form.get("mockExamEnabled") === "on",
   });
   if (!parsed.success) return { error: parsed.error.issues[0]?.message };
@@ -77,6 +83,18 @@ export async function saveCertificationAction(
 export async function deleteCertificationAction(form: FormData) {
   await deleteCertification(await adminActor(), value(form, "id"));
   revalidatePath("/admin/certifications");
+}
+
+export async function updateFeedbackStatusAction(form: FormData) {
+  const actor = await adminActor();
+  const parsed = feedbackStatusSchema.safeParse({
+    feedbackId: value(form, "feedbackId"),
+    status: value(form, "status"),
+    note: value(form, "note"),
+  });
+  if (!parsed.success) return;
+  await updateQuestionFeedbackStatus(actor.id, parsed.data);
+  revalidatePath("/admin/question-feedback");
 }
 
 export async function saveCategoryAction(

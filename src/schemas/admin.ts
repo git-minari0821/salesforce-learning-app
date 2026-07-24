@@ -24,7 +24,14 @@ export const certificationInputSchema = z
     examQuestionCount: nullableInt(1, 500),
     passingScorePercent: nullableInt(1, 100),
     officialUrl: z.union([z.url(), z.literal("")]).default(""),
+    trailheadUrl: z
+      .union([z.url(), z.literal("")])
+      .optional()
+      .default(""),
     outlineVerifiedAt: z.string().default(""),
+    releaseName: z.string().max(100).optional().default(""),
+    updateMemo: z.string().max(2000).optional().default(""),
+    showUpdateBadge: z.boolean().optional().default(false),
     mockExamEnabled: z.boolean().default(false),
   })
   .superRefine((value, context) => {

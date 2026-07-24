@@ -95,6 +95,61 @@ export default async function DashboardPage() {
           </article>
         ))}
       </section>
+      <section className="mt-8" aria-labelledby="next-learning">
+        <div className="flex items-center gap-2">
+          <Target className="size-5 text-blue-700" />
+          <h2 id="next-learning" className="text-xl font-bold">
+            次におすすめの学習
+          </h2>
+        </div>
+        <p className="mt-2 text-sm leading-6 text-slate-600">
+          学習履歴・模試・苦手カテゴリから、サーバー側で再現可能なルールにより提案しています。
+        </p>
+        <div className="mt-4 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+          {stats.certificationInsights.map((insight) => (
+            <article
+              key={insight.id}
+              className="flex min-w-0 flex-col rounded-2xl border bg-white p-5 shadow-sm"
+            >
+              <h3 className="font-bold break-words">{insight.name}</h3>
+              <div className="mt-4 flex items-end justify-between gap-3">
+                <div>
+                  <p className="text-xs font-semibold text-slate-500">
+                    学習準備度
+                  </p>
+                  <p className="mt-1 text-3xl font-bold text-blue-800">
+                    {insight.readiness.score}
+                    <span className="text-sm"> / 100</span>
+                  </p>
+                </div>
+                <span className="rounded-full bg-sky-50 px-3 py-1 text-xs font-bold text-sky-900">
+                  {insight.readiness.label}
+                </span>
+              </div>
+              <p className="mt-3 text-xs text-slate-500">
+                信頼度:{" "}
+                {insight.readiness.confidence === "LOW"
+                  ? "低（回答数が少ない）"
+                  : insight.readiness.confidence === "MEDIUM"
+                    ? "中"
+                    : "高"}
+              </p>
+              <p className="mt-3 flex-1 text-sm leading-6 text-slate-700">
+                {insight.recommendation.reason}
+              </p>
+              <Link
+                href={insight.recommendation.href}
+                className="mt-4 inline-flex min-h-11 items-center justify-center rounded-lg bg-blue-700 px-4 text-sm font-bold text-white hover:bg-blue-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
+              >
+                {insight.recommendation.action}
+              </Link>
+            </article>
+          ))}
+        </div>
+        <p className="mt-3 text-xs leading-5 text-slate-500">
+          準備度は合格を保証するものではなく、学習計画の参考値です。
+        </p>
+      </section>
       <div className="mt-8 grid min-w-0 gap-6 lg:grid-cols-2">
         <section className="min-w-0">
           <div className="flex items-center gap-2">

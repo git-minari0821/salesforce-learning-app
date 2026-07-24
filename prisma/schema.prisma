@@ -65,6 +65,31 @@ enum MockExamSessionStatus {
   ABANDONED
 }
 
+enum MockExamMode {
+  FULL
+  QUICK
+  WEAK_CATEGORY
+  UNANSWERED
+  LAST_INCORRECT
+}
+
+enum QuestionFeedbackReason {
+  POSSIBLE_WRONG_ANSWER
+  UNCLEAR_EXPLANATION
+  AMBIGUOUS_QUESTION
+  UNNATURAL_CHOICES
+  POSSIBLY_OUTDATED
+  DUPLICATE
+  OTHER
+}
+
+enum QuestionFeedbackStatus {
+  PENDING
+  INVESTIGATING
+  RESOLVED
+  REJECTED
+}
+
 enum GenerationSource {
   MANUAL
   AI
@@ -154,6 +179,8 @@ model User {
   finalReviewBatches  FinalReviewBatch[]
   questionReviews     Question[]                 @relation("QuestionManualReviewer")
   questionAuditLogs   QuestionPublicationAudit[]
+  questionFeedbacks   QuestionFeedback[]           @relation("QuestionFeedbackReporter")
+  feedbackActions     QuestionFeedbackStatusLog[]   @relation("QuestionFeedbackActor")
   createdAt           DateTime                   @default(now())
   updatedAt           DateTime                   @updatedAt
 }
@@ -222,7 +249,11 @@ model Certification {
   examQuestionCount   Int?
   passingScorePercent Int?
   officialUrl         String?
+  trailheadUrl        String?
   outlineVerifiedAt   DateTime?
+  releaseName         String?
+  updateMemo          String?                   @db.Text
+  showUpdateBadge     Boolean                   @default(false)
   mockExamEnabled     Boolean                   @default(false)
   categories          Category[]
   questions           Question[]
@@ -299,6 +330,7 @@ model Question {
   manualReviewedBy        User?                      @relation("QuestionManualReviewer", fields: [manualReviewedById], references: [id], onDelete: SetNull)
   publicationAuditLogs    QuestionPublicationAudit[]
   finalReview             FinalReviewItem?
+  feedbacks               QuestionFeedback[]
   tags                    QuestionTag[]
   createdAt               DateTime                   @default(now())
   updatedAt               DateTime                   @updatedAt
@@ -520,6 +552,7 @@ model MockExamSession {
   userId              String
   certificationId     String
   status              MockExamSessionStatus     @default(IN_PROGRESS)
+  mode                MockExamMode              @default(FULL)
   startedAt           DateTime                  @default(now())
   expiresAt           DateTime
   submittedAt         DateTime?
@@ -540,6 +573,39 @@ model MockExamSession {
   @@index([userId, status])
   @@index([userId, startedAt])
   @@index([certificationId, startedAt])
+}
+
+model QuestionFeedback {
+  id          String                 @id @default(cuid())
+  userId      String
+  questionId  String
+  reason      QuestionFeedbackReason
+  comment     String?                @db.VarChar(500)
+  status      QuestionFeedbackStatus @default(PENDING)
+  user        User                   @relation("QuestionFeedbackReporter", fields: [userId], references: [id], onDelete: Restrict)
+  question    Question               @relation(fields: [questionId], references: [id], onDelete: Restrict)
+  statusLogs  QuestionFeedbackStatusLog[]
+  createdAt   DateTime               @default(now())
+  updatedAt   DateTime               @updatedAt
+
+  @@index([userId, questionId, createdAt])
+  @@index([status, createdAt])
+  @@index([questionId, status])
+}
+
+model QuestionFeedbackStatusLog {
+  id             String                 @id @default(cuid())
+  feedbackId     String
+  actorUserId    String
+  previousStatus QuestionFeedbackStatus
+  newStatus      QuestionFeedbackStatus
+  note           String?                @db.VarChar(500)
+  feedback       QuestionFeedback       @relation(fields: [feedbackId], references: [id], onDelete: Restrict)
+  actor          User                   @relation("QuestionFeedbackActor", fields: [actorUserId], references: [id], onDelete: Restrict)
+  createdAt      DateTime               @default(now())
+
+  @@index([feedbackId, createdAt])
+  @@index([actorUserId, createdAt])
 }
 
 model MockExamSessionQuestion {

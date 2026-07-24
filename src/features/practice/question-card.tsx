@@ -12,6 +12,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { FavoriteButton } from "@/features/favorites/favorite-button";
 import { AiTutor } from "@/features/practice/ai-tutor";
+import { QuestionFeedback } from "@/features/practice/question-feedback";
 import { cn } from "@/lib/utils";
 
 type Question = {
@@ -260,6 +261,7 @@ export function QuestionCard({ question }: { question: Question }) {
               answerId={result.answerId}
               questionId={question.questionId}
             />
+            <QuestionFeedback questionId={question.questionId} />
           </section>
         )}
         {error && (

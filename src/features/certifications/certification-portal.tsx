@@ -38,6 +38,11 @@ export type CertificationPortalItem = {
   description: string | null;
   category: string;
   officialUrl: string | null;
+  trailheadUrl: string | null;
+  releaseName: string | null;
+  updateMemo: string | null;
+  showUpdateBadge: boolean;
+  outlineVerifiedAt: string | null;
   isPublished: boolean;
   mockExamEnabled: boolean;
   updatedAt: string;
@@ -67,6 +72,9 @@ export function CertificationPortal({
   const [category, setCategory] = useState("すべて");
   const [confirming, setConfirming] = useState<CertificationPortalItem>();
   const [pending, setPending] = useState(false);
+  const [mode, setMode] = useState<
+    "FULL" | "QUICK" | "WEAK_CATEGORY" | "UNANSWERED" | "LAST_INCORRECT"
+  >("FULL");
   const filtered = useMemo(() => {
     const needle = query.trim().toLocaleLowerCase("ja");
     return items.filter(
@@ -90,7 +98,7 @@ export function CertificationPortal({
       const response = await fetch("/api/mock-exams", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ certificationId: confirming.id }),
+        body: JSON.stringify({ certificationId: confirming.id, mode }),
       });
       const body = await response.json();
       if (!response.ok) throw new Error();
@@ -203,6 +211,12 @@ export function CertificationPortal({
                           {available ? "公開中" : "Coming Soon"}
                         </span>
                       </div>
+                      {item.showUpdateBadge && (
+                        <p className="mt-3 rounded-lg bg-cyan-50 px-3 py-2 text-xs font-semibold text-cyan-900">
+                          更新あり
+                          {item.releaseName ? `・${item.releaseName}` : ""}
+                        </p>
+                      )}
                       <BookOpen className="mt-5 size-7 text-blue-700" />
                       <h3 className="mt-3 text-lg leading-6 font-bold break-words text-slate-950">
                         {item.name}
@@ -255,7 +269,11 @@ export function CertificationPortal({
                         </div>
                       </div>
                       <div className="mt-4 flex items-center justify-between gap-2 text-xs text-slate-500">
-                        <span>更新 {dateLabel(item.updatedAt)}</span>
+                        <span>
+                          {item.outlineVerifiedAt
+                            ? `確認 ${dateLabel(item.outlineVerifiedAt)}`
+                            : `更新 ${dateLabel(item.updatedAt)}`}
+                        </span>
                         <a
                           href={
                             item.officialUrl ??
@@ -269,6 +287,17 @@ export function CertificationPortal({
                           <ArrowUpRight className="size-3.5" />
                         </a>
                       </div>
+                      {item.trailheadUrl && (
+                        <a
+                          href={item.trailheadUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="mt-1 inline-flex min-h-11 items-center gap-1 text-xs font-semibold text-blue-700 hover:underline"
+                        >
+                          Trailhead（外部リンク）
+                          <ArrowUpRight className="size-3.5" />
+                        </a>
+                      )}
                       <div className="mt-auto grid gap-2 pt-5">
                         {available ? (
                           <>
@@ -343,6 +372,29 @@ export function CertificationPortal({
               {confirming.examDurationMinutes ?? 105}分・合格基準
               {confirming.passingScorePercent ?? "—"}%
             </p>
+            <fieldset className="mt-4 grid gap-2">
+              <legend className="mb-1 text-sm font-semibold">模試モード</legend>
+              {[
+                ["FULL", "本番模試（60問）"],
+                ["QUICK", "クイック模試（20問）"],
+                ["WEAK_CATEGORY", "苦手カテゴリ"],
+                ["UNANSWERED", "未回答優先"],
+                ["LAST_INCORRECT", "直近模試の誤答優先"],
+              ].map(([value, label]) => (
+                <label
+                  key={value}
+                  className="flex min-h-11 items-center gap-3 rounded-lg border px-3 text-sm"
+                >
+                  <input
+                    type="radio"
+                    name="mock-mode"
+                    checked={mode === value}
+                    onChange={() => setMode(value as typeof mode)}
+                  />
+                  {label}
+                </label>
+              ))}
+            </fieldset>
             <div className="mt-6 grid gap-2 sm:grid-cols-2">
               <Button
                 variant="outline"

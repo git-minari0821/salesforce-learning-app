@@ -24,7 +24,11 @@ export function CertificationForm({
     examQuestionCount: number | null;
     passingScorePercent: number | null;
     officialUrl: string | null;
+    trailheadUrl: string | null;
     outlineVerifiedAt: Date | null;
+    releaseName: string | null;
+    updateMemo: string | null;
+    showUpdateBadge: boolean;
     mockExamEnabled: boolean;
   }[];
 }) {
@@ -190,6 +194,41 @@ export function CertificationForm({
           type="url"
           name="officialUrl"
           defaultValue={item?.officialUrl ?? ""}
+        />
+      </label>
+      <label className="text-sm font-medium sm:col-span-2">
+        Trailhead URL（未設定なら非表示）
+        <input
+          className={`${field} mt-1`}
+          type="url"
+          name="trailheadUrl"
+          defaultValue={item?.trailheadUrl ?? ""}
+        />
+      </label>
+      <label className="text-sm font-medium">
+        対応リリース名
+        <input
+          className={`${field} mt-1`}
+          name="releaseName"
+          maxLength={100}
+          defaultValue={item?.releaseName ?? ""}
+        />
+      </label>
+      <label className="flex min-h-11 items-center gap-2 self-end">
+        <input
+          type="checkbox"
+          name="showUpdateBadge"
+          defaultChecked={item?.showUpdateBadge}
+        />
+        更新バッジを表示
+      </label>
+      <label className="text-sm font-medium sm:col-span-2">
+        更新メモ
+        <textarea
+          className="mt-1 min-h-24 w-full rounded-lg border p-3"
+          name="updateMemo"
+          maxLength={2000}
+          defaultValue={item?.updateMemo ?? ""}
         />
       </label>
       <label className="flex min-h-11 items-center gap-2 self-end">

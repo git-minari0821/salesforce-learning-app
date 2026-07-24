@@ -84,13 +84,26 @@ export async function listCertifications(actor: AdminActor) {
 }
 export async function saveCertification(
   actor: AdminActor,
-  input: CertificationInput,
+  input: Omit<
+    CertificationInput,
+    "trailheadUrl" | "releaseName" | "updateMemo" | "showUpdateBadge"
+  > &
+    Partial<
+      Pick<
+        CertificationInput,
+        "trailheadUrl" | "releaseName" | "updateMemo" | "showUpdateBadge"
+      >
+    >,
   id?: string,
 ) {
   assertAdmin(actor);
   const data = {
     ...input,
     officialUrl: input.officialUrl || null,
+    trailheadUrl: input.trailheadUrl || null,
+    releaseName: input.releaseName || null,
+    updateMemo: input.updateMemo || null,
+    showUpdateBadge: input.showUpdateBadge ?? false,
     outlineVerifiedAt: input.outlineVerifiedAt
       ? new Date(input.outlineVerifiedAt)
       : null,

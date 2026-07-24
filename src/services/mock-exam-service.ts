@@ -175,9 +175,50 @@ export async function listMockExamCatalog() {
   });
 }
 
+export async function listMockExamHistory(userId: string) {
+  const sessions = await db.mockExamSession.findMany({
+    where: { userId, status: { in: ["SUBMITTED", "AUTO_SUBMITTED"] } },
+    orderBy: { submittedAt: "desc" },
+    take: 25,
+    select: {
+      id: true,
+      certificationId: true,
+      certification: { select: { name: true } },
+      mode: true,
+      score: true,
+      passingScorePercent: true,
+      questionCount: true,
+      unansweredCount: true,
+      elapsedSeconds: true,
+      submittedAt: true,
+    },
+  });
+  const previous = new Map<string, number>();
+  return [...sessions]
+    .reverse()
+    .map((session) => {
+      const score = session.score ?? 0;
+      const prior = previous.get(session.certificationId);
+      previous.set(session.certificationId, score);
+      return {
+        ...session,
+        score,
+        delta:
+          prior === undefined ? null : Math.round((score - prior) * 100) / 100,
+      };
+    })
+    .reverse();
+}
+
 export async function createMockExamSession(
   userId: string,
   certificationId: string,
+  mode:
+    | "FULL"
+    | "QUICK"
+    | "WEAK_CATEGORY"
+    | "UNANSWERED"
+    | "LAST_INCORRECT" = "FULL",
 ) {
   const certification = await db.certification.findFirst({
     where: { id: certificationId, isPublished: true },
@@ -205,29 +246,93 @@ export async function createMockExamSession(
     passingScorePercent === null
   )
     throw new MockExamError("MOCK_EXAM_CONFIG_INCOMPLETE");
+  const questionCount =
+    mode === "QUICK" ? Math.min(20, examQuestionCount) : examQuestionCount;
+  const durationMinutes =
+    mode === "QUICK"
+      ? Math.max(
+          1,
+          Math.ceil((examDurationMinutes * questionCount) / examQuestionCount),
+        )
+      : examDurationMinutes;
+  const [practiceAnswers, lastMock] = await Promise.all([
+    db.answer.findMany({
+      where: { userId, question: { certificationId } },
+      select: {
+        questionId: true,
+        isCorrect: true,
+        question: { select: { categoryId: true } },
+      },
+    }),
+    db.mockExamSession.findFirst({
+      where: {
+        userId,
+        certificationId,
+        status: { in: ["SUBMITTED", "AUTO_SUBMITTED"] },
+      },
+      orderBy: { submittedAt: "desc" },
+      select: {
+        questions: {
+          where: { answer: { isCorrect: false } },
+          select: {
+            questionId: true,
+            question: { select: { categoryId: true } },
+          },
+        },
+      },
+    }),
+  ]);
+  const answeredIds = new Set(
+    practiceAnswers.map(({ questionId }) => questionId),
+  );
+  const incorrectIds = new Set(
+    lastMock?.questions.map(({ questionId }) => questionId) ?? [],
+  );
+  const categoryRows = new Map<string, { total: number; correct: number }>();
+  for (const answer of practiceAnswers) {
+    const row = categoryRows.get(answer.question.categoryId) ?? {
+      total: 0,
+      correct: 0,
+    };
+    row.total += 1;
+    if (answer.isCorrect) row.correct += 1;
+    categoryRows.set(answer.question.categoryId, row);
+  }
+  const weakCategoryIds = new Set(
+    [...categoryRows.entries()]
+      .filter(([, row]) => row.total >= 5 && row.correct / row.total < 0.7)
+      .map(([id]) => id),
+  );
   const questionIds = selectMockExamQuestions(
     certification.categories.map((category) => ({
       id: category.id,
       weight: category.examWeightPercent,
       questions: category.questions.map((question) => ({
         id: question.id,
-        weight: question.mockExamWeight,
+        weight:
+          question.mockExamWeight *
+          (mode === "UNANSWERED" && !answeredIds.has(question.id)
+            ? 20
+            : mode === "LAST_INCORRECT" && incorrectIds.has(question.id)
+              ? 30
+              : mode === "WEAK_CATEGORY" && weakCategoryIds.has(category.id)
+                ? 20
+                : 1),
       })),
     })),
-    examQuestionCount,
+    questionCount,
   );
   const startedAt = new Date();
-  const expiresAt = new Date(
-    startedAt.getTime() + examDurationMinutes * 60_000,
-  );
+  const expiresAt = new Date(startedAt.getTime() + durationMinutes * 60_000);
   return db.mockExamSession.create({
     data: {
       userId,
       certificationId,
+      mode,
       startedAt,
       expiresAt,
-      questionCount: examQuestionCount,
-      durationMinutes: examDurationMinutes,
+      questionCount,
+      durationMinutes,
       passingScorePercent,
       questions: {
         create: questionIds.map((questionId, index) => ({
@@ -479,6 +584,7 @@ export async function getMockExamState(userId: string, sessionId: string) {
     id: session.id,
     certificationName: session.certification.name,
     status: session.status,
+    mode: session.mode,
     startedAt: session.startedAt,
     expiresAt: session.expiresAt,
     serverNow: new Date(),
