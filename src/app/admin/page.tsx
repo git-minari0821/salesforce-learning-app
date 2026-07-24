@@ -79,6 +79,15 @@ export default async function AdminPage() {
           <Button
             className="h-11"
             variant="outline"
+            render={<Link href="/admin/questions/phase23" />}
+          >
+            Phase23生成進捗
+          </Button>
+        )}
+        {user.role === "ADMIN" && (
+          <Button
+            className="h-11"
+            variant="outline"
             render={<Link href="/admin/questions/csv" />}
           >
             CSVインポート・エクスポート

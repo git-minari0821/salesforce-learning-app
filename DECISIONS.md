@@ -234,3 +234,86 @@ allowlist was published and enabled for mock exams. Revalidate the allowlist
 whenever Salesforce publishes a new Platform Administrator exam blueprint,
 changes section weights, retires or materially changes a tested feature, or
 releases documentation that conflicts with an explanation.
+
+## 2026-07-24: Phase 23 multi-certification generation
+
+Phase23 reuses the durable `QuestionGenerationBatch`, unit, call, and Question
+models instead of creating a parallel bulk-import data model. Every accepted
+item remains `DRAFT`, unverified, not reviewed by a human, and ineligible for
+mock exams until a later explicit publication approval. Generation and review
+remain separate Responses API calls so a structured code gate and an
+independent semantic/current-spec gate must both pass.
+
+The 120-question category targets use the current Salesforce Exam Guide
+weights. Platform App Builder uses 28/20/26/34/12 for Salesforce Fundamentals,
+User Interface, Data Modeling and Management, Business Logic and Process
+Automation, and App Deployment. Platform Developer I uses 32/34/30/24 for
+Developer Fundamentals, Process Automation and Logic, User Interface, and
+Testing, Debugging, and Deployment. Administrator generation fills only the
+gap between existing published questions and the existing 18/18/12/12/12/20/
+18/10 target. Difficulty is 20% EASY, 60% MEDIUM, and 20% HARD.
+
+Official Salesforce Exam Guides and current GA Help documentation take
+precedence. Retired, deprecated, Classic-only, Workflow-Rule-dependent, Beta,
+Pilot, leaked, recalled, or official-question reproduction is rejected.
+App Builder and Platform Developer I mock exams are enabled by a non-destructive
+slug-scoped migration at 60 questions / 105 minutes with passing scores of 63%
+and 68%. The migration does not publish or modify any question or category.
+
+Official references checked on 2026-07-24:
+
+- Salesforce Platform Administrator update, effective 2025-12-15:
+  https://admin.salesforce.com/blog/2026/what-the-salesforce-certified-platform-administrator-exam-update-means-for-admins
+- Salesforce Certified Platform App Builder Exam Guide:
+  https://help.salesforce.com/s/articleView?id=005298964&type=1&language=en_US
+- Platform App Builder certification preparation outline:
+  https://trailhead.salesforce.com/content/learn/modules/platform-app-builder-pt1/platform-app-builder-getting-started
+- Salesforce Certified Platform Developer Exam Guide:
+  https://help.salesforce.com/s/articleView?id=005298965&type=1&language=en_US
+- Salesforce Flow current automation overview:
+  https://help.salesforce.com/s/articleView?id=platform.automate_with_salesforce_flow.htm&type=5&language=en_US
+# Phase24 公開前レビューと依存監査（2026-07-24）
+
+- Phase23候補は資格単位で分離し、最大30問のレビュー単位へ固定する。290問一括公開を防ぎ、ブラウザ負荷と誤操作範囲を限定するためである。
+- 自動検査はNFKC正規化、数字・組織名の一般化、3-gram Jaccard、正解・選択肢構成を組み合わせる。完全一致だけでなく会社名や数字だけを変えた類似シナリオを警告する。
+- 自動検査は公式仕様の証明ではない。公式情報で問題単位の裏付けがない候補を自動でACCEPTEDにせず、形式警告ありは暫定NEEDS_REVISION、警告なしも暫定ON_HOLDとする。
+- 2026-07-24確認時の基準はSalesforce公式Trailheadの各資格準備ページ、Salesforce Summer '26 Release Notes、Active Product & Feature Retirements、Workflow Rules / Process Builder End of Supportである。Beta/Pilot、Classic専用、Workflow Ruleだけを推奨する内容は警告する。
+- Phase24の「公開プレビュー」は対象・version・ACCEPTED・DRAFT条件を検証して集計だけを返す。status、verifiedAt、reviewedAt、isMockExamEligibleを更新する処理は持たせない。
+- audit修正はNext.js、Auth.js、Prismaの3つの依存グループに分ける。いずれも非major修正候補だが、認証・Server Action・生成Clientへ影響するため、このPhaseではpackage-lockを変更せず個別承認後に全回帰試験する。
+# Phase25 最終自動品質審査（2026-07-24）
+
+- Phase23生成時レビューとは独立した批判的プロンプトを使い、資格ごと最大10問で審査する。個別公式URLがないことだけでは不合格にせず、事実・一意性・説明・最新性を中心に判定する。
+- `ACCEPTED_WITH_NOTES`を専用の最終判定としてDBへ保存し、正答性に影響しない日本語・長さ・難易度・説明量だけの改善余地を公開候補に残す。
+- Phase25結果はQuestionの`manualReviewStatus`や公開列へ流用せず、`FinalReviewBatch`、`FinalReviewItem`、`FinalReviewCall`へ分離する。PUBLISHED、verifiedAt、reviewedAt、isMockExamEligibleは一切更新しない。
+- API制限は全資格合算50回・3,000,000 micro USDとし、単価未設定または低額でも1回80,000 micro USDを予算予約する。実請求額ではなく安全側の予算見積りとして表示する。
+- AIがquestionIdを正確に返さない場合に備え、同数かつ入力順を厳守するプロンプトと位置対応を併用する。件数不一致は保存せず停止する。
+- サンプル監査はquestionIdのSHA-256順で再現可能に抽出する。別監査が元判定より重大と判断した場合、その問題だけを安全側へ降格し、`preSampleDecision`に元判定を保持する。資格全体は停止しない。
+- サンプル監査一致率は監査前判定との比較で算出する。公開可否不一致は影響問題だけを公開候補から除外するため、一致率が90%未満でも未影響候補を一律保留しない。
+# Phase26 不足分補充（2026-07-24）
+
+- 生成計画はAdministrator 5、App Builder 18、Developer I 11の計34問へ固定した。各生成単位のAPI上限を生成1回＋レビュー1回に限定し、不合格分の自動補充を禁止する。
+- カテゴリと難易度は、既存公開問題とPhase25公開候補を合算し、120問時点の公式比率およびEASY 20% / MEDIUM 60% / HARD 20%に対する不足が大きい区分へ配分する。
+- Phase26生成結果はPhase23/25と別のprompt version、generation batch、final review batchに保存し、中断再開とusage集計を分離する。
+- 生成AIが18件計画の単位で予定より1件多く返した。予定外indexは一次コードレビューで拒否され、DBへ保存していない。計画上限は34問、実際のAI出力は35問、保存は27問である。
+- 追加API予算は生成・一次レビュー・独立最終レビュー合算で管理し、安全側予約額は1.15ドルとなった。
+- 34問限定条件を優先し、一次レビュー不合格を補う追加生成は行わない。そのためAdministratorは2問、App Builderは6問不足した状態を残課題として扱う。
+# Phase26.5 最終補充（2026-07-24）
+
+- 最初に実不足数（Administrator 2、App Builder 6）だけを生成し、審査後も未達の場合だけ残り生成上限を使う段階方式とした。
+- Administratorは最初の3生成で一次審査通過が1問だったため、上限4問目を第3ラウンドで生成し、公開後予定120問へ到達した時点で停止した。
+- App Builderは6問すべてが一次審査を通過し、最終判定ACCEPTED 4、ACCEPTED_WITH_NOTES 2で120問へ到達したため、上限残り2問は生成していない。
+- Developer Iは既に120問のため、生成バッチもAPI呼び出しも作成していない。
+- カテゴリ・難易度は既存公開問題と全FinalReview公開候補をDB集計し、120問時点の公式比率との差が大きい区分を各ラウンドで再計算した。
+- 生成とレビューはPhase26.5専用prompt versionへ分離し、API合計11回、安全側推定0.84ドルで停止した。
+## Phase27: 公開単位と依存更新
+
+- 公開対象は`FinalReviewItem.decision`が`ACCEPTED`または
+  `ACCEPTED_WITH_NOTES`で、AIレビュー合格・品質87点以上の固定IDに限定する。
+  資格ごとにSerializable transactionを分け、version不一致時は資格単位で中止する。
+- `ACCEPTED_WITH_NOTES`の改善メモは`FinalReviewItem.reasons`に保持し、公開によって
+  上書きしない。公開監査には最終判定とレビュー日時を追加保存する。
+- Administratorの既存公開70問のうち10問は従来から模試対象外である。既存問題を
+  無断変更せず、新規50問だけを対象化するため模試対象プールは110問とする。
+  60問模試の要件は満たす。
+- Prisma 7.9.0は新規High advisoryを導入したためグループ単位で7.8.0へ戻した。
+  安全性が確認できたNext/Auth/fast-uri更新だけを採用する。

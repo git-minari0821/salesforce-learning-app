@@ -1,31 +1,56 @@
-# セキュリティ方針と公開前監査
+# セキュリティ方針・監査記録
 
-## 信頼境界
+## アプリケーション方針
 
-- 保護ページはServer Componentで`requireUser`/`requireAdmin`を実行する。
-- Server Action、Route Handler、Serviceでも認証・ロール・所有者を再検証し、Middlewareだけに依存しない。
-- Answer、PracticeSession、Favorite、履歴、AI補助解説はログインユーザーIDをDB条件へ含める。
-- 管理AI・CSVはADMINだけに限定する。
+- 保護ページ、Route Handler、Server Action、Serviceで認証・有効状態・ロール・所有者を再検証し、Middlewareだけに依存しない。
+- JSON、FormData、Query、AI出力をZodまたは明示的allowlistで検証する。
+- Markdownはraw HTMLを無効にし、Reactの標準エスケープを維持する。
+- CSVは5MB・1000行制限、UTF-8検証、数式インジェクション対策を行う。
+- `.env*`（`.env.example`を除く）、APIキー、DB URL、Cookie、セッション、質問・AI回答全文をGitや通常ログへ出さない。
+- `npm audit fix --force`、無検証のoverride、major downgradeを禁止する。
 
-## 入出力
+## Phase24 npm audit詳細（2026-07-24）
 
-- JSON、FormData、query、AI出力はZodまたは明示的なallowlistで検証する。
-- AI補助解説のMarkdownはraw HTMLを解釈せず、リンクはHTTP/HTTPSだけ許可する。
-- Reactの標準エスケープを維持し、`dangerouslySetInnerHTML`を使用しない。
-- CSVは5MB/1000行、UTF-8、ヘッダー、型、所属関係を検証し、出力時に数式注入をエスケープする。
-- リダイレクト先はアプリ内固定パスまたはサーバー生成IDから構成する。
+`npm audit --json`の集約結果は脆弱性パッケージ10件
+（Critical 2 / High 5 / Moderate 3）。調査時点では依存関係を変更していない。
 
-## 秘密情報とログ
+| パッケージ | 現在値・依存種別 | advisory | 本番bundle / 到達可能性 | 修正版・変更リスク・緩和 |
+|---|---|---|---|---|
+| `next-auth` | 5.0.0-beta.31、直接、dependencies | GHSA-8fpg-xm3f-6cx3（Critical）と`@auth/core`の3件 | 本番Runtime。`auth()`利用のためfail-open系は到達可能性あり。ただし全保護処理でDBロールを再検証 | beta.32。beta内patchだがOAuth・無効ユーザー・全ロールの回帰試験が必要。更新までは多層再認可を維持 |
+| `@auth/core` | 0.41.2、間接、dependencies | GHSA-7rqj-j65f-68wh（Critical）、GHSA-xmf8-cvqr-rfgj（High）、GHSA-x445-f3h2-j279（Moderate） | 本番Runtime。Email Providerと`getToken`は未使用。Google単一Providerのため一部経路は低到達 | 0.41.3。Auth.js一式で更新し、単独overrideしない |
+| `@auth/prisma-adapter` | 2.11.2、直接、dependencies | `@auth/core`経由（High集約） | 本番Runtimeで利用 | 2.11.3。Auth.js一式で更新 |
+| `next` | 16.2.10、直接、dependencies | GHSA-6gpp-xcg3-4w24、GHSA-m99w-x7hq-7vfj、GHSA-89xv-2m56-2m9x、GHSA-68g3-v927-f742、GHSA-4633-3j49-mh5q、GHSA-4c39-4ccg-62r3、GHSA-p9j2-gv94-2wf4、GHSA-q8wf-6r8g-63ch、GHSA-955p-x3mx-jcvp（High/Moderate） | 本番Runtime。App Router / Server Actions利用のためmiddleware bypass、DoS、内部関数情報露出は到達可能性あり。custom server、動的rewrite、ユーザーSVG最適化は未使用 | 16.2.11。patchだが全Server Action/API/E2Eを再試験。更新までは多層再認可と入力上限を維持 |
+| `postcss` | 8.4.31、Nextの間接依存 | GHSA-qx2v-qp2m-jg93（Moderate）、GHSA-6g55-p6wh-862q（High） | 主にbuild時。ユーザー入力CSSを処理しないためリモート到達性は低い | Next 16.2.11経由で解消予定。単独overrideしない |
+| `sharp` | 0.34.5、Nextの間接optional依存 | GHSA-f88m-g3jw-g9cj / CVE-2026-33327、CVE-2026-33328、CVE-2026-35590、CVE-2026-35591（High） | 本番依存に存在するが、ユーザー提供画像の最適化経路は未使用で到達性は低い | 0.35.0以上（候補0.35.3）。Next更新と合わせて画像/build回帰試験 |
+| `prisma` | 7.8.0、直接、devDependencies | `@prisma/dev`/Hono経由（Moderate集約） | CLI・build用。本番アプリRuntimeには含まれない | 7.9.0。minor。Client/adapterと揃え、generate/validate/status/buildを再試験 |
+| `@prisma/dev` | 0.24.3、Prisma CLIの間接依存 | Hono経由（Moderate集約） | 開発CLIのみ。本番HTTP経路から到達不可 | Prisma 7.9.0で0.24.14へ更新 |
+| `@hono/node-server` | 1.19.11、Prisma CLIの間接依存 | GHSA-92pp-h63x-v22m、GHSA-frvp-7c67-39w9（Moderate） | Prisma開発CLIの静的ファイル処理。本番Runtimeから到達不可 | Prisma 7.9.0で1.19.15へ更新。CLIを外部公開しない |
+| `fast-uri` | 3.1.3、AJV等の間接依存 | GHSA-v2hh-gcrm-f6hx（High） | 主に開発ツールのURI検証。アプリのリクエスト処理から直接呼ばない | 3.1.4で修正。依存元更新で解消し無条件overrideしない |
 
-- `.env*`は`.env.example`以外をGit除外する。
-- DB URL、OAuth secret、OpenAI key、Cookie、session token、質問全文、AI回答全文をログへ出さない。
-- `NEXT_PUBLIC_`には公開Originだけを置く。
-- APIエラーは安定したコードを返し、stack、SQL、上流本文を返さない。
+### 安全な修正候補と承認事項
 
-## npm audit（2026-07-18）
+10件すべてに非majorの修正版がある。ただし相互依存を保つため、次の3組を
+個別承認後に適用して全回帰試験する。
 
-High/Criticalは0、Moderateは6。直接依存はNext.js、Auth.js、Prisma CLI、間接依存はNext同梱PostCSS、`@prisma/dev`、`@hono/node-server`。npmが提示する修正はNext.js 9、Auth.js 3、Prisma 6へのmajor downgradeで破壊的なため適用していない。PostCSS advisoryは任意CSS文字列化時の問題で、本アプリはユーザーCSSを生成しない。Hono advisoryはPrisma開発CLIの静的配信経路で、本番runtime依存ではない。lockfileを維持し、互換性のある上流修正版が公開されたら通常updateと全試験後に適用する。`npm audit fix --force`は禁止する。
+1. Next.js: `next` / `eslint-config-next` 16.2.11（PostCSS・sharpを含む）
+2. Auth.js: `next-auth` beta.32 / `@auth/prisma-adapter` 2.11.3
+3. Prisma: `prisma` / `@prisma/client` / adapter 7.9.0（Honoを含む）と、
+   依存解決で必要な`fast-uri` 3.1.4
 
-## インシデント連絡
+patch/minorでも認証・Server Action・Prisma生成物に影響するため、このPhaseでは
+更新しない。`npm audit fix --force`、major downgrade、大規模lockfile更新は行わない。
+## Phase27 依存関係更新結果（2026-07-24）
 
-脆弱性や秘密漏洩を検知した場合は公開ログへ値を貼らず、管理者へ非公開経路で連絡し、`RUNBOOK.md`に従って失効・ローテーションする。
+- `next` / `eslint-config-next`: 16.2.10 → 16.2.11
+- `next-auth`: 5.0.0-beta.31 → 5.0.0-beta.32
+- `@auth/prisma-adapter`: 2.11.2 → 2.11.3（`@auth/core` 0.41.3）
+- `fast-uri`: 3.1.3 → 3.1.4
+- Prisma 7.9.0は検証時に`find-my-way`の新規High advisoryが増えたため採用せず、
+  `prisma` / `@prisma/client` / `@prisma/adapter-pg`を7.8.0へ戻した。
+- `npm audit fix --force`、major downgrade、未検証overrideは使用していない。
+- auditは更新前 Critical 2 / High 5 / Moderate 3（合計10）から、
+  更新後 Critical 0 / High 3 / Moderate 4（合計7）へ改善した。
+- 残存項目はNext同梱のPostCSS/Sharp、Prisma開発CLI経由のHono、
+  およびそれらの集約表示。2026-07-24時点の互換安定版だけでは全解消できない。
+  アプリはユーザー提供CSS・画像最適化・Prisma CLIのHTTP静的配信を公開Runtimeで
+  使用しないが、修正版が互換リリースされた時点で再評価する。

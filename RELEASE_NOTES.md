@@ -1,5 +1,15 @@
 # Release Notes
 
+## Phase 23 (local, publication pending)
+
+- Added resumable, budget-limited question generation for Administrator,
+  Platform App Builder, and Platform Developer I.
+- Added separate structured generation and strict AI quality-review stages.
+- Stored 290 passing candidates as DRAFT only; human review and publication
+  remain pending.
+- Added App Builder and Developer I mock-exam settings and an ADMIN-only
+  generation progress page.
+
 ## Phase 12
 
 ### 実装済み
@@ -48,3 +58,39 @@
 - バックアップ確認後、`prisma migrate deploy`を明示実行する。
 - Googleログイン、ADMIN付与、演習、管理、CSV、AIを本番でスモーク確認する。
 - 実デプロイと本番migrationは今回のPhase10では未実行。
+# Phase24（未リリース）
+
+- Phase23候補を資格別・最大30問単位で確認する管理者レビュー画面を追加
+- 手動レビュー4分類、類似・重複・形式・旧機能警告、公開前プレビューを追加
+- 公開前プレビューは読み取り専用で、問題の公開状態や模試対象状態を変更しない
+- npm audit 10件の到達可能性と非major修正候補を`SECURITY.md`へ記録
+# Phase25（未リリース）
+
+- Phase23候補290問へ独立した最終AI品質レビューを追加
+- 12観点・5段階判定、コード検証、意味的重複検査を追加
+- 40問の独立サンプル監査と、重大懸念問題だけの安全側降格を追加
+- API回数・token・予算見積りと中断再開状態を専用テーブルへ保存
+- Phase23レビュー画面でPhase25判定と監査結果を確認可能
+- 問題の公開状態、検証日時、模試対象状態は変更していない
+# Phase26（未リリース）
+
+- 3資格の不足34問をカテゴリ・難易度不足に合わせて生成
+- 生成時AIレビューと独立最終AIレビューを実施
+- Phase26で27問をDRAFT保存し、26問を公開候補として選定
+- Developer Iは公開候補120問へ到達
+- Administratorは118問、App Builderは114問で追加補充が必要
+- 公開・検証日時・模試対象状態は変更していない
+# Phase26.5（未リリース）
+
+- Administratorを4問生成・2問採用し、公開後予定120問へ到達
+- App Builderを6問生成・6問採用し、公開後予定120問へ到達
+- Developer Iは追加生成せず公開後予定120問を維持
+- 3資格すべて公開候補を含めて120問へ到達
+- 新規8問はDRAFT・未検証・未レビュー・模試対象外のまま保持
+## Phase27
+
+- 3資格の最終レビュー合格問題を各120問公開
+- Administrator / Platform App Builder / Platform Developer Iの60問模試を有効化
+- 公開操作の問題単位監査情報を追加
+- Next.js、Auth.js、fast-uriのセキュリティ更新
+- Prisma 7.9.0は新規advisory検出のため7.8.0を維持

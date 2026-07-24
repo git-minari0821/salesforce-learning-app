@@ -129,6 +129,18 @@ test("USER演習・履歴・復習・所有者分離", async ({ page }) => {
   await page.waitForURL("**/forbidden");
   expect(page.url()).toContain("/forbidden");
   expect(
+    (
+      await page.request.put("/api/admin/questions/phase23/review", {
+        data: {
+          questionId: "forbidden",
+          version: 1,
+          decision: "ON_HOLD",
+          note: "",
+        },
+      })
+    ).status(),
+  ).toBe(403);
+  expect(
     (await page.request.post("/api/admin/questions", { data: {} })).status(),
   ).toBe(403);
   expect(errors).toEqual([]);
@@ -395,6 +407,7 @@ test("ADMIN問題管理・CSV・AI画面", async ({ page }) => {
     "/admin/questions/ai-generate",
     "/admin/questions/csv",
     "/admin/questions/phase20",
+    "/admin/questions/phase23",
   ])
     expect(
       (await page.goto(path, { waitUntil: "networkidle" }))?.status(),
@@ -423,6 +436,17 @@ test("375・768・1280pxとフォーム基本アクセシビリティ", async ({
       if (box) expect(box.height).toBeGreaterThanOrEqual(44);
     }
     expect(await page.locator("main label").count()).toBeGreaterThan(0);
+    await page.goto("/admin/questions/phase23", {
+      waitUntil: "networkidle",
+    });
+    await expect(page.getByText("Phase23 公開前レビュー")).toBeVisible();
+    expect(
+      await page.evaluate(
+        () =>
+          document.documentElement.scrollWidth >
+          document.documentElement.clientWidth,
+      ),
+    ).toBe(false);
   }
 });
 
@@ -437,6 +461,15 @@ test("Phase11のUSER・EDITOR・無効ユーザー権限", async ({ page }) => {
   await expect(page.getByRole("link", { name: /ユーザー管理/ })).toHaveCount(0);
   await page.goto("/admin/users", { waitUntil: "networkidle" });
   await page.waitForURL("**/forbidden");
+  await page.goto("/admin/questions/phase23", { waitUntil: "networkidle" });
+  await page.waitForURL("**/forbidden");
+  expect(
+    (
+      await page.request.post("/api/admin/questions/phase23/review", {
+        data: { items: [{ questionId: "forbidden", version: 1 }] },
+      })
+    ).status(),
+  ).toBe(403);
   expect(
     (
       await page.request.put("/api/admin/users", {

@@ -326,3 +326,70 @@
 - [x] Persist 60 accepted / 6 needs revision / 27 hold / 4 excluded decisions
 - [x] Publish only the approved 60 explicit IDs after approval
 - [x] Verify audit logs and the real-data 60-question mock exam
+
+---
+
+## Phase 23: Three-certification question expansion
+
+- [x] Define July 2026 official-outline category targets for all 3 certifications
+- [x] Generalize resumable generation and separate AI review across certifications
+- [x] Preserve DRAFT-only storage and prevent direct publication
+- [x] Add semantic duplicate, choice quality, current-GA, and category review gates
+- [x] Add App Builder / Platform Developer I mock-exam settings migration
+- [x] Add ADMIN-only Phase23 progress view
+- [x] Apply the non-destructive Phase23 migration
+- [x] Generate 50 Administrator, 120 App Builder, and 120 Developer I candidates
+- [ ] Complete final administrator review and stop before publication
+# Phase24: Phase23公開前品質保証・依存関係監査
+
+- [x] npm audit 10件の直接/間接依存、Runtime到達可能性、修正版を調査
+- [x] Phase23候補290問のDRAFT・未検証・未レビュー・模試対象外を再集計
+- [x] 資格別、最大30問単位の管理者レビュー画面
+- [x] ACCEPTED / NEEDS_REVISION / ON_HOLD / EXCLUDED判定保存
+- [x] コードによる本文・選択肢・正解・解説・旧機能・類似問題検査
+- [x] 公開処理を行わないプレビューモード
+- [ ] 公式資料による問題単位の人手レビュー（公開前に必須）
+- [ ] 依存関係patch/minor更新（個別承認・回帰試験後）
+# Phase25: Phase23候補の最終自動品質審査
+
+- [x] 290問を資格別・最大10問単位で独立AIレビュー
+- [x] 12観点のStructured OutputsとZod再検証
+- [x] ACCEPTED_WITH_NOTESを含む5段階判定
+- [x] コード検証・意味的重複検査による強制降格
+- [x] 50回・3ドルの全資格共通上限とAPI前後usage記録
+- [x] DBへ中断・再開可能なバッチ、問題別結果、呼び出し履歴を保存
+- [x] 40問の決定的無作為サンプルを独立監査
+- [x] サンプル監査の重大懸念対象だけを公開候補から降格
+- [x] Phase23管理画面に最終判定、理由、サンプル監査結果を表示
+- [ ] 公開候補のPUBLISHED化（別Phase・明示承認後）
+- [ ] 120問へ不足する資格の補充または修正
+# Phase26: 3資格の不足分補充
+
+- [x] Phase25公開候補と既存公開問題から不足34問を資格別に計画
+- [x] 公式カテゴリ比率・20/60/20難易度比率の不足を優先配分
+- [x] 生成計画を34問に固定し、生成・一次AIレビューを実行
+- [x] Phase25と同じ独立最終AIレビューとコード検証を実行
+- [x] 50回・2ドル上限、usage、途中再開状態をDBへ記録
+- [x] DRAFT、未検証、未レビュー、模試対象外を維持
+- [ ] Administrator不足2問
+- [ ] Platform App Builder不足6問
+- [x] Platform Developer Iは公開候補120問
+# Phase26.5: 3資格120問への最終補充
+
+- [x] Administrator最大4問、App Builder最大8問の二段階補充
+- [x] 現在の公開候補と公式比率差からカテゴリ・難易度を配分
+- [x] 必要数到達後の追加生成停止
+- [x] 生成時AIレビューとPhase25相当の独立最終レビュー
+- [x] 20回・1ドル上限、usage、中断再開状態を保存
+- [x] Administrator公開後予定120問
+- [x] Platform App Builder公開後予定120問
+- [x] Platform Developer I公開後予定120問を維持
+- [x] 全新規問題でDRAFT・未検証・未レビュー・模試対象外を維持
+## Phase27: 依存更新・3資格公開・本番反映
+
+- [x] Next.js / Auth.js / fast-uriの非majorセキュリティ更新
+- [x] Prisma 7.9.0の回帰リスク確認と7.8.0へのグループ単位ロールバック
+- [x] 最終レビュー合格済み290問を資格単位トランザクションで公開
+- [x] 問題単位の公開監査ログ
+- [x] 3資格の60問模試を実データで検証
+- [ ] GitHub main / Vercel Production反映と本番スモークテスト
