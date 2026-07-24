@@ -7,6 +7,8 @@ import { useToast } from "@/components/ui/toast";
 export function LearningGoalCard({
   initial,
   today,
+  currentStreak,
+  longestStreak,
 }: {
   initial: {
     enabled: boolean;
@@ -14,6 +16,8 @@ export function LearningGoalCard({
     dailyMinutesTarget: number | null;
   };
   today: { answers: number; correct: number; minutes: number };
+  currentStreak: number;
+  longestStreak: number;
 }) {
   const toast = useToast();
   const [goal, setGoal] = useState(initial);
@@ -24,6 +28,7 @@ export function LearningGoalCard({
         Math.round((today.answers / goal.dailyQuestionTarget) * 100),
       )
     : 0;
+  const remaining = Math.max(0, goal.dailyQuestionTarget - today.answers);
   async function save() {
     const response = await fetch("/api/learning-goal", {
       method: "PUT",
@@ -54,7 +59,15 @@ export function LearningGoalCard({
           目標設定
         </Button>
       </div>
-      <dl className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
+      {goal.enabled && percent >= 100 && (
+        <p
+          className="mt-5 rounded-xl bg-emerald-100 px-4 py-3 font-bold text-emerald-900"
+          role="status"
+        >
+          🎉 今日の目標達成！
+        </p>
+      )}
+      <dl className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-5">
         <div>
           <dt className="text-xs text-slate-500">回答</dt>
           <dd className="text-2xl font-bold">{today.answers}問</dd>
@@ -78,21 +91,44 @@ export function LearningGoalCard({
             {today.minutes}分<span className="text-xs">（推定）</span>
           </dd>
         </div>
+        <div>
+          <dt className="text-xs text-slate-500">連続 / 最長</dt>
+          <dd className="text-2xl font-bold">
+            {currentStreak}
+            <span className="text-xs">日 / {longestStreak}日</span>
+          </dd>
+        </div>
       </dl>
       {goal.enabled && (
         <div className="mt-5">
           <div className="flex justify-between text-sm font-semibold">
-            <span>1日{goal.dailyQuestionTarget}問</span>
             <span>
-              {percent}%{percent >= 100 ? "・達成" : ""}
+              {today.answers} / {goal.dailyQuestionTarget}問
             </span>
+            <span>達成率 {percent}%</span>
           </div>
-          <div className="mt-2 h-3 overflow-hidden rounded-full bg-white">
-            <div
-              className="h-full bg-blue-700 motion-safe:transition-all"
-              style={{ width: `${percent}%` }}
-            />
+          <div
+            className="mt-3 grid grid-cols-8 gap-1"
+            role="progressbar"
+            aria-label={`今日の学習目標 ${percent}%達成`}
+            aria-valuenow={percent}
+            aria-valuemin={0}
+            aria-valuemax={100}
+          >
+            {Array.from({ length: 8 }, (_, index) => (
+              <span
+                key={index}
+                className={`h-3 rounded-sm ${
+                  index < Math.ceil((percent / 100) * 8)
+                    ? "bg-blue-700"
+                    : "bg-slate-200"
+                }`}
+              />
+            ))}
           </div>
+          <p className="mt-2 text-sm text-slate-600">
+            {remaining > 0 ? `残り${remaining}問` : "目標を達成しました"}
+          </p>
         </div>
       )}
       {editing && (

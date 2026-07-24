@@ -13,6 +13,7 @@ import { Button } from "@/components/ui/button";
 import { requireUser } from "@/lib/permissions";
 import { getDashboardStats } from "@/services/statistics-service";
 import { LearningGoalCard } from "@/features/dashboard/learning-goal-card";
+import { LearningInsights } from "@/features/dashboard/learning-insights";
 
 export default async function DashboardPage() {
   const user = await requireUser();
@@ -62,7 +63,12 @@ export default async function DashboardPage() {
         {user.name ?? user.email} さんのダッシュボード
       </h1>
       <div className="mt-6">
-        <LearningGoalCard initial={stats.goal} today={stats.today} />
+        <LearningGoalCard
+          initial={stats.goal}
+          today={stats.today}
+          currentStreak={stats.currentStreak}
+          longestStreak={stats.longestStreak}
+        />
       </div>
       {stats.totalAnswers === 0 && (
         <section className="mt-6 rounded-2xl border border-sky-200 bg-sky-50 p-5 sm:p-6">
@@ -154,84 +160,11 @@ export default async function DashboardPage() {
           準備度は合格を保証するものではなく、学習計画の参考値です。
         </p>
       </section>
-      <section className="mt-10" aria-labelledby="mastery-heatmap">
-        <h2 id="mastery-heatmap" className="text-xl font-bold">
-          カテゴリ別ヒートマップ
-        </h2>
-        <p className="mt-2 text-sm text-slate-600">
-          正答率・回答数・定着状態を資格別に確認できます。5回答未満はデータ不足です。
-        </p>
-        <div className="mt-4 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-          {stats.certificationInsights.flatMap((certification) =>
-            certification.categoryAccuracy.map((category) => (
-              <Link
-                key={category.id}
-                href={`/practice/setup?certificationId=${certification.id}&categoryId=${category.id}&count=10`}
-                aria-label={`${certification.name} ${category.name} 正答率${Math.round(category.accuracy)}%、${category.answers}回答、${category.heatmap.label}`}
-                className="min-w-0 rounded-2xl border bg-white p-4 shadow-sm hover:border-blue-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
-              >
-                <p className="text-xs font-semibold text-blue-700">
-                  {certification.name}
-                </p>
-                <h3 className="mt-1 font-bold break-words">{category.name}</h3>
-                <p className="mt-3 text-2xl font-bold">
-                  {Math.round(category.accuracy)}%
-                </p>
-                <p className="mt-1 text-sm text-slate-600">
-                  {category.answers}回答・定着{category.mastered}問・要復習
-                  {category.reviewRequired}問
-                </p>
-                <span className="mt-3 inline-flex rounded-full bg-slate-100 px-3 py-1 text-xs font-bold">
-                  {category.heatmap.label}
-                </span>
-              </Link>
-            )),
-          )}
-        </div>
-      </section>
-      <section className="mt-10" aria-labelledby="learning-calendar">
-        <div className="flex flex-wrap items-end justify-between gap-3">
-          <div>
-            <h2 id="learning-calendar" className="text-xl font-bold">
-              学習カレンダー
-            </h2>
-            <p className="mt-1 text-sm text-slate-600">
-              直近12週間・Asia/Tokyo基準
-            </p>
-          </div>
-          <p className="text-sm font-semibold">
-            最長連続 {stats.longestStreak}日
-          </p>
-        </div>
-        <div className="mt-4 grid grid-cols-7 gap-1.5 sm:grid-cols-14 md:grid-cols-21">
-          {stats.calendar.map((day) => {
-            const tone =
-              day.answers === 0
-                ? "bg-slate-100"
-                : day.answers < 10
-                  ? "bg-sky-200"
-                  : day.answers < 30
-                    ? "bg-sky-400"
-                    : day.answers < 60
-                      ? "bg-blue-600 text-white"
-                      : "bg-blue-900 text-white";
-            return (
-              <button
-                key={day.date}
-                type="button"
-                title={`${day.date}: ${day.answers}回答、${day.correct}正解、学習時間${day.minutes}分（推定）`}
-                aria-label={`${day.date}、${day.answers}回答、${day.correct}正解、${day.sessions}セッション、復習${day.reviewSessions}、学習時間${day.minutes}分（推定）、${day.certifications}資格`}
-                className={`aspect-square min-h-8 rounded-md text-[10px] font-bold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 ${tone}`}
-              >
-                {new Date(`${day.date}T00:00:00`).getDate()}
-              </button>
-            );
-          })}
-        </div>
-        <p className="mt-3 text-xs text-slate-500">
-          学習時間はセッション開始・終了時刻からの推定値です。セルをタップすると日別詳細を確認できます。
-        </p>
-      </section>
+      <LearningInsights
+        certifications={stats.certificationInsights}
+        calendar={stats.calendar}
+        defaultCertificationId={stats.lastStudiedCertificationId}
+      />
       <div className="mt-8 grid min-w-0 gap-6 lg:grid-cols-2">
         <section className="min-w-0">
           <div className="flex items-center gap-2">

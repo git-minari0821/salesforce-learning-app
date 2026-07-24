@@ -10,10 +10,12 @@ export function PracticeSetupForm({
   certificationId,
   categories,
   initialCategoryId,
+  initialTarget = "ALL",
 }: {
   certificationId: string;
   categories: Category[];
   initialCategoryId?: string;
+  initialTarget?: "ALL" | "UNANSWERED" | "INCORRECT" | "FAVORITE";
 }) {
   const router = useRouter();
   const [pending, setPending] = useState(false);
@@ -86,7 +88,7 @@ export function PracticeSetupForm({
                 type="radio"
                 name="target"
                 value={value}
-                defaultChecked={value === "ALL"}
+                defaultChecked={value === initialTarget}
               />
               {label}
             </label>

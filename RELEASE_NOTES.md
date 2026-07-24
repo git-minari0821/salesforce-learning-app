@@ -1,5 +1,13 @@
 # Release Notes
 
+## Salesforce Learning Platform v1.2.0
+
+- ダッシュボード最上部に今日の目標と学習継続状況を集約
+- 資格タブで切り替えるカテゴリ別ヒートマップと試験Readyスコア
+- GitHub Contribution風の学習カレンダーと日別詳細ダイアログ
+- 資格カードから5つの学習モードへ直接アクセス
+- 既存データを変更しない非破壊の表示・集計改善
+
 ## Phase 23 (local, publication pending)
 
 - Added resumable, budget-limited question generation for Administrator,

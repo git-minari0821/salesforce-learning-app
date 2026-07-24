@@ -6,7 +6,12 @@ import {
   summarizeAnswers,
 } from "@/lib/statistics";
 import { calculateReadiness } from "@/lib/readiness";
-import { determineMastery, heatmapLevel, streaks } from "@/lib/mastery";
+import {
+  determineMastery,
+  examReadyScore,
+  heatmapLevel,
+  streaks,
+} from "@/lib/mastery";
 
 const dayKey = (date: Date) =>
   new Intl.DateTimeFormat("en-CA", {
@@ -148,6 +153,7 @@ export async function getDashboardStats(userId: string, now = new Date()) {
         answers: rows.length,
         accuracy: accuracyValue ?? 0,
         mastered: states.filter((state) => state === "MASTERED").length,
+        learning: states.filter((state) => state === "LEARNING").length,
         reviewRequired: states.filter((state) => state === "REVIEW_REQUIRED")
           .length,
         heatmap: heatmapLevel(accuracyValue, rows.length),
@@ -187,6 +193,29 @@ export async function getDashboardStats(userId: string, now = new Date()) {
         : null,
       answerCount: certAnswers.length,
     });
+    const masteredCount = categoryAccuracy.reduce(
+      (sum, row) => sum + row.mastered,
+      0,
+    );
+    const learningCount = categoryAccuracy.reduce(
+      (sum, row) => sum + row.learning,
+      0,
+    );
+    const reviewRequiredCount = categoryAccuracy.reduce(
+      (sum, row) => sum + row.reviewRequired,
+      0,
+    );
+    const learnedCount = masteredCount + learningCount + reviewRequiredCount;
+    const unlearnedCount = Math.max(
+      0,
+      certification._count.questions - learnedCount,
+    );
+    const readyScore = examReadyScore({
+      accuracy,
+      mastered: masteredCount,
+      learned: learnedCount,
+      total: certification._count.questions,
+    });
     const recommendation = weak[0]
       ? {
           reason: `${weak[0].name}の正答率が70%未満です`,
@@ -213,6 +242,13 @@ export async function getDashboardStats(userId: string, now = new Date()) {
       readiness,
       recommendation,
       categoryAccuracy,
+      examReadyScore: readyScore,
+      masteryCounts: {
+        mastered: masteredCount,
+        learning: learningCount,
+        reviewRequired: reviewRequiredCount,
+        unlearned: unlearnedCount,
+      },
     };
   });
   const todayKey = dayKey(now);
@@ -228,7 +264,7 @@ export async function getDashboardStats(userId: string, now = new Date()) {
       certifications: Set<string>;
     }
   >();
-  for (let offset = 83; offset >= 0; offset -= 1) {
+  for (let offset = 364; offset >= 0; offset -= 1) {
     const date = new Date(now.getTime() - offset * 86_400_000);
     const key = dayKey(date);
     calendarMap.set(key, {
@@ -292,5 +328,9 @@ export async function getDashboardStats(userId: string, now = new Date()) {
     today,
     calendar,
     longestStreak: streak.longest,
+    lastStudiedCertificationId:
+      answers[0]?.question.category.certification.id ??
+      certifications[0]?.id ??
+      "",
   };
 }

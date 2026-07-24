@@ -42,6 +42,24 @@ export function goalProgress(answerCount: number, target: number) {
   };
 }
 
+export function examReadyScore(input: {
+  accuracy: number;
+  mastered: number;
+  learned: number;
+  total: number;
+}) {
+  if (input.total <= 0) return 0;
+  const masteryRate = (input.mastered / input.total) * 100;
+  const coverage = (input.learned / input.total) * 100;
+  return Math.max(
+    0,
+    Math.min(
+      100,
+      Math.round(input.accuracy * 0.5 + masteryRate * 0.3 + coverage * 0.2),
+    ),
+  );
+}
+
 export function nextMasteryRound(
   attempts: { questionId: string; isCorrect: boolean }[],
 ) {

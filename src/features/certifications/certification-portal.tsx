@@ -298,20 +298,47 @@ export function CertificationPortal({
                           <ArrowUpRight className="size-3.5" />
                         </a>
                       )}
-                      <div className="mt-auto grid gap-2 pt-5">
+                      <div className="mt-auto grid grid-cols-2 gap-2 pt-5">
                         {available ? (
                           <>
                             <Link
-                              href={`/certifications/${item.id}`}
+                              href={`/practice/setup?certificationId=${item.id}&target=ALL`}
                               className={buttonVariants({
-                                className: "min-h-11 w-full",
+                                className: "min-h-11 w-full px-2",
                               })}
                             >
-                              学習開始
+                              通常演習
+                            </Link>
+                            <Link
+                              href={`/practice/setup?certificationId=${item.id}&target=UNANSWERED`}
+                              className={buttonVariants({
+                                variant: "outline",
+                                className: "min-h-11 w-full px-2",
+                              })}
+                            >
+                              未回答
+                            </Link>
+                            <Link
+                              href={`/review?certificationId=${item.id}`}
+                              className={buttonVariants({
+                                variant: "outline",
+                                className: "min-h-11 w-full px-2",
+                              })}
+                            >
+                              復習
+                            </Link>
+                            <Link
+                              href={`/practice/setup?certificationId=${item.id}&target=INCORRECT`}
+                              className={buttonVariants({
+                                variant: "outline",
+                                className: "min-h-11 w-full px-2",
+                              })}
+                            >
+                              弱点
                             </Link>
                             <Button
                               variant="outline"
-                              className="min-h-11 w-full"
+                              className="col-span-2 min-h-11 w-full"
                               disabled={!item.mockExamEnabled}
                               onClick={() => setConfirming(item)}
                             >
@@ -320,7 +347,7 @@ export function CertificationPortal({
                             </Button>
                           </>
                         ) : (
-                          <div className="flex min-h-11 items-center justify-center gap-2 rounded-xl bg-slate-100 px-4 text-sm font-semibold text-slate-600">
+                          <div className="col-span-2 flex min-h-11 items-center justify-center gap-2 rounded-xl bg-slate-100 px-4 text-sm font-semibold text-slate-600">
                             <Sparkles className="size-4" />
                             Coming Soon
                           </div>
