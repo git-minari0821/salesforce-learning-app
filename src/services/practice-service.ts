@@ -1,7 +1,9 @@
 import type { Prisma } from "@/generated/prisma/client";
+import { randomUUID } from "node:crypto";
 import { isExactMatch } from "@/lib/answer-matcher";
 import { db } from "@/lib/db";
 import { fisherYatesShuffle } from "@/lib/shuffle";
+import { determineMastery, nextMasteryRound } from "@/lib/mastery";
 import type {
   CreatePracticeSessionInput,
   CreateReviewSessionInput,
@@ -106,6 +108,7 @@ export async function createSession(
         target: input.target,
         order: input.order,
         requestedCount: input.count,
+        initialQuestionCount: input.count,
         categoryFilters: input.categoryIds.length
           ? { create: input.categoryIds.map((categoryId) => ({ categoryId })) }
           : undefined,
@@ -128,7 +131,9 @@ export async function createSession(
 
 export async function createReviewSession(
   userId: string,
-  input: CreateReviewSessionInput,
+  input: Omit<CreateReviewSessionInput, "masteryMode"> & {
+    masteryMode?: boolean;
+  },
 ) {
   const requestedIds = [...new Set(input.questionIds)];
   const userCondition =
@@ -170,6 +175,9 @@ export async function createReviewSession(
       target: input.target,
       order: "SEQUENTIAL",
       requestedCount: selected.length,
+      mode: input.masteryMode ? "MASTER_UNTIL_CORRECT" : "STANDARD",
+      masteryGroupId: input.masteryMode ? randomUUID() : null,
+      initialQuestionCount: selected.length,
       questions: {
         create: selected.map((questionId, index) => ({
           questionId,
@@ -204,6 +212,13 @@ export async function getSessionQuestion(
         select: {
           id: true,
           _count: { select: { questions: true } },
+          mode: true,
+          currentRound: true,
+          initialQuestionCount: true,
+          totalAnswerCount: true,
+          masteryGroupId: true,
+          certificationId: true,
+          target: true,
           certification: { select: { name: true } },
         },
       },
@@ -246,7 +261,40 @@ export async function getCurrentSessionQuestion(
     session.currentIndex + 1,
   );
   if (!item) throw new PracticeServiceError("QUESTION_NOT_FOUND");
-  return item;
+  const [practiceHistory, mockHistory] = await Promise.all([
+    db.answer.findMany({
+      where: { userId, questionId: item.question.id },
+      orderBy: { answeredAt: "asc" },
+      select: { isCorrect: true, answeredAt: true },
+    }),
+    db.mockExamAnswer.findMany({
+      where: {
+        sessionQuestion: {
+          questionId: item.question.id,
+          mockExamSession: {
+            userId,
+            status: { in: ["SUBMITTED", "AUTO_SUBMITTED"] },
+          },
+        },
+      },
+      orderBy: { updatedAt: "asc" },
+      select: { isCorrect: true, updatedAt: true },
+    }),
+  ]);
+  const history = [
+    ...practiceHistory.map((row) => ({
+      correct: row.isCorrect,
+      at: row.answeredAt,
+    })),
+    ...mockHistory.map((row) => ({
+      correct: Boolean(row.isCorrect),
+      at: row.updatedAt,
+    })),
+  ].sort((a, b) => a.at.getTime() - b.at.getTime());
+  return {
+    ...item,
+    masteryState: determineMastery(history.map(({ correct }) => correct)),
+  };
 }
 
 export async function submitAnswer(
@@ -262,6 +310,13 @@ export async function submitAnswer(
           userId: true,
           status: true,
           currentIndex: true,
+          mode: true,
+          currentRound: true,
+          initialQuestionCount: true,
+          totalAnswerCount: true,
+          masteryGroupId: true,
+          certificationId: true,
+          target: true,
           _count: { select: { questions: true } },
         },
       });
@@ -312,12 +367,59 @@ export async function submitAnswer(
         },
         select: { id: true },
       });
+      let nextSessionUrl: string | null = null;
+      let completed = isLastQuestion;
+      if (isLastQuestion && session.mode === "MASTER_UNTIL_CORRECT") {
+        const incorrect = await tx.practiceSessionQuestion.findMany({
+          where: {
+            practiceSessionId: sessionId,
+            answer: { isCorrect: false },
+          },
+          select: { questionId: true },
+        });
+        const ids = fisherYatesShuffle(
+          nextMasteryRound(
+            incorrect.map(({ questionId }) => ({
+              questionId,
+              isCorrect: false,
+            })),
+          ),
+        );
+        if (ids.length) {
+          const next = await tx.practiceSession.create({
+            data: {
+              userId,
+              certificationId: session.certificationId,
+              target: session.target,
+              order: "RANDOM",
+              requestedCount: ids.length,
+              mode: "MASTER_UNTIL_CORRECT",
+              masteryGroupId: session.masteryGroupId,
+              currentRound: session.currentRound + 1,
+              initialQuestionCount: session.initialQuestionCount,
+              totalAnswerCount:
+                session.totalAnswerCount + session._count.questions,
+              questions: {
+                create: ids.map((questionId, index) => ({
+                  questionId,
+                  position: index + 1,
+                })),
+              },
+            },
+            select: { id: true },
+          });
+          nextSessionUrl = `/practice/session/${next.id}`;
+          completed = false;
+        }
+      }
       await tx.practiceSession.update({
         where: { id: sessionId },
         data: {
           currentIndex: sessionQuestion.position,
           status: isLastQuestion ? "COMPLETED" : "IN_PROGRESS",
           completedAt: isLastQuestion ? new Date() : undefined,
+          totalAnswerCount: { increment: 1 },
+          version: { increment: 1 },
         },
       });
       return {
@@ -332,7 +434,10 @@ export async function submitAnswer(
           isCorrect: choice.isCorrect,
           explanation: choice.explanation,
         })),
-        isLastQuestion,
+        isLastQuestion: completed,
+        nextSessionUrl,
+        currentRound: session.currentRound,
+        remainingCount: nextSessionUrl ? 1 : 0,
         nextPosition: isLastQuestion ? null : sessionQuestion.position + 1,
       };
     });

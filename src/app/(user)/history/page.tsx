@@ -13,6 +13,7 @@ import { historyFilterSchema } from "@/schemas/history";
 import {
   getHistoryFilterOptions,
   listLearningHistory,
+  listMasterySessionHistory,
 } from "@/services/history-service";
 
 type SearchParams = Record<string, string | string[] | undefined>;
@@ -33,9 +34,10 @@ export default async function HistoryPage({
     result: value("result"),
     page: value("page"),
   });
-  const [history, certifications] = await Promise.all([
+  const [history, certifications, masterySessions] = await Promise.all([
     listLearningHistory(user.id, filters),
     getHistoryFilterOptions(),
+    listMasterySessionHistory(user.id),
   ]);
   const categories = filters.certificationId
     ? (certifications.find(({ id }) => id === filters.certificationId)
@@ -115,6 +117,41 @@ export default async function HistoryPage({
           絞り込む
         </Button>
       </form>
+      <details className="mt-6 rounded-xl border bg-white p-4" open>
+        <summary className="min-h-11 cursor-pointer font-bold">
+          正解するまで復習の履歴
+        </summary>
+        {!masterySessions.length ? (
+          <p className="mt-3 text-sm text-slate-600">
+            復習セッションはまだありません。
+          </p>
+        ) : (
+          <div className="mt-3 grid gap-3 md:grid-cols-2">
+            {masterySessions.map((session) => (
+              <article key={session.id} className="rounded-xl bg-slate-50 p-4">
+                <h2 className="font-bold">{session.certification.name}</h2>
+                <p className="mt-2 text-sm">
+                  開始 {session.initialQuestionCount}問・{session.currentRound}
+                  周目・累計{session.totalAnswerCount}回答
+                </p>
+                <p className="mt-1 text-sm">
+                  {session.status === "COMPLETED"
+                    ? "周回完了"
+                    : `途中・残り${session.requestedCount - session.totalAnswerCount}問`}
+                </p>
+                {session.status === "IN_PROGRESS" && (
+                  <Link
+                    href={`/practice/session/${session.id}`}
+                    className="mt-3 inline-flex min-h-11 items-center rounded-lg bg-blue-700 px-4 text-sm font-bold text-white"
+                  >
+                    再開
+                  </Link>
+                )}
+              </article>
+            ))}
+          </div>
+        )}
+      </details>
       <div className="mt-6 flex items-center justify-between text-sm">
         <p>{history.totalItems}件</p>
         <p>

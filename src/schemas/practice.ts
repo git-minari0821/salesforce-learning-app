@@ -26,6 +26,7 @@ export const createReviewSessionSchema = z
     questionIds: z.array(z.string().min(1)).min(1).max(100),
     target: z.enum(["INCORRECT", "FAVORITE", "SELECTED"]),
     mockExamSessionId: z.string().min(1).optional(),
+    masteryMode: z.boolean().optional().default(false),
   })
   .superRefine((value, context) => {
     if (value.target === "SELECTED" && !value.mockExamSessionId)

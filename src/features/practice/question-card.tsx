@@ -22,6 +22,11 @@ type Question = {
   position: number;
   total: number;
   certificationName: string;
+  mode: "STANDARD" | "MASTER_UNTIL_CORRECT";
+  currentRound: number;
+  initialQuestionCount: number;
+  totalAnswerCount: number;
+  masteryState: "UNLEARNED" | "REVIEW_REQUIRED" | "LEARNING" | "MASTERED";
   categoryName: string;
   questionText: string;
   questionType: "SINGLE" | "MULTIPLE";
@@ -39,6 +44,7 @@ type AnswerResult = {
   sourceUrl: string | null;
   choices: { id: string; isCorrect: boolean; explanation: string | null }[];
   isLastQuestion: boolean;
+  nextSessionUrl?: string | null;
 };
 
 export function QuestionCard({ question }: { question: Question }) {
@@ -93,7 +99,8 @@ export function QuestionCard({ question }: { question: Question }) {
   }
 
   function next() {
-    if (result?.isLastQuestion)
+    if (result?.nextSessionUrl) router.push(result.nextSessionUrl);
+    else if (result?.isLastQuestion)
       router.push(`/practice/result/${question.sessionId}`);
     else router.refresh();
   }
@@ -101,6 +108,18 @@ export function QuestionCard({ question }: { question: Question }) {
   return (
     <main className="mx-auto w-full max-w-3xl min-w-0 flex-1 overflow-x-hidden px-4 pt-6 pb-28 sm:px-6 sm:pt-10 lg:pb-12">
       <header className="min-w-0">
+        {question.mode === "MASTER_UNTIL_CORRECT" && (
+          <div className="mb-4 rounded-xl border border-blue-200 bg-blue-50 p-4 text-sm">
+            <p className="font-bold">
+              正解するまで復習・{question.currentRound}周目
+            </p>
+            <p className="mt-1 text-slate-700">
+              開始時 {question.initialQuestionCount}問・この周回 残り
+              {question.total - question.position + 1}問・累計回答
+              {question.totalAnswerCount}問
+            </p>
+          </div>
+        )}
         <div className="flex min-w-0 items-center justify-between gap-3 text-xs sm:text-sm">
           <span className="min-w-0 truncate font-medium text-sky-700">
             {question.certificationName}
@@ -129,6 +148,16 @@ export function QuestionCard({ question }: { question: Question }) {
               {multiple ? "複数選択" : "単一選択"}
             </span>
           </div>
+          <span className="rounded-full bg-violet-50 px-3 py-1 font-bold text-violet-900">
+            定着:{" "}
+            {question.masteryState === "UNLEARNED"
+              ? "未学習"
+              : question.masteryState === "REVIEW_REQUIRED"
+                ? "要復習"
+                : question.masteryState === "LEARNING"
+                  ? "学習中"
+                  : "定着"}
+          </span>
           <FavoriteButton
             questionId={question.questionId}
             initialFavorite={question.isFavorite}
@@ -283,7 +312,11 @@ export function QuestionCard({ question }: { question: Question }) {
               className="h-12 w-full text-base sm:w-auto sm:min-w-52"
               onClick={next}
             >
-              {result.isLastQuestion ? "結果を見る" : "次の問題へ"}
+              {result.nextSessionUrl
+                ? "次の周回へ"
+                : result.isLastQuestion
+                  ? "結果を見る"
+                  : "次の問題へ"}
               <ChevronRight />
             </Button>
           ) : (

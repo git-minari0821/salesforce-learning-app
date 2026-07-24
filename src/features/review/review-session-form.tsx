@@ -22,6 +22,7 @@ export function ReviewSessionForm({
 }) {
   const router = useRouter();
   const [selected, setSelected] = useState<string[]>([]);
+  const [masteryMode, setMasteryMode] = useState(false);
   const [pending, setPending] = useState(false);
   const [error, setError] = useState<string>();
   function toggle(id: string) {
@@ -37,7 +38,12 @@ export function ReviewSessionForm({
     const response = await fetch("/api/practice/review-sessions", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ certificationId, questionIds: selected, target }),
+      body: JSON.stringify({
+        certificationId,
+        questionIds: selected,
+        target,
+        masteryMode,
+      }),
     });
     const body = await response.json();
     if (!response.ok) {
@@ -49,6 +55,14 @@ export function ReviewSessionForm({
   }
   return (
     <div>
+      <label className="mb-4 flex min-h-11 items-center gap-3 rounded-xl border border-blue-200 bg-blue-50 px-4 text-sm font-semibold">
+        <input
+          type="checkbox"
+          checked={masteryMode}
+          onChange={(event) => setMasteryMode(event.target.checked)}
+        />
+        正解するまで復習
+      </label>
       <div className="space-y-3">
         {items.map((item) => {
           const checked = selected.includes(item.id);

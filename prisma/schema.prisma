@@ -58,6 +58,11 @@ enum PracticeSessionStatus {
   ABANDONED
 }
 
+enum PracticeMode {
+  STANDARD
+  MASTER_UNTIL_CORRECT
+}
+
 enum MockExamSessionStatus {
   IN_PROGRESS
   SUBMITTED
@@ -181,6 +186,7 @@ model User {
   questionAuditLogs   QuestionPublicationAudit[]
   questionFeedbacks   QuestionFeedback[]           @relation("QuestionFeedbackReporter")
   feedbackActions     QuestionFeedbackStatusLog[]   @relation("QuestionFeedbackActor")
+  learningGoal        UserLearningGoal?
   createdAt           DateTime                   @default(now())
   updatedAt           DateTime                   @updatedAt
 }
@@ -652,6 +658,12 @@ model PracticeSession {
   requestedCount  Int
   currentIndex    Int                       @default(0)
   status          PracticeSessionStatus     @default(IN_PROGRESS)
+  mode            PracticeMode              @default(STANDARD)
+  currentRound    Int                       @default(1)
+  initialQuestionCount Int                   @default(0)
+  totalAnswerCount Int                       @default(0)
+  version         Int                       @default(1)
+  masteryGroupId  String?
   startedAt       DateTime                  @default(now())
   completedAt     DateTime?
   user            User                      @relation(fields: [userId], references: [id], onDelete: Cascade)
@@ -663,6 +675,7 @@ model PracticeSession {
 
   @@index([userId, status])
   @@index([userId, startedAt])
+  @@index([masteryGroupId, currentRound])
 }
 
 model PracticeSessionCategory {
@@ -686,6 +699,16 @@ model PracticeSessionQuestion {
   @@unique([practiceSessionId, position])
   @@unique([practiceSessionId, questionId])
   @@index([questionId])
+}
+
+model UserLearningGoal {
+  userId              String   @id
+  enabled             Boolean  @default(true)
+  dailyQuestionTarget Int      @default(10)
+  dailyMinutesTarget  Int?
+  user                User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
 }
 
 model Answer {

@@ -63,3 +63,25 @@ export async function getHistoryFilterOptions() {
     },
   });
 }
+
+export async function listMasterySessionHistory(userId: string) {
+  const sessions = await db.practiceSession.findMany({
+    where: { userId, mode: "MASTER_UNTIL_CORRECT" },
+    orderBy: { startedAt: "desc" },
+    take: 20,
+    select: {
+      id: true,
+      masteryGroupId: true,
+      currentRound: true,
+      initialQuestionCount: true,
+      totalAnswerCount: true,
+      requestedCount: true,
+      status: true,
+      startedAt: true,
+      completedAt: true,
+      certification: { select: { name: true } },
+      _count: { select: { questions: true } },
+    },
+  });
+  return sessions;
+}
