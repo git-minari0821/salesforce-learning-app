@@ -360,3 +360,12 @@ Official references checked on 2026-07-24:
 - 既存の連続した日別表示データをクライアント表示上だけで月曜始まりの週へグループ化する。DB、API、集計サービスの契約は変更しない。
 - 8列（週開始日＋月〜日）を375px内へ収め、横スクロールを発生させない。日付セルはHover・Focusで一時詳細、Tapで固定詳細を表示する。
 - 学習量は0問、1〜5問、6〜15問、16〜29問、30問以上で色分けする。凡例文言は利用者の理解を優先して「16〜30問」「30問以上」と表示する。
+# Phase34: choice order and 2026-07 certification scope (2026-07-26)
+
+- Choice records, correctness flags, and `sortOrder` remain canonical. A shuffled list of Choice IDs is persisted on each `PracticeSessionQuestion` and `MockExamSessionQuestion`. This makes refresh/resume/history deterministic while a new session receives a new order. Rows created before Phase34 keep an empty list and fall back to canonical `sortOrder`.
+- Salesforce Certified Platform Foundations reuses the empty Coming Soon record previously labelled Salesforce Certified Associate. The former name is retained in `updateMemo` as a search alias. The official guide checked on 2026-07-26 defines 40 questions, 70 minutes, 62%, and Salesforce Ecosystem 32%, Navigation 28%, Data Model 25%, Reports & Dashboards 15%.
+- Salesforce Certified Platform Administrator II reuses the empty Coming Soon Advanced Administrator record. Former English/Japanese names and the Platform Administrator prerequisite are retained in `updateMemo`. The guide checked on 2026-07-26 defines 60 questions, 105 minutes, 65%, and Security and Access 20%, Objects and Applications 19%, Auditing and Monitoring 10%, Cloud Applications 11%, Data and Analytics Management 13%, Environment Management and Deployment 7%, Process Automation 20%.
+- Official references: `https://help.salesforce.com/s/articleView?id=005298979&language=en_US&type=1` and `https://help.salesforce.com/s/articleView?id=005298969&language=en_US&type=1`.
+- The Administrator II guide contains legacy wording. Generated questions must use current GA behavior and must not recommend Workflow Rules or Process Builder as a new implementation.
+- The initial USD 8.50 / 90-call Phase34 ceiling caused a resumable pause. On 2026-07-26 the user explicitly removed the call ceiling for this continuation. Per-batch pre/post-call budget checks and persisted usage remain enabled.
+- Administrator II generation emphasizes implementation decisions, security and sharing, delegated administration, data quality, large data volume, automation, deployment, change management, and troubleshooting. Code-level similarity checks compare against every certification, while the independent final review remains certification-specific for factual and scope accuracy.

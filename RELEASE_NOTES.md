@@ -1,5 +1,16 @@
 # Release Notes
 
+## Salesforce Learning Platform v1.4.0
+
+Phase34では、学習セッションの選択肢ランダム化と2資格の追加を行いました。
+
+- Salesforce Certified Platform Foundations：公開120問、模試40問・70分・合格基準62%
+- Salesforce Certified Platform Administrator II：公開120問、模試60問・105分・合格基準65%
+- 選択肢順はセッションごとにDBへ固定し、更新・中断再開・履歴でも再現
+- SINGLE / MULTIPLEともChoice IDでサーバー採点し、表示順から正解情報を推測できない構造
+- AI生成問題はコード検証、初期AIレビュー、独立最終AIレビューを通過した問題だけを公開
+- 試験ダンプ、流出問題、公式問題の転載は行わず、オリジナルの学習問題として提供
+
 ## Salesforce Learning Platform v1.3.1
 
 Phase33では学習カレンダーだけを改善し、GitHub Contribution風の一覧性と、日付を直感的に把握できるカレンダー表現を両立しました。

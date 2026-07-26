@@ -1,5 +1,9 @@
 # Salesforce Learning Platform 仕様書一式
 
+## v1.4.0
+
+Phase34でSalesforce Certified Platform FoundationsとSalesforce Certified Platform Administrator IIを追加しました。通常演習・復習・模試では選択肢順をセッションごとにランダム化し、再読み込み・中断再開・履歴では同じ順序を維持します。
+
 ## v1.3.1
 
 Salesforce Administrator、Platform App Builder、Platform Developer Iを各120問収録し、通常演習、復習、学習分析、60問模試を提供します。問題はAI支援と多段階レビューで作成したオリジナル教材で、試験ダンプ・公式問題の転載ではありません。

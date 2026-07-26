@@ -1,5 +1,6 @@
 import { db } from "@/lib/db";
 import { fisherYatesShuffle } from "@/lib/shuffle";
+import { applyChoiceOrder, createChoiceOrder } from "@/lib/choice-order";
 import type { SaveMockExamAnswerInput } from "@/schemas/mock-exam";
 
 export class MockExamError extends Error {
@@ -324,6 +325,13 @@ export async function createMockExamSession(
   );
   const startedAt = new Date();
   const expiresAt = new Date(startedAt.getTime() + durationMinutes * 60_000);
+  const choiceRows = await db.question.findMany({
+    where: { id: { in: questionIds } },
+    select: { id: true, choices: { select: { id: true } } },
+  });
+  const choicesByQuestion = new Map(
+    choiceRows.map((question) => [question.id, question.choices]),
+  );
   return db.mockExamSession.create({
     data: {
       userId,
@@ -338,6 +346,9 @@ export async function createMockExamSession(
         create: questionIds.map((questionId, index) => ({
           questionId,
           position: index + 1,
+          choiceOrder: createChoiceOrder(
+            choicesByQuestion.get(questionId) ?? [],
+          ),
         })),
       },
     },
@@ -598,7 +609,10 @@ export async function getMockExamState(userId: string, sessionId: string) {
       answered: Boolean(item.answer?.selectedChoices.length),
       selectedChoiceIds:
         item.answer?.selectedChoices.map((choice) => choice.choiceId) ?? [],
-      question: item.question,
+      question: {
+        ...item.question,
+        choices: applyChoiceOrder(item.question.choices, item.choiceOrder),
+      },
     })),
   };
 }
@@ -674,13 +688,15 @@ export async function getMockExamResult(userId: string, sessionId: string) {
         correctChoiceCount: item.question.correctChoiceCount,
         explanation: item.question.explanation,
         category: item.question.category,
-        choices: item.question.choices.map((choice) => ({
-          id: choice.id,
-          choiceText: choice.choiceText,
-          isCorrect: choice.isCorrect,
-          explanation: choice.explanation,
-          sortOrder: choice.sortOrder,
-        })),
+        choices: applyChoiceOrder(item.question.choices, item.choiceOrder).map(
+          (choice) => ({
+            id: choice.id,
+            choiceText: choice.choiceText,
+            isCorrect: choice.isCorrect,
+            explanation: choice.explanation,
+            sortOrder: choice.sortOrder,
+          }),
+        ),
       },
     })),
   };

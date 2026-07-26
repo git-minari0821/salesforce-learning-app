@@ -453,3 +453,13 @@
 - [x] 学習なしTooltip・模試アイコン
 - [x] レスポンシブ・アクセシビリティ確認
 - [x] v1.3.1本番リリース
+# Phase34（完了）
+
+- [x] Practice／復習／模試の選択肢順をセッション単位でランダム化・永続化
+- [x] 既存セッションの後方互換フォールバック
+- [x] Salesforce Certified Platform Foundations の公式設定・カテゴリ登録
+- [x] Foundations 120問の独立レビュー合格・公開・模試対象化
+- [x] Salesforce Certified Platform Administrator II の公式設定・カテゴリ登録
+- [x] Administrator II 120問の生成・独立レビュー・公開
+- [x] Foundations / Administrator IIの模試有効化
+- [x] Phase34全体の本番リリース

@@ -3,6 +3,7 @@ import { randomUUID } from "node:crypto";
 import { isExactMatch } from "@/lib/answer-matcher";
 import { db } from "@/lib/db";
 import { fisherYatesShuffle } from "@/lib/shuffle";
+import { applyChoiceOrder, createChoiceOrder } from "@/lib/choice-order";
 import { determineMastery, nextMasteryRound } from "@/lib/mastery";
 import type {
   CreatePracticeSessionInput,
@@ -91,7 +92,7 @@ export async function createSession(
 
   const candidates = await db.question.findMany({
     where,
-    select: { id: true },
+    select: { id: true, choices: { select: { id: true } } },
     orderBy: [{ createdAt: "asc" }, { id: "asc" }],
   });
   const selected = selectPracticeQuestions(
@@ -113,9 +114,10 @@ export async function createSession(
           ? { create: input.categoryIds.map((categoryId) => ({ categoryId })) }
           : undefined,
         questions: {
-          create: selected.map(({ id: questionId }, position) => ({
+          create: selected.map(({ id: questionId, choices }, position) => ({
             questionId,
             position: position + 1,
+            choiceOrder: createChoiceOrder(choices),
           })),
         },
       },
@@ -162,10 +164,15 @@ export async function createReviewSession(
       certification: { isPublished: true },
       ...userCondition,
     },
-    select: { id: true },
+    select: { id: true, choices: { select: { id: true } } },
   });
-  const eligibleIds = new Set(eligible.map(({ id }) => id));
-  const selected = requestedIds.filter((id) => eligibleIds.has(id));
+  const eligibleById = new Map(
+    eligible.map((question) => [question.id, question]),
+  );
+  const selected = requestedIds.flatMap((id) => {
+    const question = eligibleById.get(id);
+    return question ? [question] : [];
+  });
   if (!selected.length)
     throw new PracticeServiceError("NO_QUESTIONS_AVAILABLE");
   const session = await db.practiceSession.create({
@@ -179,9 +186,10 @@ export async function createReviewSession(
       masteryGroupId: input.masteryMode ? randomUUID() : null,
       initialQuestionCount: selected.length,
       questions: {
-        create: selected.map((questionId, index) => ({
+        create: selected.map(({ id: questionId, choices }, index) => ({
           questionId,
           position: index + 1,
+          choiceOrder: createChoiceOrder(choices),
         })),
       },
     },
@@ -199,7 +207,7 @@ export async function getSessionQuestion(
   sessionId: string,
   position = 1,
 ) {
-  return db.practiceSessionQuestion.findFirst({
+  const item = await db.practiceSessionQuestion.findFirst({
     where: {
       practiceSessionId: sessionId,
       position,
@@ -208,6 +216,7 @@ export async function getSessionQuestion(
     select: {
       id: true,
       position: true,
+      choiceOrder: true,
       practiceSession: {
         select: {
           id: true,
@@ -241,6 +250,14 @@ export async function getSessionQuestion(
       },
     },
   });
+  if (!item) return null;
+  return {
+    ...item,
+    question: {
+      ...item.question,
+      choices: applyChoiceOrder(item.question.choices, item.choiceOrder),
+    },
+  };
 }
 
 export async function getCurrentSessionQuestion(
@@ -386,6 +403,13 @@ export async function submitAnswer(
           ),
         );
         if (ids.length) {
+          const nextQuestions = await tx.question.findMany({
+            where: { id: { in: ids } },
+            select: { id: true, choices: { select: { id: true } } },
+          });
+          const nextById = new Map(
+            nextQuestions.map((question) => [question.id, question]),
+          );
           const next = await tx.practiceSession.create({
             data: {
               userId,
@@ -400,10 +424,16 @@ export async function submitAnswer(
               totalAnswerCount:
                 session.totalAnswerCount + session._count.questions,
               questions: {
-                create: ids.map((questionId, index) => ({
-                  questionId,
-                  position: index + 1,
-                })),
+                create: ids.map((questionId, index) => {
+                  const question = nextById.get(questionId);
+                  if (!question)
+                    throw new PracticeServiceError("QUESTION_NOT_FOUND");
+                  return {
+                    questionId,
+                    position: index + 1,
+                    choiceOrder: createChoiceOrder(question.choices),
+                  };
+                }),
               },
             },
             select: { id: true },

@@ -620,6 +620,7 @@ model MockExamSessionQuestion {
   questionId        String
   position          Int
   isMarked          Boolean         @default(false)
+  choiceOrder       String[]        @default([])
   mockExamSession   MockExamSession @relation(fields: [mockExamSessionId], references: [id], onDelete: Cascade)
   question          Question        @relation(fields: [questionId], references: [id], onDelete: Restrict)
   answer            MockExamAnswer?
@@ -692,6 +693,7 @@ model PracticeSessionQuestion {
   practiceSessionId String
   questionId        String
   position          Int
+  choiceOrder       String[]        @default([])
   practiceSession   PracticeSession @relation(fields: [practiceSessionId], references: [id], onDelete: Cascade)
   question          Question        @relation(fields: [questionId], references: [id], onDelete: Restrict)
   answer            Answer?
