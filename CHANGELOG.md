@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.7.0 - 2026-07-27
+
+- Salesforce Certified Agentforce Specialistを追加（公開120問、模試60問・105分・72%）
+- 公式カテゴリ比率、コード検証、独立AIレビュー、横断重複検査を通過した固定IDだけを公開
+- retired/composite/non-multiple-choice credentialsを論理非表示にする資格ライフサイクル項目を追加
+- AIレビューの部分レスポンスを保存し、未完了分だけ再開できるよう改善
+- API残高20%維持のため、Phase37ロードマップの残り9資格は未生成
+
 ## 1.6.0 - 2026-07-27
 
 - Consultant 4資格（Sales Cloud / Service Cloud / Experience Cloud / Field Service）を追加

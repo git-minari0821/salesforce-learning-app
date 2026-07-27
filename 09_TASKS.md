@@ -480,3 +480,13 @@
 - [x] 各120問生成・独立AIレビュー・重複検査
 - [x] 各120問公開・模試対象化
 - [x] 全品質確認・v1.5.0本番反映
+# Phase37: 現行資格ラインナップ整理と段階追加
+
+- [x] 現行資格・廃止資格・複合認定・非選択式評価の公式確認
+- [x] 資格ライフサイクルと利用者向け表示制御の非破壊migration
+- [x] Agentforce Specialistの公式カテゴリ・試験設定登録
+- [x] Agentforce Specialist 120問の生成・コード検証・独立AIレビュー・公開
+- [x] Agentforce Specialist 60問模試の有効化
+- [x] API usage・中断再開・公開監査ログの保存
+- [ ] Platform Data Architect（API残高20%維持のため未生成）
+- [ ] 残り8資格（Phase37ロードマップ順、未生成）

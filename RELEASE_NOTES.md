@@ -1,5 +1,11 @@
 # Release Notes
 
+## Salesforce Learning Platform v1.7.0
+
+Agentforce Specialistを新たに公開しました。120問のオリジナル問題はSpring '26の公式試験構成に沿い、生成・コード検証・独立AIレビュー・重複検査を通過した問題だけを監査ログ付きで公開しています。60問・105分・合格基準72%の模試も既存Questionプールから開始でき、模試開始時にAI APIは呼び出しません。
+
+資格ポータルでは、廃止済みAI Associate、複合認定であるApplication/System Architect、選択式試験ではないTechnical Architectを非表示にしました。データは削除していません。API予算の20%を維持するため、今回の生成はAgentforce Specialistまでとし、残りのPhase37資格は次回以降の課題です。
+
 ## Salesforce Learning Platform v1.6.0
 
 Consultant 4資格を公開しました。Sales Cloud、Service Cloud、Experience Cloud、

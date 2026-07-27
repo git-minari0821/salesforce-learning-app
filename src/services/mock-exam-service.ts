@@ -143,7 +143,7 @@ const eligibleQuestionWhere = {
 
 export async function listMockExamCatalog() {
   const certifications = await db.certification.findMany({
-    where: { isPublished: true },
+    where: { isPublished: true, isVisible: true },
     orderBy: [{ sortOrder: "asc" }, { name: "asc" }],
     include: {
       categories: {
@@ -222,7 +222,7 @@ export async function createMockExamSession(
     | "LAST_INCORRECT" = "FULL",
 ) {
   const certification = await db.certification.findFirst({
-    where: { id: certificationId, isPublished: true },
+    where: { id: certificationId, isPublished: true, isVisible: true },
     include: {
       categories: {
         where: { isPublished: true },

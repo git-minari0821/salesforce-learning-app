@@ -57,7 +57,11 @@ export async function createSession(
   input: CreatePracticeSessionInput,
 ) {
   const certification = await db.certification.findFirst({
-    where: { id: input.certificationId, isPublished: true },
+    where: {
+      id: input.certificationId,
+      isPublished: true,
+      isVisible: true,
+    },
     select: { id: true },
   });
   if (!certification) throw new PracticeServiceError("CERTIFICATION_NOT_FOUND");

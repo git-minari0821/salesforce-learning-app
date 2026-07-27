@@ -1,5 +1,11 @@
 # Salesforce Learning Platform 仕様書一式
 
+## v1.7.0 Phase37
+
+Salesforce Certified Agentforce Specialist を追加し、公式カテゴリ比率に沿った120問を公開しました。通常演習・復習・弱点学習・60問模試（105分、合格基準72%）に対応します。AI Associate、Application Architect、System Architect、Technical Architectは、現行の試験提供形態に合わせて利用者向け資格一覧・検索・APIから非表示にしました。既存資格・問題・回答・履歴は変更していません。
+
+Phase37はAPI残高の20%を維持する安全条件に従い、Agentforce Specialistのみ完了しました。Platform Data Architect以降はマスタと再開可能な実装のみ準備し、問題生成は未着手です。
+
 ## v1.6.0 Consultant資格
 
 Sales Cloud Consultant、Service Cloud Consultant、Experience Cloud Consultant、

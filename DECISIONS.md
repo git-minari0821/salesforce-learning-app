@@ -400,3 +400,11 @@ Official references checked on 2026-07-24:
 - JavaScript資格の現行公式資格ページ上の名称はSalesforce Certified JavaScript Developerである。既存URL互換性のためslug `salesforce-certified-javascript-developer-i` を維持し、日本語表示に旧称を併記する。公式ガイド値は60問（最大5問の非採点問題を含み得る）、105分、65%、前提資格なし、対応Release Summer '22。範囲はVariables, Types, and Collections 23%、Objects, Functions, and Classes 25%、Browsers and Events 17%、Debugging and Error Handling 7%、Asynchronous Programming 13%、Server-Side JavaScript 8%、Testing 7%。
 - 参照先: https://help.salesforce.com/s/articleView?id=005298967&language=en_US&type=1 、https://trailhead.salesforce.com/users/strailhead/trailmixes/prepare-for-your-salesforce-platform-developer-ii-credential 、https://help.salesforce.com/s/articleView?id=005298945&language=en_US&type=1 、https://trailhead.salesforce.com/credentials/javascriptdeveloper
 - `difficultyLevel` と推奨学習時間はSalesforce公式の合否条件ではなく、本サービス内の比較・学習計画用指標である。公式値と誤認されないようUI上で「推奨」と表示する。Platform Developer IIは5/5・150〜200時間、JavaScript Developerは3/5・60〜90時間とした。
+# Phase37 current credential lineup (2026-07-27)
+
+- Salesforce公式Help/Trailheadを2026-07-27に確認し、Agentforce SpecialistはSpring '26、60問（最大5問の非採点問題を含み得る）、105分、72%、前提資格なしとして登録した。カテゴリ配分はPrompt Engineering 20%、Data 360 Fundamentals 20%、AI Agents 35%、Testing/Deployment/Maintenance 10%、Governance/Observability 10%、Multi-Agent Orchestration 5%とする。
+- Platform Data Architectは既存slug `salesforce-certified-data-architect` を互換性のため維持し、正式表示名をSalesforce Certified Platform Data Architectへ更新する準備だけを行った。問題生成は予算条件により未着手である。
+- 公式参照: https://help.salesforce.com/s/articleView?id=005298924&language=nl_NL&type=1 / https://trailhead.salesforce.com/en/credentials/agentforcespecialist / https://help.salesforce.com/s/articleView?id=005298972&language=es&type=1 / https://trailhead.salesforce.com/en/credentials/dataarchitect
+- AI Associateは2026-02-02廃止のため`RETIRED`、Application ArchitectとSystem Architectは複合認定のため`COMPOSITE_CREDENTIAL`、Technical ArchitectはReview Board型で選択式模試の対象外のため`NON_MULTIPLE_CHOICE`として論理非表示にする。レコードは削除しない。
+- Phase36実績と直近ユーザー申告残高から、推定残高約14.45 USD、20%留保後の安全利用枠約11.56 USDと判断した。Agentforceの実績が7.47 USDに達したため、次資格を開始すると留保条件を満たせない可能性が高く、今回の公開はAgentforce 1資格で停止した。
+- 独立AIレビューが要求件数未満を返した場合、返却IDが一意で対象集合内なら検証済み分だけ保存し、未返却問題だけを次回再開する。ID不正または過剰件数は従来どおり失敗とする。

@@ -5,7 +5,7 @@ export async function listIncorrectQuestions(userId: string) {
     where: {
       status: "PUBLISHED",
       deletedAt: null,
-      certification: { isPublished: true },
+      certification: { isPublished: true, isVisible: true },
       answers: { some: { userId, isCorrect: false } },
     },
     orderBy: [

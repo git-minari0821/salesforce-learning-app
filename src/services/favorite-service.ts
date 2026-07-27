@@ -38,7 +38,7 @@ export async function listFavorites(userId: string) {
       question: {
         status: "PUBLISHED",
         deletedAt: null,
-        certification: { isPublished: true },
+        certification: { isPublished: true, isVisible: true },
       },
     },
     orderBy: { createdAt: "desc" },

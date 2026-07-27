@@ -250,6 +250,9 @@ model Certification {
   portalCategory           String                    @default("Administrator")
   description              String?
   isPublished              Boolean                   @default(false)
+  isVisible                Boolean                   @default(true)
+  availabilityStatus       String                    @default("CURRENT")
+  retirementStatus         String?
   sortOrder                Int                       @default(0)
   examDurationMinutes      Int?
   examQuestionCount        Int?

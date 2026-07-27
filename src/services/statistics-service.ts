@@ -52,7 +52,7 @@ export async function getDashboardStats(userId: string, now = new Date()) {
       },
     }),
     db.certification.findMany({
-      where: { isPublished: true },
+      where: { isPublished: true, isVisible: true },
       orderBy: { sortOrder: "asc" },
       include: {
         categories: {

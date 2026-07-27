@@ -546,17 +546,19 @@ export async function runPhase25FinalReviews(
             questions: items.map(({ question }) => questionPayload(question)),
           },
         );
-        if (result.reviews.length !== items.length)
+        if (!result.reviews.length || result.reviews.length > items.length)
           throw new Error("AI_REVIEW_COUNT_MISMATCH");
         const itemByQuestion = new Map(
           items.map((item) => [item.questionId, item]),
         );
         const returnedIdsAreExact =
           new Set(result.reviews.map(({ questionId }) => questionId)).size ===
-            items.length &&
+            result.reviews.length &&
           result.reviews.every(({ questionId }) =>
             itemByQuestion.has(questionId),
           );
+        if (!returnedIdsAreExact && result.reviews.length !== items.length)
+          throw new Error("AI_REVIEW_COUNT_MISMATCH");
         const reviewed = result.reviews.map((rawReview, index) => {
           const review = returnedIdsAreExact
             ? rawReview
@@ -585,7 +587,7 @@ export async function runPhase25FinalReviews(
           model: original.model,
           responseId: result.id,
           raw: result.usage,
-          count: items.length,
+          count: reviewed.length,
         });
         await db.$transaction(
           reviewed.map((review) =>
@@ -604,7 +606,7 @@ export async function runPhase25FinalReviews(
         await db.finalReviewBatch.update({
           where: { id: original.id },
           data: {
-            completedCount: { increment: items.length },
+            completedCount: { increment: reviewed.length },
             leaseUntil: new Date(Date.now() + 180_000),
           },
         });

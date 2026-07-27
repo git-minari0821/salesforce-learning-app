@@ -2,7 +2,7 @@ import { db } from "@/lib/db";
 
 export async function listPublishedCertifications(userId: string) {
   const certifications = await db.certification.findMany({
-    where: { isPublished: true },
+    where: { isPublished: true, isVisible: true },
     orderBy: [{ sortOrder: "asc" }, { name: "asc" }],
     include: {
       _count: {
@@ -39,6 +39,7 @@ export async function listPublishedCertifications(userId: string) {
 
 export async function listCertificationPortal(userId: string) {
   const certifications = await db.certification.findMany({
+    where: { isVisible: true },
     orderBy: [{ sortOrder: "asc" }, { name: "asc" }],
     include: {
       _count: {
@@ -100,7 +101,7 @@ export async function getPublishedCertificationDetail(
   userId: string,
 ) {
   const certification = await db.certification.findFirst({
-    where: { id, isPublished: true },
+    where: { id, isPublished: true, isVisible: true },
     include: {
       categories: {
         where: { isPublished: true },
