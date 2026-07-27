@@ -1,5 +1,15 @@
 # Codex実装タスク
 
+## Phase36: Consultant 4資格対応
+
+- [x] Sales Cloud / Service Cloud / Experience Cloud / Field Serviceの公式メタデータ登録
+- [x] 公式カテゴリ比率を最大剰余法で120問へ配分
+- [x] 資格ごとに生成・コード検証・独立AIレビュー・横断重複検査
+- [x] ACCEPTED / ACCEPTED_WITH_NOTESのみ各120問公開
+- [x] 問題単位の公開監査ログ保存
+- [x] 4資格の60問模試設定と実データ検証
+- [x] v1.6.0本番リリース
+
 ## 作業ルール
 
 - Phase単位で実装する

@@ -1,5 +1,30 @@
 # Architecture Decision Records
 
+## Phase36: Consultant 4資格（2026-07-27確認）
+
+- 対象はSales Cloud Consultant、Service Cloud Consultant、Experience Cloud
+  Consultant、Field Service Consultantの4資格に限定し、他カテゴリの資格は変更しない。
+- Salesforce公式Exam Guideを優先し、ガイド記載の試験カテゴリ比率を最大剰余法で
+  120問へ整数配分する。非採点問題は学習用模試へ混在させず、模試は採点対象60問で構成する。
+- Exam Guideの対応ReleaseがSummer '26より古い場合も、問題生成と独立レビューは
+  Summer '26のGA仕様を基準とし、Beta / Pilot / Retired / Classic専用 /
+  Workflow Rule・Process Builderのみを推奨する問題は不合格にする。
+- Sales Cloud: 60問（最大5問の非採点問題を追加し得る）、105分、日本語69%。
+  カテゴリ比率は20/25/24/18/13%。前提資格はSalesforce Administrator。
+  https://help.salesforce.com/s/articleView?id=005298976&language=en_US&type=1
+- Service Cloud: 60問（最大5問の非採点問題を追加し得る）、105分、日本語67%。
+  カテゴリ比率は12/12/15/12/13/13/13/10%。前提資格はPlatform Administrator。
+  https://help.salesforce.com/s/articleView?id=005298989&language=en_US&type=1
+- Experience Cloud: 60問（最大5問の非採点問題を追加し得る）、105分、65%。
+  カテゴリ比率は8/17/15/10/13/5/25/7%。前提資格はPlatform Administrator。
+  https://help.salesforce.com/s/articleView?id=005298944&language=en_US&type=1
+- Field Service: 60問（最大5問の非採点問題を追加し得る）、105分、63%。
+  カテゴリ比率は16/23/28/10/8/5/5/5%。前提資格はPlatform Administratorと
+  Service Cloud Consultant。
+  https://help.salesforce.com/s/articleView?id=005298947&language=en_US&type=1
+- 推奨学習時間と難易度は公式値ではなく、試験範囲・前提資格・Trailhead学習量に基づく
+  本サービス上の目安として表示する。
+
 ## 2026-07-17: Phase 0の依存バージョン
 
 ### 背景

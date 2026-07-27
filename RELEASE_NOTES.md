@@ -1,5 +1,15 @@
 # Release Notes
 
+## Salesforce Learning Platform v1.6.0
+
+Consultant 4資格を公開しました。Sales Cloud、Service Cloud、Experience Cloud、
+Field Serviceはいずれも120問の共通Questionプールを通常演習・復習・模試で利用します。
+60問模試は公式ガイドの試験時間・合格基準・カテゴリ比率を反映し、開始時にAI APIを
+呼び出しません。
+
+問題はすべてオリジナル学習コンテンツです。試験ダンプ、公式問題の転載、Beta / Pilot、
+Retired機能、Classic専用機能を前提とする問題は公開対象外です。
+
 ## Salesforce Learning Platform v1.4.0
 
 Phase34では、学習セッションの選択肢ランダム化と2資格の追加を行いました。

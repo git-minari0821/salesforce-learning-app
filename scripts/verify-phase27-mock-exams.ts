@@ -36,6 +36,26 @@ const TARGETS = [
     duration: 105,
     passing: 65,
   },
+  {
+    slug: "salesforce-certified-sales-cloud-consultant",
+    duration: 105,
+    passing: 69,
+  },
+  {
+    slug: "salesforce-certified-service-cloud-consultant",
+    duration: 105,
+    passing: 67,
+  },
+  {
+    slug: "salesforce-certified-experience-cloud-consultant",
+    duration: 105,
+    passing: 65,
+  },
+  {
+    slug: "salesforce-certified-field-service-consultant",
+    duration: 105,
+    passing: 63,
+  },
 ] as const;
 
 function expect(value: unknown, code: string): asserts value {
@@ -168,11 +188,7 @@ async function main() {
         () => getMockExamState(users[1].id, created.id),
         "NOT_FOUND",
       );
-      const submitted = await submitMockExam(
-        users[0].id,
-        created.id,
-        version,
-      );
+      const submitted = await submitMockExam(users[0].id, created.id, version);
       const result = await getMockExamResult(users[0].id, created.id);
       expect(submitted.unansweredCount === 58, `${target.slug}:UNANSWERED`);
       expect(result.questionCount === 60, `${target.slug}:RESULT_COUNT`);
@@ -208,7 +224,9 @@ async function main() {
     console.log(JSON.stringify({ results }));
   } finally {
     await db.mockExamSession.deleteMany({ where: { id: { in: sessionIds } } });
-    await db.user.deleteMany({ where: { id: { in: users.map(({ id }) => id) } } });
+    await db.user.deleteMany({
+      where: { id: { in: users.map(({ id }) => id) } },
+    });
     await db.$disconnect();
   }
 }

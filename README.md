@@ -1,5 +1,12 @@
 # Salesforce Learning Platform 仕様書一式
 
+## v1.6.0 Consultant資格
+
+Sales Cloud Consultant、Service Cloud Consultant、Experience Cloud Consultant、
+Field Service Consultantを追加しました。各資格は120問の公開問題、通常演習、未回答、
+復習、弱点学習、60問模試に対応します。問題は公式Exam Guideのカテゴリ比率へ最大剰余法で
+配分し、コード検証と独立AIレビューの両方に合格した候補だけを公開しています。
+
 ## v1.4.0
 
 Phase34でSalesforce Certified Platform FoundationsとSalesforce Certified Platform Administrator IIを追加しました。通常演習・復習・模試では選択肢順をセッションごとにランダム化し、再読み込み・中断再開・履歴では同じ順序を維持します。
