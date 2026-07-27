@@ -26,6 +26,16 @@ const TARGETS = [
     duration: 105,
     passing: 68,
   },
+  {
+    slug: "salesforce-certified-platform-developer-ii",
+    duration: 120,
+    passing: 70,
+  },
+  {
+    slug: "salesforce-certified-javascript-developer-i",
+    duration: 105,
+    passing: 65,
+  },
 ] as const;
 
 function expect(value: unknown, code: string): asserts value {

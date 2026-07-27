@@ -51,6 +51,11 @@ export type CertificationPortalItem = {
   examQuestionCount: number | null;
   examDurationMinutes: number | null;
   passingScorePercent: number | null;
+  difficultyLevel: number | null;
+  recommendedStudyHoursMin: number | null;
+  recommendedStudyHoursMax: number | null;
+  prerequisiteText: string | null;
+  categoryCount: number;
 };
 
 const dateLabel = (value: string) =>
@@ -246,6 +251,53 @@ export function CertificationPortal({
                             {item.mockExamEnabled && available
                               ? "対応"
                               : "未対応"}
+                          </dd>
+                        </div>
+                      </dl>
+                      <dl className="mt-3 grid grid-cols-2 gap-x-3 gap-y-2 rounded-xl border border-slate-100 p-3 text-xs">
+                        <div>
+                          <dt className="text-slate-500">難易度</dt>
+                          <dd
+                            className="mt-1 font-semibold text-amber-500"
+                            aria-label={`難易度5段階中${item.difficultyLevel ?? 0}`}
+                          >
+                            {"★".repeat(item.difficultyLevel ?? 0)}
+                            {"☆".repeat(5 - (item.difficultyLevel ?? 0))}
+                          </dd>
+                        </div>
+                        <div>
+                          <dt className="text-slate-500">推奨学習時間</dt>
+                          <dd className="mt-1 font-semibold text-slate-800">
+                            {item.recommendedStudyHoursMin &&
+                            item.recommendedStudyHoursMax
+                              ? `${item.recommendedStudyHoursMin}〜${item.recommendedStudyHoursMax}時間`
+                              : "未設定"}
+                          </dd>
+                        </div>
+                        <div>
+                          <dt className="text-slate-500">前提資格</dt>
+                          <dd className="mt-1 font-semibold break-words text-slate-800">
+                            {item.prerequisiteText ?? "なし"}
+                          </dd>
+                        </div>
+                        <div>
+                          <dt className="text-slate-500">試験形式</dt>
+                          <dd className="mt-1 font-semibold text-slate-800">
+                            {item.examQuestionCount ?? "—"}問・
+                            {item.examDurationMinutes ?? "—"}分・
+                            {item.passingScorePercent ?? "—"}%
+                          </dd>
+                        </div>
+                        <div>
+                          <dt className="text-slate-500">カテゴリ</dt>
+                          <dd className="mt-1 font-semibold text-slate-800">
+                            {item.categoryCount}件
+                          </dd>
+                        </div>
+                        <div>
+                          <dt className="text-slate-500">対応Release</dt>
+                          <dd className="mt-1 font-semibold break-words text-slate-800">
+                            {item.releaseName ?? "—"}
                           </dd>
                         </div>
                       </dl>

@@ -43,6 +43,60 @@ export default async function CertificationDetailPage({
           全分野で演習 <ArrowRight />
         </Button>
       </div>
+      <section className="mt-8 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+        <h2 className="text-lg font-bold">資格情報</h2>
+        <dl className="mt-4 grid gap-4 text-sm sm:grid-cols-2 lg:grid-cols-4">
+          <div>
+            <dt className="text-slate-500">難易度</dt>
+            <dd className="mt-1 font-bold text-amber-500">
+              {"★".repeat(certification.difficultyLevel ?? 0)}
+              {"☆".repeat(5 - (certification.difficultyLevel ?? 0))}
+            </dd>
+          </div>
+          <div>
+            <dt className="text-slate-500">推奨学習時間</dt>
+            <dd className="mt-1 font-bold">
+              {certification.recommendedStudyHoursMin &&
+              certification.recommendedStudyHoursMax
+                ? `${certification.recommendedStudyHoursMin}〜${certification.recommendedStudyHoursMax}時間`
+                : "未設定"}
+            </dd>
+          </div>
+          <div>
+            <dt className="text-slate-500">前提資格</dt>
+            <dd className="mt-1 font-bold">
+              {certification.prerequisiteText ?? "なし"}
+            </dd>
+          </div>
+          <div>
+            <dt className="text-slate-500">試験形式</dt>
+            <dd className="mt-1 font-bold">
+              {certification.examQuestionCount ?? "—"}問・
+              {certification.examDurationMinutes ?? "—"}分・
+              {certification.passingScorePercent ?? "—"}%
+            </dd>
+          </div>
+          <div>
+            <dt className="text-slate-500">カテゴリ数</dt>
+            <dd className="mt-1 font-bold">
+              {certification.categories.length}
+            </dd>
+          </div>
+          <div>
+            <dt className="text-slate-500">対応Release</dt>
+            <dd className="mt-1 font-bold">
+              {certification.releaseName ?? "未設定"}
+            </dd>
+          </div>
+          <div>
+            <dt className="text-slate-500">最終確認日</dt>
+            <dd className="mt-1 font-bold">
+              {certification.outlineVerifiedAt?.toLocaleDateString("ja-JP") ??
+                "未確認"}
+            </dd>
+          </div>
+        </dl>
+      </section>
       <section className="mt-10">
         <h2 className="text-xl font-semibold">カテゴリ</h2>
         <div className="mt-4 grid gap-4 md:grid-cols-2">

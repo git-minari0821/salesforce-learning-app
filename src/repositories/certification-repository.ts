@@ -8,6 +8,7 @@ export async function listPublishedCertifications(userId: string) {
       _count: {
         select: {
           questions: { where: { status: "PUBLISHED", deletedAt: null } },
+          categories: { where: { isPublished: true } },
         },
       },
     },
@@ -43,6 +44,7 @@ export async function listCertificationPortal(userId: string) {
       _count: {
         select: {
           questions: { where: { status: "PUBLISHED", deletedAt: null } },
+          categories: { where: { isPublished: true } },
         },
       },
     },
@@ -85,6 +87,11 @@ export async function listCertificationPortal(userId: string) {
     examQuestionCount: certification.examQuestionCount,
     examDurationMinutes: certification.examDurationMinutes,
     passingScorePercent: certification.passingScorePercent,
+    difficultyLevel: certification.difficultyLevel,
+    recommendedStudyHoursMin: certification.recommendedStudyHoursMin,
+    recommendedStudyHoursMax: certification.recommendedStudyHoursMax,
+    prerequisiteText: certification.prerequisiteText,
+    categoryCount: certification._count.categories,
   }));
 }
 

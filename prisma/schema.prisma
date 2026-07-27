@@ -159,20 +159,20 @@ enum QuestionAuditActionType {
 }
 
 model User {
-  id                  String                     @id @default(cuid())
+  id                  String                      @id @default(cuid())
   name                String?
-  email               String?                    @unique
+  email               String?                     @unique
   emailVerified       DateTime?
   image               String?
-  role                UserRole                   @default(USER)
-  isActive            Boolean                    @default(true)
+  role                UserRole                    @default(USER)
+  isActive            Boolean                     @default(true)
   lastLoginAt         DateTime?
-  version             Int                        @default(1)
+  version             Int                         @default(1)
   updatedById         String?
-  updatedBy           User?                      @relation("UserUpdatedBy", fields: [updatedById], references: [id], onDelete: SetNull)
-  updatedUsers        User[]                     @relation("UserUpdatedBy")
-  roleChangesMade     UserRoleChangeLog[]        @relation("RoleChangeActor")
-  roleChangesReceived UserRoleChangeLog[]        @relation("RoleChangeTarget")
+  updatedBy           User?                       @relation("UserUpdatedBy", fields: [updatedById], references: [id], onDelete: SetNull)
+  updatedUsers        User[]                      @relation("UserUpdatedBy")
+  roleChangesMade     UserRoleChangeLog[]         @relation("RoleChangeActor")
+  roleChangesReceived UserRoleChangeLog[]         @relation("RoleChangeTarget")
   accounts            Account[]
   sessions            Session[]
   practiceSessions    PracticeSession[]
@@ -182,13 +182,13 @@ model User {
   mockExamSessions    MockExamSession[]
   generationBatches   QuestionGenerationBatch[]
   finalReviewBatches  FinalReviewBatch[]
-  questionReviews     Question[]                 @relation("QuestionManualReviewer")
+  questionReviews     Question[]                  @relation("QuestionManualReviewer")
   questionAuditLogs   QuestionPublicationAudit[]
-  questionFeedbacks   QuestionFeedback[]           @relation("QuestionFeedbackReporter")
-  feedbackActions     QuestionFeedbackStatusLog[]   @relation("QuestionFeedbackActor")
+  questionFeedbacks   QuestionFeedback[]          @relation("QuestionFeedbackReporter")
+  feedbackActions     QuestionFeedbackStatusLog[] @relation("QuestionFeedbackActor")
   learningGoal        UserLearningGoal?
-  createdAt           DateTime                   @default(now())
-  updatedAt           DateTime                   @updatedAt
+  createdAt           DateTime                    @default(now())
+  updatedAt           DateTime                    @updatedAt
 }
 
 model UserRoleChangeLog {
@@ -243,32 +243,36 @@ model VerificationToken {
 }
 
 model Certification {
-  id                  String                    @id @default(cuid())
-  slug                String                    @unique
-  name                String
-  japaneseName        String?
-  portalCategory      String                    @default("Administrator")
-  description         String?
-  isPublished         Boolean                   @default(false)
-  sortOrder           Int                       @default(0)
-  examDurationMinutes Int?
-  examQuestionCount   Int?
-  passingScorePercent Int?
-  officialUrl         String?
-  trailheadUrl        String?
-  outlineVerifiedAt   DateTime?
-  releaseName         String?
-  updateMemo          String?                   @db.Text
-  showUpdateBadge     Boolean                   @default(false)
-  mockExamEnabled     Boolean                   @default(false)
-  categories          Category[]
-  questions           Question[]
-  sessions            PracticeSession[]
-  mockExamSessions    MockExamSession[]
-  generationBatches   QuestionGenerationBatch[]
-  finalReviewBatches  FinalReviewBatch[]
-  createdAt           DateTime                  @default(now())
-  updatedAt           DateTime                  @updatedAt
+  id                       String                    @id @default(cuid())
+  slug                     String                    @unique
+  name                     String
+  japaneseName             String?
+  portalCategory           String                    @default("Administrator")
+  description              String?
+  isPublished              Boolean                   @default(false)
+  sortOrder                Int                       @default(0)
+  examDurationMinutes      Int?
+  examQuestionCount        Int?
+  passingScorePercent      Int?
+  officialUrl              String?
+  trailheadUrl             String?
+  outlineVerifiedAt        DateTime?
+  releaseName              String?
+  difficultyLevel          Int?
+  recommendedStudyHoursMin Int?
+  recommendedStudyHoursMax Int?
+  prerequisiteText         String?
+  updateMemo               String?                   @db.Text
+  showUpdateBadge          Boolean                   @default(false)
+  mockExamEnabled          Boolean                   @default(false)
+  categories               Category[]
+  questions                Question[]
+  sessions                 PracticeSession[]
+  mockExamSessions         MockExamSession[]
+  generationBatches        QuestionGenerationBatch[]
+  finalReviewBatches       FinalReviewBatch[]
+  createdAt                DateTime                  @default(now())
+  updatedAt                DateTime                  @updatedAt
 }
 
 model Category {
@@ -582,17 +586,17 @@ model MockExamSession {
 }
 
 model QuestionFeedback {
-  id          String                 @id @default(cuid())
-  userId      String
-  questionId  String
-  reason      QuestionFeedbackReason
-  comment     String?                @db.VarChar(500)
-  status      QuestionFeedbackStatus @default(PENDING)
-  user        User                   @relation("QuestionFeedbackReporter", fields: [userId], references: [id], onDelete: Restrict)
-  question    Question               @relation(fields: [questionId], references: [id], onDelete: Restrict)
-  statusLogs  QuestionFeedbackStatusLog[]
-  createdAt   DateTime               @default(now())
-  updatedAt   DateTime               @updatedAt
+  id         String                      @id @default(cuid())
+  userId     String
+  questionId String
+  reason     QuestionFeedbackReason
+  comment    String?                     @db.VarChar(500)
+  status     QuestionFeedbackStatus      @default(PENDING)
+  user       User                        @relation("QuestionFeedbackReporter", fields: [userId], references: [id], onDelete: Restrict)
+  question   Question                    @relation(fields: [questionId], references: [id], onDelete: Restrict)
+  statusLogs QuestionFeedbackStatusLog[]
+  createdAt  DateTime                    @default(now())
+  updatedAt  DateTime                    @updatedAt
 
   @@index([userId, questionId, createdAt])
   @@index([status, createdAt])
@@ -651,28 +655,28 @@ model MockExamAnswerSelectedChoice {
 }
 
 model PracticeSession {
-  id              String                    @id @default(cuid())
-  userId          String
-  certificationId String
-  target          PracticeTarget
-  order           PracticeOrder
-  requestedCount  Int
-  currentIndex    Int                       @default(0)
-  status          PracticeSessionStatus     @default(IN_PROGRESS)
-  mode            PracticeMode              @default(STANDARD)
-  currentRound    Int                       @default(1)
-  initialQuestionCount Int                   @default(0)
-  totalAnswerCount Int                       @default(0)
-  version         Int                       @default(1)
-  masteryGroupId  String?
-  startedAt       DateTime                  @default(now())
-  completedAt     DateTime?
-  user            User                      @relation(fields: [userId], references: [id], onDelete: Cascade)
-  certification   Certification             @relation(fields: [certificationId], references: [id], onDelete: Restrict)
-  questions       PracticeSessionQuestion[]
-  categoryFilters PracticeSessionCategory[]
-  createdAt       DateTime                  @default(now())
-  updatedAt       DateTime                  @updatedAt
+  id                   String                    @id @default(cuid())
+  userId               String
+  certificationId      String
+  target               PracticeTarget
+  order                PracticeOrder
+  requestedCount       Int
+  currentIndex         Int                       @default(0)
+  status               PracticeSessionStatus     @default(IN_PROGRESS)
+  mode                 PracticeMode              @default(STANDARD)
+  currentRound         Int                       @default(1)
+  initialQuestionCount Int                       @default(0)
+  totalAnswerCount     Int                       @default(0)
+  version              Int                       @default(1)
+  masteryGroupId       String?
+  startedAt            DateTime                  @default(now())
+  completedAt          DateTime?
+  user                 User                      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  certification        Certification             @relation(fields: [certificationId], references: [id], onDelete: Restrict)
+  questions            PracticeSessionQuestion[]
+  categoryFilters      PracticeSessionCategory[]
+  createdAt            DateTime                  @default(now())
+  updatedAt            DateTime                  @updatedAt
 
   @@index([userId, status])
   @@index([userId, startedAt])

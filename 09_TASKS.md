@@ -463,3 +463,10 @@
 - [x] Administrator II 120問の生成・独立レビュー・公開
 - [x] Foundations / Administrator IIの模試有効化
 - [x] Phase34全体の本番リリース
+# Phase35 — Developer資格2件・資格情報カード強化
+
+- [x] 公式Exam Guide確認と資格メタデータ設計
+- [x] Platform Developer II / JavaScript Developerマスタ・カテゴリ追加
+- [x] 各120問生成・独立AIレビュー・重複検査
+- [x] 各120問公開・模試対象化
+- [x] 全品質確認・v1.5.0本番反映

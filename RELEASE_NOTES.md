@@ -160,3 +160,6 @@ Phase32では、毎日開きたくなる学習体験を目指してダッシュ�
 - 直近12週間の学習カレンダー、最長連続学習日数
 - 今日の回答・正解・推定学習時間と日次目標設定
 - 復習履歴・中断再開を追加
+# Salesforce Learning Platform v1.5.0
+
+Developer資格ポータルを拡張し、Platform Developer IIとJavaScript Developerの通常演習・復習・模試に対応します。資格カードには難易度、推奨学習時間、前提資格、公式試験情報を追加しました。
