@@ -408,3 +408,10 @@ Official references checked on 2026-07-24:
 - AI Associateは2026-02-02廃止のため`RETIRED`、Application ArchitectとSystem Architectは複合認定のため`COMPOSITE_CREDENTIAL`、Technical ArchitectはReview Board型で選択式模試の対象外のため`NON_MULTIPLE_CHOICE`として論理非表示にする。レコードは削除しない。
 - Phase36実績と直近ユーザー申告残高から、推定残高約14.45 USD、20%留保後の安全利用枠約11.56 USDと判断した。Agentforceの実績が7.47 USDに達したため、次資格を開始すると留保条件を満たせない可能性が高く、今回の公開はAgentforce 1資格で停止した。
 - 独立AIレビューが要求件数未満を返した場合、返却IDが一意で対象集合内なら検証済み分だけ保存し、未返却問題だけを次回再開する。ID不正または過剰件数は従来どおり失敗とする。
+# Phase38 billing preparation (2026-07-27)
+
+- `UserRole`（ADMIN/EDITOR/USER）と将来の契約プラン（FREE/PRO）は別概念として扱う。今回はDB列を追加せず、`getMockPlan`は表示プレビューのみに利用する。
+- Pro月額980円、AI質問Free月3回・Pro月50回は仮仕様であり、正式販売前に再決定する。
+- `BILLING_ENFORCEMENT_ENABLED=false`をコード定数として固定し、今回のリリースでは既存ユーザーの資格・演習・模試・AI利用を制限しない。
+- Stripe SDK、Checkout、Webhook、Customer Portal、カード入力、実課金は実装しない。将来は署名検証済みWebhookを契約状態の正とする。
+- 法務ページは構造確認用ドラフトである。未確定の事業者情報等は架空情報を入れず、正式販売前に専門家確認を行う。

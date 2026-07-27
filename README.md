@@ -1,5 +1,9 @@
 # Salesforce Learning Platform 仕様書一式
 
+## v1.8.0 Phase38
+
+商用化準備用のUIモックとして、公開LP、Free/Pro料金比較、決済準備画面、契約情報、AI利用枠表示、利用規約・プライバシー・特商法・問い合わせページを追加しました。StripeやOpenAI APIは呼び出さず、課金・アクセス制限は無効です。既存ユーザーは引き続き全資格と全機能を利用できます。
+
 ## v1.7.0 Phase37
 
 Salesforce Certified Agentforce Specialist を追加し、公式カテゴリ比率に沿った120問を公開しました。通常演習・復習・弱点学習・60問模試（105分、合格基準72%）に対応します。AI Associate、Application Architect、System Architect、Technical Architectは、現行の試験提供形態に合わせて利用者向け資格一覧・検索・APIから非表示にしました。既存資格・問題・回答・履歴は変更していません。

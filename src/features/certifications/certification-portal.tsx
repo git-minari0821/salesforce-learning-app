@@ -202,9 +202,18 @@ export function CertificationPortal({
                     <div className="h-1.5 bg-gradient-to-r from-blue-700 via-sky-500 to-cyan-400" />
                     <div className="flex flex-1 flex-col p-5">
                       <div className="flex items-start justify-between gap-2">
-                        <span className="rounded-full bg-sky-50 px-3 py-1 text-xs font-bold text-sky-800">
-                          {item.category}
-                        </span>
+                        <div className="flex flex-wrap gap-1.5">
+                          <span className="rounded-full bg-sky-50 px-3 py-1 text-xs font-bold text-sky-800">
+                            {item.category}
+                          </span>
+                          {available &&
+                            item.slug !==
+                              "salesforce-certified-administrator" && (
+                              <span className="rounded-full bg-violet-50 px-3 py-1 text-xs font-bold text-violet-800">
+                                Pro予定
+                              </span>
+                            )}
+                        </div>
                         <span
                           className={cn(
                             "rounded-full px-3 py-1 text-xs font-bold",

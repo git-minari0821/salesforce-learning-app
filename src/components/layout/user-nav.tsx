@@ -10,6 +10,8 @@ const links = [
   ["/mock-exams", "模試"],
   ["/history", "履歴"],
   ["/review", "復習"],
+  ["/pricing", "料金"],
+  ["/account", "アカウント"],
 ] as const;
 
 export function UserNav({ canManage }: { canManage: boolean }) {
@@ -20,7 +22,7 @@ export function UserNav({ canManage }: { canManage: boolean }) {
   ];
   return (
     <>
-      <details className="relative sm:hidden">
+      <details className="relative lg:hidden">
         <summary className="flex min-h-11 cursor-pointer list-none items-center rounded-lg border px-3 text-xs font-bold">
           メニュー
         </summary>
@@ -46,7 +48,7 @@ export function UserNav({ canManage }: { canManage: boolean }) {
       </details>
       <nav
         aria-label="メインナビゲーション"
-        className="hidden items-center gap-1 sm:flex"
+        className="hidden items-center gap-1 lg:flex"
       >
         {allLinks.map(([href, label]) => {
           const active = pathname === href || pathname.startsWith(`${href}/`);

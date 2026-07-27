@@ -490,3 +490,15 @@
 - [x] API usage・中断再開・公開監査ログの保存
 - [ ] Platform Data Architect（API残高20%維持のため未生成）
 - [ ] 残り8資格（Phase37ロードマップ順、未生成）
+# Phase38: 商用化UIモック
+
+- [x] 公開ランディングページ
+- [x] Free / Pro料金ページ・比較・FAQ
+- [x] Stripe未接続の決済モック
+- [x] アカウント・契約情報・AI利用枠モック
+- [x] Pro限定表示プレビュー（アクセス制限なし）
+- [x] 利用規約・プライバシー・特商法・問い合わせドラフト
+- [x] 共通フッター・公開/ログイン後ナビゲーション
+- [x] 課金feature flag無効の確認
+- [ ] Stripe Checkout / Webhook / Customer Portal
+- [ ] 正式課金とFree / Proアクセス制御

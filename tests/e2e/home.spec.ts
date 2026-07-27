@@ -1,8 +1,21 @@
 import { expect, test } from "@playwright/test";
 
-test("初期画面を表示する", async ({ page }) => {
+test("公開LPと料金・法務導線を表示する", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1 })).toContainText(
-    "学びを積み重ね",
+    "Salesforce資格学習",
   );
+  await page.goto("/pricing");
+  await expect(
+    page.getByRole("heading", { name: "学習スタイルに合うプランを" }),
+  ).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Free" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Pro" })).toBeVisible();
+  await page.getByRole("link", { name: "Proを始める" }).click();
+  await expect(page).toHaveURL(/checkout\/mock/);
+  await expect(page.getByText("Stripe決済は準備中です")).toBeVisible();
+  for (const path of ["/terms", "/privacy", "/legal", "/contact"]) {
+    const response = await page.goto(path);
+    expect(response?.status()).toBe(200);
+  }
 });

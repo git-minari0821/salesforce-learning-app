@@ -1,5 +1,11 @@
 # Release Notes
 
+## Salesforce Learning Platform v1.8.0
+
+商用化準備として、公開ランディングページ、Free/Pro料金比較、FAQ、決済モック、アカウントの契約情報モック、法務ページのドラフト、共通フッターを追加しました。
+
+Proは月額980円、AI質問はFree月3回・Pro月50回の仮仕様です。Stripe接続、実課金、アクセス制限、メール送信は実装していません。`BILLING_ENFORCEMENT_ENABLED`はfalseで、既存ユーザーは従来どおり全機能を利用できます。法務文書と事業者情報は正式販売前に専門家確認が必要です。
+
 ## Salesforce Learning Platform v1.7.0
 
 Agentforce Specialistを新たに公開しました。120問のオリジナル問題はSpring '26の公式試験構成に沿い、生成・コード検証・独立AIレビュー・重複検査を通過した問題だけを監査ログ付きで公開しています。60問・105分・合格基準72%の模試も既存Questionプールから開始でき、模試開始時にAI APIは呼び出しません。

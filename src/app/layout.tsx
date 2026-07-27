@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { UserHeader } from "@/components/layout/user-header";
 import { ToastProvider } from "@/components/ui/toast";
+import { SiteFooter } from "@/components/marketing/site-footer";
 
 export const metadata: Metadata = {
   title: {
@@ -29,9 +30,7 @@ export default function RootLayout({
           </div>
         </header>
         <ToastProvider>{children}</ToastProvider>
-        <footer className="text-muted-foreground border-t py-6 text-center text-sm">
-          社内学習用プラットフォーム
-        </footer>
+        <SiteFooter />
       </body>
     </html>
   );
