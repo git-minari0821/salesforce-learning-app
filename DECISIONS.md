@@ -420,3 +420,15 @@ Official references checked on 2026-07-24:
 - ルートパス `/` のみマーケティング用ヘッダーを表示し、その他の画面では既存の学習用ナビゲーションを維持する。
 - 認証状態の取得には既存の `getActiveActor` を再利用し、認証方式・リダイレクト・権限判定は変更しない。
 - DB、Prisma、API仕様、課金制御には変更を加えない。
+# Phase39 Architect資格とAPI予算判断（2026-07-28）
+
+- 対象は Platform Data Architect、Sharing and Visibility Architect、Integration Architect、Identity and Access Management Architect の4資格に限定した。
+- Salesforce公式Exam Guide（確認日 2026-07-28）を基準とした。
+  - Data: https://help.salesforce.com/s/articleView?id=005298972&type=1
+  - Sharing and Visibility: https://help.salesforce.com/s/articleView?id=005298977&type=1
+  - Integration: https://help.salesforce.com/s/articleView?id=005298980&type=1
+  - Identity and Access Management: https://help.salesforce.com/s/articleView?id=005298975&type=1
+- 過去実績から4資格各120問は約29.88 USDと見積もられ、21 USD上限を超えるため、開始時に各80問へ縮小した。
+- 累計推定費用20.00 USD到達時、IAMの80問公式比率にExternal Identityが1問不足した。品質閾値を下げず、追加APIによる21 USD超過を避けるため、IAMのみ次の許可済み段階である60問へ縮小した。
+- 公開はACCEPTED / ACCEPTED_WITH_NOTES、品質スコア87以上、DRAFT、資格一致、固定ID、version一致を資格単位トランザクションで再検証した問題だけを対象とする。
+- Application / System / Technical Architectは複合認定または試験形式が異なるため対象外とした。

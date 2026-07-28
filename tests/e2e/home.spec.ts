@@ -11,7 +11,9 @@ test("公開LPと料金・法務導線を表示する", async ({ page }) => {
     }),
   ).toHaveAttribute("href", "/");
   await expect(
-    page.getByRole("link", { name: "無料で始める" }),
+    page
+      .getByLabel("マーケティングナビゲーション")
+      .getByRole("link", { name: "無料で始める" }),
   ).toHaveAttribute("href", "/login");
   await expect(
     page.getByRole("link", { name: "料金", exact: true }),

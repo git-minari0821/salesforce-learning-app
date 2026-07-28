@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.9.0 - 2026-07-28
+
+- Architect系4資格（Platform Data / Sharing and Visibility / Integration / Identity and Access Management）を追加
+- API費用上限21 USDに対し、公式比率と品質を維持できる安全な公開数へ自動縮小
+- Data / Sharing / Integrationを各80問、Identity and Access Managementを60問公開し、全300問を模試対象化
+- 生成、コード検証、独立AIレビュー、固定ID公開、問題単位監査ログ、中断再開を実施
+
 ## 1.8.1 - 2026-07-28
 
 - LP専用のマーケティングヘッダーと、ログイン後の学習用ヘッダーを安全に分離

@@ -658,7 +658,17 @@ export async function runPhase20Batch(batchId: string) {
           ? " Center current Spring '26 Agentforce scenarios on Prompt Builder, grounding, Data 360 libraries and retrievers, Agent Script and hybrid reasoning, deterministic controls, topics/actions, channels, security context, Testing Center, deployment, governance, observability, SOMA, MCP, and A2A. Do not test retired Agent Builder terminology or speculative capabilities."
           : batch.certification.name.includes("Platform Data Architect")
             ? " Center architect-level scenarios on scalable data models, metadata, master data management, single-customer views, data governance and privacy, large-data-volume performance and skew, archiving and virtualization, migration quality, Bulk API, and enterprise trade-offs. Avoid low-level programming trivia."
-            : "";
+            : batch.certification.name.includes(
+                  "Sharing and Visibility Architect",
+                )
+              ? " Center architect-level scenarios on least privilege, object and field permissions, organization-wide defaults, role hierarchy, sharing rules, teams, territories, external-user access, Apex managed sharing, execution context, sensitive data, large-data-volume sharing performance, and security-model validation."
+              : batch.certification.name.includes("Integration Architect")
+                ? " Center architect-level scenarios on current-state assessment, nonfunctional requirements, integration patterns, API selection, event-driven architecture, middleware, identity and security, transaction boundaries, error handling, observability, limits, data consistency, resilience, and lifecycle governance."
+                : batch.certification.name.includes(
+                      "Identity and Access Management Architect",
+                    )
+                  ? " Center architect-level scenarios on authentication, authorization, accountability, SAML, OAuth and OpenID Connect, SSO, federation, Salesforce as service or identity provider, user provisioning, MFA, connected apps, external identity, session security, monitoring, troubleshooting, and least privilege."
+                  : "";
         let result;
         try {
           result = await callResponses({

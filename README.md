@@ -165,3 +165,11 @@ Codexには最初に以下を指示してください。
 # v1.5.0 Developer資格
 
 Platform Developer IIとJavaScript Developerを追加し、通常演習・復習・60問模試に対応しました。資格ポータルと資格詳細では、5段階難易度、当サービス推奨学習時間、前提資格、公式試験の問題数・制限時間・合格基準、カテゴリ数、Exam Guideの対応Releaseと最終確認日を表示します。推奨学習時間と難易度はSalesforce公式値ではなく、試験範囲、推奨実務経験、Trailhead学習量を基にした学習計画用の目安です。
+# Salesforce Learning Platform v1.9.0
+
+Phase39ではSalesforce Architect系4資格を追加しました。API費用上限21 USDを守り、公式Exam Guideのカテゴリ比率、コード検証、独立AIレビューを通過した問題だけを公開しています。
+
+- Platform Data Architect: 80問
+- Sharing and Visibility Architect: 80問
+- Integration Architect: 80問
+- Identity and Access Management Architect: 60問

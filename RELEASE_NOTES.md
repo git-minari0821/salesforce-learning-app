@@ -189,3 +189,12 @@ Phase32では、毎日開きたくなる学習体験を目指してダッシュ�
 # Salesforce Learning Platform v1.5.0
 
 Developer資格ポータルを拡張し、Platform Developer IIとJavaScript Developerの通常演習・復習・模試に対応します。資格カードには難易度、推奨学習時間、前提資格、公式試験情報を追加しました。
+# Salesforce Learning Platform v1.9.0
+
+## Phase39
+
+- Architect系4資格と公式Exam Guide準拠カテゴリを追加
+- 公開問題300問、模試対象300問を追加
+- 全問題でコード検証、独立AIレビュー、重複検査を実施
+- API推定費用20.00 USD。21 USD上限を守るためIAMは60問へ安全縮小
+- 既存資格・既存問題・回答・履歴・模試データは変更なし

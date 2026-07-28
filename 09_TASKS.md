@@ -509,3 +509,12 @@
 - [x] LPの主要CTAを認証状態で切り替え
 - [x] 学習用ナビゲーションと権限境界を維持
 - [x] レスポンシブ・アクセシビリティ・回帰テスト
+# Phase39: Architect資格4件（完了）
+
+- [x] Salesforce公式Exam Guideの確認と資格・カテゴリ設定
+- [x] API費用21 USD上限と20 USD時点の自動再計算
+- [x] 生成・コード検証・独立AIレビュー・重複検査
+- [x] Platform Data / Sharing and Visibility / Integration Architect 各80問公開
+- [x] Identity and Access Management Architect 60問公開（費用上限による安全縮小）
+- [x] 公式カテゴリ比率、模試設定、監査ログ
+- [x] v1.9.0本番リリース
