@@ -23,7 +23,7 @@ export default async function MockExamsPage() {
           公開済み問題から資格別に60問を出題します。開始後はサーバー時刻を基準に制限時間を計測します。
         </p>
       </div>
-      <CertificationPortal items={items} mode="mock" />
+      <CertificationPortal items={items} mode="mock" isAuthenticated />
       <section className="mt-14" aria-labelledby="mock-history">
         <h2 id="mock-history" className="text-2xl font-bold">
           模試履歴・スコア推移

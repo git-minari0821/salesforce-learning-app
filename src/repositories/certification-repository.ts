@@ -37,7 +37,7 @@ export async function listPublishedCertifications(userId: string) {
   }));
 }
 
-export async function listCertificationPortal(userId: string) {
+export async function listCertificationPortal(userId?: string) {
   const certifications = await db.certification.findMany({
     where: { isVisible: true },
     orderBy: [{ sortOrder: "asc" }, { name: "asc" }],
@@ -50,16 +50,20 @@ export async function listCertificationPortal(userId: string) {
       },
     },
   });
-  const answers = await db.answer.findMany({
-    where: {
-      userId,
-      question: { certificationId: { in: certifications.map(({ id }) => id) } },
-    },
-    select: {
-      questionId: true,
-      question: { select: { certificationId: true } },
-    },
-  });
+  const answers = userId
+    ? await db.answer.findMany({
+        where: {
+          userId,
+          question: {
+            certificationId: { in: certifications.map(({ id }) => id) },
+          },
+        },
+        select: {
+          questionId: true,
+          question: { select: { certificationId: true } },
+        },
+      })
+    : [];
   const answered = new Map<string, Set<string>>();
   for (const answer of answers) {
     const set =

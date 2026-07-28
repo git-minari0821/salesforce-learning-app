@@ -1,5 +1,24 @@
 # Architecture Decision Records
 
+## Phase40: Marketing資格とポータル導線（2026-07-28）
+
+- 既存slugは外部リンクと履歴の互換性のため維持し、表示名だけを現行名称
+  `Marketing Cloud Engagement Specialist` / `Developer`へ更新する。
+- 公式Exam Guideの60問構成を最低公開単位とする。カテゴリ配分は最大剰余に
+  近い整数配分とし、資格単位の固定ID・Serializable transactionで公開する。
+- Administratorは60問/105分/67%、Specialistは60問/90分/67%、
+  Developerは60問/105分/63%とする。
+- APIは資格単位で完了してから次へ進み、合計10.50 USD・160回を超えない。
+  実績は124回、推定9.46 USD。
+- 資格カードの主要操作は演習・復習・不正解・模試の4つに限定する。
+  未回答機能自体は削除せず既存画面に残す。
+- 公式資料:
+  - https://help.salesforce.com/s/articleView?id=005298952&language=en_US&type=1
+  - https://help.salesforce.com/s/articleView?id=005298950&language=en_US&type=1
+  - https://help.salesforce.com/s/articleView?id=005298954&language=en_US&type=1
+  - https://trailhead.salesforce.com/credentials/marketingcloudengagementdeveloper
+  - https://trailhead.salesforce.com/content/learn/modules/marketing-cloud-engagement-administrator-certification-maintenance-winter-26
+
 ## Phase36: Consultant 4資格（2026-07-27確認）
 
 - 対象はSales Cloud Consultant、Service Cloud Consultant、Experience Cloud

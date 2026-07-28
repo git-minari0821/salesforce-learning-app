@@ -1,10 +1,10 @@
 import { CertificationPortal } from "@/features/certifications/certification-portal";
-import { requireUser } from "@/lib/permissions";
+import { auth } from "@/auth";
 import { listCertificationPortal } from "@/repositories/certification-repository";
 
 export default async function CertificationsPage() {
-  const user = await requireUser();
-  const certifications = await listCertificationPortal(user.id);
+  const session = await auth();
+  const certifications = await listCertificationPortal(session?.user?.id);
   return (
     <main className="mx-auto w-full max-w-[92rem] min-w-0 flex-1 overflow-x-hidden px-4 py-8 sm:px-6 lg:px-8">
       <div className="mb-8 max-w-3xl">
@@ -18,7 +18,11 @@ export default async function CertificationsPage() {
           ロールや専門領域からSalesforce資格を探し、問題演習と模試で学習を進められます。
         </p>
       </div>
-      <CertificationPortal items={certifications} mode="learning" />
+      <CertificationPortal
+        items={certifications}
+        mode="learning"
+        isAuthenticated={Boolean(session?.user?.id)}
+      />
     </main>
   );
 }

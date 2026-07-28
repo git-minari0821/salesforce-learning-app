@@ -1,5 +1,13 @@
 # Salesforce Learning Platform 仕様書一式
 
+## v1.10.0 Phase40
+
+資格ポータルを均一カードと「演習・復習・不正解・模試」の4導線へ改善し、
+Marketing Cloud Engagement Administrator / Specialist / Developerを公開しました。
+各資格は公式Exam Guideのカテゴリ比率に沿った60問と模試設定を持ちます。
+問題生成・レビュー時だけOpenAI APIを使用し、演習・復習・模試開始時には
+OpenAI APIを呼び出しません。
+
 ## v1.8.1 Phase38.1
 
 LP専用ヘッダーと学習用ヘッダーを分離し、認証状態に応じたCTAとサービス名からLPへ戻る導線を追加しました。DB・API・認証方式・権限ロジックに変更はありません。

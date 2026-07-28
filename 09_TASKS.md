@@ -518,3 +518,14 @@
 - [x] Identity and Access Management Architect 60問公開（費用上限による安全縮小）
 - [x] 公式カテゴリ比率、模試設定、監査ログ
 - [x] v1.9.0本番リリース
+# Phase40: 資格ポータル改善・Marketing資格
+
+- [x] 資格カードの高さ・情報領域・公式リンク・進捗配置を統一
+- [x] 学習導線を「演習・復習・不正解・模試」の4操作へ整理
+- [x] 未ログイン閲覧と安全なログイン後callback導線
+- [x] Marketing Cloud Engagement Administrator 60問公開・模試対応
+- [x] Marketing Cloud Engagement Specialist 60問公開・模試対応
+- [x] Marketing Cloud Engagement Developer 60問公開・模試対応
+- [x] 公式試験比率、独立AIレビュー、固定ID公開、監査ログ
+- [x] API費用上限10.50 USD・160回以内
+- [x] v1.10.0本番リリース

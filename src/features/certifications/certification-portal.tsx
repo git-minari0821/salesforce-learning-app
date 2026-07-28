@@ -7,9 +7,11 @@ import {
   ArrowUpRight,
   BookOpen,
   CheckCircle2,
+  CircleX,
   Clock3,
   FileQuestion,
   GraduationCap,
+  RotateCcw,
   Search,
   Sparkles,
   Target,
@@ -29,6 +31,16 @@ export const CERTIFICATION_CATEGORIES = [
   "Data",
   "Designer",
 ] as const;
+
+export const CERTIFICATION_LEARNING_ACTIONS = [
+  "演習",
+  "復習",
+  "不正解",
+  "模試",
+] as const;
+
+const loginHref = (destination: string) =>
+  `/login?callbackUrl=${encodeURIComponent(destination)}`;
 
 export type CertificationPortalItem = {
   id: string;
@@ -67,9 +79,11 @@ const dateLabel = (value: string) =>
 
 export function CertificationPortal({
   items,
+  isAuthenticated,
 }: {
   items: CertificationPortalItem[];
   mode: "learning" | "mock";
+  isAuthenticated: boolean;
 }) {
   const router = useRouter();
   const toast = useToast();
@@ -197,22 +211,27 @@ export function CertificationPortal({
                 return (
                   <article
                     key={item.id}
-                    className="flex min-h-[35rem] min-w-0 flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-0.5 hover:border-sky-200 hover:shadow-lg"
+                    className="flex h-full min-w-0 flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-0.5 hover:border-sky-200 hover:shadow-lg"
                   >
                     <div className="h-1.5 bg-gradient-to-r from-blue-700 via-sky-500 to-cyan-400" />
                     <div className="flex flex-1 flex-col p-5">
-                      <div className="flex items-start justify-between gap-2">
+                      <div className="flex min-h-8 items-start justify-between gap-2">
                         <div className="flex flex-wrap gap-1.5">
                           <span className="rounded-full bg-sky-50 px-3 py-1 text-xs font-bold text-sky-800">
                             {item.category}
                           </span>
-                          {available &&
-                            item.slug !==
-                              "salesforce-certified-administrator" && (
-                              <span className="rounded-full bg-violet-50 px-3 py-1 text-xs font-bold text-violet-800">
-                                Pro予定
-                              </span>
+                          <span
+                            className={cn(
+                              "rounded-full px-3 py-1 text-xs font-bold",
+                              item.slug === "salesforce-certified-administrator"
+                                ? "bg-emerald-50 text-emerald-800"
+                                : "bg-violet-50 text-violet-800",
                             )}
+                          >
+                            {item.slug === "salesforce-certified-administrator"
+                              ? "Free予定"
+                              : "Pro予定"}
+                          </span>
                         </div>
                         <span
                           className={cn(
@@ -231,19 +250,29 @@ export function CertificationPortal({
                           {item.releaseName ? `・${item.releaseName}` : ""}
                         </p>
                       )}
-                      <BookOpen className="mt-5 size-7 text-blue-700" />
-                      <h3 className="mt-3 text-lg leading-6 font-bold break-words text-slate-950">
-                        {item.name}
-                      </h3>
-                      {item.japaneseName && item.japaneseName !== item.name && (
-                        <p className="mt-1 text-sm font-medium text-slate-600">
-                          {item.japaneseName}
+                      <div className="mt-4 flex h-8 items-center">
+                        <BookOpen className="size-7 text-blue-700" />
+                      </div>
+                      <div className="mt-2 min-h-20">
+                        <h3
+                          className="line-clamp-3 text-lg leading-6 font-bold break-words text-slate-950"
+                          title={item.name}
+                        >
+                          {item.name}
+                        </h3>
+                        <p className="mt-1 line-clamp-2 min-h-5 text-sm font-medium text-slate-600">
+                          {item.japaneseName && item.japaneseName !== item.name
+                            ? item.japaneseName
+                            : "—"}
                         </p>
-                      )}
-                      <p className="mt-3 line-clamp-3 text-sm leading-6 text-slate-500">
+                      </div>
+                      <p
+                        className="mt-3 line-clamp-4 min-h-24 text-sm leading-6 text-slate-500"
+                        title={item.description ?? undefined}
+                      >
                         {item.description}
                       </p>
-                      <dl className="mt-5 grid grid-cols-2 gap-2 text-sm">
+                      <dl className="mt-4 grid min-h-20 grid-cols-2 gap-2 text-sm">
                         <div className="rounded-xl bg-slate-50 p-3">
                           <dt className="flex items-center gap-1.5 text-xs text-slate-500">
                             <FileQuestion className="size-4" /> 問題数
@@ -263,7 +292,7 @@ export function CertificationPortal({
                           </dd>
                         </div>
                       </dl>
-                      <dl className="mt-3 grid grid-cols-2 gap-x-3 gap-y-2 rounded-xl border border-slate-100 p-3 text-xs">
+                      <dl className="mt-3 grid min-h-40 grid-cols-2 content-start gap-x-3 gap-y-3 rounded-xl border border-slate-100 p-3 text-xs">
                         <div>
                           <dt className="text-slate-500">難易度</dt>
                           <dd
@@ -280,13 +309,13 @@ export function CertificationPortal({
                             {item.recommendedStudyHoursMin &&
                             item.recommendedStudyHoursMax
                               ? `${item.recommendedStudyHoursMin}〜${item.recommendedStudyHoursMax}時間`
-                              : "未設定"}
+                              : "—"}
                           </dd>
                         </div>
                         <div>
                           <dt className="text-slate-500">前提資格</dt>
                           <dd className="mt-1 font-semibold break-words text-slate-800">
-                            {item.prerequisiteText ?? "なし"}
+                            {item.prerequisiteText ?? "—"}
                           </dd>
                         </div>
                         <div>
@@ -310,7 +339,7 @@ export function CertificationPortal({
                           </dd>
                         </div>
                       </dl>
-                      <div className="mt-4">
+                      <div className="mt-4 min-h-14">
                         <div className="flex justify-between text-xs font-medium text-slate-600">
                           <span>学習進捗</span>
                           <span>{progress}%</span>
@@ -329,86 +358,123 @@ export function CertificationPortal({
                           />
                         </div>
                       </div>
-                      <div className="mt-4 flex items-center justify-between gap-2 text-xs text-slate-500">
-                        <span>
-                          {item.outlineVerifiedAt
-                            ? `確認 ${dateLabel(item.outlineVerifiedAt)}`
-                            : `更新 ${dateLabel(item.updatedAt)}`}
-                        </span>
+                      <div className="mt-3 min-h-24 border-t border-slate-100 pt-2 text-xs">
+                        <div className="flex min-h-8 items-center justify-between gap-2 text-slate-500">
+                          <span>
+                            {item.outlineVerifiedAt
+                              ? `確認 ${dateLabel(item.outlineVerifiedAt)}`
+                              : `更新 ${dateLabel(item.updatedAt)}`}
+                          </span>
+                          <a
+                            href={
+                              item.officialUrl ??
+                              "https://trailhead.salesforce.com/credentials"
+                            }
+                            target="_blank"
+                            rel="noreferrer"
+                            className="inline-flex min-h-11 items-center gap-1 font-semibold text-blue-700 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
+                          >
+                            公式試験ガイド
+                            <ArrowUpRight className="size-3.5" />
+                          </a>
+                        </div>
                         <a
                           href={
-                            item.officialUrl ??
+                            item.trailheadUrl ??
                             "https://trailhead.salesforce.com/credentials"
                           }
-                          target="_blank"
-                          rel="noreferrer"
-                          className="inline-flex min-h-11 items-center gap-1 font-semibold text-blue-700 hover:underline"
-                        >
-                          公式試験ガイド
-                          <ArrowUpRight className="size-3.5" />
-                        </a>
-                      </div>
-                      {item.trailheadUrl && (
-                        <a
-                          href={item.trailheadUrl}
                           target="_blank"
                           rel="noopener noreferrer"
                           className="mt-1 inline-flex min-h-11 items-center gap-1 text-xs font-semibold text-blue-700 hover:underline"
                         >
-                          Trailhead（外部リンク）
+                          {item.trailheadUrl
+                            ? "Trailhead（外部リンク）"
+                            : "Trailhead：—"}
                           <ArrowUpRight className="size-3.5" />
                         </a>
-                      )}
-                      <div className="mt-auto grid grid-cols-2 gap-2 pt-5 sm:grid-cols-5">
+                      </div>
+                      <div className="mt-auto grid grid-cols-2 gap-2 pt-4 sm:grid-cols-4">
                         {available ? (
                           <>
                             <Link
-                              href={`/practice/setup?certificationId=${item.id}&target=ALL`}
+                              href={
+                                isAuthenticated
+                                  ? `/practice/setup?certificationId=${item.id}&target=ALL`
+                                  : loginHref(
+                                      `/practice/setup?certificationId=${item.id}&target=ALL`,
+                                    )
+                              }
                               className={buttonVariants({
-                                className: "min-h-11 w-full px-2",
+                                className:
+                                  "min-h-11 w-full gap-1 px-2 whitespace-nowrap",
                               })}
                             >
-                              通常演習
+                              <BookOpen className="size-4" />
+                              演習
                             </Link>
                             <Link
-                              href={`/practice/setup?certificationId=${item.id}&target=UNANSWERED`}
+                              href={
+                                isAuthenticated
+                                  ? `/review?certificationId=${item.id}`
+                                  : loginHref(
+                                      `/review?certificationId=${item.id}`,
+                                    )
+                              }
                               className={buttonVariants({
                                 variant: "outline",
-                                className: "min-h-11 w-full px-2",
+                                className:
+                                  "min-h-11 w-full gap-1 px-2 whitespace-nowrap",
                               })}
                             >
-                              未回答
-                            </Link>
-                            <Link
-                              href={`/review?certificationId=${item.id}`}
-                              className={buttonVariants({
-                                variant: "outline",
-                                className: "min-h-11 w-full px-2",
-                              })}
-                            >
+                              <RotateCcw className="size-4" />
                               復習
                             </Link>
                             <Link
-                              href={`/practice/setup?certificationId=${item.id}&target=INCORRECT`}
+                              href={
+                                isAuthenticated
+                                  ? `/practice/setup?certificationId=${item.id}&target=INCORRECT`
+                                  : loginHref(
+                                      `/practice/setup?certificationId=${item.id}&target=INCORRECT`,
+                                    )
+                              }
                               className={buttonVariants({
                                 variant: "outline",
-                                className: "min-h-11 w-full px-2",
+                                className:
+                                  "min-h-11 w-full gap-1 px-2 whitespace-nowrap",
                               })}
                             >
-                              弱点
+                              <CircleX className="size-4" />
+                              不正解
                             </Link>
-                            <Button
-                              variant="outline"
-                              className="col-span-2 min-h-11 w-full sm:col-span-1"
-                              disabled={!item.mockExamEnabled}
-                              onClick={() => setConfirming(item)}
-                            >
-                              <Target className="size-4" />
-                              模試
-                            </Button>
+                            {isAuthenticated ? (
+                              <Button
+                                variant="outline"
+                                className="min-h-11 w-full gap-1 px-2 whitespace-nowrap"
+                                disabled={!item.mockExamEnabled}
+                                onClick={() => setConfirming(item)}
+                              >
+                                <Target className="size-4" />
+                                模試
+                              </Button>
+                            ) : (
+                              <Link
+                                href={loginHref(
+                                  `/mock-exams?certificationId=${item.id}`,
+                                )}
+                                aria-disabled={!item.mockExamEnabled}
+                                className={buttonVariants({
+                                  variant: "outline",
+                                  className:
+                                    "min-h-11 w-full gap-1 px-2 whitespace-nowrap",
+                                })}
+                              >
+                                <Target className="size-4" />
+                                模試
+                              </Link>
+                            )}
                           </>
                         ) : (
-                          <div className="col-span-2 flex min-h-11 items-center justify-center gap-2 rounded-xl bg-slate-100 px-4 text-sm font-semibold text-slate-600 sm:col-span-5">
+                          <div className="col-span-2 flex min-h-11 items-center justify-center gap-2 rounded-xl bg-slate-100 px-4 text-sm font-semibold text-slate-600 sm:col-span-4">
                             <Sparkles className="size-4" />
                             Coming Soon
                           </div>

@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.10.0 - 2026-07-28
+
+- 資格カードを均一な情報領域と4つの学習導線へ再構成
+- 未ログインでも資格ポータルを閲覧できる安全な認証導線を追加
+- Marketing Cloud Engagement Administrator / Specialist / Developerを各60問公開
+- 公式試験比率、独立AIレビュー、模試、公開監査ログに対応
+- OpenAI API 124回、推定9.46 USDで予算上限内に完了
+
 ## 1.9.0 - 2026-07-28
 
 - Architect系4資格（Platform Data / Sharing and Visibility / Integration / Identity and Access Management）を追加
