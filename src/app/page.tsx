@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { getActiveActor } from "@/lib/permissions";
 
 export const metadata: Metadata = {
   title: "Salesforce資格学習を、もっと効率的に",
@@ -27,7 +28,9 @@ const features = [
   [ShieldCheck, "レビュー済み問題", "独立レビューを通過したオリジナル教材"],
 ] as const;
 
-export default function Home() {
+export default async function Home() {
+  const actor = await getActiveActor();
+
   return (
     <main className="flex-1 overflow-x-hidden bg-white">
       <section className="bg-[radial-gradient(circle_at_top_right,#dbeafe,transparent_42%),linear-gradient(to_bottom,#f8fbff,#fff)] px-4 py-20 sm:py-28">
@@ -50,9 +53,9 @@ export default function Home() {
                   buttonVariants({ size: "lg" }),
                   "min-h-11 bg-blue-700 px-6",
                 )}
-                href="/login"
+                href={actor ? "/dashboard" : "/login"}
               >
-                無料で始める <ArrowRight />
+                {actor ? "ダッシュボードへ" : "無料で始める"} <ArrowRight />
               </Link>
               <Link
                 className={cn(

@@ -35,6 +35,29 @@ async function authenticate(page: Page, token: string) {
   ]);
 }
 
+test("ログイン済みLPと学習用ヘッダーを分離する", async ({ page }) => {
+  await authenticate(page, state.userToken);
+  await page.goto("/", { waitUntil: "networkidle" });
+  await expect(
+    page.getByRole("navigation", { name: "マーケティングナビゲーション" }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("link", { name: "ダッシュボードへ" }).first(),
+  ).toHaveAttribute("href", "/dashboard");
+  await expect(page.getByRole("link", { name: "ログイン" })).toHaveCount(0);
+  await expect(page.getByText("ログアウト")).toHaveCount(0);
+
+  await page.goto("/dashboard", { waitUntil: "networkidle" });
+  await expect(
+    page.getByRole("link", {
+      name: "Salesforce Learning Platform トップへ",
+    }),
+  ).toHaveAttribute("href", "/");
+  await expect(
+    page.getByRole("link", { name: "ダッシュボード" }),
+  ).toBeVisible();
+});
+
 test("USER演習・履歴・復習・所有者分離", async ({ page }) => {
   await authenticate(page, state.userToken);
   const errors: string[] = [];

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import { UserHeader } from "@/components/layout/user-header";
+import { SiteHeader } from "@/components/layout/site-header";
 import { ToastProvider } from "@/components/ui/toast";
 import { SiteFooter } from "@/components/marketing/site-footer";
 
@@ -19,15 +19,7 @@ export default function RootLayout({
     <html lang="ja" className="h-full antialiased">
       <body className="flex min-h-full flex-col">
         <header className="border-b bg-white/90 backdrop-blur">
-          <div className="mx-auto flex h-14 max-w-6xl items-center gap-2 px-3 sm:h-16 sm:px-6">
-            <span className="hidden font-semibold tracking-tight sm:inline">
-              Salesforce Learning Platform
-            </span>
-            <span className="shrink-0 text-sm font-semibold tracking-tight sm:hidden">
-              SF Learning
-            </span>
-            <UserHeader />
-          </div>
+          <SiteHeader />
         </header>
         <ToastProvider>{children}</ToastProvider>
         <SiteFooter />

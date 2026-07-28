@@ -415,3 +415,8 @@ Official references checked on 2026-07-24:
 - `BILLING_ENFORCEMENT_ENABLED=false`をコード定数として固定し、今回のリリースでは既存ユーザーの資格・演習・模試・AI利用を制限しない。
 - Stripe SDK、Checkout、Webhook、Customer Portal、カード入力、実課金は実装しない。将来は署名検証済みWebhookを契約状態の正とする。
 - 法務ページは構造確認用ドラフトである。未確定の事業者情報等は架空情報を入れず、正式販売前に専門家確認を行う。
+# Phase38.1: LPヘッダーの分離
+
+- ルートパス `/` のみマーケティング用ヘッダーを表示し、その他の画面では既存の学習用ナビゲーションを維持する。
+- 認証状態の取得には既存の `getActiveActor` を再利用し、認証方式・リダイレクト・権限判定は変更しない。
+- DB、Prisma、API仕様、課金制御には変更を加えない。

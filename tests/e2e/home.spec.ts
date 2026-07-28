@@ -2,6 +2,20 @@ import { expect, test } from "@playwright/test";
 
 test("公開LPと料金・法務導線を表示する", async ({ page }) => {
   await page.goto("/");
+  await expect(
+    page.getByRole("navigation", { name: "マーケティングナビゲーション" }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("link", {
+      name: "Salesforce Learning Platform トップへ",
+    }),
+  ).toHaveAttribute("href", "/");
+  await expect(
+    page.getByRole("link", { name: "無料で始める" }),
+  ).toHaveAttribute("href", "/login");
+  await expect(
+    page.getByRole("link", { name: "料金", exact: true }),
+  ).toHaveAttribute("href", "/pricing");
   await expect(page.getByRole("heading", { level: 1 })).toContainText(
     "Salesforce資格学習",
   );
