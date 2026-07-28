@@ -555,7 +555,7 @@
 - [x] Customer Portal
 - [x] pricing / account / admin/subscriptions
 - [x] `BILLING_ENFORCEMENT_ENABLED=false`を維持
-- [ ] 本人によるStripe秘密環境変数設定
-- [ ] Stripe Dashboard Customer Portal・Webhook登録
+- [x] 本人によるStripe秘密環境変数設定
+- [x] Stripe Dashboard Customer Portal・Webhook登録
 - [ ] テストカード決済とWebhook実イベント確認
-- [ ] commit・Production反映・v1.12.0 Release
+- [x] commit・Production反映・v1.12.0 Release

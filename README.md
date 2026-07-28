@@ -14,12 +14,13 @@ LPと料金ページの公開資格数・公開問題数・模試対応資格数
 `21資格 / 2,040問 / 模試対応21資格` を表示します。資格カードは自然高を維持しつつ、
 資格名・日本語名・説明の表示領域を揃え、主要情報とCTAの位置を整列しました。
 
-## Phase42（Stripeサンドボックス設定待ち）
+## Phase42 Stripeサンドボックス運用
 
 月額980円のProプランについて、Stripe Checkout、Customer Portal、署名検証済みWebhook、
 契約状態表示、管理者向け契約確認画面を実装しました。テスト環境専用であり、
 `BILLING_ENFORCEMENT_ENABLED=false`のため契約有無による学習機能制限はありません。
-秘密環境変数が未設定の場合、Stripe APIだけが安全に停止します。
+秘密環境変数が未設定の場合、Stripe APIだけが安全に停止します。Productionでは
+Stripe Sandbox設定済みで、実カード・本番Stripe・実課金は使用しません。
 
 ## v1.11.0 Phase41
 
