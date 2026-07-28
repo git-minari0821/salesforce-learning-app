@@ -4,10 +4,9 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
 
-const links = [
+export const USER_NAV_LINKS = [
   ["/dashboard", "ダッシュボード"],
   ["/certifications", "資格"],
-  ["/mock-exams", "模試"],
   ["/history", "履歴"],
   ["/review", "復習"],
   ["/pricing", "料金"],
@@ -17,7 +16,7 @@ const links = [
 export function UserNav({ canManage }: { canManage: boolean }) {
   const pathname = usePathname();
   const allLinks = [
-    ...links,
+    ...USER_NAV_LINKS,
     ...(canManage ? ([["/admin", "管理"]] as const) : []),
   ];
   return (

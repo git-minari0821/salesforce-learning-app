@@ -1,5 +1,13 @@
 # Release Notes
 
+## Salesforce Learning Platform v1.10.1
+
+資格ポータルのカード内部を固定セクションへ整理し、資格名や説明文の長さに
+左右されず、問題数、詳細、学習進捗、公式リンク、4つの学習CTAが同じ位置に
+並ぶよう改善しました。上部ナビゲーションでは重複していた「模試」を削除し、
+各資格カードから対象資格の模試へ進む導線と `/mock-exams` の直接アクセスは
+維持しています。
+
 ## Salesforce Learning Platform v1.10.0
 
 資格ポータルのカード構造と学習導線を整理し、Marketing Cloud Engagement

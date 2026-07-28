@@ -35,3 +35,37 @@ test("公開LPと料金・法務導線を表示する", async ({ page }) => {
     expect(response?.status()).toBe(200);
   }
 });
+
+test("資格カードは整列し、上部ナビに模試を重複表示しない", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto("/certifications");
+
+  await expect(
+    page.getByRole("navigation", { name: "公開ナビゲーション" }),
+  ).not.toContainText("模試");
+
+  const aligned = await page.evaluate(() => {
+    const groups = Array.from(document.querySelectorAll("section")).map(
+      (section) => Array.from(section.querySelectorAll("article")),
+    );
+    const cards = groups.find((items) => items.length >= 4)?.slice(0, 4) ?? [];
+    const sectionNames = [
+      "availability",
+      "details",
+      "progress",
+      "official",
+      "actions",
+    ];
+    return sectionNames.every((name) => {
+      const positions = cards.map((card) =>
+        Math.round(
+          card
+            .querySelector(`[data-card-section="${name}"]`)!
+            .getBoundingClientRect().top,
+        ),
+      );
+      return Math.max(...positions) - Math.min(...positions) <= 2;
+    });
+  });
+  expect(aligned).toBe(true);
+});

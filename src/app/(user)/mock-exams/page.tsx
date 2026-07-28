@@ -4,8 +4,13 @@ import { listCertificationPortal } from "@/repositories/certification-repository
 import { listMockExamHistory } from "@/services/mock-exam-service";
 import Link from "next/link";
 
-export default async function MockExamsPage() {
+export default async function MockExamsPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ certificationId?: string | string[] }>;
+}) {
   const user = await requireUser();
+  const certificationId = (await searchParams).certificationId;
   const [items, history] = await Promise.all([
     listCertificationPortal(user.id),
     listMockExamHistory(user.id),
@@ -23,7 +28,14 @@ export default async function MockExamsPage() {
           公開済み問題から資格別に60問を出題します。開始後はサーバー時刻を基準に制限時間を計測します。
         </p>
       </div>
-      <CertificationPortal items={items} mode="mock" isAuthenticated />
+      <CertificationPortal
+        items={items}
+        mode="mock"
+        isAuthenticated
+        initialMockCertificationId={
+          typeof certificationId === "string" ? certificationId : undefined
+        }
+      />
       <section className="mt-14" aria-labelledby="mock-history">
         <h2 id="mock-history" className="text-2xl font-bold">
           模試履歴・スコア推移

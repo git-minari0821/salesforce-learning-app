@@ -2,9 +2,15 @@ import { redirect } from "next/navigation";
 import { signIn } from "@/auth";
 import { Button } from "@/components/ui/button";
 import { getActiveActor } from "@/lib/permissions";
+import { safeCallbackUrl } from "@/lib/safe-callback-url";
 
-export default async function LoginPage() {
-  if (await getActiveActor()) redirect("/dashboard");
+export default async function LoginPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ callbackUrl?: string | string[] }>;
+}) {
+  const callbackUrl = safeCallbackUrl((await searchParams).callbackUrl);
+  if (await getActiveActor()) redirect(callbackUrl);
   return (
     <main className="flex flex-1 items-center justify-center p-6">
       <section className="w-full max-w-md rounded-xl border bg-white p-8 shadow-sm">
@@ -16,7 +22,7 @@ export default async function LoginPage() {
           className="mt-6"
           action={async () => {
             "use server";
-            await signIn("google", { redirectTo: "/dashboard" });
+            await signIn("google", { redirectTo: callbackUrl });
           }}
         >
           <Button className="w-full" type="submit">
