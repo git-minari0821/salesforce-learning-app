@@ -12,6 +12,10 @@ import {
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { getActiveActor } from "@/lib/permissions";
+import {
+  formatPublicCount,
+  getPublicLearningStats,
+} from "@/services/public-stats-service";
 
 export const metadata: Metadata = {
   title: "Salesforce資格学習を、もっと効率的に",
@@ -29,7 +33,10 @@ const features = [
 ] as const;
 
 export default async function Home() {
-  const actor = await getActiveActor();
+  const [actor, publicStats] = await Promise.all([
+    getActiveActor(),
+    getPublicLearningStats(),
+  ]);
 
   return (
     <main className="flex-1 overflow-x-hidden bg-white">
@@ -70,9 +77,20 @@ export default async function Home() {
           </div>
           <div className="grid grid-cols-2 gap-3 rounded-3xl border bg-white/90 p-5 shadow-xl shadow-blue-100">
             {[
-              ["12", "対応資格"],
-              ["1,440", "公開問題"],
-              ["60問", "本番形式模試"],
+              [
+                formatPublicCount(publicStats.publishedCertificationCount),
+                "公開資格",
+              ],
+              [
+                formatPublicCount(publicStats.publishedQuestionCount),
+                "公開問題",
+              ],
+              [
+                formatPublicCount(
+                  publicStats.mockExamEnabledCertificationCount,
+                ),
+                "模試対応資格",
+              ],
               ["0円", "無料で開始"],
             ].map(([value, label]) => (
               <div className="rounded-2xl bg-slate-50 p-5" key={label}>

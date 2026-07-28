@@ -460,3 +460,16 @@ Official references checked on 2026-07-24:
 - Trailhead: https://trailhead.salesforce.com/content/learn/trails/study-for-the-einstein-analytics-and-discovery-consultant-exam および https://trailhead.salesforce.com/credentials/platformstrategydesigner
 - 公式記載releaseはSpring '24 / Spring '23。2026-07-28にSpring '26 maintenanceの存在とRetirement告知なしを確認した。生成内容は現行GA仕様で再検証する。
 - 難易度4/5、推奨学習時間CRM Analytics 80〜120時間、Strategy Designer 60〜100時間は本サービス独自目安である。
+
+# Phase41.1 公開統計の集計基準（2026-07-28）
+
+- 公開資格は `isPublished=true`、`isVisible=true`、`retirementStatus` が未設定または
+  `ACTIVE` の資格とする。既存データには現行資格を示す `CURRENT` と旧実装の
+  `AVAILABLE` が併存するため、どちらも公開状態として扱う。
+- 公開問題は上記資格に所属する `status=PUBLISHED` かつ `deletedAt=null` の問題だけを
+  集計する。
+- 模試対応資格は `mockExamEnabled=true` で、公開・検証済み・模試対象の問題プールが
+  資格の `examQuestionCount` 以上ある資格だけを数える。
+- LPと料金ページでは同じサーバーサービスを利用し、30分キャッシュする。DB障害時は
+  2026-07-28に読み取り確認した `21資格 / 2,040問 / 模試対応21資格` をフォールバック
+  表示する。DB・API・Prismaスキーマは変更しない。

@@ -21,6 +21,8 @@ test("公開LPと料金・法務導線を表示する", async ({ page }) => {
   await expect(page.getByRole("heading", { level: 1 })).toContainText(
     "Salesforce資格学習",
   );
+  await expect(page.getByText("2,040", { exact: true })).toBeVisible();
+  await expect(page.getByText("21", { exact: true })).toHaveCount(2);
   await page.goto("/pricing");
   await expect(
     page.getByRole("heading", { name: "学習スタイルに合うプランを" }),
@@ -62,6 +64,16 @@ test("資格カードはコンパクトでCTAと試験情報を表示する", as
           .getBoundingClientRect().bottom,
       ),
     );
+    const sectionTops = (section: string) =>
+      cards.map((card) =>
+        Math.round(
+          card
+            .querySelector(`[data-card-section="${section}"]`)!
+            .getBoundingClientRect().top,
+        ),
+      );
+    const availabilityTops = sectionTops("availability");
+    const progressTops = sectionTops("progress");
     return {
       maximumHeight: Math.max(...heights),
       cardBottomDifference: Math.max(...cardBottoms) - Math.min(...cardBottoms),
@@ -70,12 +82,17 @@ test("資格カードはコンパクトでCTAと試験情報を表示する", as
       largestBottomGap: Math.max(
         ...cardBottoms.map((bottom, index) => bottom - actionBottoms[index]),
       ),
+      availabilityDifference:
+        Math.max(...availabilityTops) - Math.min(...availabilityTops),
+      progressDifference: Math.max(...progressTops) - Math.min(...progressTops),
     };
   });
-  expect(cardLayout.maximumHeight).toBeLessThan(900);
+  expect(cardLayout.maximumHeight).toBeLessThanOrEqual(720);
   expect(cardLayout.cardBottomDifference).toBeLessThanOrEqual(2);
   expect(cardLayout.actionBottomDifference).toBeLessThanOrEqual(2);
   expect(cardLayout.largestBottomGap).toBeLessThan(30);
+  expect(cardLayout.availabilityDifference).toBeLessThanOrEqual(8);
+  expect(cardLayout.progressDifference).toBeLessThanOrEqual(8);
 
   const examInfoButtons = page.getByRole("button", {
     name: "試験情報を見る",
@@ -92,3 +109,23 @@ test("資格カードはコンパクトでCTAと試験情報を表示する", as
   await page.getByRole("button", { name: "試験情報を閉じる" }).click();
   await expect(page.getByRole("dialog")).toBeHidden();
 });
+
+for (const [width, maximumHeight] of [
+  [375, 760],
+  [768, 730],
+] as const) {
+  test(`資格カードは${width}px幅でも横にはみ出さない`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/certifications");
+    const layout = await page.evaluate(() => {
+      const card = document.querySelector("article");
+      return {
+        overflow: document.documentElement.scrollWidth > window.innerWidth,
+        height: card ? Math.round(card.getBoundingClientRect().height) : 0,
+      };
+    });
+    expect(layout.overflow).toBe(false);
+    expect(layout.height).toBeGreaterThan(0);
+    expect(layout.height).toBeLessThanOrEqual(maximumHeight);
+  });
+}

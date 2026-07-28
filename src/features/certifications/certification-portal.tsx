@@ -375,12 +375,14 @@ export function CertificationPortal({
                           {available ? "公開中" : "Coming Soon"}
                         </span>
                       </div>
-                      {item.showUpdateBadge && (
-                        <p className="mt-3 rounded-lg bg-cyan-50 px-3 py-2 text-xs font-semibold text-cyan-900">
-                          更新あり
-                          {item.releaseName ? `・${item.releaseName}` : ""}
-                        </p>
-                      )}
+                      <div className="mt-3 min-h-8">
+                        {item.showUpdateBadge && (
+                          <p className="rounded-lg bg-cyan-50 px-3 py-2 text-xs font-semibold text-cyan-900">
+                            更新あり
+                            {item.releaseName ? `・${item.releaseName}` : ""}
+                          </p>
+                        )}
+                      </div>
                       <div
                         className="mt-4 flex h-8 items-center"
                         data-card-section="icon"
@@ -389,13 +391,13 @@ export function CertificationPortal({
                       </div>
                       <div className="mt-2" data-card-section="identity">
                         <h3
-                          className="line-clamp-3 text-lg leading-6 font-bold break-words text-slate-950"
+                          className="line-clamp-3 min-h-[4.5rem] text-lg leading-6 font-bold break-words text-slate-950"
                           title={item.name}
                         >
                           {item.name}
                         </h3>
                         <p
-                          className="mt-1 line-clamp-2 text-sm leading-5 font-medium text-slate-600"
+                          className="mt-1 line-clamp-2 min-h-10 text-sm leading-5 font-medium text-slate-600"
                           title={item.japaneseName ?? undefined}
                         >
                           {item.japaneseName && item.japaneseName !== item.name
@@ -404,7 +406,7 @@ export function CertificationPortal({
                         </p>
                       </div>
                       <p
-                        className="mt-3 line-clamp-3 text-sm leading-6 text-slate-500"
+                        className="mt-3 line-clamp-3 min-h-[4.5rem] text-sm leading-6 text-slate-500"
                         title={item.description ?? undefined}
                         data-card-section="description"
                       >

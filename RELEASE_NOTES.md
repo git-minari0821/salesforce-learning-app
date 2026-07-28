@@ -1,5 +1,12 @@
 # Release Notes
 
+## Salesforce Learning Platform v1.11.1
+
+LPと料金ページに表示するサービス規模を、本番DBの公開状態から動的に集計するよう
+改善しました。現在の公開実績は21資格・2,040問・模試対応21資格です。資格カードは
+過剰な固定高を再導入せず、主要セクションの位置とCTAを揃えました。DBスキーマ、
+問題、回答、公開状態、認証、課金制御には変更ありません。
+
 ## Salesforce Learning Platform v1.11.0
 
 CRM Analytics and Einstein Discovery ConsultantとPlatform Strategy Designerを追加しました。各資格60問をコード検証・一次AIレビュー・独立最終AIレビュー・重複検査後に固定IDで公開し、公式試験仕様に沿う模試へ対応します。

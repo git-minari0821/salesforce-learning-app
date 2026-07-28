@@ -1,24 +1,39 @@
 import type { Metadata } from "next";
 import { PlanCard } from "@/components/marketing/plan-card";
 import { planFeatures } from "@/lib/billing";
+import {
+  formatPublicCount,
+  getPublicLearningStats,
+} from "@/services/public-stats-service";
 
 export const metadata: Metadata = {
   title: "料金プラン",
   description:
     "Salesforce資格学習サービスのFreeプランとProプランを比較できます。",
 };
-const comparison = [
-  ["利用可能資格", "Administrator", "公開中の全資格"],
-  ["問題数", "Administrator公開問題", "全1,440問"],
-  ["通常演習・模試", "Administrator", "全資格"],
-  ["正解するまで復習", "利用可能", "利用可能"],
-  ["弱点集中", "基本機能", "全資格"],
-  ["学習履歴・ヒートマップ", "利用可能", "利用可能"],
-  ["AI質問", "月3回予定", "月50回予定"],
-  ["今後追加される資格", "—", "利用可能予定"],
-] as const;
+const comparison = (
+  certificationCount: string,
+  questionCount: string,
+  mockCount: string,
+) =>
+  [
+    ["利用可能資格", "Administrator", `公開中の全${certificationCount}資格`],
+    ["問題数", "Administrator公開問題", `全${questionCount}問`],
+    ["通常演習・模試", "Administrator", `全${mockCount}資格で模試対応`],
+    ["正解するまで復習", "利用可能", "利用可能"],
+    ["弱点集中", "基本機能", "全資格"],
+    ["学習履歴・ヒートマップ", "利用可能", "利用可能"],
+    ["AI質問", "月3回予定", "月50回予定"],
+    ["今後追加される資格", "—", "利用可能予定"],
+  ] as const;
 
-export default function PricingPage() {
+export default async function PricingPage() {
+  const publicStats = await getPublicLearningStats();
+  const rows = comparison(
+    formatPublicCount(publicStats.publishedCertificationCount),
+    formatPublicCount(publicStats.publishedQuestionCount),
+    formatPublicCount(publicStats.mockExamEnabledCertificationCount),
+  );
   return (
     <main className="flex-1 bg-slate-50 px-4 py-14 sm:py-20">
       <div className="mx-auto max-w-5xl">
@@ -43,7 +58,7 @@ export default function PricingPage() {
         <section className="mt-12 rounded-3xl border bg-white p-5 shadow-sm sm:p-8">
           <h2 className="text-2xl font-bold">機能比較</h2>
           <div className="mt-5 space-y-3">
-            {comparison.map(([label, free, pro]) => (
+            {rows.map(([label, free, pro]) => (
               <div
                 className="grid gap-2 rounded-xl bg-slate-50 p-4 sm:grid-cols-[1.4fr_1fr_1fr]"
                 key={label}
