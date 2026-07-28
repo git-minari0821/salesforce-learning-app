@@ -58,14 +58,35 @@ function subscriptionPeriod(subscription: Stripe.Subscription) {
   };
 }
 
-export async function syncStripeSubscription(
+export function getStripeSubscriptionSyncFields(
   subscription: Stripe.Subscription,
-  database: BillingDatabase = db,
 ) {
+  const period = subscriptionPeriod(subscription);
+  const stripePriceId = subscription.items.data[0]?.price.id;
+  if (!stripePriceId) throw new Error("STRIPE_PRICE_NOT_FOUND");
   const stripeCustomerId =
     typeof subscription.customer === "string"
       ? subscription.customer
       : subscription.customer.id;
+
+  return {
+    stripeCustomerId,
+    stripePriceId,
+    status: mapStripeSubscriptionStatus(subscription.status),
+    currentPeriodStart: period.start,
+    currentPeriodEnd: period.end,
+    cancelAtPeriodEnd: subscription.cancel_at_period_end,
+    canceledAt: dateFromUnix(subscription.canceled_at),
+    trialEnd: dateFromUnix(subscription.trial_end),
+  };
+}
+
+export async function syncStripeSubscription(
+  subscription: Stripe.Subscription,
+  database: BillingDatabase = db,
+) {
+  const syncFields = getStripeSubscriptionSyncFields(subscription);
+  const { stripeCustomerId } = syncFields;
   let customer = await database.billingCustomer.findUnique({
     where: { stripeCustomerId },
   });
@@ -84,34 +105,17 @@ export async function syncStripeSubscription(
     }
   }
   if (!customer) throw new Error("STRIPE_CUSTOMER_NOT_LINKED");
-  const period = subscriptionPeriod(subscription);
-  const stripePriceId = subscription.items.data[0]?.price.id;
-  if (!stripePriceId) throw new Error("STRIPE_PRICE_NOT_FOUND");
   return database.billingSubscription.upsert({
     where: { stripeSubscriptionId: subscription.id },
     update: {
-      stripeCustomerId,
-      stripePriceId,
-      status: mapStripeSubscriptionStatus(subscription.status),
-      currentPeriodStart: period.start,
-      currentPeriodEnd: period.end,
-      cancelAtPeriodEnd: subscription.cancel_at_period_end,
-      canceledAt: dateFromUnix(subscription.canceled_at),
-      trialEnd: dateFromUnix(subscription.trial_end),
+      ...syncFields,
       lastSyncedAt: new Date(),
     },
     create: {
       userId: customer.userId,
       billingCustomerId: customer.id,
-      stripeCustomerId,
+      ...syncFields,
       stripeSubscriptionId: subscription.id,
-      stripePriceId,
-      status: mapStripeSubscriptionStatus(subscription.status),
-      currentPeriodStart: period.start,
-      currentPeriodEnd: period.end,
-      cancelAtPeriodEnd: subscription.cancel_at_period_end,
-      canceledAt: dateFromUnix(subscription.canceled_at),
-      trialEnd: dateFromUnix(subscription.trial_end),
     },
   });
 }

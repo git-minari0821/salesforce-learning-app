@@ -1,5 +1,6 @@
 import { BillingAction } from "@/features/billing/billing-action";
 import { getAiUsageSummary } from "@/lib/billing";
+import { getSubscriptionPeriodDisplay } from "@/lib/billing-subscription-display";
 import { requireUser } from "@/lib/permissions";
 import { getStripeSandboxConfig } from "@/lib/stripe-config";
 import {
@@ -25,6 +26,9 @@ export default async function AccountPage({
   const pro = hasActiveProStatus(subscription?.status);
   const usage = getAiUsageSummary(pro ? "PRO" : "FREE", 0);
   const configured = Boolean(getStripeSandboxConfig());
+  const periodDisplay = getSubscriptionPeriodDisplay(
+    subscription?.cancelAtPeriodEnd ?? false,
+  );
   return (
     <main className="mx-auto w-full max-w-4xl flex-1 px-4 py-10 sm:px-6">
       <p className="font-bold text-blue-700">Account</p>
@@ -47,23 +51,39 @@ export default async function AccountPage({
           <dl className="mt-4 space-y-2 text-sm">
             <div className="flex justify-between gap-4">
               <dt>契約状態</dt>
-              <dd className="font-bold">{subscription?.status ?? "NONE"}</dd>
+              <dd className="flex flex-wrap items-center justify-end gap-2 font-bold">
+                <span>{subscription?.status ?? "NONE"}</span>
+                {periodDisplay.badge && (
+                  <span className="rounded-full border border-amber-300 bg-amber-50 px-2 py-0.5 text-xs text-amber-900">
+                    {periodDisplay.badge}
+                  </span>
+                )}
+              </dd>
             </div>
             <div className="flex justify-between gap-4">
               <dt>月額料金</dt>
               <dd>¥980（テスト）</dd>
             </div>
             <div className="flex justify-between gap-4">
-              <dt>
-                {subscription?.cancelAtPeriodEnd ? "解約予定日" : "次回更新日"}
-              </dt>
-              <dd>{formatDate(subscription?.currentPeriodEnd)}</dd>
+              <dt>{periodDisplay.dateLabel}</dt>
+              <dd className="text-right">
+                {formatDate(subscription?.currentPeriodEnd)}
+                {periodDisplay.dateSuffix}
+              </dd>
             </div>
             <div className="flex justify-between gap-4">
               <dt>Stripe Customer</dt>
               <dd>{subscription ? "作成済み" : "未作成"}</dd>
             </div>
           </dl>
+          {periodDisplay.guidance && (
+            <p
+              className="mt-4 rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm font-semibold text-amber-950"
+              role="status"
+            >
+              {periodDisplay.guidance}
+            </p>
+          )}
           <div className="mt-6">
             <BillingAction
               action={subscription ? "PORTAL" : "CHECKOUT"}
