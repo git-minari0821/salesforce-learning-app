@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
@@ -15,6 +15,7 @@ import {
   Search,
   Sparkles,
   Target,
+  X,
 } from "lucide-react";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { useToast } from "@/components/ui/toast";
@@ -38,6 +39,7 @@ export const CERTIFICATION_LEARNING_ACTIONS = [
   "不正解",
   "模試",
 ] as const;
+export const CERTIFICATION_EXAM_INFO_ACTION = "試験情報を見る";
 
 const loginHref = (destination: string) =>
   `/login?callbackUrl=${encodeURIComponent(destination)}`;
@@ -77,6 +79,119 @@ const dateLabel = (value: string) =>
     day: "numeric",
   }).format(new Date(value));
 
+function ExamInfoDialog({
+  item,
+  onClose,
+}: {
+  item: CertificationPortalItem;
+  onClose: () => void;
+}) {
+  const dialogRef = useRef<HTMLDialogElement>(null);
+
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (dialog && !dialog.open) dialog.showModal();
+  }, []);
+
+  return (
+    <dialog
+      ref={dialogRef}
+      aria-labelledby="exam-info-title"
+      onCancel={onClose}
+      onClose={onClose}
+      onClick={(event) => {
+        if (event.target === event.currentTarget) onClose();
+      }}
+      className="m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-xl overflow-y-auto rounded-2xl border border-slate-200 bg-white p-0 text-slate-950 shadow-2xl backdrop:bg-slate-950/55"
+    >
+      <div className="sticky top-0 flex items-start justify-between gap-4 border-b bg-white p-5">
+        <div>
+          <p className="text-xs font-bold tracking-wide text-blue-700">
+            EXAM INFORMATION
+          </p>
+          <h2 id="exam-info-title" className="mt-1 text-xl font-bold">
+            {item.japaneseName ?? item.name}
+          </h2>
+        </div>
+        <button
+          type="button"
+          onClick={onClose}
+          aria-label="試験情報を閉じる"
+          className="flex size-11 shrink-0 items-center justify-center rounded-full border hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
+        >
+          <X className="size-5" />
+        </button>
+      </div>
+      <div className="p-5">
+        <dl className="grid gap-x-5 gap-y-4 text-sm sm:grid-cols-2">
+          {[
+            ["前提資格", item.prerequisiteText ?? "—"],
+            [
+              "試験問題数",
+              item.examQuestionCount ? `${item.examQuestionCount}問` : "—",
+            ],
+            [
+              "制限時間",
+              item.examDurationMinutes ? `${item.examDurationMinutes}分` : "—",
+            ],
+            [
+              "合格基準",
+              item.passingScorePercent ? `${item.passingScorePercent}%` : "—",
+            ],
+            ["カテゴリ数", `${item.categoryCount}件`],
+            ["対応Release", item.releaseName ?? "—"],
+            [
+              "最終確認日",
+              item.outlineVerifiedAt
+                ? dateLabel(item.outlineVerifiedAt)
+                : dateLabel(item.updatedAt),
+            ],
+          ].map(([label, value]) => (
+            <div key={label} className="min-w-0 rounded-xl bg-slate-50 p-3">
+              <dt className="text-xs text-slate-500">{label}</dt>
+              <dd className="mt-1 font-semibold break-words">{value}</dd>
+            </div>
+          ))}
+        </dl>
+        <div className="mt-5 grid gap-2 sm:grid-cols-2">
+          <a
+            href={
+              item.officialUrl ?? "https://trailhead.salesforce.com/credentials"
+            }
+            target="_blank"
+            rel="noopener noreferrer"
+            className={buttonVariants({
+              variant: "outline",
+              className: "min-h-11 gap-1",
+            })}
+          >
+            公式試験ガイド
+            <ArrowUpRight className="size-4" />
+          </a>
+          {item.trailheadUrl ? (
+            <a
+              href={item.trailheadUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={buttonVariants({
+                variant: "outline",
+                className: "min-h-11 gap-1",
+              })}
+            >
+              Trailhead
+              <ArrowUpRight className="size-4" />
+            </a>
+          ) : (
+            <span className="flex min-h-11 items-center justify-center rounded-lg border text-sm text-slate-400">
+              Trailhead —
+            </span>
+          )}
+        </div>
+      </div>
+    </dialog>
+  );
+}
+
 export function CertificationPortal({
   items,
   isAuthenticated,
@@ -91,6 +206,7 @@ export function CertificationPortal({
   const toast = useToast();
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("すべて");
+  const [examInfo, setExamInfo] = useState<CertificationPortalItem>();
   const [confirming, setConfirming] = useState<
     CertificationPortalItem | undefined
   >(() =>
@@ -226,9 +342,9 @@ export function CertificationPortal({
                     className="flex h-full min-w-0 flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-0.5 hover:border-sky-200 hover:shadow-lg"
                   >
                     <div className="h-1.5 bg-gradient-to-r from-blue-700 via-sky-500 to-cyan-400" />
-                    <div className="grid flex-1 grid-rows-[auto_auto_auto_auto_auto_auto_auto_auto_auto] p-5">
+                    <div className="flex flex-1 flex-col p-5">
                       <div
-                        className="flex h-16 items-start justify-between gap-2 overflow-hidden"
+                        className="flex items-start justify-between gap-2"
                         data-card-section="badges"
                       >
                         <div className="flex flex-wrap gap-1.5">
@@ -259,35 +375,27 @@ export function CertificationPortal({
                           {available ? "公開中" : "Coming Soon"}
                         </span>
                       </div>
+                      {item.showUpdateBadge && (
+                        <p className="mt-3 rounded-lg bg-cyan-50 px-3 py-2 text-xs font-semibold text-cyan-900">
+                          更新あり
+                          {item.releaseName ? `・${item.releaseName}` : ""}
+                        </p>
+                      )}
                       <div
-                        className="h-14 overflow-hidden"
-                        data-card-section="update"
-                      >
-                        {item.showUpdateBadge && (
-                          <p className="rounded-lg bg-cyan-50 px-3 py-2 text-xs font-semibold text-cyan-900">
-                            更新あり
-                            {item.releaseName ? `・${item.releaseName}` : ""}
-                          </p>
-                        )}
-                      </div>
-                      <div
-                        className="flex h-10 items-center"
+                        className="mt-4 flex h-8 items-center"
                         data-card-section="icon"
                       >
                         <BookOpen className="size-7 text-blue-700" />
                       </div>
-                      <div
-                        className="h-28 overflow-hidden"
-                        data-card-section="identity"
-                      >
+                      <div className="mt-2" data-card-section="identity">
                         <h3
-                          className="line-clamp-3 min-h-18 text-lg leading-6 font-bold break-words text-slate-950"
+                          className="line-clamp-3 text-lg leading-6 font-bold break-words text-slate-950"
                           title={item.name}
                         >
                           {item.name}
                         </h3>
                         <p
-                          className="mt-1 line-clamp-2 min-h-10 text-sm leading-5 font-medium text-slate-600"
+                          className="mt-1 line-clamp-2 text-sm leading-5 font-medium text-slate-600"
                           title={item.japaneseName ?? undefined}
                         >
                           {item.japaneseName && item.japaneseName !== item.name
@@ -296,14 +404,14 @@ export function CertificationPortal({
                         </p>
                       </div>
                       <p
-                        className="line-clamp-4 h-28 overflow-hidden text-sm leading-6 text-slate-500"
+                        className="mt-3 line-clamp-3 text-sm leading-6 text-slate-500"
                         title={item.description ?? undefined}
                         data-card-section="description"
                       >
                         {item.description ?? "—"}
                       </p>
                       <dl
-                        className="grid h-24 grid-cols-2 gap-2 text-sm"
+                        className="mt-4 grid grid-cols-2 gap-2 text-sm"
                         data-card-section="availability"
                       >
                         <div className="rounded-xl bg-slate-50 p-3">
@@ -326,7 +434,7 @@ export function CertificationPortal({
                         </div>
                       </dl>
                       <dl
-                        className="mt-3 grid h-48 grid-cols-2 content-start gap-x-3 gap-y-3 overflow-hidden rounded-xl border border-slate-100 p-3 text-xs"
+                        className="mt-3 grid grid-cols-2 gap-3 rounded-xl border border-slate-100 p-3 text-xs"
                         data-card-section="details"
                       >
                         <div>
@@ -348,40 +456,8 @@ export function CertificationPortal({
                               : "—"}
                           </dd>
                         </div>
-                        <div>
-                          <dt className="text-slate-500">前提資格</dt>
-                          <dd
-                            className="mt-1 line-clamp-3 font-semibold break-words text-slate-800"
-                            title={item.prerequisiteText ?? undefined}
-                          >
-                            {item.prerequisiteText ?? "—"}
-                          </dd>
-                        </div>
-                        <div>
-                          <dt className="text-slate-500">試験形式</dt>
-                          <dd className="mt-1 font-semibold text-slate-800">
-                            {item.examQuestionCount ?? "—"}問・
-                            {item.examDurationMinutes ?? "—"}分・
-                            {item.passingScorePercent ?? "—"}%
-                          </dd>
-                        </div>
-                        <div>
-                          <dt className="text-slate-500">カテゴリ</dt>
-                          <dd className="mt-1 font-semibold text-slate-800">
-                            {item.categoryCount}件
-                          </dd>
-                        </div>
-                        <div>
-                          <dt className="text-slate-500">対応Release</dt>
-                          <dd
-                            className="mt-1 line-clamp-2 font-semibold break-words text-slate-800"
-                            title={item.releaseName ?? undefined}
-                          >
-                            {item.releaseName ?? "—"}
-                          </dd>
-                        </div>
                       </dl>
-                      <div className="mt-4 h-16" data-card-section="progress">
+                      <div className="mt-4" data-card-section="progress">
                         <div className="flex justify-between text-xs font-medium text-slate-600">
                           <span>学習進捗</span>
                           <span>{progress}%</span>
@@ -400,47 +476,16 @@ export function CertificationPortal({
                           />
                         </div>
                       </div>
-                      <div
-                        className="mt-3 h-28 overflow-hidden border-t border-slate-100 pt-2 text-xs"
+                      <button
+                        type="button"
+                        onClick={() => setExamInfo(item)}
+                        className="mt-3 min-h-11 self-start rounded-lg px-1 text-sm font-semibold text-blue-700 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
                         data-card-section="official"
                       >
-                        <div className="flex min-h-8 items-center justify-between gap-2 text-slate-500">
-                          <span>
-                            {item.outlineVerifiedAt
-                              ? `確認 ${dateLabel(item.outlineVerifiedAt)}`
-                              : `更新 ${dateLabel(item.updatedAt)}`}
-                          </span>
-                          <a
-                            href={
-                              item.officialUrl ??
-                              "https://trailhead.salesforce.com/credentials"
-                            }
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex min-h-11 items-center gap-1 font-semibold text-blue-700 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
-                          >
-                            公式試験ガイド
-                            <ArrowUpRight className="size-3.5" />
-                          </a>
-                        </div>
-                        {item.trailheadUrl ? (
-                          <a
-                            href={item.trailheadUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="mt-1 inline-flex min-h-11 items-center gap-1 text-xs font-semibold text-blue-700 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
-                          >
-                            Trailhead
-                            <ArrowUpRight className="size-3.5" />
-                          </a>
-                        ) : (
-                          <span className="mt-1 flex min-h-11 items-center text-slate-400">
-                            Trailhead —
-                          </span>
-                        )}
-                      </div>
+                        {CERTIFICATION_EXAM_INFO_ACTION}
+                      </button>
                       <div
-                        className="grid min-h-15 grid-cols-2 content-end gap-2 pt-4 sm:grid-cols-4"
+                        className="mt-auto grid shrink-0 grid-cols-2 gap-2 pt-4 sm:grid-cols-4"
                         data-card-section="actions"
                       >
                         {available ? (
@@ -555,6 +600,13 @@ export function CertificationPortal({
             検索条件をクリア
           </button>
         </div>
+      )}
+
+      {examInfo && (
+        <ExamInfoDialog
+          item={examInfo}
+          onClose={() => setExamInfo(undefined)}
+        />
       )}
 
       {confirming && (

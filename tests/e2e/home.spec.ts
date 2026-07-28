@@ -36,7 +36,7 @@ test("公開LPと料金・法務導線を表示する", async ({ page }) => {
   }
 });
 
-test("資格カードは整列し、上部ナビに模試を重複表示しない", async ({ page }) => {
+test("資格カードはコンパクトでCTAと試験情報を表示する", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto("/certifications");
 
@@ -44,28 +44,51 @@ test("資格カードは整列し、上部ナビに模試を重複表示しな�
     page.getByRole("navigation", { name: "公開ナビゲーション" }),
   ).not.toContainText("模試");
 
-  const aligned = await page.evaluate(() => {
+  const cardLayout = await page.evaluate(() => {
     const groups = Array.from(document.querySelectorAll("section")).map(
       (section) => Array.from(section.querySelectorAll("article")),
     );
     const cards = groups.find((items) => items.length >= 4)?.slice(0, 4) ?? [];
-    const sectionNames = [
-      "availability",
-      "details",
-      "progress",
-      "official",
-      "actions",
-    ];
-    return sectionNames.every((name) => {
-      const positions = cards.map((card) =>
-        Math.round(
-          card
-            .querySelector(`[data-card-section="${name}"]`)!
-            .getBoundingClientRect().top,
-        ),
-      );
-      return Math.max(...positions) - Math.min(...positions) <= 2;
-    });
+    const heights = cards.map((card) =>
+      Math.round(card.getBoundingClientRect().height),
+    );
+    const cardBottoms = cards.map((card) =>
+      Math.round(card.getBoundingClientRect().bottom),
+    );
+    const actionBottoms = cards.map((card) =>
+      Math.round(
+        card
+          .querySelector('[data-card-section="actions"]')!
+          .getBoundingClientRect().bottom,
+      ),
+    );
+    return {
+      maximumHeight: Math.max(...heights),
+      cardBottomDifference: Math.max(...cardBottoms) - Math.min(...cardBottoms),
+      actionBottomDifference:
+        Math.max(...actionBottoms) - Math.min(...actionBottoms),
+      largestBottomGap: Math.max(
+        ...cardBottoms.map((bottom, index) => bottom - actionBottoms[index]),
+      ),
+    };
   });
-  expect(aligned).toBe(true);
+  expect(cardLayout.maximumHeight).toBeLessThan(900);
+  expect(cardLayout.cardBottomDifference).toBeLessThanOrEqual(2);
+  expect(cardLayout.actionBottomDifference).toBeLessThanOrEqual(2);
+  expect(cardLayout.largestBottomGap).toBeLessThan(30);
+
+  const examInfoButtons = page.getByRole("button", {
+    name: "試験情報を見る",
+  });
+  const buttonCount = await examInfoButtons.count();
+  expect(buttonCount).toBeGreaterThan(0);
+  await examInfoButtons.first().click();
+  await expect(
+    page.getByRole("dialog").getByText("前提資格", { exact: true }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("dialog").getByText("試験問題数", { exact: true }),
+  ).toBeVisible();
+  await page.getByRole("button", { name: "試験情報を閉じる" }).click();
+  await expect(page.getByRole("dialog")).toBeHidden();
 });
