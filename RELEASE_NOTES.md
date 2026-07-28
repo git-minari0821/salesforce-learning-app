@@ -1,5 +1,9 @@
 # Release Notes
 
+## Salesforce Learning Platform v1.11.0
+
+CRM Analytics and Einstein Discovery ConsultantとPlatform Strategy Designerを追加しました。各資格60問をコード検証・一次AIレビュー・独立最終AIレビュー・重複検査後に固定IDで公開し、公式試験仕様に沿う模試へ対応します。
+
 ## Salesforce Learning Platform v1.10.2
 
 v1.10.1で資格カード内部の位置を揃えるために導入した過剰な固定高さを撤去し、

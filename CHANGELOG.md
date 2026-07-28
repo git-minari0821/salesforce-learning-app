@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.11.0 - 2026-07-28
+
+- CRM Analytics and Einstein Discovery Consultantを60問で公開し模試対応
+- Platform Strategy Designerを60問で公開し模試対応
+- 公式カテゴリ比率、独立AIレビュー、固定ID公開、問題単位監査ログに対応
+
 ## 1.10.2 - 2026-07-28
 
 - 資格カードの過剰な固定高さ・固定Grid行を撤去し、自然高のコンパクト表示へ修正

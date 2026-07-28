@@ -529,3 +529,10 @@
 - [x] 公式試験比率、独立AIレビュー、固定ID公開、監査ログ
 - [x] API費用上限10.50 USD・160回以内
 - [x] v1.10.0本番リリース
+# Phase41: Data / Designer 資格
+
+- [x] Salesforce公式Exam Guide・Trailheadによる現行資格情報確認
+- [x] CRM Analytics and Einstein Discovery Consultant 60問公開・模試対応
+- [x] Platform Strategy Designer 60問公開・模試対応
+- [x] コード検証・独立AIレビュー・重複検査・固定ID公開
+- [x] API費用6.20 USD・100回上限内で完了

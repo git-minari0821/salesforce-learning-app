@@ -1,5 +1,9 @@
 # Salesforce Learning Platform 仕様書一式
 
+## v1.11.0 Phase41
+
+CRM Analytics and Einstein Discovery ConsultantとPlatform Strategy Designerを追加し、各60問の演習・復習・模試に対応しました。
+
 ## v1.10.2 Phase40.2
 
 資格カードの過剰な固定height・min-height・Grid行を撤去し、自然高のflex構造へ

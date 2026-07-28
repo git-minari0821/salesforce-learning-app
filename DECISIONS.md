@@ -451,3 +451,12 @@ Official references checked on 2026-07-24:
 - 累計推定費用20.00 USD到達時、IAMの80問公式比率にExternal Identityが1問不足した。品質閾値を下げず、追加APIによる21 USD超過を避けるため、IAMのみ次の許可済み段階である60問へ縮小した。
 - 公開はACCEPTED / ACCEPTED_WITH_NOTES、品質スコア87以上、DRAFT、資格一致、固定ID、version一致を資格単位トランザクションで再検証した問題だけを対象とする。
 - Application / System / Technical Architectは複合認定または試験形式が異なるため対象外とした。
+# Phase41 Data / Designer credentials (2026-07-28)
+
+- CRM AnalyticsのSalesforce公式Exam Guide上の名称は `Salesforce Certified CRM Analytics and Einstein Discovery Consultant`。既存slugと短縮名は検索互換性のため維持する。
+- CRM Analyticsは60採点問題＋最大5非採点、90分、65%、前提なし。公式比率17/23/16/13/19/12を最大剰余法で60問へ10/14/10/8/11/7と配分した。
+- Platform Strategy Designerは60採点問題＋最大5非採点、105分、70%、前提なし。公式比率32/23/26/19を最大剰余法で19/14/16/11と配分した。
+- 公式Exam Guide: https://help.salesforce.com/s/articleView?id=005298935&language=en_US&type=1 および https://help.salesforce.com/s/articleView?id=005298981&language=en_US&type=1
+- Trailhead: https://trailhead.salesforce.com/content/learn/trails/study-for-the-einstein-analytics-and-discovery-consultant-exam および https://trailhead.salesforce.com/credentials/platformstrategydesigner
+- 公式記載releaseはSpring '24 / Spring '23。2026-07-28にSpring '26 maintenanceの存在とRetirement告知なしを確認した。生成内容は現行GA仕様で再検証する。
+- 難易度4/5、推奨学習時間CRM Analytics 80〜120時間、Strategy Designer 60〜100時間は本サービス独自目安である。
