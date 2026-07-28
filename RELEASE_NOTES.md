@@ -1,5 +1,13 @@
 # Release Notes
 
+## Salesforce Learning Platform v1.12.0
+
+Stripe Sandbox専用の月額Proサブスクリプション基盤を追加しました。Checkout、
+Webhookによる契約状態同期、Customer Portal、料金・アカウント・管理者向け契約確認画面に
+対応しています。本番Stripeや実カードは使用せず、実課金は発生しません。
+`BILLING_ENFORCEMENT_ENABLED=false`を維持しているため、契約状態による学習機能の制限は
+まだ有効化していません。
+
 ## Salesforce Learning Platform v1.11.1
 
 LPと料金ページに表示するサービス規模を、本番DBの公開状態から動的に集計するよう

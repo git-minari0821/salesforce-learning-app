@@ -473,3 +473,15 @@ Official references checked on 2026-07-24:
 - LPと料金ページでは同じサーバーサービスを利用し、30分キャッシュする。DB障害時は
   2026-07-28に読み取り確認した `21資格 / 2,040問 / 模試対応21資格` をフォールバック
   表示する。DB・API・Prismaスキーマは変更しない。
+
+# Phase42 Stripeサンドボックス課金基盤（2026-07-28）
+
+- Stripe Node SDK 22.3.2、API version `2026-06-24.dahlia`を使用する。
+- Checkout、Portal、WebhookはNode RuntimeのRoute Handlerで実装し、秘密値とPrice IDは
+  サーバーだけで参照する。設定不備時はStripe処理だけ503で停止し、学習画面は維持する。
+- Stripe Webhookを契約状態の正とし、success URLだけでPRO確定しない。
+- `active` / `trialing`だけを通常のPRO相当とする。`past_due`を許容するかは純粋関数の
+  引数で将来切替可能だが、Phase42ではアクセス制御へ接続しない。
+- `BILLING_ENFORCEMENT_ENABLED=false`を環境検証とコード定数の両方で維持する。
+- Customer・Subscription・Webhook eventは物理削除せず、Stripe ID一意制約と
+  event.idによる冪等処理を行う。カード番号・CVC・支払い方法詳細は保存しない。

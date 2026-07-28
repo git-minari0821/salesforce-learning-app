@@ -27,3 +27,21 @@ seedは資格・カテゴリをupsertするが、`sourceNote=phase-1-seed`の問
 ## Rate Limit
 
 現在のAI Rate Limitはプロセスメモリ内であり、Vercelの複数インスタンス間では共有されない。費用上限はOpenAI側Project Limitsも設定する。共有制限が必須になった時点で`UPSTASH_*`を使用する実装へ切り替える。
+# Stripe sandbox billing
+
+Phase42の課金基盤はStripeテストモード専用です。`BILLING_ENFORCEMENT_ENABLED=false`
+の間は、契約状態にかかわらず既存機能を制限しません。
+
+運用開始前にStripe DashboardのテストモードでCustomer Portalを有効化し、支払方法更新、
+請求履歴、期間終了時の解約を許可します。Webhook URLは
+`https://salesforce-learning-app.vercel.app/api/stripe/webhook` とし、次のイベントを登録します。
+
+- `checkout.session.completed`
+- `customer.subscription.created`
+- `customer.subscription.updated`
+- `customer.subscription.deleted`
+- `invoice.paid`
+- `invoice.payment_failed`
+
+秘密値は `.env.local` とVercelのPreview／Production環境変数へ直接登録し、文書、Git、
+ログには保存しません。必要な変数名は `.env.example` を参照してください。

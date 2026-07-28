@@ -1,11 +1,25 @@
 # Salesforce Learning Platform 仕様書一式
 
+## v1.12.0 Phase42
+
+Stripe Sandbox専用の月額Proサブスクリプション基盤を実装しました。Checkout、
+Webhook、Customer Portal、契約状態表示、管理者向け契約確認画面に対応しています。
+本番Stripe・実カード・実課金は使用せず、`BILLING_ENFORCEMENT_ENABLED=false`のため、
+既存ユーザーは引き続き全学習機能を利用できます。
+
 ## v1.11.1 Phase41.1
 
 LPと料金ページの公開資格数・公開問題数・模試対応資格数を、本番DBの公開状態から
 30分キャッシュで動的集計するようにしました。集計失敗時は直近確認済みの
 `21資格 / 2,040問 / 模試対応21資格` を表示します。資格カードは自然高を維持しつつ、
 資格名・日本語名・説明の表示領域を揃え、主要情報とCTAの位置を整列しました。
+
+## Phase42（Stripeサンドボックス設定待ち）
+
+月額980円のProプランについて、Stripe Checkout、Customer Portal、署名検証済みWebhook、
+契約状態表示、管理者向け契約確認画面を実装しました。テスト環境専用であり、
+`BILLING_ENFORCEMENT_ENABLED=false`のため契約有無による学習機能制限はありません。
+秘密環境変数が未設定の場合、Stripe APIだけが安全に停止します。
 
 ## v1.11.0 Phase41
 

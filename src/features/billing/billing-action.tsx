@@ -1,0 +1,70 @@
+"use client";
+
+import { useState } from "react";
+import Link from "next/link";
+import { Button, buttonVariants } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
+
+export function BillingAction({
+  action,
+  configured,
+}: {
+  action: "LOGIN" | "CHECKOUT" | "PORTAL";
+  configured: boolean;
+}) {
+  const [pending, setPending] = useState(false);
+  const [error, setError] = useState("");
+  if (action === "LOGIN")
+    return (
+      <Link
+        href="/login?callbackUrl=%2Fpricing"
+        className={cn(buttonVariants({ size: "lg" }), "min-h-11 w-full")}
+      >
+        Proを始める
+      </Link>
+    );
+  const label = action === "CHECKOUT" ? "Proを始める" : "契約を管理";
+  return (
+    <div>
+      <Button
+        className="min-h-11 w-full"
+        disabled={pending || !configured}
+        onClick={async () => {
+          if (pending) return;
+          setPending(true);
+          setError("");
+          try {
+            const response = await fetch(
+              action === "CHECKOUT"
+                ? "/api/stripe/checkout"
+                : "/api/stripe/portal",
+              { method: "POST" },
+            );
+            const body = await response.json();
+            if (!response.ok || typeof body.url !== "string") throw new Error();
+            window.location.assign(body.url);
+          } catch {
+            setError(
+              configured
+                ? "決済サービスへ接続できませんでした。時間をおいて再度お試しください。"
+                : "Stripeサンドボックスは現在設定中です。",
+            );
+            setPending(false);
+          }
+        }}
+      >
+        {pending ? "接続中…" : label}
+      </Button>
+      {!configured && (
+        <p className="mt-2 text-xs text-amber-700">
+          Stripeサンドボックス設定後に利用できます。
+        </p>
+      )}
+      {error && (
+        <p role="alert" className="mt-2 text-sm text-red-700">
+          {error}
+        </p>
+      )}
+    </div>
+  );
+}

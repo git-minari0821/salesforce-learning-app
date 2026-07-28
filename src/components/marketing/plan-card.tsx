@@ -1,5 +1,6 @@
 import { Check } from "lucide-react";
 import Link from "next/link";
+import type { ReactNode } from "react";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -8,11 +9,13 @@ export function PlanCard({
   price,
   features,
   recommended = false,
+  footer,
 }: {
   name: "Free" | "Pro";
   price: string;
   features: readonly string[];
   recommended?: boolean;
+  footer?: ReactNode;
 }) {
   return (
     <article
@@ -42,16 +45,20 @@ export function PlanCard({
           </li>
         ))}
       </ul>
-      <Link
-        className={cn(
-          buttonVariants({ size: "lg" }),
-          "mt-7 min-h-11",
-          !recommended && buttonVariants({ variant: "outline" }),
+      <div className="mt-7">
+        {footer ?? (
+          <Link
+            className={cn(
+              buttonVariants({ size: "lg" }),
+              "min-h-11 w-full",
+              !recommended && buttonVariants({ variant: "outline" }),
+            )}
+            href={recommended ? "/pricing" : "/login"}
+          >
+            {recommended ? "Proを始める" : "無料で始める"}
+          </Link>
         )}
-        href={recommended ? "/checkout/mock" : "/login"}
-      >
-        {recommended ? "Proを始める" : "無料で始める"}
-      </Link>
+      </div>
     </article>
   );
 }

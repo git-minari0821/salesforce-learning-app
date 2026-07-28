@@ -2,6 +2,12 @@ export type UserPlan = "FREE" | "PRO";
 
 export const BILLING_ENFORCEMENT_ENABLED = false;
 export const PRO_MONTHLY_PRICE_YEN = 980;
+export const PRO_PLAN = {
+  name: "Salesforce Learning Platform Pro",
+  displayPriceYen: PRO_MONTHLY_PRICE_YEN,
+  currency: "jpy",
+  interval: "month",
+} as const;
 export const AI_LIMITS: Record<UserPlan, number> = { FREE: 3, PRO: 50 };
 
 export const planFeatures = {

@@ -1,5 +1,15 @@
 # セキュリティ方針・監査記録
 
+## Stripe sandbox
+
+- Secret KeyとWebhook Secretはサーバー専用で、`NEXT_PUBLIC_*`へ公開しない。
+- Webhookはraw bodyと`Stripe-Signature`を使って署名検証してから処理する。
+- Price ID、Customer ID、Subscription ID、金額はクライアント入力を信用しない。
+- Checkout / Portalは認証、同一Origin、レート制限、所有者照合を行う。
+- event.idを一意保存し、Webhook再送を冪等処理する。
+- カード番号、CVC、支払い方法詳細はアプリDB・ログへ保存しない。
+- Phase42はtest keyのみ許可し、live keyと課金制御有効化を設定検証で拒否する。
+
 ## アプリケーション方針
 
 - 保護ページ、Route Handler、Server Action、Serviceで認証・有効状態・ロール・所有者を再検証し、Middlewareだけに依存しない。

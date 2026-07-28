@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.12.0 - 2026-07-29
+
+- Stripe Sandbox専用の月額Proサブスクリプション基盤を追加
+- Checkout、署名検証済みWebhook、Customer Portal、契約状態同期に対応
+- アカウント・料金・管理者向け契約確認画面を追加
+- `BILLING_ENFORCEMENT_ENABLED=false`を維持し、既存の学習機能は契約状態にかかわらず利用可能
+
 ## 1.11.1 - 2026-07-28
 
 - LP・料金ページの公開資格数、公開問題数、模試対応資格数をDBから動的集計

@@ -70,6 +70,7 @@ test("USER演習・履歴・復習・所有者分離", async ({ page }) => {
     "/history",
     "/favorites",
     "/review",
+    "/account",
   ]) {
     expect(
       (await page.goto(path, { waitUntil: "networkidle" }))?.status(),
@@ -431,6 +432,7 @@ test("ADMIN問題管理・CSV・AI画面", async ({ page }) => {
     "/admin/questions/csv",
     "/admin/questions/phase20",
     "/admin/questions/phase23",
+    "/admin/subscriptions",
   ])
     expect(
       (await page.goto(path, { waitUntil: "networkidle" }))?.status(),

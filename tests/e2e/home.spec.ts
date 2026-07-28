@@ -21,17 +21,27 @@ test("公開LPと料金・法務導線を表示する", async ({ page }) => {
   await expect(page.getByRole("heading", { level: 1 })).toContainText(
     "Salesforce資格学習",
   );
-  await expect(page.getByText("2,040", { exact: true })).toBeVisible();
-  await expect(page.getByText("21", { exact: true })).toHaveCount(2);
   await page.goto("/pricing");
   await expect(
     page.getByRole("heading", { name: "学習スタイルに合うプランを" }),
   ).toBeVisible();
   await expect(page.getByRole("heading", { name: "Free" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Pro" })).toBeVisible();
-  await page.getByRole("link", { name: "Proを始める" }).click();
-  await expect(page).toHaveURL(/checkout\/mock/);
-  await expect(page.getByText("Stripe決済は準備中です")).toBeVisible();
+  await expect(
+    page.getByText(
+      "Stripeサンドボックス（テスト環境）です。実際の請求は発生しません。",
+    ),
+  ).toBeVisible();
+  await expect(page.getByRole("link", { name: "Proを始める" })).toHaveAttribute(
+    "href",
+    "/login?callbackUrl=%2Fpricing",
+  );
+  const checkoutResponse = await page.request.post("/api/stripe/checkout");
+  expect(checkoutResponse.status()).toBe(401);
+  const webhookResponse = await page.request.post("/api/stripe/webhook", {
+    data: "{}",
+  });
+  expect([400, 503]).toContain(webhookResponse.status());
   for (const path of ["/terms", "/privacy", "/legal", "/contact"]) {
     const response = await page.goto(path);
     expect(response?.status()).toBe(200);

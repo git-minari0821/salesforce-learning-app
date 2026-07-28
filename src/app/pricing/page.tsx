@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
 import { PlanCard } from "@/components/marketing/plan-card";
+import { BillingAction } from "@/features/billing/billing-action";
 import { planFeatures } from "@/lib/billing";
+import { getActiveActor } from "@/lib/permissions";
+import { getStripeSandboxConfig } from "@/lib/stripe-config";
+import { getSubscriptionStatus } from "@/services/stripe-billing-service";
 import {
   formatPublicCount,
   getPublicLearningStats,
@@ -28,7 +32,19 @@ const comparison = (
   ] as const;
 
 export default async function PricingPage() {
-  const publicStats = await getPublicLearningStats();
+  const [publicStats, actor] = await Promise.all([
+    getPublicLearningStats(),
+    getActiveActor(),
+  ]);
+  const subscription = actor ? await getSubscriptionStatus(actor.id) : null;
+  const billingAction = !actor
+    ? "LOGIN"
+    : subscription &&
+        ["ACTIVE", "TRIALING", "PAST_DUE", "UNPAID", "PAUSED"].includes(
+          subscription.status,
+        )
+      ? "PORTAL"
+      : "CHECKOUT";
   const rows = comparison(
     formatPublicCount(publicStats.publishedCertificationCount),
     formatPublicCount(publicStats.publishedQuestionCount),
@@ -53,8 +69,17 @@ export default async function PricingPage() {
             price="¥980"
             features={planFeatures.PRO}
             recommended
+            footer={
+              <BillingAction
+                action={billingAction}
+                configured={Boolean(getStripeSandboxConfig())}
+              />
+            }
           />
         </div>
+        <p className="mt-5 rounded-xl border border-amber-200 bg-amber-50 p-4 text-center text-sm font-semibold text-amber-900">
+          Stripeサンドボックス（テスト環境）です。実際の請求は発生しません。
+        </p>
         <section className="mt-12 rounded-3xl border bg-white p-5 shadow-sm sm:p-8">
           <h2 className="text-2xl font-bold">機能比較</h2>
           <div className="mt-5 space-y-3">

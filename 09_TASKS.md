@@ -545,3 +545,17 @@
 - [x] LP・料金ページの固定値を廃止
 - [x] 資格カードの主要セクション位置とCTAを自然高のまま整列
 - [x] 375px / 768px / 1280pxのレスポンシブ回帰テスト
+
+# Phase42: Stripeサンドボックス月額課金基盤
+
+- [x] Stripe SDK・安全な遅延初期化・test key検証
+- [x] BillingCustomer / BillingSubscription / StripeWebhookEvent
+- [x] Checkout・二重契約防止・Price整合検証
+- [x] Webhook署名検証・冪等イベント記録・契約同期
+- [x] Customer Portal
+- [x] pricing / account / admin/subscriptions
+- [x] `BILLING_ENFORCEMENT_ENABLED=false`を維持
+- [ ] 本人によるStripe秘密環境変数設定
+- [ ] Stripe Dashboard Customer Portal・Webhook登録
+- [ ] テストカード決済とWebhook実イベント確認
+- [ ] commit・Production反映・v1.12.0 Release

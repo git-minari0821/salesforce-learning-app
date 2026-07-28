@@ -158,6 +158,24 @@ enum QuestionAuditActionType {
   PUBLISHED_FOR_MOCK_EXAM
 }
 
+enum BillingSubscriptionStatus {
+  INCOMPLETE
+  INCOMPLETE_EXPIRED
+  TRIALING
+  ACTIVE
+  PAST_DUE
+  CANCELED
+  UNPAID
+  PAUSED
+}
+
+enum StripeWebhookProcessingStatus {
+  PROCESSING
+  PROCESSED
+  FAILED
+  IGNORED
+}
+
 model User {
   id                  String                      @id @default(cuid())
   name                String?
@@ -187,8 +205,59 @@ model User {
   questionFeedbacks   QuestionFeedback[]          @relation("QuestionFeedbackReporter")
   feedbackActions     QuestionFeedbackStatusLog[] @relation("QuestionFeedbackActor")
   learningGoal        UserLearningGoal?
+  billingCustomer     BillingCustomer?
+  subscriptions       BillingSubscription[]
   createdAt           DateTime                    @default(now())
   updatedAt           DateTime                    @updatedAt
+}
+
+model BillingCustomer {
+  id               String                @id @default(cuid())
+  userId           String                @unique
+  stripeCustomerId String                @unique
+  user             User                  @relation(fields: [userId], references: [id], onDelete: Restrict)
+  subscriptions    BillingSubscription[]
+  createdAt        DateTime              @default(now())
+  updatedAt        DateTime              @updatedAt
+}
+
+model BillingSubscription {
+  id                   String                    @id @default(cuid())
+  userId               String
+  billingCustomerId    String
+  stripeCustomerId     String
+  stripeSubscriptionId String                    @unique
+  stripePriceId        String
+  status               BillingSubscriptionStatus
+  currentPeriodStart   DateTime?
+  currentPeriodEnd     DateTime?
+  cancelAtPeriodEnd    Boolean                   @default(false)
+  canceledAt           DateTime?
+  trialEnd             DateTime?
+  lastPaidAt           DateTime?
+  lastSyncedAt         DateTime                  @default(now())
+  user                 User                      @relation(fields: [userId], references: [id], onDelete: Restrict)
+  billingCustomer      BillingCustomer           @relation(fields: [billingCustomerId], references: [id], onDelete: Restrict)
+  createdAt            DateTime                  @default(now())
+  updatedAt            DateTime                  @updatedAt
+
+  @@index([userId, status])
+  @@index([stripeCustomerId])
+  @@index([updatedAt])
+}
+
+model StripeWebhookEvent {
+  id               String                        @id @default(cuid())
+  stripeEventId    String                        @unique
+  eventType        String
+  processingStatus StripeWebhookProcessingStatus @default(PROCESSING)
+  processedAt      DateTime?
+  errorMessage     String?                       @db.VarChar(500)
+  createdAt        DateTime                      @default(now())
+  updatedAt        DateTime                      @updatedAt
+
+  @@index([createdAt])
+  @@index([processingStatus, createdAt])
 }
 
 model UserRoleChangeLog {

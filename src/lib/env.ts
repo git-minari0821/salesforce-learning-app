@@ -30,6 +30,16 @@ export const serverEnvSchema = z.object({
   UPSTASH_REDIS_REST_URL: optionalUrl,
   UPSTASH_REDIS_REST_TOKEN: optionalString,
   SENTRY_DSN: optionalUrl,
+  STRIPE_SECRET_KEY: optionalString,
+  STRIPE_WEBHOOK_SECRET: optionalString,
+  STRIPE_PRO_MONTHLY_PRICE_ID: optionalString,
+  STRIPE_CHECKOUT_SUCCESS_URL: optionalUrl,
+  STRIPE_CHECKOUT_CANCEL_URL: optionalUrl,
+  STRIPE_CUSTOMER_PORTAL_RETURN_URL: optionalUrl,
+  BILLING_ENFORCEMENT_ENABLED: z
+    .enum(["true", "false"])
+    .default("false")
+    .transform((value) => value === "true"),
 });
 
 export const clientEnvSchema = z.object({ NEXT_PUBLIC_APP_URL: z.url() });
