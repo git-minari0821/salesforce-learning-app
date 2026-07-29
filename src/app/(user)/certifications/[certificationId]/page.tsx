@@ -1,30 +1,57 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { requireUser } from "@/lib/permissions";
+import { auth } from "@/auth";
 import { getPublishedCertificationDetail } from "@/repositories/certification-repository";
+import { Breadcrumb } from "@/components/marketing/breadcrumb";
+import { createPublicMetadata } from "@/lib/seo";
+import { TrackOnMount } from "@/components/analytics/track-on-mount";
 
-export default async function CertificationDetailPage({
-  params,
-}: {
+type Props = {
   params: Promise<{ certificationId: string }>;
-}) {
-  const user = await requireUser();
+};
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { certificationId } = await params;
+  const certification = await getPublishedCertificationDetail(certificationId);
+  if (!certification) {
+    return { title: "資格が見つかりません", robots: { index: false } };
+  }
+  return createPublicMetadata({
+    title: `${certification.name} 問題演習・模試`,
+    description:
+      certification.description ||
+      `${certification.name}の問題演習、復習、模試、試験対策情報を確認できます。`,
+    path: `/certifications/${certification.id}`,
+  });
+}
+
+export default async function CertificationDetailPage({ params }: Props) {
+  const session = await auth();
   const { certificationId } = await params;
   const certification = await getPublishedCertificationDetail(
     certificationId,
-    user.id,
+    session?.user?.id,
   );
   if (!certification) notFound();
   return (
     <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-12 sm:px-6">
-      <Link
-        href="/certifications"
-        className="text-sm text-sky-700 hover:underline"
-      >
-        ← 資格一覧
-      </Link>
+      <TrackOnMount
+        event="view_certification"
+        parameters={{ certification_slug: certification.slug }}
+      />
+      <Breadcrumb
+        items={[
+          { name: "ホーム", path: "/" },
+          { name: "資格一覧", path: "/certifications" },
+          {
+            name: certification.name,
+            path: `/certifications/${certification.id}`,
+          },
+        ]}
+      />
       <div className="mt-6 flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
         <div>
           <h1 className="text-3xl font-bold">{certification.name}</h1>

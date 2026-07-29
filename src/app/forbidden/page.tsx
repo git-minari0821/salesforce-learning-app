@@ -1,6 +1,10 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ShieldX } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
+import { privatePageMetadata } from "@/lib/seo";
+
+export const metadata: Metadata = privatePageMetadata;
 
 export default function ForbiddenPage() {
   return (

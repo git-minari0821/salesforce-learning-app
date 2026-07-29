@@ -113,3 +113,6 @@ SandboxでCheckout、Webhook、account表示、Portal、期間終了時解約、
 - [ ] 利用規約、プライバシー、問い合わせ
 - [ ] Secret実値0件
 - [ ] 監視、予算上限、障害連絡先
+# Analytics / SEOのローカル確認
+
+Analytics用環境変数は未設定のままで正常動作します。ローカルでは`NEXT_PUBLIC_ANALYTICS_ENABLED=false`、`NEXT_PUBLIC_ANALYTICS_ENVIRONMENT=disabled`を使用し、実データを送信しません。`/sitemap.xml`、`/robots.txt`、`/manifest.webmanifest`、`/opengraph-image`はローカルでも表示確認できます。

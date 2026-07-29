@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
+import { trackEvent } from "@/lib/analytics";
 
 const categories = [
   ["SERVICE_USAGE", "サービスの使い方"],
@@ -51,6 +52,7 @@ export function ContactForm({
       );
       return;
     }
+    trackEvent("contact_submit", { source_page: "/contact" });
     setReference(result.referenceNumber);
   }
 
@@ -76,6 +78,7 @@ export function ContactForm({
     <form
       action={submit}
       className="space-y-4 rounded-3xl border bg-white p-5 shadow-sm sm:p-8"
+      data-clarity-mask="true"
     >
       <div className="sr-only" aria-hidden="true">
         <label htmlFor="website">Web site</label>

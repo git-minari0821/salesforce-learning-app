@@ -244,3 +244,25 @@ Developer資格ポータルを拡張し、Platform Developer IIとJavaScript Dev
 - 全問題でコード検証、独立AIレビュー、重複検査を実施
 - API推定費用20.00 USD。21 USD上限を守るためIAMは60問へ安全縮小
 - 既存資格・既存問題・回答・履歴・模試データは変更なし
+# Salesforce Learning Platform v1.15.0
+
+正式公開前のAnalytics・Cookie同意・SEO・OGP・検索最適化基盤を追加しました。計測IDが未設定でもエラーにならず、localhostとPreviewではアクセス解析を送信しません。
+
+## 主な変更
+
+- Cookie同意と設定変更
+- GA4 / Microsoft Clarity対応コード
+- Production正規Origin限定、同意前Scriptなし
+- Metadata、canonical、sitemap、robots、OGP、manifest
+- FAQ、パンくず、構造化データ
+- 公開資格詳細のSEO対応
+- 管理者向け設定ステータス
+- Privacy / Cookie / 運用ガイド
+
+## 維持事項
+
+- Stripe Sandboxのみ
+- `BILLING_ENFORCEMENT_ENABLED=false`
+- 実課金なし
+- 外部Analyticsサービスのアカウント作成・ID設定なし
+- DB migrationなし

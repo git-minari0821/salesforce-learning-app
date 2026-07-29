@@ -1,12 +1,28 @@
+import type { Metadata } from "next";
 import { CertificationPortal } from "@/features/certifications/certification-portal";
 import { auth } from "@/auth";
 import { listCertificationPortal } from "@/repositories/certification-repository";
+import { Breadcrumb } from "@/components/marketing/breadcrumb";
+import { createPublicMetadata } from "@/lib/seo";
+
+export const metadata: Metadata = createPublicMetadata({
+  title: "Salesforce資格一覧・試験対策",
+  description:
+    "対応中のSalesforce認定資格、問題数、模試対応状況、学習時間、試験情報を一覧で確認できます。",
+  path: "/certifications",
+});
 
 export default async function CertificationsPage() {
   const session = await auth();
   const certifications = await listCertificationPortal(session?.user?.id);
   return (
     <main className="mx-auto w-full max-w-[92rem] min-w-0 flex-1 overflow-x-hidden px-4 py-8 sm:px-6 lg:px-8">
+      <Breadcrumb
+        items={[
+          { name: "ホーム", path: "/" },
+          { name: "資格一覧", path: "/certifications" },
+        ]}
+      />
       <div className="mb-8 max-w-3xl">
         <p className="text-sm font-bold tracking-wide text-blue-700">
           SALESFORCE CERTIFICATION PORTAL

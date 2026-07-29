@@ -9,12 +9,16 @@ import {
   formatPublicCount,
   getPublicLearningStats,
 } from "@/services/public-stats-service";
+import { createPublicMetadata } from "@/lib/seo";
+import { TrackOnMount } from "@/components/analytics/track-on-mount";
+import { Breadcrumb } from "@/components/marketing/breadcrumb";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = createPublicMetadata({
   title: "料金プラン",
   description:
     "Salesforce資格学習サービスのFreeプランとProプランを比較できます。",
-};
+  path: "/pricing",
+});
 const comparison = (
   certificationCount: string,
   questionCount: string,
@@ -52,7 +56,14 @@ export default async function PricingPage() {
   );
   return (
     <main className="flex-1 bg-slate-50 px-4 py-14 sm:py-20">
+      <TrackOnMount event="view_pricing" />
       <div className="mx-auto max-w-5xl">
+        <Breadcrumb
+          items={[
+            { name: "ホーム", path: "/" },
+            { name: "料金プラン", path: "/pricing" },
+          ]}
+        />
         <div className="text-center">
           <p className="font-bold text-blue-700">Simple pricing</p>
           <h1 className="mt-2 text-4xl font-black">

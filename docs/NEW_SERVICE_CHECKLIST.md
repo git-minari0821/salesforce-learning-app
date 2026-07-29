@@ -100,3 +100,13 @@
 - [ ] 個人情報の保有期間と開示・訂正・削除手順を専門家と確定
 - [ ] β版の条件、無課金表示、非公式表示を確認
 - [ ] `PRODUCTION_LAUNCH_CHECKLIST.md`の必須項目を完了
+# Analytics / SEO再利用チェック
+
+- [ ] Analyticsは明示同意後のみ
+- [ ] Preview / localhostは計測OFF
+- [ ] イベントパラメータをallow-list化
+- [ ] 自由入力・User ID・決済IDを送信しない
+- [ ] sitemap / robots / canonicalのOriginを統一
+- [ ] 非公開・認証ページをnoindex
+- [ ] OGP・manifest・faviconを独自ブランドへ差し替え
+- [ ] FAQと構造化データの表示内容を一致

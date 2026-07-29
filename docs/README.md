@@ -52,3 +52,9 @@
 # Phase45追加ドキュメント
 
 - [PRODUCTION_LAUNCH_CHECKLIST.md](PRODUCTION_LAUNCH_CHECKLIST.md)：法務、課金、運用、β版、バックアップを含む正式公開前チェックリスト
+# v1.15.0 公開計測・SEOドキュメント
+
+- [Analytics Guide](ANALYTICS_GUIDE.md)
+- [SEO Guide](SEO_GUIDE.md)
+- [Search Console Guide](SEARCH_CONSOLE_GUIDE.md)
+- [Environment Variables](ENVIRONMENT_VARIABLES.md)

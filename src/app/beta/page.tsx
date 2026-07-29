@@ -1,7 +1,18 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { getActiveActor } from "@/lib/permissions";
 import { applyBetaAction } from "./actions";
+import { createPublicMetadata } from "@/lib/seo";
+import { TrackOnMount } from "@/components/analytics/track-on-mount";
+import { Breadcrumb } from "@/components/marketing/breadcrumb";
+
+export const metadata: Metadata = createPublicMetadata({
+  title: "無料β版のご案内",
+  description:
+    "Salesforce Learning Platformの正式公開前β版へ参加し、学習体験の改善にご協力いただけます。",
+  path: "/beta",
+});
 
 export default async function BetaPage({
   searchParams,
@@ -11,7 +22,14 @@ export default async function BetaPage({
   const [actor, query] = await Promise.all([getActiveActor(), searchParams]);
   return (
     <main className="flex-1 bg-slate-50 px-4 py-12">
+      {query.applied === "1" ? <TrackOnMount event="beta_apply" /> : null}
       <section className="mx-auto max-w-3xl">
+        <Breadcrumb
+          items={[
+            { name: "ホーム", path: "/" },
+            { name: "無料β版", path: "/beta" },
+          ]}
+        />
         <p className="font-bold text-blue-700">Free beta</p>
         <h1 className="mt-2 text-3xl font-black">無料β版ユーザー募集</h1>
         <p className="mt-4 leading-7 text-slate-700">
@@ -33,6 +51,7 @@ export default async function BetaPage({
           <form
             action={applyBetaAction}
             className="mt-6 space-y-4 rounded-2xl border bg-white p-6"
+            data-clarity-mask="true"
           >
             <label className="block font-semibold">
               利用目的

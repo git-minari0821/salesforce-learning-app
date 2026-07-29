@@ -1,5 +1,66 @@
 import { expect, test } from "@playwright/test";
 
+test.beforeEach(async ({ page }, testInfo) => {
+  if (testInfo.title.includes("Cookie同意")) return;
+  await page.addInitScript(() => {
+    window.localStorage.setItem(
+      "salesforce-learning.analytics-consent",
+      JSON.stringify({
+        choice: "necessary",
+        version: 1,
+        acceptedAt: "2026-07-30T00:00:00.000Z",
+      }),
+    );
+  });
+});
+
+test("Cookie同意を変更・保存・再表示できる", async ({ page }) => {
+  await page.goto("/");
+  await page.evaluate(() =>
+    window.localStorage.removeItem("salesforce-learning.analytics-consent"),
+  );
+  await page.reload();
+  await expect(
+    page.getByRole("dialog", { name: "Cookieの利用について" }),
+  ).toBeVisible();
+  await page.getByRole("button", { name: "Analyticsを許可" }).click();
+  await expect(
+    page.getByRole("dialog", { name: "Cookieの利用について" }),
+  ).toBeHidden();
+  await page.reload();
+  await expect(
+    page.getByRole("dialog", { name: "Cookieの利用について" }),
+  ).toBeHidden();
+  await page.getByRole("button", { name: "Cookie設定" }).click();
+  await page.getByRole("button", { name: "必須Cookieのみ" }).click();
+  const consent = await page.evaluate(() =>
+    JSON.parse(
+      window.localStorage.getItem("salesforce-learning.analytics-consent") ??
+        "{}",
+    ),
+  );
+  expect(consent).toMatchObject({ choice: "necessary", version: 1 });
+});
+
+test("SEO公開ファイルとmetadataを提供する", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+    "href",
+    /^http:\/\/localhost:3000\/?$/,
+  );
+  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
+    "content",
+    /opengraph-image/,
+  );
+  await expect(
+    page.getByRole("heading", { name: "よくあるご質問" }),
+  ).toBeVisible();
+  expect((await page.request.get("/sitemap.xml")).status()).toBe(200);
+  expect((await page.request.get("/robots.txt")).status()).toBe(200);
+  expect((await page.request.get("/manifest.webmanifest")).status()).toBe(200);
+  expect((await page.request.get("/opengraph-image")).status()).toBe(200);
+});
+
 test("未ログインで問い合わせを送信し受付番号を表示する", async ({ page }) => {
   const state = JSON.parse(process.env.PHASE10_E2E_STATE ?? "{}") as {
     contactEmail?: string;

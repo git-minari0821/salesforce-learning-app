@@ -73,3 +73,11 @@ Live切替、返金、実課金、Webhook Secretローテーションは高リ�
 3. 外部メール送信は未実装のため、承認済みの運用手段へ手動コピーする。
 4. WAITING_FOR_USER、RESOLVED、CLOSED、SPAMを使い分け、物理削除しない。
 5. 本文・メールアドレスを通常ログ、issue、チャットへ複製しない。
+# Analytics / SEO運用
+
+- Analyticsが送信されない: 同意、Enabled、Environment、正規Origin、ID形式を順に確認
+- Previewで送信される: Preview環境変数を`false/disabled`へ戻して再デプロイ
+- Cookie設定を初期化: ブラウザのサイトデータから`analytics-consent`を削除
+- sitemap障害: DB障害時も静的URLを返す。資格詳細不足はDB復旧後に再確認
+- OGP不具合: `/opengraph-image`のHTTP 200、1200×630、SNSキャッシュを確認
+- Search Console: 公開直後1週間は毎日、安定後は週次確認

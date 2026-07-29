@@ -228,3 +228,12 @@ Phase39ではSalesforce Architect系4資格を追加しました。API費用上�
 # Phase45 正式公開準備
 
 問い合わせはDBへ保存し、外部メール送信は未実装です。Stripe Sandboxと`BILLING_ENFORCEMENT_ENABLED=false`を維持しています。正式公開前の本人・専門家対応は`docs/PRODUCTION_LAUNCH_CHECKLIST.md`を参照してください。
+# v1.15.0 Analytics・SEO公開基盤
+
+- Cookie同意後、Production正規OriginだけでGA4 / Clarityを読み込む安全なno-op構成
+- Metadata API、canonical、sitemap、robots、OGP、manifest、JSON-LD
+- FAQ、パンくず、公開資格詳細、Cookieポリシー
+- 管理画面で設定有無だけを安全に確認
+- DB migrationなし、Stripe Sandboxと`BILLING_ENFORCEMENT_ENABLED=false`を維持
+
+運用手順は[Analytics Guide](docs/ANALYTICS_GUIDE.md)、[SEO Guide](docs/SEO_GUIDE.md)、[Search Console Guide](docs/SEARCH_CONSOLE_GUIDE.md)を参照してください。

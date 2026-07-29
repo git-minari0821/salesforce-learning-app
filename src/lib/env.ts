@@ -42,7 +42,19 @@ export const serverEnvSchema = z.object({
     .transform((value) => value === "true"),
 });
 
-export const clientEnvSchema = z.object({ NEXT_PUBLIC_APP_URL: z.url() });
+export const clientEnvSchema = z.object({
+  NEXT_PUBLIC_APP_URL: z.url(),
+  NEXT_PUBLIC_GA_MEASUREMENT_ID: optionalString,
+  NEXT_PUBLIC_CLARITY_PROJECT_ID: optionalString,
+  NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION: optionalString,
+  NEXT_PUBLIC_ANALYTICS_ENABLED: z
+    .enum(["true", "false"])
+    .default("false")
+    .transform((value) => value === "true"),
+  NEXT_PUBLIC_ANALYTICS_ENVIRONMENT: z
+    .enum(["disabled", "development", "preview", "production"])
+    .default("disabled"),
+});
 
 export function parseServerEnv(env: NodeJS.ProcessEnv = process.env) {
   return serverEnvSchema.parse(env);

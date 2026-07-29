@@ -2,9 +2,12 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { requireEditorOrAdmin } from "@/lib/permissions";
 import { getAdminDashboard } from "@/services/admin-service";
+import { getAnalyticsConfig, isAnalyticsConfigured } from "@/lib/analytics";
+import { absoluteUrl } from "@/lib/seo";
 export default async function AdminPage() {
   const user = await requireEditorOrAdmin();
   const stats = await getAdminDashboard({ id: user.id, role: user.role });
+  const analytics = getAnalyticsConfig();
   const cards = [
     ["公開問題", stats.published],
     ["下書き", stats.draft],
@@ -22,6 +25,65 @@ export default async function AdminPage() {
           </div>
         ))}
       </div>
+      {user.role === "ADMIN" && (
+        <section className="mt-6 rounded-xl border bg-white p-4 sm:p-5">
+          <h2 className="font-semibold">Analytics・SEO設定状況</h2>
+          <dl className="mt-4 grid gap-3 text-sm sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              [
+                "GA4",
+                analytics.gaMeasurementId ? "Configured" : "Not configured",
+              ],
+              [
+                "Microsoft Clarity",
+                analytics.clarityProjectId ? "Configured" : "Not configured",
+              ],
+              [
+                "Production analytics",
+                analytics.enabled &&
+                analytics.environment === "production" &&
+                isAnalyticsConfigured()
+                  ? "Production only"
+                  : "Disabled in this environment",
+              ],
+              ["Cookie consent", "Configured"],
+              [
+                "Search Console",
+                analytics.searchConsoleConfigured
+                  ? "Configured"
+                  : "Not configured",
+              ],
+              ["OGP / manifest", "Configured"],
+              [
+                "Index environment",
+                process.env.VERCEL_ENV === "production"
+                  ? "Production only"
+                  : "Disabled in this environment",
+              ],
+            ].map(([label, value]) => (
+              <div className="rounded-lg bg-slate-50 p-3" key={label}>
+                <dt className="text-slate-500">{label}</dt>
+                <dd className="mt-1 font-semibold text-slate-900">{value}</dd>
+              </div>
+            ))}
+          </dl>
+          <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+            <a
+              className="text-blue-700 hover:underline"
+              href={absoluteUrl("/sitemap.xml")}
+            >
+              sitemap.xml
+            </a>
+            <a
+              className="text-blue-700 hover:underline"
+              href={absoluteUrl("/robots.txt")}
+            >
+              robots.txt
+            </a>
+            <span className="text-slate-500">IDや検証値は表示しません</span>
+          </div>
+        </section>
+      )}
       {user.role === "ADMIN" && (
         <section className="mt-6 rounded-xl border bg-white p-4 sm:p-5">
           <div className="flex flex-wrap items-center justify-between gap-3">

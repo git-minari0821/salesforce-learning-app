@@ -53,3 +53,15 @@ P=Production、Pr=Preview、D=Development。Secret 8項目、Sensitive推奨5項
 | Production | 本番DB。現在StripeはSandboxのまま | `https://salesforce-learning-app.vercel.app` |
 
 新規サービス開始時は、URL、DB、OAuth client、Stripe Product/Price/Webhookを必ず作り分けます。
+# v1.15.0 Analytics / SEO環境変数
+
+| 変数 | 用途 | Secret | 環境 | 未設定時 |
+| --- | --- | --- | --- | --- |
+| `NEXT_PUBLIC_GA_MEASUREMENT_ID` | GA4 Measurement ID (`G-...`) | No | Production推奨 | GA4を読み込まない |
+| `NEXT_PUBLIC_CLARITY_PROJECT_ID` | Microsoft Clarity Project ID | No | Production推奨 | Clarityを読み込まない |
+| `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` | Search Console meta verification | No | Production | verification metaを出さない |
+| `NEXT_PUBLIC_ANALYTICS_ENABLED` | Analytics全体の明示スイッチ | No | 全環境 | `false` |
+| `NEXT_PUBLIC_ANALYTICS_ENVIRONMENT` | `disabled/development/preview/production` | No | 全環境 | `disabled` |
+| `NEXT_PUBLIC_APP_URL` | canonical、sitemap、正規Origin判定 | No | 全環境 | schema検証失敗（必須） |
+
+`NEXT_PUBLIC_`値はブラウザbundleへ公開されるため、Secretや個人情報を設定してはいけません。値変更後はVercel再デプロイが必要です。Previewは原則`NEXT_PUBLIC_ANALYTICS_ENABLED=false`とします。

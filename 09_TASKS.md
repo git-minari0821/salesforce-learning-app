@@ -559,3 +559,15 @@
 - [x] Stripe Dashboard Customer Portal・Webhook登録
 - [ ] テストカード決済とWebhook実イベント確認
 - [x] commit・Production反映・v1.12.0 Release
+# Phase46・47 Analytics / SEO公開基盤（v1.15.0）
+
+- [x] Cookie同意・再設定
+- [x] GA4 / Clarity Productionゲート
+- [x] 匿名イベント基盤
+- [x] Metadata / canonical / noindex
+- [x] sitemap / robots
+- [x] OGP / favicon / manifest
+- [x] JSON-LD / FAQ / パンくず
+- [x] 管理設定状況
+- [x] Privacy / Cookie / 運用ドキュメント
+- [x] Unit / E2E / Build / Lighthouse確認

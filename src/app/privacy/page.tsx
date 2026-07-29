@@ -1,9 +1,16 @@
 import type { Metadata } from "next";
 import { LegalPage } from "@/components/marketing/legal-page";
-export const metadata: Metadata = { title: "プライバシーポリシー" };
+import { createPublicMetadata } from "@/lib/seo";
+export const metadata: Metadata = createPublicMetadata({
+  title: "プライバシーポリシー",
+  description:
+    "Salesforce Learning Platformにおける個人情報、Cookie、アクセス解析情報の取扱いを説明します。",
+  path: "/privacy",
+});
 export default function PrivacyPage() {
   return (
     <LegalPage
+      path="/privacy"
       title="プライバシーポリシー"
       lead="取得する情報と利用目的を説明するドラフトです。"
       sections={[
@@ -21,7 +28,15 @@ export default function PrivacyPage() {
         ],
         [
           "Cookie",
-          "認証状態の維持、セキュリティ、利用状況の把握に必要なCookieを利用します。",
+          "認証状態の維持とセキュリティに必須Cookieを利用します。Google Analytics 4およびMicrosoft Clarityは、設定済みで利用者がAnalyticsを許可した場合に限り利用します。同意内容はブラウザのlocalStorageへ保存し、フッターからいつでも変更できます。",
+        ],
+        [
+          "アクセス解析",
+          "アクセス解析ではページ閲覧や匿名の操作イベントを送信します。氏名、メールアドレス、ユーザーID、問い合わせ本文、問題本文、決済識別子は送信しません。管理、アカウント、問い合わせ、決済関連画面ではClarityを読み込みません。",
+        ],
+        [
+          "オプトアウト",
+          "Cookie設定で「必須Cookieのみ」を選択するとアクセス解析を停止できます。設定変更後は、以降の解析スクリプト送信を行いません。",
         ],
         [
           "第三者提供・委託",

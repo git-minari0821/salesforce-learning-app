@@ -33,3 +33,14 @@
 - Google、Stripe、OpenAI、Supabase、Vercelへの外部送信内容
 
 架空値や推測値で埋めず、専門家確認後に公開ページへ反映します。`BILLING_ENFORCEMENT_ENABLED=false`を維持し、Stripe Live設定、法務・税務・運用確定、バックアップ復元演習が終わるまで実課金を開始しません。
+# Analytics / SEO公開チェック
+
+- [ ] GA4 Property / Data Stream作成（今回は未実施）
+- [ ] Clarity Project作成（今回は未実施）
+- [ ] Search Console Property登録（今回は未実施）
+- [ ] Production環境変数設定後に再デプロイ
+- [x] 同意前Scriptなし
+- [x] Preview / localhost計測OFF
+- [x] sitemap / robots / canonical / OGP / manifest
+- [x] Privacy / Cookieポリシー
+- [ ] 公開後にsitemap送信とURL検査

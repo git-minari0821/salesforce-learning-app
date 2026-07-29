@@ -144,3 +144,14 @@
 - Platform Developer IIとJavaScript Developerを追加
 - 全資格カードへ難易度、推奨学習時間、前提資格、試験形式、カテゴリ数、対応Releaseを追加
 - 2資格それぞれ120問の共通問題プールと模試対応
+# v1.15.0 - 2026-07-30
+
+- Cookie同意・再設定UIを追加
+- GA4 / Microsoft ClarityのProduction・同意ゲートを追加
+- 匿名イベント基盤と個人情報パラメータ拒否を追加
+- metadata、canonical、sitemap、robots、OGP、manifestを追加
+- WebSite、SoftwareApplication、BreadcrumbList、FAQPage JSON-LDを追加
+- FAQ、パンくず、Cookieポリシー、公開資格詳細を追加
+- 管理画面へAnalytics・SEO設定状況を追加
+- Privacy Policyと運用ドキュメントを更新
+- DB変更、OpenAI API、Stripe API呼び出しなし

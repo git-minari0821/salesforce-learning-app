@@ -64,3 +64,10 @@ patch/minorでも認証・Server Action・Prisma生成物に影響するため�
   およびそれらの集約表示。2026-07-24時点の互換安定版だけでは全解消できない。
   アプリはユーザー提供CSS・画像最適化・Prisma CLIのHTTP静的配信を公開Runtimeで
   使用しないが、修正版が互換リリースされた時点で再評価する。
+# Phase46/47 dependency audit (2026-07-30)
+
+- `npm audit --json`: Critical 0 / High 12 / Moderate 5 (total 17).
+- This analytics and SEO phase added no runtime dependency; the audit result is unchanged by the implementation.
+- Remaining findings are in the existing Next.js transitive image/CSS toolchain, Auth.js/Next.js dependency chain, ESLint development tooling, and Prisma CLI development tooling.
+- Automated fixes propose a major update or downgrade (`eslint` 10, `next` 9.3.3, or `next-auth` 3), so they are not safe patch/minor updates for this application and were not applied.
+- `npm audit fix --force`, unverified overrides, and dependency downgrades were not used. Reassess when mutually compatible upstream releases are available.

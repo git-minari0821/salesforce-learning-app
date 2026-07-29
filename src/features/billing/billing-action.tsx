@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { trackEvent } from "@/lib/analytics";
 
 export function BillingAction({
   action,
@@ -34,6 +35,10 @@ export function BillingAction({
           setPending(true);
           setError("");
           try {
+            trackEvent(
+              action === "CHECKOUT" ? "purchase_click" : "open_customer_portal",
+              { source_page: "/pricing" },
+            );
             const response = await fetch(
               action === "CHECKOUT"
                 ? "/api/stripe/checkout"

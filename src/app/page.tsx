@@ -16,12 +16,15 @@ import {
   formatPublicCount,
   getPublicLearningStats,
 } from "@/services/public-stats-service";
+import { FaqSection } from "@/components/marketing/faq-section";
+import { createPublicMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = createPublicMetadata({
   title: "Salesforce資格学習を、もっと効率的に",
   description:
     "オリジナル問題、模試、復習、学習分析を一つにまとめたSalesforce資格学習サービスです。",
-};
+  path: "/",
+});
 
 const features = [
   [BookOpen, "通常演習", "資格・カテゴリ・難易度を選んで学習"],
@@ -155,6 +158,7 @@ export default async function Home() {
           本サービスはSalesforce公式とは無関係の非公式学習サービスです。実際の試験問題や試験ダンプは掲載せず、合格を保証するものではありません。AI生成を含む問題は独立レビューを行っていますが、最終確認にはSalesforce公式資料をご利用ください。
         </p>
       </section>
+      <FaqSection />
     </main>
   );
 }

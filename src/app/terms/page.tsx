@@ -1,9 +1,16 @@
 import type { Metadata } from "next";
 import { LegalPage } from "@/components/marketing/legal-page";
-export const metadata: Metadata = { title: "利用規約" };
+import { createPublicMetadata } from "@/lib/seo";
+export const metadata: Metadata = createPublicMetadata({
+  title: "利用規約",
+  description:
+    "Salesforce Learning Platformの利用条件、禁止事項、免責事項を定める利用規約です。",
+  path: "/terms",
+});
 export default function TermsPage() {
   return (
     <LegalPage
+      path="/terms"
       title="利用規約"
       lead="Salesforce Learning Platformの利用条件を定めるドラフトです。"
       sections={[

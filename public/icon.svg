@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Salesforce Learning Platform">
+  <rect width="512" height="512" rx="112" fill="#1d4ed8"/>
+  <path fill="#fff" d="M116 137c0-18 15-33 33-33h214c18 0 33 15 33 33v238c0 18-15 33-33 33H149c-18 0-33-15-33-33V137Zm61 30v178h158V167H177Zm35 34h88v26h-88v-26Zm0 53h88v26h-88v-26Zm0 53h62v26h-62v-26Z"/>
+</svg>

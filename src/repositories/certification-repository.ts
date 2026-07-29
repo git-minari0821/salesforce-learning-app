@@ -102,7 +102,7 @@ export async function listCertificationPortal(userId?: string) {
 
 export async function getPublishedCertificationDetail(
   id: string,
-  userId: string,
+  userId?: string,
 ) {
   const certification = await db.certification.findFirst({
     where: { id, isPublished: true, isVisible: true },
@@ -121,10 +121,15 @@ export async function getPublishedCertificationDetail(
     },
   });
   if (!certification) return null;
-  const answers = await db.answer.findMany({
-    where: { userId, question: { certificationId: id } },
-    select: { isCorrect: true, question: { select: { categoryId: true } } },
-  });
+  const answers = userId
+    ? await db.answer.findMany({
+        where: { userId, question: { certificationId: id } },
+        select: {
+          isCorrect: true,
+          question: { select: { categoryId: true } },
+        },
+      })
+    : [];
   return {
     ...certification,
     categories: certification.categories.map((category) => {

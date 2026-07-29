@@ -3,8 +3,12 @@ import Link from "next/link";
 import { LockKeyhole } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { privatePageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = { title: "Proプランお申し込み（準備中）" };
+export const metadata: Metadata = {
+  ...privatePageMetadata,
+  title: "Proプランお申し込み（準備中）",
+};
 export default function CheckoutMockPage() {
   return (
     <main className="flex flex-1 items-center bg-slate-50 px-4 py-16">

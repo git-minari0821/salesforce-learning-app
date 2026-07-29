@@ -1,9 +1,11 @@
 import Link from "next/link";
+import { CookieSettingsButton } from "@/components/analytics/cookie-settings-button";
 
 const links = [
   ["/pricing", "料金プラン"],
   ["/terms", "利用規約"],
   ["/privacy", "プライバシー"],
+  ["/cookies", "Cookieポリシー"],
   ["/legal", "特定商取引法に基づく表記"],
   ["/contact", "お問い合わせ"],
   ["/certifications", "対応資格"],
@@ -35,6 +37,7 @@ export function SiteFooter() {
               {label}
             </Link>
           ))}
+          <CookieSettingsButton />
         </nav>
       </div>
     </footer>

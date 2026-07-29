@@ -494,3 +494,16 @@ Official references checked on 2026-07-24:
 - `BILLING_ENFORCEMENT_ENABLED=false`を環境検証とコード定数の両方で維持する。
 - Customer・Subscription・Webhook eventは物理削除せず、Stripe ID一意制約と
   event.idによる冪等処理を行う。カード番号・CVC・支払い方法詳細は保存しない。
+# Phase46・47 統合設計判断（2026-07-30）
+
+- Analytics同意はDBへ保存せず、version付きlocalStorageで管理する。
+- GA4 / Clarityは同意・Production指定・正規Origin・有効IDの全条件を満たす場合だけロードする。
+- Previewとlocalhostは計測しない。未設定は安全なno-opとする。
+- Clarityは管理、アカウント、問い合わせ、決済関連画面から除外し、個人識別を設定しない。
+- イベントパラメータは匿名のallow-list方式とし、自由入力や識別子を拒否する。
+- Search Consoleはmeta verificationコードだけを用意し、Property作成やDNS変更は行わない。
+- sitemapはDB取得失敗時も静的公開ページを返し、ビルド全体を壊さない。
+- 公開資格詳細は未ログインでも閲覧可能にし、学習開始時に既存認証へ委ねる。
+- 運営者情報未確定のため、架空のOrganization JSON-LDは生成しない。
+- OGPはSalesforce公式ロゴを使わず、非公式サービス表記を含む独自デザインとする。
+- DB schema・API仕様・課金制御は変更しない。
