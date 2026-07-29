@@ -24,7 +24,8 @@ export function LegalPage({
           ))}
         </div>
         <p className="mt-10 rounded-xl bg-amber-50 p-4 text-sm leading-6 text-amber-950">
-          本ページは正式販売開始前のドラフトです。提供開始前に専門家による確認を行います。
+          TODO（正式公開前）:
+          運営者情報、連絡先、準拠法・管轄、個人情報の取扱い、返金・解約条件を専門家と確認し、確定版へ更新します。現在は公開準備中のドラフトです。
         </p>
       </article>
     </main>

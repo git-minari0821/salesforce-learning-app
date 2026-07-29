@@ -24,6 +24,63 @@ export default async function AdminPage() {
       </div>
       {user.role === "ADMIN" && (
         <section className="mt-6 rounded-xl border bg-white p-4 sm:p-5">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <h2 className="font-semibold">運用サマリー</h2>
+            <Link
+              className="text-sm font-semibold text-blue-700"
+              href="/admin/inquiries"
+            >
+              問い合わせ管理へ
+            </Link>
+          </div>
+          <div className="mt-3 grid grid-cols-2 gap-3 text-sm sm:grid-cols-4">
+            <p>
+              新規問い合わせ
+              <strong className="block text-lg">
+                {stats.operations?.newInquiries ?? 0}
+              </strong>
+            </p>
+            <p>
+              未対応
+              <strong className="block text-lg">
+                {stats.operations?.openInquiries ?? 0}
+              </strong>
+            </p>
+            <p>
+              問題フィードバック
+              <strong className="block text-lg">
+                {stats.operations?.feedbacks ?? 0}
+              </strong>
+            </p>
+            <p>
+              7日間の新規ユーザー
+              <strong className="block text-lg">
+                {stats.operations?.newUsers ?? 0}
+              </strong>
+            </p>
+            <p>
+              7日間の学習セッション
+              <strong className="block text-lg">
+                {stats.operations?.sessions ?? 0}
+              </strong>
+            </p>
+            <p>
+              Sandbox契約
+              <strong className="block text-lg">
+                {stats.operations?.sandboxSubscriptions ?? 0}
+              </strong>
+            </p>
+            <p>
+              Webhook失敗
+              <strong className="block text-lg">
+                {stats.operations?.webhookFailures ?? 0}
+              </strong>
+            </p>
+          </div>
+        </section>
+      )}
+      {user.role === "ADMIN" && (
+        <section className="mt-6 rounded-xl border bg-white p-4 sm:p-5">
           <h2 className="font-semibold">AI補助解説の利用量</h2>
           <div className="mt-3 grid grid-cols-2 gap-3 text-sm sm:grid-cols-3">
             <p>

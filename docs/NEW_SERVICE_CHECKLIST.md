@@ -94,3 +94,9 @@
 - [ ] [Codex] HTTP、Vercel Runtime Error、Webhook結果を確認
 - [ ] [本人] Supabase容量・backup、OpenAI usage、Stripe売上・失敗を確認
 - [ ] [共通] 障害記録、依存更新、キー棚卸しを定期実施
+# Phase45公開準備項目
+
+- [ ] 問い合わせ受付、所有者確認、管理画面、返信運用を確認
+- [ ] 個人情報の保有期間と開示・訂正・削除手順を専門家と確定
+- [ ] β版の条件、無課金表示、非公式表示を確認
+- [ ] `PRODUCTION_LAUNCH_CHECKLIST.md`の必須項目を完了

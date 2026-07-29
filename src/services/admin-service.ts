@@ -49,7 +49,8 @@ export async function getAdminDashboard(actor: AdminActor) {
           },
         }) ?? Promise.resolve(emptyAiTutorUsage))
       : Promise.resolve(emptyAiTutorUsage);
-  const [published, draft, review, stale, recent, aiTutorUsage] =
+  const since = new Date(Date.now() - 7 * 86400000);
+  const [published, draft, review, stale, recent, aiTutorUsage, operations] =
     await Promise.all([
       db.question.count({ where: { status: "PUBLISHED", deletedAt: null } }),
       db.question.count({ where: { status: "DRAFT", deletedAt: null } }),
@@ -71,8 +72,43 @@ export async function getAdminDashboard(actor: AdminActor) {
         select: { id: true, questionText: true, status: true, updatedAt: true },
       }),
       aiTutorUsageQuery,
+      actor.role === "ADMIN"
+        ? Promise.all([
+            db.contactInquiry.count({ where: { createdAt: { gte: since } } }),
+            db.contactInquiry.count({
+              where: { status: { in: ["NEW", "IN_PROGRESS"] } },
+            }),
+            db.questionFeedback.count({ where: { status: "PENDING" } }),
+            db.user.count({ where: { createdAt: { gte: since } } }),
+            db.practiceSession.count({ where: { createdAt: { gte: since } } }),
+            db.billingSubscription.count({
+              where: { status: { in: ["ACTIVE", "TRIALING"] } },
+            }),
+            db.stripeWebhookEvent.count({
+              where: { processingStatus: "FAILED" },
+            }),
+          ]).then(
+            ([
+              newInquiries,
+              openInquiries,
+              feedbacks,
+              newUsers,
+              sessions,
+              sandboxSubscriptions,
+              webhookFailures,
+            ]) => ({
+              newInquiries,
+              openInquiries,
+              feedbacks,
+              newUsers,
+              sessions,
+              sandboxSubscriptions,
+              webhookFailures,
+            }),
+          )
+        : Promise.resolve(null),
     ]);
-  return { published, draft, review, stale, recent, aiTutorUsage };
+  return { published, draft, review, stale, recent, aiTutorUsage, operations };
 }
 
 export async function listCertifications(actor: AdminActor) {

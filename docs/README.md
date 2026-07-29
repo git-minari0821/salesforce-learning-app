@@ -49,3 +49,6 @@
 - 例は`sk_test_***`、`whsec_***`、`price_***`、`postgresql://***`のように伏せます。
 - `.env`と`.env.local`はGit管理しません。テンプレートは`.env.example`だけです。
 - `NEXT_PUBLIC_`はブラウザへ公開されます。Secret Keyには絶対に付けません。
+# Phase45追加ドキュメント
+
+- [PRODUCTION_LAUNCH_CHECKLIST.md](PRODUCTION_LAUNCH_CHECKLIST.md)：法務、課金、運用、β版、バックアップを含む正式公開前チェックリスト

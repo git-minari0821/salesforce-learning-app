@@ -15,7 +15,13 @@ const reasons = {
   OTHER: "その他",
 } as const;
 
-export function QuestionFeedback({ questionId }: { questionId: string }) {
+export function QuestionFeedback({
+  questionId,
+  answerId,
+}: {
+  questionId: string;
+  answerId: string;
+}) {
   const toast = useToast();
   const [open, setOpen] = useState(false);
   const [reason, setReason] = useState<keyof typeof reasons>(
@@ -29,7 +35,7 @@ export function QuestionFeedback({ questionId }: { questionId: string }) {
     const response = await fetch("/api/question-feedback", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ questionId, reason, comment }),
+      body: JSON.stringify({ questionId, answerId, reason, comment }),
     });
     setPending(false);
     if (!response.ok) {

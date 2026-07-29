@@ -1,6 +1,7 @@
 const attempts = new Map<string, number[]>();
 const tutorAttempts = new Map<string, number[]>();
 const billingAttempts = new Map<string, number[]>();
+const contactAttempts = new Map<string, number[]>();
 
 function checkLimit(
   store: Map<string, number[]>,
@@ -44,4 +45,12 @@ export function checkBillingRateLimit(key: string, now = Date.now()) {
 
 export function resetBillingRateLimit() {
   billingAttempts.clear();
+}
+
+export function checkContactRateLimit(key: string, now = Date.now()) {
+  return checkLimit(contactAttempts, key, 5, now);
+}
+
+export function resetContactRateLimit() {
+  contactAttempts.clear();
 }

@@ -1,5 +1,24 @@
 import { expect, test } from "@playwright/test";
 
+test("未ログインで問い合わせを送信し受付番号を表示する", async ({ page }) => {
+  const state = JSON.parse(process.env.PHASE10_E2E_STATE ?? "{}") as {
+    contactEmail?: string;
+  };
+  await page.goto("/contact");
+  await page.getByLabel("お名前").fill("Phase45 E2E");
+  await page
+    .getByLabel("メールアドレス")
+    .fill(state.contactEmail ?? "phase45@example.invalid");
+  await page.getByLabel("件名").fill("問い合わせE2E");
+  await page.getByLabel("本文").fill("問い合わせフォームの動作確認です。");
+  await page.getByRole("checkbox").check();
+  await page.getByRole("button", { name: "問い合わせを送信" }).click();
+  await expect(
+    page.getByRole("heading", { name: "お問い合わせを受け付けました" }),
+  ).toBeVisible();
+  await expect(page.getByText(/INQ-\d{8}-[A-F0-9]{8}/)).toBeVisible();
+});
+
 test("公開LPと料金・法務導線を表示する", async ({ page }) => {
   await page.goto("/");
   await expect(

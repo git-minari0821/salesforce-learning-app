@@ -290,7 +290,10 @@ export function QuestionCard({ question }: { question: Question }) {
               answerId={result.answerId}
               questionId={question.questionId}
             />
-            <QuestionFeedback questionId={question.questionId} />
+            <QuestionFeedback
+              questionId={question.questionId}
+              answerId={result.answerId}
+            />
           </section>
         )}
         {error && (

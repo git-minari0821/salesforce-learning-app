@@ -6,6 +6,7 @@ describe("questionFeedbackSchema", () => {
     expect(
       questionFeedbackSchema.safeParse({
         questionId: "q1",
+        answerId: "a1",
         reason: "POSSIBLY_OUTDATED",
         comment: "確認してください",
       }).success,
@@ -15,6 +16,7 @@ describe("questionFeedbackSchema", () => {
     expect(
       questionFeedbackSchema.safeParse({
         questionId: "q1",
+        answerId: "a1",
         reason: "OTHER",
         comment: "a".repeat(501),
       }).success,

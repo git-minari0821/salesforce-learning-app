@@ -2,6 +2,7 @@ import { z } from "zod";
 
 export const questionFeedbackSchema = z.object({
   questionId: z.string().min(1).max(100),
+  answerId: z.string().min(1).max(100),
   reason: z.enum([
     "POSSIBLE_WRONG_ANSWER",
     "UNCLEAR_EXPLANATION",

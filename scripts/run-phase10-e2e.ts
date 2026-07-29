@@ -9,6 +9,7 @@ async function main() {
   let mockCertificationId = "";
   const phase11UserIds: string[] = [];
   const questionIds: string[] = [];
+  const contactEmail = `phase45-contact-${randomUUID()}@example.invalid`;
   try {
     const emails = (process.env.ADMIN_EMAILS ?? "")
       .split(",")
@@ -216,6 +217,7 @@ async function main() {
       correctByQuestion,
       mockCertificationId,
       mockCertificationName: mockCertification.name,
+      contactEmail,
     };
     const child = spawnSync(
       process.execPath,
@@ -255,6 +257,9 @@ async function main() {
         .delete({ where: { id: mockCertificationId } })
         .catch(() => undefined);
     }
+    await db.contactInquiry
+      .deleteMany({ where: { email: contactEmail } })
+      .catch(() => undefined);
     if (userId)
       await db.user.delete({ where: { id: userId } }).catch(() => undefined);
     if (phase11UserIds.length) {

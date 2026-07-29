@@ -1,5 +1,14 @@
 # Architecture Decision Records
 
+## Phase45：問い合わせ・β版・正式公開準備（2026-07-29）
+
+- 問い合わせは外部メールへ送らずDB保存を正とし、返信文ドラフトを管理画面へ保存する。
+- 未ログイン送信へsame-origin検証、Zod、honeypot、IP・メール単位rate limitを適用する。
+- ログイン済み問い合わせはUser IDへ紐付け、本人またはADMINだけが閲覧できる。物理削除しない。
+- 問題報告はQuestion IDとAnswer IDをDBで照合し、クライアントの問題内容を信用しない。
+- Stripe Sandboxと`BILLING_ENFORCEMENT_ENABLED=false`を維持し、Live・実課金は別Phaseとする。
+- 事業者情報、所在地、電話番号等は推測せず、本人・専門家TODOとして扱う。
+
 ## Phase40: Marketing資格とポータル導線（2026-07-28）
 
 - 既存slugは外部リンクと履歴の互換性のため維持し、表示名だけを現行名称

@@ -66,3 +66,10 @@ Live切替、返金、実課金、Webhook Secretローテーションは高リ�
 5. OpenAI usage、Stripe events、DB監査、OAuth利用履歴を確認します。
 
 `.env`を単に削除するだけではGit履歴から消えません。古いSecretは文書や事故報告にも再掲しません。
+# 問い合わせ運用
+
+1. `/admin/inquiries`でNEWを確認し、担当者と優先度を設定する。
+2. IN_PROGRESSへ変更し、返信文ドラフトを対応履歴へ保存する。
+3. 外部メール送信は未実装のため、承認済みの運用手段へ手動コピーする。
+4. WAITING_FOR_USER、RESOLVED、CLOSED、SPAMを使い分け、物理削除しない。
+5. 本文・メールアドレスを通常ログ、issue、チャットへ複製しない。

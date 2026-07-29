@@ -10,6 +10,7 @@ export async function createQuestionFeedback(
   userId: string,
   input: {
     questionId: string;
+    answerId: string;
     reason:
       | "POSSIBLE_WRONG_ANSWER"
       | "UNCLEAR_EXPLANATION"
@@ -22,7 +23,7 @@ export async function createQuestionFeedback(
   },
 ) {
   const answered = await db.answer.findFirst({
-    where: { userId, questionId: input.questionId },
+    where: { id: input.answerId, userId, questionId: input.questionId },
     select: { id: true },
   });
   if (!answered) throw new QuestionFeedbackError("NOT_ANSWERED");
@@ -42,6 +43,7 @@ export async function createQuestionFeedback(
     data: {
       userId,
       questionId: input.questionId,
+      answerId: answered.id,
       reason: input.reason,
       comment: input.comment || null,
     },

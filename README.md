@@ -225,3 +225,6 @@ Phase39ではSalesforce Architect系4資格を追加しました。API費用上�
 - Sharing and Visibility Architect: 80問
 - Integration Architect: 80問
 - Identity and Access Management Architect: 60問
+# Phase45 正式公開準備
+
+問い合わせはDBへ保存し、外部メール送信は未実装です。Stripe Sandboxと`BILLING_ENFORCEMENT_ENABLED=false`を維持しています。正式公開前の本人・専門家対応は`docs/PRODUCTION_LAUNCH_CHECKLIST.md`を参照してください。

@@ -1,5 +1,9 @@
 # Release Notes
 
+## Salesforce Learning Platform v1.13.0
+
+問い合わせ受付・管理、問題フィードバックの所有者確認、無料β版申込、運用サマリー、正式公開前チェックリストを追加しました。StripeはSandbox、課金制御は無効です。外部メール送信とStripe Liveは含みません。
+
 ## Salesforce Learning Platform v1.12.0
 
 Stripe Sandbox専用の月額Proサブスクリプション基盤を追加しました。Checkout、
