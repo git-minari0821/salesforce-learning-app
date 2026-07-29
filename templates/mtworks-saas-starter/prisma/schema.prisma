@@ -1,0 +1,170 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum UserRole {
+  USER
+  ADMIN
+}
+
+enum BillingSubscriptionStatus {
+  INCOMPLETE
+  INCOMPLETE_EXPIRED
+  TRIALING
+  ACTIVE
+  PAST_DUE
+  CANCELED
+  UNPAID
+  PAUSED
+}
+
+enum WebhookProcessingStatus {
+  PROCESSING
+  PROCESSED
+  FAILED
+  IGNORED
+}
+
+model User {
+  id            String                @id @default(cuid())
+  name          String?
+  email         String?               @unique
+  emailVerified DateTime?
+  image         String?
+  role          UserRole              @default(USER)
+  isActive      Boolean               @default(true)
+  accounts      Account[]
+  sessions      Session[]
+  billing       BillingCustomer?
+  subscriptions BillingSubscription[]
+  aiUsages      AiUsage[]
+  auditLogs     AuditLog[]
+  authenticators Authenticator[]
+  createdAt     DateTime               @default(now())
+  updatedAt     DateTime               @updatedAt
+}
+
+model Account {
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String? @db.Text
+  access_token      String? @db.Text
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String? @db.Text
+  session_state     String?
+  user              User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([provider, providerAccountId])
+}
+
+model Session {
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model VerificationToken {
+  identifier String
+  token      String
+  expires    DateTime
+
+  @@id([identifier, token])
+}
+
+model Authenticator {
+  credentialID         String  @unique
+  userId               String
+  providerAccountId    String
+  credentialPublicKey  String
+  counter              Int
+  credentialDeviceType String
+  credentialBackedUp   Boolean
+  transports           String?
+  user                 User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([userId, credentialID])
+}
+
+model BillingCustomer {
+  id               String                @id @default(cuid())
+  userId           String                @unique
+  stripeCustomerId String                @unique
+  user             User                  @relation(fields: [userId], references: [id], onDelete: Restrict)
+  subscriptions    BillingSubscription[]
+  createdAt        DateTime              @default(now())
+  updatedAt        DateTime              @updatedAt
+}
+
+model BillingSubscription {
+  id                   String                    @id @default(cuid())
+  userId               String
+  billingCustomerId    String
+  stripeCustomerId     String
+  stripeSubscriptionId String                    @unique
+  stripePriceId        String
+  status               BillingSubscriptionStatus
+  currentPeriodStart   DateTime?
+  currentPeriodEnd     DateTime?
+  cancelAtPeriodEnd    Boolean                   @default(false)
+  canceledAt           DateTime?
+  lastPaidAt           DateTime?
+  lastSyncedAt         DateTime                  @default(now())
+  user                 User                      @relation(fields: [userId], references: [id], onDelete: Restrict)
+  billingCustomer      BillingCustomer           @relation(fields: [billingCustomerId], references: [id], onDelete: Restrict)
+  createdAt            DateTime                  @default(now())
+  updatedAt            DateTime                  @updatedAt
+
+  @@index([userId, status])
+  @@index([stripeCustomerId])
+}
+
+model StripeWebhookEvent {
+  id               String                  @id @default(cuid())
+  stripeEventId    String                  @unique
+  eventType        String
+  processingStatus WebhookProcessingStatus @default(PROCESSING)
+  processedAt      DateTime?
+  errorMessage     String?                 @db.VarChar(500)
+  createdAt        DateTime                @default(now())
+  updatedAt        DateTime                @updatedAt
+
+  @@index([processingStatus, createdAt])
+}
+
+model AiUsage {
+  id            String   @id @default(cuid())
+  userId        String?
+  featureKey    String   @db.VarChar(100)
+  inputTokens   Int
+  outputTokens  Int
+  totalTokens   Int
+  estimatedCost Decimal? @db.Decimal(18, 8)
+  user          User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  createdAt     DateTime @default(now())
+
+  @@index([userId, featureKey, createdAt])
+}
+
+model AuditLog {
+  id         String   @id @default(cuid())
+  userId     String?
+  action     String   @db.VarChar(100)
+  targetType String?  @db.VarChar(100)
+  targetId   String?
+  metadata   Json?
+  user       User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  createdAt  DateTime @default(now())
+
+  @@index([userId, createdAt])
+  @@index([action, createdAt])
+}
