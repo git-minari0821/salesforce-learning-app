@@ -6,7 +6,7 @@
 
 1. ~~Google Cloud: Cloud Digital Leader~~ **公開済み（2026-11-30、60問）**
 2. **AWS の残り資格をすべて連続で実施**（2026-11-30 オーナー決定。アソシエイト → プロフェッショナル → スペシャリティ）
-   1. 入門: AI Practitioner（※オーナー指示の順序には含まれていないため、入門 → アソシエイトの原則に沿って先頭に置いた。順序は要確認）
+   1. 入門: AI Practitioner（入門 → アソシエイトの原則に沿って先頭。2026-11-30 オーナー確認済み）
    2. アソシエイト: Solutions Architect（SAA）→ Developer（DVA）→ CloudOps Engineer（SOA）→ Data Engineer（DEA）→ Machine Learning Engineer（MLA。C01 → C02 へ移行中のため、着手時に現行版を確認）
    3. プロフェッショナル: Solutions Architect（SAP）→ DevOps Engineer（DOP）→ Generative AI Developer
    4. スペシャリティ: Security - Specialty（SCS）
