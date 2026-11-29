@@ -5,10 +5,6 @@ const optionalUrl = z.union([z.url(), emptyStringToUndefined]).optional();
 const optionalString = z
   .union([z.string().min(1), emptyStringToUndefined])
   .optional();
-const optionalNonNegativeNumber = z.preprocess(
-  (value) => (value === "" || value === undefined ? undefined : value),
-  z.coerce.number().nonnegative().optional(),
-);
 
 export const serverEnvSchema = z.object({
   NODE_ENV: z
@@ -22,11 +18,9 @@ export const serverEnvSchema = z.object({
   AUTH_GOOGLE_SECRET: optionalString,
   APP_TIMEZONE: z.string().default("Asia/Tokyo"),
   ADMIN_EMAILS: z.string().default(""),
-  OPENAI_API_KEY: optionalString,
-  OPENAI_MODEL: optionalString,
-  OPENAI_INPUT_COST_PER_1M: optionalNonNegativeNumber,
-  OPENAI_OUTPUT_COST_PER_1M: optionalNonNegativeNumber,
-  OPENAI_CACHED_INPUT_COST_PER_1M: optionalNonNegativeNumber,
+  // 問題生成パイプライン（Claude API）。単価はコード側（src/lib/ai/claude.ts）で管理する。
+  ANTHROPIC_API_KEY: optionalString,
+  ANTHROPIC_MODEL: optionalString,
   UPSTASH_REDIS_REST_URL: optionalUrl,
   UPSTASH_REDIS_REST_TOKEN: optionalString,
   SENTRY_DSN: optionalUrl,
