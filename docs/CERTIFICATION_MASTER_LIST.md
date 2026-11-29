@@ -45,7 +45,7 @@
 
 | レベル | 資格 | 備考 |
 |---|---|---|
-| 入門 | Cloud Practitioner（CLF-C02）**公開済み65問** / AI Practitioner | 日本語あり |
+| 入門 | Cloud Practitioner（CLF-C02）**公開済み65問** / AI Practitioner（AIF-C01）**65問レビュー済み・公開はオーナー承認待ち** | 日本語あり |
 | アソシエイト | Solutions Architect / Developer / CloudOps Engineer / Data Engineer / Machine Learning Engineer | Developer は改訂中。MLA は C01→C02 へ移行中 |
 | プロフェッショナル | Solutions Architect / DevOps Engineer / Generative AI Developer | Solutions Architect は改訂中 |
 | 専門 | Security - Specialty | — |
