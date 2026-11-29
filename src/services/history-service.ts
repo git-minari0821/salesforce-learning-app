@@ -1,6 +1,5 @@
-import type { Prisma } from "@/generated/prisma/client";
 import { db } from "@/lib/db";
-import { jstStartOfDay } from "@/lib/jst-date";
+import { historyAnswerWhere } from "@/lib/review-scope";
 import type { HistoryFilters } from "@/schemas/history";
 
 const PAGE_SIZE = 50;
@@ -10,21 +9,12 @@ export async function listLearningHistory(
   filters: HistoryFilters,
   now = new Date(),
 ) {
-  const question: Prisma.QuestionWhereInput = {
-    certificationId: filters.certificationId || undefined,
-    categoryId: filters.categoryId || undefined,
-  };
-  const where: Prisma.AnswerWhereInput = {
-    userId,
-    isCorrect:
-      filters.result === "all" ? undefined : filters.result === "correct",
-    answeredAt:
-      filters.period === "all"
-        ? undefined
-        : { gte: jstStartOfDay(now, Number(filters.period) - 1) },
-    question,
-  };
-  const totalItems = await db.answer.count({ where });
+  const where = historyAnswerWhere(userId, filters, now);
+  const [totalItems, questionGroups] = await Promise.all([
+    db.answer.count({ where }),
+    db.answer.groupBy({ by: ["questionId"], where }),
+  ]);
+  const totalQuestions = questionGroups.length;
   const totalPages = Math.max(1, Math.ceil(totalItems / PAGE_SIZE));
   const page = Math.min(filters.page, totalPages);
   const items = await db.answer.findMany({
@@ -47,12 +37,24 @@ export async function listLearningHistory(
       },
     },
   });
-  return { items, page, pageSize: PAGE_SIZE, totalItems, totalPages };
+  return {
+    items,
+    page,
+    pageSize: PAGE_SIZE,
+    totalItems,
+    totalQuestions,
+    totalPages,
+  };
 }
 
 export async function getHistoryFilterOptions() {
   return db.certification.findMany({
-    orderBy: [{ sortOrder: "asc" }, { name: "asc" }],
+    where: { isPublished: true, isVisible: true, vendor: { isVisible: true } },
+    orderBy: [
+      { vendor: { sortOrder: "asc" } },
+      { sortOrder: "asc" },
+      { name: "asc" },
+    ],
     select: {
       id: true,
       name: true,

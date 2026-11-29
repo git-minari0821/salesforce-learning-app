@@ -5,6 +5,7 @@ import {
   groupPortalItems,
   listPortalCategories,
   listPortalVendors,
+  normalizeSearchText,
   resolveInitialVendor,
 } from "./portal-filters";
 
@@ -81,5 +82,80 @@ describe("portal vendor filters", () => {
     expect(resolveInitialVendor("aws", vendors)).toBe("aws");
     expect(resolveInitialVendor("nope", vendors)).toBe(ALL);
     expect(resolveInitialVendor(undefined, vendors)).toBe(ALL);
+  });
+});
+
+describe("portal search with Japanese names", () => {
+  // 本番 DB と同じ name / japaneseName の組み合わせ
+  const real = [
+    {
+      name: "Salesforce Certified Administrator",
+      japaneseName: "Salesforce 認定 Administrator",
+      category: "Administrator",
+      vendorSlug: "salesforce",
+      vendorName: "Salesforce",
+      vendorSortOrder: 10,
+    },
+    {
+      name: "Salesforce Certified Platform Administrator II",
+      japaneseName: "Salesforce 認定 Platform Administrator II",
+      category: "Administrator",
+      vendorSlug: "salesforce",
+      vendorName: "Salesforce",
+      vendorSortOrder: 10,
+    },
+    {
+      name: "Salesforce Certified Sales Cloud Consultant",
+      japaneseName: "Salesforce 認定 Sales Cloud コンサルタント",
+      category: "Consultant",
+      vendorSlug: "salesforce",
+      vendorName: "Salesforce",
+      vendorSortOrder: 10,
+    },
+    {
+      name: "AWS Certified Cloud Practitioner (CLF-C02)",
+      japaneseName: "AWS 認定 クラウドプラクティショナー（CLF-C02）",
+      category: "Foundational",
+      vendorSlug: "aws",
+      vendorName: "AWS",
+      vendorSortOrder: 20,
+    },
+  ];
+  const search = (query: string) =>
+    filterPortalItems(real, { vendor: ALL, category: ALL, query }).map(
+      ({ name }) => name,
+    );
+
+  it("finds AWS Cloud Practitioner by its Japanese name and variants", () => {
+    const aws = ["AWS Certified Cloud Practitioner (CLF-C02)"];
+    expect(search("クラウドプラクティショナー")).toEqual(aws);
+    expect(search("クラウド プラクティショナー")).toEqual(aws);
+    expect(search("ｸﾗｳﾄﾞﾌﾟﾗｸﾃｨｼｮﾅｰ")).toEqual(aws);
+    expect(search("くらうどぷらくてぃしょなー")).toEqual(aws);
+    expect(search("ＣＬＦ－Ｃ０２")).toEqual(aws);
+  });
+
+  it("finds English-only Japanese names by their katakana reading", () => {
+    expect(search("アドミニストレーター")).toEqual([
+      "Salesforce Certified Administrator",
+      "Salesforce Certified Platform Administrator II",
+    ]);
+    expect(search("アドミニストレータ")).toHaveLength(2);
+    expect(search("セールスフォース コンサルタント")).toEqual([
+      "Salesforce Certified Sales Cloud Consultant",
+    ]);
+  });
+
+  it("still matches English queries case-insensitively", () => {
+    expect(search("ADMINISTRATOR II")).toEqual([
+      "Salesforce Certified Platform Administrator II",
+    ]);
+    expect(search("consultant")).toHaveLength(1);
+  });
+
+  it("normalizes width, kana and separators", () => {
+    expect(normalizeSearchText("ｱﾄﾞﾐﾝ・Ｄｅｖ （ほげ）")).toBe(
+      "アドミンdevホゲ",
+    );
   });
 });

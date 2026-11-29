@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   BILLING_ENFORCEMENT_ENABLED,
+  FREE_PLAN_CERTIFICATION_LABEL,
   getMockPlan,
   isFreePlanCertification,
   planFeatures,
@@ -24,6 +25,17 @@ describe("billing mock", () => {
     expect(
       isFreePlanCertification("salesforce-certified-platform-developer"),
     ).toBe(false);
+  });
+  it("advertises every vendor entry certification in the Free plan", () => {
+    const text = [FREE_PLAN_CERTIFICATION_LABEL, planFeatures.FREE[0]];
+    for (const value of text)
+      for (const name of [
+        "Administrator",
+        "Cloud Practitioner",
+        "AZ-900",
+        "Cloud Digital Leader",
+      ])
+        expect(value).toContain(name);
   });
   it("does not advertise the removed AI tutor quota", () => {
     for (const feature of [...planFeatures.FREE, ...planFeatures.PRO])

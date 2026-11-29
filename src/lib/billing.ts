@@ -23,13 +23,17 @@ export const FREE_PLAN_CERTIFICATION_SLUGS: readonly string[] = [
   "google-cloud-digital-leader",
 ];
 
+/** 料金ページ・アカウントページで無料枠の資格を案内するときの表示名 */
+export const FREE_PLAN_CERTIFICATION_LABEL =
+  "Salesforce Administrator・AWS Cloud Practitioner・Azure Fundamentals（AZ-900）・Google Cloud Digital Leader";
+
 export function isFreePlanCertification(slug: string) {
   return FREE_PLAN_CERTIFICATION_SLUGS.includes(slug);
 }
 
 export const planFeatures = {
   FREE: [
-    "Administrator・AWS Cloud Practitionerの通常演習・模試",
+    "各ベンダーの入門資格（Salesforce Administrator・AWS Cloud Practitioner・AZ-900・Cloud Digital Leader）の通常演習・模試",
     "復習・学習履歴",
     "ヒートマップ・学習カレンダー",
     "試験Readyスコア",

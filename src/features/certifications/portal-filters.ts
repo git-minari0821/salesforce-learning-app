@@ -63,20 +63,93 @@ export function listPortalCategories(
   return [...known, ...others];
 }
 
+/**
+ * 英語表記の資格名に、日本語で検索されやすいカタカナ読みを補う。
+ * Salesforce の japaneseName は「Salesforce 認定 Administrator」のように英語のままなので、
+ * 「アドミニストレーター」で探してもヒットしなかった。
+ */
+const KATAKANA_ALIASES: readonly (readonly [RegExp, string])[] = [
+  [/administrator/, "アドミニストレーター アドミン 管理者"],
+  [/developer/, "デベロッパー ディベロッパー 開発者"],
+  [/architect/, "アーキテクト"],
+  [/consultant/, "コンサルタント"],
+  [/specialist/, "スペシャリスト"],
+  [/designer/, "デザイナー"],
+  [/foundations?/, "ファンデーション ファウンデーション"],
+  [/fundamentals/, "ファンダメンタルズ 基礎"],
+  [/practitioner/, "プラクティショナー"],
+  [/platform/, "プラットフォーム"],
+  [/app ?builder/, "アプリビルダー"],
+  [/javascript/, "ジャバスクリプト"],
+  [/cloud/, "クラウド"],
+  [/digital/, "デジタル"],
+  [/leader/, "リーダー"],
+  [/marketing/, "マーケティング"],
+  [/engagement/, "エンゲージメント"],
+  [/sales/, "セールス"],
+  [/service/, "サービス"],
+  [/experience/, "エクスペリエンス"],
+  [/field/, "フィールド"],
+  [/data/, "データ"],
+  [/integration/, "インテグレーション 連携"],
+  [/sharing/, "シェアリング 共有"],
+  [/visibility/, "ビジビリティ"],
+  [/identity/, "アイデンティティ"],
+  [/access/, "アクセス"],
+  [/management/, "マネジメント"],
+  [/analytics/, "アナリティクス"],
+  [/einstein/, "アインシュタイン"],
+  [/discovery/, "ディスカバリー"],
+  [/strategy/, "ストラテジー"],
+  [/agentforce/, "エージェントフォース"],
+  [/azure/, "アジュール アズール"],
+  [/salesforce/, "セールスフォース"],
+  [/google/, "グーグル"],
+  [/microsoft/, "マイクロソフト"],
+];
+
+/**
+ * 検索用の正規化。全角/半角（NFKC）・大文字小文字・ひらがな/カタカナ・
+ * 空白や中黒・括弧・長音の揺れを吸収する。
+ */
+export function normalizeSearchText(value: string): string {
+  return value
+    .normalize("NFKC")
+    .toLocaleLowerCase("ja")
+    .replace(/[ぁ-ゖ]/g, (char) =>
+      String.fromCharCode(char.charCodeAt(0) + 0x60),
+    )
+    .replace(/[\s・\-ー‐―()（）:：]/g, "");
+}
+
+/** 資格1件の検索対象文字列（英語名・日本語名・ベンダー名・カタカナ読み）。 */
+export function buildPortalSearchText(item: PortalFilterItem): string {
+  const source = `${item.name} ${item.japaneseName ?? ""} ${item.vendorName}`;
+  const lower = source.toLowerCase();
+  const aliases = KATAKANA_ALIASES.filter(([pattern]) =>
+    pattern.test(lower),
+  ).map(([, alias]) => alias);
+  return normalizeSearchText([source, ...aliases].join(" "));
+}
+
+/** 空白区切りの語をすべて含む資格だけを残す（AND 検索）。 */
 export function filterPortalItems<T extends PortalFilterItem>(
   items: T[],
   filters: { vendor: string; category: string; query: string },
 ): T[] {
-  const needle = filters.query.trim().toLocaleLowerCase("ja");
-  return items.filter(
-    (item) =>
-      (filters.vendor === ALL || item.vendorSlug === filters.vendor) &&
-      (filters.category === ALL || item.category === filters.category) &&
-      (!needle ||
-        `${item.name} ${item.japaneseName ?? ""} ${item.vendorName}`
-          .toLocaleLowerCase("ja")
-          .includes(needle)),
-  );
+  const needles = filters.query
+    .split(/[\s　]+/)
+    .map(normalizeSearchText)
+    .filter(Boolean);
+  return items.filter((item) => {
+    if (filters.vendor !== ALL && item.vendorSlug !== filters.vendor)
+      return false;
+    if (filters.category !== ALL && item.category !== filters.category)
+      return false;
+    if (!needles.length) return true;
+    const haystack = buildPortalSearchText(item);
+    return needles.every((needle) => haystack.includes(needle));
+  });
 }
 
 /** 表示グループ。複数ベンダーを同時に表示するときは見出しにベンダー名を付ける。 */

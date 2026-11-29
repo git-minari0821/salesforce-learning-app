@@ -52,9 +52,14 @@ export async function getDashboardStats(userId: string, now = new Date()) {
       },
     }),
     db.certification.findMany({
-      where: { isPublished: true, isVisible: true },
-      orderBy: { sortOrder: "asc" },
+      where: {
+        isPublished: true,
+        isVisible: true,
+        vendor: { isVisible: true },
+      },
+      orderBy: [{ vendor: { sortOrder: "asc" } }, { sortOrder: "asc" }],
       include: {
+        vendor: { select: { name: true } },
         categories: {
           where: { isPublished: true },
           select: {
@@ -250,6 +255,7 @@ export async function getDashboardStats(userId: string, now = new Date()) {
     return {
       id: certification.id,
       name: certification.name,
+      vendorName: certification.vendor.name,
       answerCount: certAnswers.length,
       readiness,
       recommendation,
