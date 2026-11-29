@@ -1,5 +1,36 @@
 # Architecture Decision Records
 
+## Phase D（Claude Code）: AWS Certified Cloud Practitioner（CLF-C02）の登録準備（2026-11-29）
+
+### 試験情報（2026-11-29 に AWS 公式で確認）
+
+- 出典: https://aws.amazon.com/certification/certified-cloud-practitioner/ 、Exam Guide https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02.html （改訂 v1.3 = 2026-10-29）
+- 65問（採点対象50＋採点対象外15）、単一選択と複数選択、90分、合格 700（100〜1,000 のスケールスコア）、受験料 100 USD、日本語で受験可。CLF-C02 自体の終了予定の記載はなし（伊・独の言語版のみ 2026-12-31 終了）。
+- 出題分野: Cloud Concepts 24% / Security and Compliance 30% / Cloud Technology and Services 34% / Billing, Pricing, and Support 12%
+- アプリの合格判定は正答率のため `passingScorePercent=70` とした（スケールスコア 700 の近似。画面上は目安として扱う）。
+
+### 登録方針
+
+- AWS ベンダー（`vendor_aws` / slug `aws`）は公開前のため `isVisible=false`。資格は `isPublished=false` / `PREPARING`。公開スクリプトで資格とベンダーを同時に公開する。
+- 公開目標は本試験と同じ **65問**（CLAUDE.md §8 の 60〜120問の範囲内）。分野別 16 / 19 / 22 / 8、難易度 EASY 13 / MEDIUM 39 / HARD 13。`examQuestionCount=65` なので模試はフルサイズで出せる。
+- `portalCategory` は `Foundational`（AWS の資格レベル区分）。
+- 無料枠（CLAUDE.md §8: AWS は CLF-C02 を無料）は課金制御の有効化と合わせて実装する。今回は対象外。
+
+### 生成パイプラインのベンダー対応
+
+- 背景: 生成・一次レビュー・最終レビューのプロンプトに Salesforce 固有の前提（Summer '26、Classic、Workflow Rule、Agentforce など）が埋め込まれていた。重複回避の比較対象も全資格の最新400問で、AWS 生成時に Salesforce の問題文を大量に送ることになっていた。
+- 決定:
+  - `src/services/exam-context.ts` にベンダー別のプロンプト文脈を切り出した。Salesforce の文言は従来と同一（既存の挙動を変えない、テストで固定）。未対応ベンダーは例外で止める。
+  - 重複回避の比較対象を同じベンダーの問題に限定した（Salesforce は全資格が同一ベンダーのため挙動は同じ）。
+  - AWS では「正答が正確な価格・クォータ・リージョン提供状況に依存する問題」を生成・レビューの両方で除外する（頻繁に変わり、誤情報になりやすいため）。
+- 管理画面の単問生成（`ai-generation-service`）のプロンプトは Salesforce 前提のまま。AWS の問題はバッチ（本 Phase のスクリプト）でのみ作る。
+
+### 費用と承認
+
+- OpenAI API を使う `scripts/run-phase-d.ts` は、オーナーの費用承認後にのみ実行する。合計上限は `PHASE_D_TOTAL_BUDGET_MICROS_USD = 4.5 USD`、API 呼び出しは最大70回。
+- `OPENAI_*_COST_PER_1M` が未設定のため、アプリ内の費用記録は1回あたりの予約額（生成 0.075 USD 程度・レビュー 0.08 USD 程度）で計上され、実請求より多めに出る。実請求は OpenAI のダッシュボードで確認する。
+- 参考（同じパイプラインの実績、予約額ベース）: Salesforce 1資格あたり 生成 1.65〜2.40 USD ＋ 最終レビュー 0.72〜0.88 USD。
+
 ## Phase C（Claude Code）: ベンダー次元・ポータル2階層化・ブランド名の集約（2026-11-29）
 
 ### ベンダー次元
