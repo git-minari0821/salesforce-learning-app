@@ -1,17 +1,30 @@
-# 問題の執筆と投入（ハイブリッド方式）
+# 問題の執筆と投入（セッション完結方式）
 
-2026-11-29 にオーナーが決定した方式です。問題は Claude Code のセッションで執筆し、API は独立した最終レビューにだけ使います（理由と比較は DECISIONS.md）。
+2026-11-29 にオーナーが決定した方式です。問題の執筆もレビューも Claude Code のセッション内で行い、API は使いません（理由は DECISIONS.md）。以前のハイブリッド方式（API の最終レビュー）のスクリプトは休眠扱いで残しています。
 
 ## 全体の流れ
 
 | 段 | 担当 | 費用 | 記録 |
 |---|---|---|---|
-| 1. 執筆 | Claude Code セッション（公式資料を参照） | API なし | `content/authored/<slug>/batch-XX.json`（Git 管理外） |
-| 2. 一次チェック | `scripts/authored-import.ts`（機械チェック） | なし | 合格分を DRAFT 登録。不合格は理由つきで表示 |
-| 3. 最終レビュー | `scripts/authored-review.ts`（Claude Opus 5.5 / API） | 承認制（見積もり表示→`--approve-usd`） | FinalReviewItem（判定・スコア・理由）、実費 |
-| 4. 公開 | `scripts/vendor-cert-publish.ts` | なし | 公開監査ログ |
+| 1. 執筆 | Claude Code セッション（公式資料を参照） | なし | `content/authored/<slug>/batch-XX.json`（Git 管理外） |
+| 2. 形式チェック・下書き投入 | `scripts/authored-import.ts`（既存の検証コード `codeReview`・`validateGeneratedQuestion`・重複検出） | なし | 合格分を DRAFT 登録。不合格は理由つきで表示 |
+| 3. レビュー | 執筆とは別のコンテキスト（サブエージェント／別セッション）の**誤り探し専任**レビュー役。`scripts/session-review.ts export` で書き出した下書きと、公式の試験ガイド・採点基準だけを渡す | なし | `scripts/session-review.ts record` で FinalReviewItem（判定・スコア・理由）に記録し、品質スコアに反映 |
+| 4. 書き直し | NEEDS_REVISION の問題は元の下書きを論理削除し、新しい batchLabel で書き直して 2〜3 を繰り返す | なし | — |
+| 5. 公開 | `scripts/vendor-cert-publish.ts`（**資格ごとにオーナー承認**） | なし | 公開監査ログ |
 
-執筆とレビューは別の主体（セッション／API の独立レビュー）で行い、公開条件（最終レビュー ACCEPTED 系かつスコア87以上）は従来どおりです。
+公開条件は従来どおり「最終レビューが ACCEPTED 系、かつ品質スコア87以上」です。レビュー役の判定は ACCEPTED（90〜100）／ACCEPTED_WITH_NOTES（軽微な指摘のみ）／NEEDS_REVISION（87未満）／EXCLUDED。
+
+## レビュー結果の書式
+
+```json
+{
+  "certificationSlug": "google-cloud-digital-leader",
+  "reviewerModel": "claude-opus-5-5",
+  "reviews": [
+    { "questionId": "…", "decision": "ACCEPTED", "score": 92, "reasons": ["…"] }
+  ]
+}
+```
 
 ## 執筆ルール（セッション側）
 
@@ -64,18 +77,19 @@ npx tsx scripts/authored-import.ts content/authored/<slug>/batch-01.json --dry-r
 npx tsx scripts/authored-import.ts content/authored/<slug>/batch-01.json
 ```
 ```powershell
-npx tsx scripts/authored-review.ts <slug>
+npx tsx scripts/session-review.ts export <slug> content/authored/<slug>/review/drafts.json
 ```
 ```powershell
-npx tsx scripts/authored-review.ts <slug> --approve-usd=<承認額>
+npx tsx scripts/session-review.ts record content/authored/<slug>/review/review.json
 ```
 ```powershell
 npx tsx scripts/vendor-cert-publish.ts <slug>
 ```
 
 - `--dry-run` は機械チェックの結果だけを表示し、DB には書き込まない。
-- 最終レビューで NEEDS_REVISION / EXCLUDED になった問題は公開されない。直す場合は新しい `batchLabel` で書き直して取り込む。
-- 公開・課金を伴う実行（最終レビュー・公開）はオーナー承認後に行う。
+- レビューで NEEDS_REVISION / EXCLUDED になった問題は公開されない。直す場合は元の下書きを論理削除し、新しい `batchLabel` で書き直して取り込む。
+- 公開は資格ごとにオーナーの承認後に行う。
+- 休眠中（API）: `scripts/authored-review.ts`（API の最終レビュー）、`scripts/vendor-cert-run.ts`（全段 API 生成）。
 
 ## 注意
 

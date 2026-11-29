@@ -27,8 +27,8 @@ describe("exam context", () => {
   });
 
   it("rejects vendors without a reviewed context", () => {
-    expect(() => getExamContext("google-cloud")).toThrow(
-      "EXAM_CONTEXT_NOT_SUPPORTED:google-cloud",
+    expect(() => getExamContext("oracle")).toThrow(
+      "EXAM_CONTEXT_NOT_SUPPORTED:oracle",
     );
   });
 });
