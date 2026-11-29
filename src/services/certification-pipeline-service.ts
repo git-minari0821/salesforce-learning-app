@@ -9,36 +9,30 @@ import {
   runPhase25FinalReviews,
 } from "@/services/phase25-final-review-service";
 import { allocateDeficits } from "@/services/phase26-supplement-service";
-import {
-  PHASE_D_GENERATION_PREFIX,
-  PHASE_D_MAX_API_CALLS,
-  PHASE_D_REVIEW_VERSION,
-  PHASE_D_TOTAL_BUDGET_MICROS_USD,
-  phaseDDifficulties,
-  phaseDPlan,
-} from "@/services/phase-d-config";
+import type { CertificationPipelineConfig } from "@/services/certification-pipeline-configs";
 
-export * from "@/services/phase-d-config";
+export * from "@/services/certification-pipeline-configs";
 
-const slug = phaseDPlan.slug;
+type Config = CertificationPipelineConfig;
+const slugOf = (config: Config) => config.certification.slug;
 
-export async function phaseDUsage() {
+export async function pipelineUsage(config: Config) {
   const certification = await db.certification.findUniqueOrThrow({
-    where: { slug },
+    where: { slug: slugOf(config) },
     select: { id: true },
   });
   const [generation, review] = await Promise.all([
     db.questionGenerationBatch.aggregate({
       where: {
         certificationId: certification.id,
-        promptVersion: { startsWith: PHASE_D_GENERATION_PREFIX },
+        promptVersion: { startsWith: config.generationPrefix },
       },
       _sum: { apiCallCount: true, estimatedCostMicrosUsd: true },
     }),
     db.finalReviewBatch.aggregate({
       where: {
         certificationId: certification.id,
-        promptVersion: { startsWith: PHASE_D_REVIEW_VERSION },
+        promptVersion: { startsWith: config.reviewVersion },
       },
       _sum: { apiCallCount: true, estimatedCostMicrosUsd: true },
     }),
@@ -53,20 +47,21 @@ export async function phaseDUsage() {
 }
 
 /** 承認済みの合計上限を超える前に止める。reserve は次の処理で使う見込み額。 */
-async function assertBudget(reserve: number) {
-  const usage = await phaseDUsage();
-  if (usage.calls >= PHASE_D_MAX_API_CALLS)
-    throw new Error("PHASE_D_API_LIMIT_REACHED");
-  if (usage.costMicrosUsd + reserve > PHASE_D_TOTAL_BUDGET_MICROS_USD)
-    throw new Error("PHASE_D_BUDGET_EXHAUSTED");
+async function assertBudget(config: Config, reserve: number) {
+  const usage = await pipelineUsage(config);
+  if (usage.calls >= config.maxApiCalls)
+    throw new Error(`PIPELINE_API_LIMIT_REACHED:${slugOf(config)}`);
+  if (usage.costMicrosUsd + reserve > config.totalBudgetMicrosUsd)
+    throw new Error(`PIPELINE_BUDGET_EXHAUSTED:${slugOf(config)}`);
   return usage;
 }
 
-export async function reviewPhaseD(adminId: string) {
-  await assertBudget(720_000);
+export async function reviewPipeline(config: Config, adminId: string) {
+  const slug = slugOf(config);
+  await assertBudget(config, 720_000);
   const options = {
-    sourcePromptPrefix: `${PHASE_D_GENERATION_PREFIX}:${slug}`,
-    reviewPromptVersion: `${PHASE_D_REVIEW_VERSION}:${slug}`,
+    sourcePromptPrefix: `${config.generationPrefix}:${slug}`,
+    reviewPromptVersion: `${config.reviewVersion}:${slug}`,
   };
   await ensurePhase25Batches(adminId, {
     ...options,
@@ -78,25 +73,30 @@ export async function reviewPhaseD(adminId: string) {
     apiLimit: 16,
     budgetMicrosUsd: 1_280_000,
   });
-  return assertBudget(0);
+  return assertBudget(config, 0);
 }
 
-export async function runPhaseD(adminId: string) {
-  await assertBudget(2_600_000);
+export async function runPipeline(config: Config, adminId: string) {
+  const slug = slugOf(config);
+  await assertBudget(config, config.initialGeneration.budgetMicrosUsd);
   const batch = await createGenerationBatch({
     adminId,
     certificationSlug: slug,
-    plans: buildGenerationPlan(phaseDPlan.categories, phaseDDifficulties),
-    promptVersion: `${PHASE_D_GENERATION_PREFIX}:${slug}`,
-    maxApiCalls: 34,
-    budgetMicrosUsd: 2_600_000,
+    plans: buildGenerationPlan(config.categoryTargets, config.difficulties),
+    promptVersion: `${config.generationPrefix}:${slug}`,
+    ...config.initialGeneration,
   });
   await runPhase20Batch(batch.id);
-  return reviewPhaseD(adminId);
+  return reviewPipeline(config, adminId);
 }
 
-export async function supplementPhaseD(adminId: string, count: number) {
-  await assertBudget(450_000);
+export async function supplementPipeline(
+  config: Config,
+  adminId: string,
+  count: number,
+) {
+  const slug = slugOf(config);
+  await assertBudget(config, 450_000);
   const certification = await db.certification.findUniqueOrThrow({
     where: { slug },
     select: { id: true },
@@ -105,7 +105,7 @@ export async function supplementPhaseD(adminId: string, count: number) {
     where: {
       decision: { in: ["ACCEPTED", "ACCEPTED_WITH_NOTES"] },
       question: { certificationId: certification.id },
-      batch: { promptVersion: `${PHASE_D_REVIEW_VERSION}:${slug}` },
+      batch: { promptVersion: `${config.reviewVersion}:${slug}` },
     },
     select: {
       question: {
@@ -126,9 +126,9 @@ export async function supplementPhaseD(adminId: string, count: number) {
     );
   }
   const plans = buildGenerationPlan(
-    allocateDeficits(phaseDPlan.categories, categoryCounts, count),
+    allocateDeficits(config.categoryTargets, categoryCounts, count),
     allocateDeficits(
-      phaseDDifficulties,
+      config.difficulties,
       difficultyCounts,
       count,
     ) as readonly (readonly ["EASY" | "MEDIUM" | "HARD", number])[],
@@ -137,7 +137,7 @@ export async function supplementPhaseD(adminId: string, count: number) {
     where: {
       certificationId: certification.id,
       promptVersion: {
-        startsWith: `${PHASE_D_GENERATION_PREFIX}:${slug}:supplement-v`,
+        startsWith: `${config.generationPrefix}:${slug}:supplement-v`,
       },
     },
   });
@@ -145,7 +145,7 @@ export async function supplementPhaseD(adminId: string, count: number) {
     adminId,
     certificationSlug: slug,
     plans,
-    promptVersion: `${PHASE_D_GENERATION_PREFIX}:${slug}:supplement-v${sequence + 1}`,
+    promptVersion: `${config.generationPrefix}:${slug}:supplement-v${sequence + 1}`,
     maxApiCalls: Math.max(4, plans.length * 3),
     budgetMicrosUsd: Math.min(
       600_000,
@@ -153,5 +153,5 @@ export async function supplementPhaseD(adminId: string, count: number) {
     ),
   });
   await runPhase20Batch(batch.id);
-  return reviewPhaseD(adminId);
+  return reviewPipeline(config, adminId);
 }

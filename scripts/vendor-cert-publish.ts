@@ -1,23 +1,19 @@
 /**
- * Phase D: AIレビュー合格（品質スコア87以上・最終レビュー ACCEPTED 系）の CLF-C02 問題から
- * 出題分野ごとの目標数（合計65）を選んで公開し、模試を有効化する。
+ * ベンダー資格: AIレビュー合格（品質スコア87以上・最終レビュー ACCEPTED 系）の問題から
+ * 出題分野ごとの目標数を選んで公開し、模試を有効化してベンダーを表示する。
  * 公開はオーナー承認後にだけ実行する。
  *
- * 実行: npx tsx scripts/run-phase-d-publish.ts
+ * 実行: npx tsx scripts/vendor-cert-publish.ts <certification-slug>
  */
 import "dotenv/config";
 import type { FinalReviewDecision } from "../src/generated/prisma/client";
 import { db } from "../src/lib/db";
-import {
-  PHASE_D_REVIEW_VERSION,
-  PHASE_D_TARGET,
-  PHASE_D_VENDOR,
-  phaseDPlan,
-} from "../src/services/phase-d-config";
+import { getCertificationPipelineConfig } from "../src/services/certification-pipeline-configs";
 
 async function main() {
-  const slug = phaseDPlan.slug;
-  const plan = phaseDPlan;
+  const pipeline = getCertificationPipelineConfig(process.argv[2] ?? "");
+  const slug = pipeline.certification.slug;
+  const plan = { categories: pipeline.categoryTargets };
   const actor = await db.user.findFirstOrThrow({
     where: { role: "ADMIN", isActive: true },
     orderBy: { lastLoginAt: "desc" },
@@ -40,7 +36,7 @@ async function main() {
         qualityScore: { gte: 87 },
         finalReview: {
           decision: { in: ["ACCEPTED", "ACCEPTED_WITH_NOTES"] },
-          batch: { promptVersion: `${PHASE_D_REVIEW_VERSION}:${slug}` },
+          batch: { promptVersion: `${pipeline.reviewVersion}:${slug}` },
         },
       },
       orderBy: [{ qualityScore: "desc" }, { id: "asc" }],
@@ -57,7 +53,8 @@ async function main() {
       );
     fixed.push(...selected);
   }
-  if (fixed.length !== PHASE_D_TARGET) throw new Error("TARGET_COUNT_MISMATCH");
+  if (fixed.length !== pipeline.target)
+    throw new Error("TARGET_COUNT_MISMATCH");
   const result = await db.$transaction(
     async (tx) => {
       const questions = await tx.question.findMany({
@@ -82,7 +79,7 @@ async function main() {
           },
         },
       });
-      if (questions.length !== PHASE_D_TARGET)
+      if (questions.length !== pipeline.target)
         throw new Error("TARGET_MISSING");
       const now = new Date();
       for (const question of questions) {
@@ -103,7 +100,7 @@ async function main() {
             question.finalReview?.decision ?? "",
           ) ||
           question.finalReview?.batch.promptVersion !==
-            `${PHASE_D_REVIEW_VERSION}:${slug}`
+            `${pipeline.reviewVersion}:${slug}`
         )
           throw new Error(`PRECONDITION_FAILED:${question.id}`);
       }
@@ -151,9 +148,9 @@ async function main() {
           availabilityStatus: "AVAILABLE",
         },
       });
-      // AWS ベンダーを公開する（資格一覧でベンダー選択が表示される）。
+      // ベンダーを公開する（資格一覧のベンダー選択に表示される）。
       await tx.vendor.update({
-        where: { id: PHASE_D_VENDOR.id },
+        where: { id: pipeline.vendor.id },
         data: { isVisible: true },
       });
       return { published: questions.length, audits: questions.length };
@@ -165,7 +162,7 @@ async function main() {
 main()
   .catch((error) => {
     console.error(
-      error instanceof Error ? error.message : "PHASE_D_PUBLISH_FAILED",
+      error instanceof Error ? error.message : "VENDOR_CERT_PUBLISH_FAILED",
     );
     process.exitCode = 1;
   })

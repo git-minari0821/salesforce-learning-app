@@ -114,7 +114,9 @@ npm run test:e2e   # E2E が使える場合
 - Phase C: Vendor 次元追加＋ポータル2階層化（全ベンダー実装を先行し、リブランド反映は最終段階へ移動）
   - 2026-11-29: Vendor テーブル・ポータル2階層化・ブランド名の `src/lib/brand.ts` 集約まで実装（DECISIONS.md 参照）
 - Phase D: AWS CLF-C02 の資格登録と問題パイプライン実行
-  - 2026-11-29: 完了。ベンダー別プロンプト（`exam-context.ts`）を実装し、CLF-C02 を65問で公開（生成費用 2.30 USD、模試有効）。次は §8 の順で Azure AZ-900
+  - 2026-11-29: 完了。ベンダー別プロンプト（`exam-context.ts`）を実装し、CLF-C02 を65問で公開（生成費用 2.30 USD、模試有効）
+- Phase E: Azure AZ-900 と共通パイプライン化
+  - 2026-11-29: ベンダー資格を設定1件で追加できる共通パイプライン（`certification-pipeline-configs.ts` ＋ `scripts/vendor-cert-*.ts`）に置き換え、AZ-900 の設定と Azure のプロンプト文脈を追加。登録・生成（上限 4.0 USD）・公開はオーナー承認後に実行
 - 最終段階: 全ベンダーの資格実装が完了したら、`tokeru.dev` の取得と「トケル」へのリブランド公開反映（`src/lib/brand.ts`、SEO・OG・LP 文言、独自ドメイン設定）
 - 並行: 正式公開手続き（法務ページの専門家確認、バーチャルオフィス、税務、Stripe Live、独自ドメイン、バックアップ/PITR 確認、βテスト）— docs/PRODUCTION_LAUNCH_CHECKLIST.md が正本
 
