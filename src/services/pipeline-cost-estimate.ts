@@ -69,6 +69,27 @@ export function estimatePipelineCost(
   };
 }
 
+/** ハイブリッド方式（執筆はセッション）で API を使う最終レビューだけの見積もり。 */
+export function estimateFinalReviewCost(questionCount: number) {
+  const price = CLAUDE_PRICING[FINAL_REVIEW_MODEL];
+  const per = MEASURED_PER_QUESTION.finalReview;
+  const inputTokens = Math.round(questionCount * per.input * TOKENIZER_FACTOR);
+  const outputTokens = Math.round(
+    questionCount *
+      per.output *
+      TOKENIZER_FACTOR *
+      THINKING_MULTIPLIER.finalReview,
+  );
+  return {
+    questionCount,
+    model: FINAL_REVIEW_MODEL,
+    inputTokens,
+    outputTokens,
+    totalUsd:
+      (inputTokens * price.input + outputTokens * price.output) / 1_000_000,
+  };
+}
+
 /**
  * 承認額の検証。承認額が見積もり以上かつ設定の上限以下のときだけ実行を許可する。
  */

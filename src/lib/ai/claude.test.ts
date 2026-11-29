@@ -12,6 +12,7 @@ import {
   estimateClaudeCostUsd,
   getStageModel,
   normalizeClaudeUsage,
+  toClaudeSchema,
 } from "./claude";
 
 function fakeClient(message: Record<string, unknown>) {
@@ -74,6 +75,47 @@ describe("Claude usage and cost", () => {
         normalizeClaudeUsage({ input_tokens: 1, output_tokens: 1 }),
       ),
     ).toBeUndefined();
+  });
+});
+
+describe("toClaudeSchema", () => {
+  it("drops maxItems and clamps minItems above 1, recursively", () => {
+    expect(
+      toClaudeSchema({
+        type: "object",
+        properties: {
+          questions: {
+            type: "array",
+            minItems: 0,
+            maxItems: 10,
+            items: {
+              type: "object",
+              properties: {
+                choices: { type: "array", minItems: 4, maxItems: 4 },
+                tags: { type: "array", items: { type: "string" } },
+                score: { type: "integer", minimum: 0, maximum: 100 },
+              },
+            },
+          },
+        },
+      }),
+    ).toEqual({
+      type: "object",
+      properties: {
+        questions: {
+          type: "array",
+          minItems: 0,
+          items: {
+            type: "object",
+            properties: {
+              choices: { type: "array", minItems: 1 },
+              tags: { type: "array", items: { type: "string" } },
+              score: { type: "integer" },
+            },
+          },
+        },
+      },
+    });
   });
 });
 

@@ -49,3 +49,6 @@ next-env.d.ts
 
 # local verification helpers
 /scripts/verify-*.local.ts
+
+# Claude Code セッションで執筆した問題の作業ファイル（公開リポジトリのためコミットしない。正本はDB）
+/content/authored/

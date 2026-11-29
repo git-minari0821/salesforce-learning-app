@@ -338,14 +338,23 @@ async function recordCall(
   });
 }
 
+export function isUnbilledFailure(errorCode: string) {
+  return (
+    /^AI_REQUEST_FAILED_4\d\d$/.test(errorCode) &&
+    errorCode !== "AI_REQUEST_FAILED_429"
+  );
+}
+
 async function recordFailedCall(
   batchId: string,
   unitId: string,
   type: "GENERATE" | "REVIEW",
   model: string,
   errorCode: string,
-  reserve: number,
+  reserveIfBilled: number,
 ) {
+  // 4xx（リクエスト不備・認証など）は API 側で課金されないため 0 で記録する。
+  const reserve = isUnbilledFailure(errorCode) ? 0 : reserveIfBilled;
   await db.$transaction(async (tx) => {
     const batch = await tx.questionGenerationBatch.findUniqueOrThrow({
       where: { id: batchId },
