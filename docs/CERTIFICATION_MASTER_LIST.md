@@ -2,13 +2,19 @@
 
 拡張スコープ変更（オーナー指示 2026-11-29）: 各ベンダーの**現行資格を原則すべて**対象にする。追加順はベンダーごとに **入門 → アソシエイト → プロフェッショナル/専門**。問題はセッション内で執筆し、執筆とレビューを別コンテキストで行う（DECISIONS.md）。
 
-## 着手順（2026-11-29 オーナー決定）
+## 着手順（2026-11-29 決定、2026-11-30 変更）
 
-1. Google Cloud: Cloud Digital Leader
-2. AWS アソシエイト: Solutions Architect - Associate（SAA）→ Developer - Associate（DVA）→ CloudOps Engineer - Associate（SOA）
+1. ~~Google Cloud: Cloud Digital Leader~~ **公開済み（2026-11-30、60問）**
+2. **AWS の残り資格をすべて連続で実施**（2026-11-30 オーナー決定。アソシエイト → プロフェッショナル → スペシャリティ）
+   1. 入門: AI Practitioner（※オーナー指示の順序には含まれていないため、入門 → アソシエイトの原則に沿って先頭に置いた。順序は要確認）
+   2. アソシエイト: Solutions Architect（SAA）→ Developer（DVA）→ CloudOps Engineer（SOA）→ Data Engineer（DEA）→ Machine Learning Engineer（MLA。C01 → C02 へ移行中のため、着手時に現行版を確認）
+   3. プロフェッショナル: Solutions Architect（SAP）→ DevOps Engineer（DOP）→ Generative AI Developer
+   4. スペシャリティ: Security - Specialty（SCS）
+   - 除外: Advanced Networking - Specialty（**2026-12-31 廃止**）、AI Business Strategist（ベータ）
 3. 以降はこのリストの需要順（ベンダーごとに入門 → アソシエイト → プロフェッショナル/専門）
 4. IPA の4試験は2027年度の新制度、CCNA は v2.0 が確定してから着手する
 
+- 進め方: **資格ごとに新しいセッションで開始**する（コンテキストを小さく保つため）。各セッションは CLAUDE.md・本リスト・docs/QUESTION_AUTHORING.md を読んでから始める。
 - 公開は**資格ごとにオーナーの承認**を得る。まとめての自動公開はしない。
 
 ## 調査方法と確度
