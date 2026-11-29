@@ -155,7 +155,7 @@ export default async function Home() {
       <section className="mx-auto max-w-4xl px-4 py-12 text-sm leading-7 text-slate-600">
         <h2 className="font-bold text-slate-900">ご利用前に</h2>
         <p className="mt-2">
-          本サービスはSalesforce公式とは無関係の非公式学習サービスです。実際の試験問題や試験ダンプは掲載せず、合格を保証するものではありません。AI生成を含む問題は独立レビューを行っていますが、最終確認にはSalesforce公式資料をご利用ください。
+          本サービスはSalesforce、AWSなど各資格の提供元とは無関係の非公式学習サービスです。実際の試験問題や試験ダンプは掲載せず、合格を保証するものではありません。AI生成を含む問題は独立レビューを行っていますが、最終確認には各資格の公式資料をご利用ください。
         </p>
       </section>
       <FaqSection />

@@ -19,6 +19,7 @@ import {
 } from "lucide-react";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { useToast } from "@/components/ui/toast";
+import { isFreePlanCertification } from "@/lib/billing";
 import { cn } from "@/lib/utils";
 import {
   ALL,
@@ -385,12 +386,12 @@ export function CertificationPortal({
                           <span
                             className={cn(
                               "rounded-full px-3 py-1 text-xs font-bold",
-                              item.slug === "salesforce-certified-administrator"
+                              isFreePlanCertification(item.slug)
                                 ? "bg-emerald-50 text-emerald-800"
                                 : "bg-violet-50 text-violet-800",
                             )}
                           >
-                            {item.slug === "salesforce-certified-administrator"
+                            {isFreePlanCertification(item.slug)
                               ? "Free予定"
                               : "Pro予定"}
                           </span>

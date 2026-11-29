@@ -1,5 +1,19 @@
 # Architecture Decision Records
 
+## サービス名の変更: CertLab 撤回 →「トケル」（2026-11-29 オーナー決定）
+
+- 決定: 同日に決めた「CertLab」は撤回し、新名称を「トケル」とする。ドメインは `tokeru.dev` を予定。
+- 時期: ドメイン取得とリブランドの公開反映は、**全ベンダーの資格実装が完了してから**行う。それまで公開表示（`src/lib/brand.ts` の `APP_NAME` など）は「Salesforce Learning Platform」のまま維持する。
+- 文書上の表記: CLAUDE.md のサービス名は「トケル（旧 Salesforce Learning Platform）」とする。
+- 作業順への影響: Phase C は Vendor 次元追加と全ベンダー実装を先行し、リブランド反映は最終段階（CLAUDE.md §10）に移した。商標（J-PlatPat）・`tokeru.dev`・SNS ID の空き確認はリブランド反映の前に行う。
+
+## 複数ベンダー公開に伴う文言修正（2026-11-29）
+
+- AWS CLF-C02 の公開で、資格一覧の見出し・タイトル・免責表記・料金ページが Salesforce だけを前提にした内容になっていたため修正した。
+- 免責表記は「Salesforce、AWSなど各資格の提供元とは無関係」に統一した（LP・フッター・FAQ・料金・β・規約・OG画像）。
+- 無料枠の表示: CLAUDE.md §8（ベンダーごとに入門資格1つ）に従い、AWS は CLF-C02 を Free 表示にした。判定は `FREE_PLAN_CERTIFICATION_SLUGS`（`src/lib/billing.ts`）。Salesforce は現行の料金表示どおり Administrator のままで、Platform Foundations への切替は課金制御の有効化時に行う。`Certification.isEntryFree` 列への移行も同じタイミングで検討する。
+- LP の見出し（「Salesforce資格学習を、もっと効率的に」）とサイト全体のタイトル接尾辞（「Salesforce資格対策」）はブランド表現の一部として残した。リブランドの最終段階でまとめて見直す。
+
 ## Phase D（Claude Code）: AWS Certified Cloud Practitioner（CLF-C02）の登録準備（2026-11-29）
 
 ### 試験情報（2026-11-29 に AWS 公式で確認）
@@ -53,7 +67,7 @@
 ### ブランド名
 
 - サービス名の文字列を `src/lib/brand.ts`（`APP_NAME` / `APP_SHORT_NAME` / `PRO_PLAN_NAME`）に集約し、ヘッダー・フッター・メタデータ・OG画像・Proプラン名から参照するようにした。
-- **表示名は「Salesforce Learning Platform」のまま変更していない。** CertLab への切替は商標（J-PlatPat）・ドメイン・SNS ID の確認後に、`brand.ts` の変更で行う（CLAUDE.md §1, §11）。
+- **表示名は「Salesforce Learning Platform」のまま変更していない。** 新名称への切替は `brand.ts` の変更で行う（下記「サービス名の変更」参照）。
 - 「Salesforce資格」などの内容説明（LP・SEO の description）は、現時点では提供内容として正確なため残した。他ベンダーの公開に合わせて書き換える。
 
 ## Phase B（Claude Code）: AIチューター削除・UX修正（2026-11-29）

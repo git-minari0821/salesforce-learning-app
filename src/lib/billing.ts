@@ -11,9 +11,23 @@ export const PRO_PLAN = {
   interval: "month",
 } as const;
 
+/**
+ * 無料プランで使える資格（CLAUDE.md §8: ベンダーごとに入門資格を1つ）。
+ * Salesforce は現行の料金表示どおり Administrator。Platform Foundations への切替は
+ * 課金制御を有効化するときに料金ページと合わせて行う。
+ */
+export const FREE_PLAN_CERTIFICATION_SLUGS: readonly string[] = [
+  "salesforce-certified-administrator",
+  "aws-certified-cloud-practitioner",
+];
+
+export function isFreePlanCertification(slug: string) {
+  return FREE_PLAN_CERTIFICATION_SLUGS.includes(slug);
+}
+
 export const planFeatures = {
   FREE: [
-    "Administratorの通常演習・模試",
+    "Administrator・AWS Cloud Practitionerの通常演習・模試",
     "復習・学習履歴",
     "ヒートマップ・学習カレンダー",
     "試験Readyスコア",

@@ -6,9 +6,9 @@ import { Breadcrumb } from "@/components/marketing/breadcrumb";
 import { createPublicMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = createPublicMetadata({
-  title: "Salesforce資格一覧・試験対策",
+  title: "IT資格一覧・試験対策",
   description:
-    "対応中のSalesforce認定資格、問題数、模試対応状況、学習時間、試験情報を一覧で確認できます。",
+    "対応中のSalesforce・AWS認定資格の問題数、模試対応状況、学習時間、試験情報をベンダー別に一覧で確認できます。",
   path: "/certifications",
 });
 
@@ -29,13 +29,13 @@ export default async function CertificationsPage({
       />
       <div className="mb-8 max-w-3xl">
         <p className="text-sm font-bold tracking-wide text-blue-700">
-          SALESFORCE CERTIFICATION PORTAL
+          CERTIFICATION PORTAL
         </p>
         <h1 className="mt-2 text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl">
           次のキャリアにつながる資格を探す
         </h1>
         <p className="mt-4 text-base leading-7 text-slate-600">
-          ロールや専門領域からSalesforce資格を探し、問題演習と模試で学習を進められます。
+          ベンダーやロール・専門領域から資格を探し、問題演習と模試で学習を進められます。
         </p>
       </div>
       <CertificationPortal

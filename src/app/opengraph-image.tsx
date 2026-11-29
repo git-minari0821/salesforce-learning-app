@@ -37,7 +37,7 @@ export default function OpenGraphImage() {
             letterSpacing: 4,
           }}
         >
-          SALESFORCE CERTIFICATION LEARNING
+          IT CERTIFICATION LEARNING
         </div>
         <div
           style={{
@@ -78,7 +78,7 @@ export default function OpenGraphImage() {
             marginTop: 34,
           }}
         >
-          Independent learning service · Not affiliated with Salesforce
+          Independent learning service · Not affiliated with Salesforce or AWS
         </div>
       </div>
     </div>,

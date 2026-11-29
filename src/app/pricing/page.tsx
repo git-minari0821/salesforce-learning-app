@@ -16,7 +16,7 @@ import { Breadcrumb } from "@/components/marketing/breadcrumb";
 export const metadata: Metadata = createPublicMetadata({
   title: "料金プラン",
   description:
-    "Salesforce資格学習サービスのFreeプランとProプランを比較できます。",
+    "Salesforce・AWS資格学習サービスのFreeプランとProプランを比較できます。",
   path: "/pricing",
 });
 const comparison = (
@@ -25,9 +25,13 @@ const comparison = (
   mockCount: string,
 ) =>
   [
-    ["利用可能資格", "Administrator", `公開中の全${certificationCount}資格`],
-    ["問題数", "Administrator公開問題", `全${questionCount}問`],
-    ["通常演習・模試", "Administrator", `全${mockCount}資格で模試対応`],
+    [
+      "利用可能資格",
+      "Administrator・AWS Cloud Practitioner",
+      `公開中の全${certificationCount}資格`,
+    ],
+    ["問題数", "上記2資格の公開問題", `全${questionCount}問`],
+    ["通常演習・模試", "上記2資格", `全${mockCount}資格で模試対応`],
     ["正解するまで復習", "利用可能", "利用可能"],
     ["弱点集中", "基本機能", "全資格"],
     ["学習履歴・ヒートマップ", "利用可能", "利用可能"],
@@ -129,7 +133,7 @@ export default async function PricingPage() {
             {[
               [
                 "Freeでは何が使えますか？",
-                "Administratorの演習・模試、復習、履歴、学習分析をご利用いただけます。正式提供前の現在は、すべての機能を無料でお使いいただけます。",
+                "各ベンダーの入門資格（Salesforce Administrator・AWS Cloud Practitioner）の演習・模試、復習、履歴、学習分析をご利用いただけます。正式提供前の現在は、すべての機能を無料でお使いいただけます。",
               ],
               [
                 "Proは自動更新ですか？",
@@ -141,7 +145,7 @@ export default async function PricingPage() {
               ],
               [
                 "公式サービスですか？",
-                "いいえ。Salesforce公式とは無関係の非公式学習サービスです。",
+                "いいえ。Salesforce、AWSなど各資格の提供元とは無関係の非公式学習サービスです。",
               ],
               [
                 "合格は保証されますか？",
