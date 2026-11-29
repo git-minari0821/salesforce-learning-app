@@ -1,20 +1,28 @@
 # 対象資格マスターリスト（2026-11-29 調査）
 
-拡張スコープ変更（オーナー指示 2026-11-29）: 各ベンダーの**現行資格を原則すべて**対象にする。追加順はベンダーごとに **入門 → アソシエイト → プロフェッショナル/専門**。問題はセッション内で執筆し、執筆とレビューを別コンテキストで行う（DECISIONS.md）。
+拡張スコープ変更（オーナー指示 2026-11-29）: 各ベンダーの**現行資格を原則すべて**対象にする。**2026-11-30 に第1期を26資格に絞った（下の「着手順」）。本リストの残りは第2期以降の候補。**追加順はベンダーごとに **入門 → アソシエイト → プロフェッショナル/専門**。問題はセッション内で執筆し、執筆とレビューを別コンテキストで行う（DECISIONS.md）。
 
-## 着手順（2026-11-29 決定、2026-11-30 変更）
+## 着手順（第1期: 26資格。2026-11-30 オーナー決定）
 
-1. ~~Google Cloud: Cloud Digital Leader~~ **公開済み（2026-11-30、60問）**
-2. **AWS の残り資格をすべて連続で実施**（2026-11-30 オーナー決定。アソシエイト → プロフェッショナル → スペシャリティ）
-   1. 入門: AI Practitioner（入門 → アソシエイトの原則に沿って先頭。2026-11-30 オーナー確認済み）
-   2. アソシエイト: Solutions Architect（SAA）→ Developer（DVA）→ CloudOps Engineer（SOA）→ Data Engineer（DEA）→ Machine Learning Engineer（MLA。C01 → C02 へ移行中のため、着手時に現行版を確認）
-   3. プロフェッショナル: Solutions Architect（SAP）→ DevOps Engineer（DOP）→ Generative AI Developer
-   4. スペシャリティ: Security - Specialty（SCS）
-   - 除外: Advanced Networking - Specialty（**2026-12-31 廃止**）、AI Business Strategist（ベータ）
-3. 以降はこのリストの需要順（ベンダーごとに入門 → アソシエイト → プロフェッショナル/専門）
-4. IPA の4試験は2027年度の新制度、CCNA は v2.0 が確定してから着手する
+第1期の対象は次の26資格だけ。それ以外（本リストの他の資格）は第2期以降に回す（DECISIONS.md「第1期のスコープを26資格に絞り…」）。実施順はブロック順（AWS → Azure → Google Cloud → Salesforce → OutSystems → 国内 → インフラ）。
 
+公開済み: ~~Google Cloud: Cloud Digital Leader~~（2026-11-30、60問）
+
+1. **AWS**: Solutions Architect - Associate（SAA）/ Developer - Associate（DVA）/ CloudOps Engineer - Associate（SOA）/ AI Practitioner / Solutions Architect - Professional（SAP）/ Data Engineer - Associate（DEA）
+   - AI Practitioner（AIF-C01）は 2026-11-30 に作成済み（66問・レビュー合格）。公開はオーナー承認待ち
+2. **Azure**: AZ-104 / AZ-204 / AI-102 / DP-900 / SC-900 / AZ-305
+3. **Google Cloud**: Associate Cloud Engineer / Professional Cloud Architect / Professional Data Engineer / Professional Machine Learning Engineer
+4. **Salesforce**: Agentforce Specialist / Data Cloud（Data 360）Consultant
+   - Agentforce Specialist は公開済み。現行の試験ガイドとの差分を確認し、改訂として扱う（扱いはオーナーに確認）
+5. **OutSystems**: Associate Developer
+6. **国内**: ITパスポート / 基本情報技術者 / 応用情報技術者（午前のみ）/ 情報セキュリティマネジメント / G検定
+   - IPA の4試験は、2027年度の新制度への移行の注記を IPA 公式で確認してから着手する
+7. **インフラ**: CCNA（v2.0）/ LinuC レベル1
+   - CCNA は v2.0（2027-02-03〜、日本語あり）の注記を Cisco 公式で確認してから着手する
+
+- 第2期以降: 上記以外のすべて。例として AWS の Machine Learning Engineer / DevOps Engineer - Professional / Generative AI Developer - Professional / Security - Specialty
 - 進め方: **資格ごとに新しいセッションで開始**する（コンテキストを小さく保つため）。各セッションは CLAUDE.md・本リスト・docs/QUESTION_AUTHORING.md を読んでから始める。
+- レビュー: 別コンテキストで**1資格1回・全問まとめて**。修正するのは「正解の誤り」「解説の事実誤認」だけで、軽微な指摘は記録して通す。書き直し分の再確認は次の資格のレビューに同梱する（docs/QUESTION_AUTHORING.md）。
 - 公開は**資格ごとにオーナーの承認**を得る。まとめての自動公開はしない。
 
 ## 調査方法と確度

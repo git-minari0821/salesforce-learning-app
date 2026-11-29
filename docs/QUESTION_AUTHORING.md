@@ -9,10 +9,18 @@
 | 1. 執筆 | Claude Code セッション（公式資料を参照） | なし | `content/authored/<slug>/batch-XX.json`（Git 管理外） |
 | 2. 形式チェック・下書き投入 | `scripts/authored-import.ts`（既存の検証コード `codeReview`・`validateGeneratedQuestion`・重複検出） | なし | 合格分を DRAFT 登録。不合格は理由つきで表示 |
 | 3. レビュー | 執筆とは別のコンテキスト（サブエージェント／別セッション）の**誤り探し専任**レビュー役。`scripts/session-review.ts export` で書き出した下書きと、公式の試験ガイド・採点基準だけを渡す | なし | `scripts/session-review.ts record` で FinalReviewItem（判定・スコア・理由）に記録し、品質スコアに反映 |
-| 4. 書き直し | NEEDS_REVISION の問題は元の下書きを論理削除し、新しい batchLabel で書き直して 2〜3 を繰り返す | なし | — |
+| 4. 書き直し | 「正解の誤り」「解説の事実誤認」の問題だけ、元の下書きを論理削除し、新しい batchLabel で書き直して取り込む。再確認は次の資格のレビューに同梱する | なし | — |
 | 5. 公開 | `scripts/vendor-cert-publish.ts`（**資格ごとにオーナー承認**） | なし | 公開監査ログ |
 
 公開条件は従来どおり「最終レビューが ACCEPTED 系、かつ品質スコア87以上」です。レビュー役の判定は ACCEPTED（90〜100）／ACCEPTED_WITH_NOTES（軽微な指摘のみ）／NEEDS_REVISION（87未満）／EXCLUDED。
+
+## レビューの運用（第1期、2026-11-30 オーナー決定）
+
+- レビューは別コンテキストで**1資格1回、全問をまとめて**行う。分割や往復はしない。
+- NEEDS_REVISION（修正）にするのは **「正解の誤り」（正解が違う、別の選択肢も正解になりうる）と「解説の事実誤認」だけ**。誤答の弱さ・言い回し・難易度の表示・正解の見抜きやすさなどの軽微な指摘は、理由欄に記録して ACCEPTED_WITH_NOTES（87〜89）で通す。レビュー役への指示にもこの基準を書く。
+- 書き直した問題の再確認は、**次の資格のレビューに同梱**する。同梱分は書き出しファイルを分けて渡し、記録は元の資格の slug で行う。最後の資格の書き直し分だけは単独で再確認する。
+- 書き直し分の再確認が済むまでは、その資格の分野別目標がそろわず公開できないことがある。目標より数問多く書いておくと、書き直しがあっても公開を待たずに済む。
+- 実務メモ（AIF-C01 の作業から）: `session-review.ts record` は1ファイルの件数が多いとトランザクションが5秒で切れるため、12件程度ずつに分けて記録する。`sourceUrl` は AWS などベンダーの公式ドメインだけが通る（modelcontextprotocol.io は不可）。
 
 ## レビュー結果の書式
 
@@ -87,7 +95,7 @@ npx tsx scripts/vendor-cert-publish.ts <slug>
 ```
 
 - `--dry-run` は機械チェックの結果だけを表示し、DB には書き込まない。
-- レビューで NEEDS_REVISION / EXCLUDED になった問題は公開されない。直す場合は元の下書きを論理削除し、新しい `batchLabel` で書き直して取り込む。
+- レビューで NEEDS_REVISION / EXCLUDED になった問題は公開されない。直す場合は元の下書きを論理削除し、新しい `batchLabel` で書き直して取り込む（再確認は次の資格のレビューに同梱）。
 - 公開は資格ごとにオーナーの承認後に行う。
 - 休眠中（API）: `scripts/authored-review.ts`（API の最終レビュー）、`scripts/vendor-cert-run.ts`（全段 API 生成）。
 
