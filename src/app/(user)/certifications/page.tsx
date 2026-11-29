@@ -12,8 +12,12 @@ export const metadata: Metadata = createPublicMetadata({
   path: "/certifications",
 });
 
-export default async function CertificationsPage() {
-  const session = await auth();
+export default async function CertificationsPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ vendor?: string | string[] }>;
+}) {
+  const [session, params] = await Promise.all([auth(), searchParams]);
   const certifications = await listCertificationPortal(session?.user?.id);
   return (
     <main className="mx-auto w-full max-w-[92rem] min-w-0 flex-1 overflow-x-hidden px-4 py-8 sm:px-6 lg:px-8">
@@ -38,6 +42,9 @@ export default async function CertificationsPage() {
         items={certifications}
         mode="learning"
         isAuthenticated={Boolean(session?.user?.id)}
+        initialVendor={
+          typeof params.vendor === "string" ? params.vendor : undefined
+        }
       />
     </main>
   );

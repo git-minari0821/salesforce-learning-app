@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
 import { LegalPage } from "@/components/marketing/legal-page";
-import { createPublicMetadata } from "@/lib/seo";
+import { APP_NAME, createPublicMetadata } from "@/lib/seo";
 export const metadata: Metadata = createPublicMetadata({
   title: "プライバシーポリシー",
-  description:
-    "Salesforce Learning Platformにおける個人情報、Cookie、アクセス解析情報の取扱いを説明します。",
+  description: `${APP_NAME}における個人情報、Cookie、アクセス解析情報の取扱いを説明します。`,
   path: "/privacy",
 });
 export default function PrivacyPage() {

@@ -20,18 +20,14 @@ import {
 import { Button, buttonVariants } from "@/components/ui/button";
 import { useToast } from "@/components/ui/toast";
 import { cn } from "@/lib/utils";
-
-export const CERTIFICATION_CATEGORIES = [
-  "Associate",
-  "Administrator",
-  "Developer",
-  "Architect",
-  "Consultant",
-  "Marketing",
-  "AI",
-  "Data",
-  "Designer",
-] as const;
+import {
+  ALL,
+  filterPortalItems,
+  groupPortalItems,
+  listPortalCategories,
+  listPortalVendors,
+  resolveInitialVendor,
+} from "@/features/certifications/portal-filters";
 
 export const CERTIFICATION_LEARNING_ACTIONS = [
   "演習",
@@ -51,6 +47,9 @@ export type CertificationPortalItem = {
   slug: string;
   description: string | null;
   category: string;
+  vendorSlug: string;
+  vendorName: string;
+  vendorSortOrder: number;
   officialUrl: string | null;
   trailheadUrl: string | null;
   releaseName: string | null;
@@ -196,16 +195,26 @@ export function CertificationPortal({
   items,
   isAuthenticated,
   initialMockCertificationId,
+  initialVendor,
 }: {
   items: CertificationPortalItem[];
   mode: "learning" | "mock";
   isAuthenticated: boolean;
   initialMockCertificationId?: string;
+  initialVendor?: string;
 }) {
   const router = useRouter();
   const toast = useToast();
+  const vendors = useMemo(() => listPortalVendors(items), [items]);
   const [query, setQuery] = useState("");
-  const [category, setCategory] = useState("すべて");
+  const [vendor, setVendor] = useState(() =>
+    resolveInitialVendor(initialVendor, vendors),
+  );
+  const [category, setCategory] = useState(ALL);
+  const categories = useMemo(
+    () => listPortalCategories(items, vendor),
+    [items, vendor],
+  );
   const [examInfo, setExamInfo] = useState<CertificationPortalItem>();
   const [confirming, setConfirming] = useState<
     CertificationPortalItem | undefined
@@ -222,21 +231,11 @@ export function CertificationPortal({
   const [mode, setMode] = useState<
     "FULL" | "QUICK" | "WEAK_CATEGORY" | "UNANSWERED" | "LAST_INCORRECT"
   >("FULL");
-  const filtered = useMemo(() => {
-    const needle = query.trim().toLocaleLowerCase("ja");
-    return items.filter(
-      (item) =>
-        (category === "すべて" || item.category === category) &&
-        (!needle ||
-          `${item.name} ${item.japaneseName ?? ""}`
-            .toLocaleLowerCase("ja")
-            .includes(needle)),
-    );
-  }, [category, items, query]);
-  const groups = CERTIFICATION_CATEGORIES.map((name) => ({
-    name,
-    items: filtered.filter((item) => item.category === name),
-  })).filter(({ items: grouped }) => grouped.length);
+  const filtered = useMemo(
+    () => filterPortalItems(items, { vendor, category, query }),
+    [category, items, query, vendor],
+  );
+  const groups = groupPortalItems(filtered, vendor);
 
   async function startMockExam() {
     if (!confirming || pending) return;
@@ -277,27 +276,57 @@ export function CertificationPortal({
               />
             </span>
           </label>
-          <div>
-            <p className="mb-2 text-sm font-semibold text-slate-700">
-              カテゴリ
-            </p>
-            <div className="flex max-w-full gap-2 overflow-x-auto pb-1">
-              {["すべて", ...CERTIFICATION_CATEGORIES].map((value) => (
-                <button
-                  key={value}
-                  type="button"
-                  onClick={() => setCategory(value)}
-                  aria-pressed={category === value}
-                  className={cn(
-                    "min-h-11 shrink-0 rounded-full border px-4 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600",
-                    category === value
-                      ? "border-blue-700 bg-blue-700 text-white"
-                      : "border-slate-200 bg-white text-slate-700 hover:bg-sky-50",
-                  )}
-                >
-                  {value}
-                </button>
-              ))}
+          <div className="min-w-0 space-y-4">
+            {vendors.length > 1 && (
+              <div>
+                <p className="mb-2 text-sm font-semibold text-slate-700">
+                  ベンダー
+                </p>
+                <div className="flex max-w-full gap-2 overflow-x-auto pb-1">
+                  {[{ slug: ALL, name: ALL }, ...vendors].map((entry) => (
+                    <button
+                      key={entry.slug}
+                      type="button"
+                      onClick={() => {
+                        setVendor(entry.slug);
+                        setCategory(ALL);
+                      }}
+                      aria-pressed={vendor === entry.slug}
+                      className={cn(
+                        "min-h-11 shrink-0 rounded-xl border px-4 text-sm font-bold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600",
+                        vendor === entry.slug
+                          ? "border-slate-900 bg-slate-900 text-white"
+                          : "border-slate-200 bg-white text-slate-700 hover:bg-sky-50",
+                      )}
+                    >
+                      {entry.name}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+            <div>
+              <p className="mb-2 text-sm font-semibold text-slate-700">
+                カテゴリ
+              </p>
+              <div className="flex max-w-full gap-2 overflow-x-auto pb-1">
+                {[ALL, ...categories].map((value) => (
+                  <button
+                    key={value}
+                    type="button"
+                    onClick={() => setCategory(value)}
+                    aria-pressed={category === value}
+                    className={cn(
+                      "min-h-11 shrink-0 rounded-full border px-4 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600",
+                      category === value
+                        ? "border-blue-700 bg-blue-700 text-white"
+                        : "border-slate-200 bg-white text-slate-700 hover:bg-sky-50",
+                    )}
+                  >
+                    {value}
+                  </button>
+                ))}
+              </div>
             </div>
           </div>
         </div>
@@ -305,17 +334,17 @@ export function CertificationPortal({
 
       <div className="mt-10 space-y-12">
         {groups.map((group) => (
-          <section key={group.name} aria-labelledby={`group-${group.name}`}>
+          <section key={group.key} aria-labelledby={`group-${group.key}`}>
             <div className="mb-5 flex items-center gap-3">
               <span className="flex size-10 items-center justify-center rounded-xl bg-blue-700 text-white">
                 <GraduationCap className="size-5" />
               </span>
               <div>
                 <h2
-                  id={`group-${group.name}`}
+                  id={`group-${group.key}`}
                   className="text-xl font-bold text-slate-950 sm:text-2xl"
                 >
-                  {group.name}
+                  {group.title}
                 </h2>
                 <p className="text-sm text-slate-500">
                   {group.items.length}資格
@@ -349,7 +378,9 @@ export function CertificationPortal({
                       >
                         <div className="flex flex-wrap gap-1.5">
                           <span className="rounded-full bg-sky-50 px-3 py-1 text-xs font-bold text-sky-800">
-                            {item.category}
+                            {vendors.length > 1
+                              ? `${item.vendorName} · ${item.category}`
+                              : item.category}
                           </span>
                           <span
                             className={cn(
@@ -596,7 +627,8 @@ export function CertificationPortal({
             className="mt-3 min-h-11 text-sm font-semibold text-blue-700 underline"
             onClick={() => {
               setQuery("");
-              setCategory("すべて");
+              setVendor(ALL);
+              setCategory(ALL);
             }}
           >
             検索条件をクリア

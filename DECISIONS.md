@@ -1,5 +1,30 @@
 # Architecture Decision Records
 
+## Phase C（Claude Code）: ベンダー次元・ポータル2階層化・ブランド名の集約（2026-11-29）
+
+### ベンダー次元
+
+- 背景: Certification にベンダーの概念がなく、`portalCategory` は Salesforce 内の分類（Associate / Administrator など）だった。AWS などを追加する前提作業（CLAUDE.md §8）。
+- 決定:
+  - `Vendor` テーブル（slug 一意・name・sortOrder・isVisible）を新設し、`Certification.vendorId`（必須、FK、`ON DELETE RESTRICT`）を追加した。
+  - migration `20261129010000_phase_c_vendor_dimension` で `vendor_salesforce`（slug `salesforce`）を作成し、既存の全資格を紐付ける。追加のみで既存データは変更しない。
+  - `vendorId` の DB 既定値は `vendor_salesforce` とした。過去の資格投入スクリプト（phase34〜41）や seed がベンダー未指定のまま動き続けるため。**他ベンダーの資格は必ず vendorId を明示して登録する。**
+  - `portalCategory` は「ベンダー内の分類」としてそのまま使う（列名は変えない）。
+- 代替案: `Certification.vendor` を文字列列にする（表示名・並び順・公開制御を持てない）／既定値なしの必須列（過去スクリプトと seed の改修が必要で、影響に対して得るものが小さい）。
+
+### ポータルの2階層化
+
+- 「ベンダー → カテゴリ」で絞り込む。カテゴリの選択肢は選択中ベンダーの資格から作り、Salesforce の既知カテゴリは従来の順、それ以外は名前順で後ろに並べる。
+- 表示中のベンダーが1つだけのときはベンダー選択を出さない。現在は Salesforce のみのため、見た目は従来と同じ。
+- `/certifications?vendor=<slug>` で初期ベンダーを指定できる（存在しない slug は「すべて」）。
+- 絞り込みロジックは `portal-filters.ts` の純粋関数に分け、単体テストを付けた。
+
+### ブランド名
+
+- サービス名の文字列を `src/lib/brand.ts`（`APP_NAME` / `APP_SHORT_NAME` / `PRO_PLAN_NAME`）に集約し、ヘッダー・フッター・メタデータ・OG画像・Proプラン名から参照するようにした。
+- **表示名は「Salesforce Learning Platform」のまま変更していない。** CertLab への切替は商標（J-PlatPat）・ドメイン・SNS ID の確認後に、`brand.ts` の変更で行う（CLAUDE.md §1, §11）。
+- 「Salesforce資格」などの内容説明（LP・SEO の description）は、現時点では提供内容として正確なため残した。他ベンダーの公開に合わせて書き換える。
+
 ## Phase B（Claude Code）: AIチューター削除・UX修正（2026-11-29）
 
 ### AIチューター（ユーザー向けAI質問）の削除

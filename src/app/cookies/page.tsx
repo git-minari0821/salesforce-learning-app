@@ -1,12 +1,11 @@
 import type { Metadata } from "next";
 import { Breadcrumb } from "@/components/marketing/breadcrumb";
 import { CookieSettingsButton } from "@/components/analytics/cookie-settings-button";
-import { createPublicMetadata } from "@/lib/seo";
+import { APP_NAME, createPublicMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = createPublicMetadata({
   title: "Cookieポリシー",
-  description:
-    "Salesforce Learning Platformにおける必須Cookie、アクセス解析、同意設定について説明します。",
+  description: `${APP_NAME}における必須Cookie、アクセス解析、同意設定について説明します。`,
   path: "/cookies",
 });
 

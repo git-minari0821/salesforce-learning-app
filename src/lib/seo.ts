@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
+import { APP_NAME } from "@/lib/brand";
 
-export const APP_NAME = "Salesforce Learning Platform";
+export { APP_NAME };
 export const APP_DESCRIPTION =
   "オリジナル問題、模試、復習、学習分析でSalesforce認定資格の学習を支援する非公式サービスです。";
 export const DEFAULT_APP_URL = "https://salesforce-learning-app.vercel.app";

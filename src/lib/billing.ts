@@ -1,9 +1,11 @@
+import { PRO_PLAN_NAME } from "@/lib/brand";
+
 export type UserPlan = "FREE" | "PRO";
 
 export const BILLING_ENFORCEMENT_ENABLED = false;
 export const PRO_MONTHLY_PRICE_YEN = 980;
 export const PRO_PLAN = {
-  name: "Salesforce Learning Platform Pro",
+  name: PRO_PLAN_NAME,
   displayPriceYen: PRO_MONTHLY_PRICE_YEN,
   currency: "jpy",
   interval: "month",

@@ -110,6 +110,7 @@ npm run test:e2e   # E2E が使える場合
 - Phase A: 依存関係の再 audit と安全な更新、レート制限の本番必須化、Supabase pause 対策
 - Phase B: UX 修正（Free ボタン、ログイン文言、料金ページの状態説明の一本化）と AIチューター削除（§7）
 - Phase C: Vendor 次元追加＋ポータル2階層化＋CertLab リブランド反映（商標・ドメイン確認後）
+  - 2026-11-29: Vendor テーブル・ポータル2階層化・ブランド名の `src/lib/brand.ts` 集約まで実装。CertLab への表示切替は商標・ドメイン確認待ち（DECISIONS.md 参照）
 - Phase D: AWS CLF-C02 の資格登録と問題パイプライン実行
 - 並行: 正式公開手続き（法務ページの専門家確認、バーチャルオフィス、税務、Stripe Live、独自ドメイン、バックアップ/PITR 確認、βテスト）— docs/PRODUCTION_LAUNCH_CHECKLIST.md が正本
 

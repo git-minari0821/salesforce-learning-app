@@ -3,14 +3,13 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { getActiveActor } from "@/lib/permissions";
 import { applyBetaAction } from "./actions";
-import { createPublicMetadata } from "@/lib/seo";
+import { APP_NAME, createPublicMetadata } from "@/lib/seo";
 import { TrackOnMount } from "@/components/analytics/track-on-mount";
 import { Breadcrumb } from "@/components/marketing/breadcrumb";
 
 export const metadata: Metadata = createPublicMetadata({
   title: "無料β版のご案内",
-  description:
-    "Salesforce Learning Platformの正式公開前β版へ参加し、学習体験の改善にご協力いただけます。",
+  description: `${APP_NAME}の正式公開前β版へ参加し、学習体験の改善にご協力いただけます。`,
   path: "/beta",
 });
 
