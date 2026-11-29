@@ -20,6 +20,7 @@ export const FREE_PLAN_CERTIFICATION_SLUGS: readonly string[] = [
   "salesforce-certified-administrator",
   "aws-certified-cloud-practitioner",
   "microsoft-azure-fundamentals",
+  "google-cloud-digital-leader",
 ];
 
 export function isFreePlanCertification(slug: string) {

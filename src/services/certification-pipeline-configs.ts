@@ -168,9 +168,94 @@ const azureFundamentals: CertificationPipelineConfig = {
   initialGeneration: { maxApiCalls: 32, budgetMicrosUsd: 2_400_000 },
 };
 
+/**
+ * Google Cloud Digital Leader（2026-11-29 に公式ページと試験ガイド〔2026-08-12 公開〕で確認）。
+ * 90分・50〜60問（多肢選択・複数選択）・日本語あり・99 USD・前提条件なし。合格点は非公表。
+ * 配点: 1 デジタル変革 ~18% / 2 データ変革 ~18% / 3 AI によるイノベーション ~18% /
+ *       4 インフラとアプリのモダナイズ ~18% / 5 信頼とセキュリティ ~18% / 6 運用によるスケール ~10%
+ * 問題はセッション完結方式で作る。reviewVersion をセッションレビューに向け、公開スクリプトをそのまま使う。
+ */
+const googleCloudDigitalLeader: CertificationPipelineConfig = {
+  vendor: {
+    id: "vendor_google_cloud",
+    slug: "google-cloud",
+    name: "Google Cloud",
+    sortOrder: 40,
+  },
+  outlineVerifiedAt: VERIFIED_2026_11_29,
+  certification: {
+    slug: "google-cloud-digital-leader",
+    name: "Google Cloud Certified Cloud Digital Leader",
+    japaneseName: "Google Cloud 認定 Cloud Digital Leader",
+    portalCategory: "Foundational",
+    description:
+      "クラウドとデジタル変革、データ、AI、インフラのモダナイズ、セキュリティ、運用を、Google Cloud のプロダクトと結び付けて学ぶ入門資格のコース",
+    examDurationMinutes: 90,
+    // 公式は50〜60問。アプリの模試は中央の55問とする。
+    examQuestionCount: 55,
+    // 合格点は非公表のため、アプリの判定の目安として70%。
+    passingScorePercent: 70,
+    difficultyLevel: 1,
+    recommendedStudyHoursMin: 15,
+    recommendedStudyHoursMax: 30,
+    prerequisiteText: "なし（技術者と協働した経験があると望ましい）",
+    releaseName: "Exam guide（2026-08-12 公開）",
+    officialUrl:
+      "https://cloud.google.com/learn/certification/cloud-digital-leader",
+    updateMemo:
+      "Google Cloud 公式の認定ページと試験ガイド（2026-08-12 公開）を2026-11-29に確認。90分・50〜60問・日本語あり。合格点は非公表。",
+    sortOrder: 10,
+    categories: [
+      [
+        "digital-transformation",
+        "Digital Transformation with Google Cloud",
+        18,
+      ],
+      [
+        "data-transformation",
+        "Exploring Data Transformation with Google Cloud",
+        18,
+      ],
+      [
+        "ai-innovation",
+        "Innovating with Google Cloud Artificial Intelligence",
+        18,
+      ],
+      [
+        "infrastructure-modernization",
+        "Modernize Infrastructure and Applications with Google Cloud",
+        18,
+      ],
+      ["trust-security", "Trust and Security with Google Cloud", 18],
+      ["scaling-operations", "Scaling with Google Cloud Operations", 10],
+    ],
+  },
+  // API パイプラインは休眠。generationPrefix は記録用。
+  generationPrefix: "dormant-api-gcp-cdl-v1",
+  reviewVersion: "session-review-v1",
+  target: 60,
+  categoryTargets: [
+    ["digital-transformation", 11],
+    ["data-transformation", 11],
+    ["ai-innovation", 11],
+    ["infrastructure-modernization", 11],
+    ["trust-security", 10],
+    ["scaling-operations", 6],
+  ],
+  difficulties: [
+    ["EASY", 12],
+    ["MEDIUM", 36],
+    ["HARD", 12],
+  ],
+  totalBudgetMicrosUsd: 0,
+  maxApiCalls: 0,
+  initialGeneration: { maxApiCalls: 0, budgetMicrosUsd: 0 },
+};
+
 export const CERTIFICATION_PIPELINE_CONFIGS = [
   awsCloudPractitioner,
   azureFundamentals,
+  googleCloudDigitalLeader,
 ] as const;
 
 export function getCertificationPipelineConfig(slug: string) {
