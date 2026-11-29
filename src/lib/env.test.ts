@@ -1,6 +1,11 @@
 import { describe, expect, it } from "vitest";
 
-import { clientEnvSchema, serverEnvSchema } from "./env";
+import {
+  assertProductionBuildRequirements,
+  clientEnvSchema,
+  findMissingProductionRequirements,
+  serverEnvSchema,
+} from "./env";
 
 describe("environment schemas", () => {
   it("accepts the documented required values", () => {
@@ -16,5 +21,37 @@ describe("environment schemas", () => {
     expect(() =>
       clientEnvSchema.parse({ NEXT_PUBLIC_APP_URL: "invalid" }),
     ).toThrow();
+  });
+});
+
+describe("production build requirements", () => {
+  it("requires Upstash only on Vercel production", () => {
+    expect(
+      findMissingProductionRequirements({
+        VERCEL_ENV: "preview",
+      }),
+    ).toEqual([]);
+    expect(findMissingProductionRequirements({})).toEqual([]);
+    expect(
+      findMissingProductionRequirements({
+        VERCEL_ENV: "production",
+        UPSTASH_REDIS_REST_URL: "https://x",
+      }),
+    ).toEqual(["UPSTASH_REDIS_REST_TOKEN"]);
+  });
+
+  it("throws without leaking values", () => {
+    expect(() =>
+      assertProductionBuildRequirements({
+        VERCEL_ENV: "production",
+      }),
+    ).toThrow(/UPSTASH_REDIS_REST_URL, UPSTASH_REDIS_REST_TOKEN/);
+    expect(() =>
+      assertProductionBuildRequirements({
+        VERCEL_ENV: "production",
+        UPSTASH_REDIS_REST_URL: "https://x",
+        UPSTASH_REDIS_REST_TOKEN: "t",
+      }),
+    ).not.toThrow();
   });
 });

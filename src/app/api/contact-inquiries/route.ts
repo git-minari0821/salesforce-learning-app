@@ -21,8 +21,8 @@ export async function POST(request: Request) {
   );
   if (!parsed.success)
     return NextResponse.json({ error: "INVALID_INPUT" }, { status: 400 });
-  const ipLimit = checkContactRateLimit(`ip:${clientAddress(request)}`);
-  const emailLimit = checkContactRateLimit(`email:${parsed.data.email}`);
+  const ipLimit = await checkContactRateLimit(`ip:${clientAddress(request)}`);
+  const emailLimit = await checkContactRateLimit(`email:${parsed.data.email}`);
   if (!ipLimit.allowed || !emailLimit.allowed)
     return NextResponse.json({ error: "RATE_LIMITED" }, { status: 429 });
   try {

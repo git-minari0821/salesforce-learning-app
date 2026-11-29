@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { getActiveActor } from "@/lib/permissions";
+import { checkAnswerRateLimit } from "@/lib/rate-limit";
 import { submitAnswerSchema } from "@/schemas/practice";
 import {
   PracticeServiceError,
@@ -26,6 +27,21 @@ export async function POST(
     return NextResponse.json(
       { error: { code: "UNAUTHORIZED", message: "ログインが必要です。" } },
       { status: 401 },
+    );
+  const rate = await checkAnswerRateLimit(actor.id);
+  if (!rate.allowed)
+    return NextResponse.json(
+      {
+        error: {
+          code: "RATE_LIMITED",
+          message:
+            "回答が短時間に集中しています。少し待ってから再試行してください。",
+        },
+      },
+      {
+        status: 429,
+        headers: { "Retry-After": String(rate.retryAfterSeconds) },
+      },
     );
   const parsed = submitAnswerSchema.safeParse(
     await request.json().catch(() => null),

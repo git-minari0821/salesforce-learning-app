@@ -10,7 +10,7 @@ export async function POST(request: Request) {
   if (!actor) return Response.json({ error: "UNAUTHORIZED" }, { status: 401 });
   if (!hasTrustedOrigin(request))
     return Response.json({ error: "INVALID_ORIGIN" }, { status: 403 });
-  const rate = checkBillingRateLimit(`checkout:${actor.id}`);
+  const rate = await checkBillingRateLimit(`checkout:${actor.id}`);
   if (!rate.allowed)
     return Response.json(
       { error: "RATE_LIMITED", retryAfter: rate.retryAfterSeconds },

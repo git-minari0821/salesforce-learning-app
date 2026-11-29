@@ -26,7 +26,7 @@ export async function POST(request: Request) {
       { error: "INVALID_INPUT", details: parsed.error.flatten().fieldErrors },
       { status: 400 },
     );
-  const rate = checkTutorRateLimit(actor.id);
+  const rate = await checkTutorRateLimit(actor.id);
   if (!rate.allowed)
     return Response.json(
       { error: "RATE_LIMITED", retryAfterSeconds: rate.retryAfterSeconds },

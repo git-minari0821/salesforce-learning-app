@@ -26,11 +26,11 @@
 | `OPENAI_INPUT_COST_PER_1M` | 任意 | 入力単価の管理表示 | いいえ | 費用非表示 |
 | `OPENAI_OUTPUT_COST_PER_1M` | 任意 | 出力単価の管理表示 | いいえ | 費用非表示 |
 | `OPENAI_CACHED_INPUT_COST_PER_1M` | 任意 | キャッシュ入力単価 | いいえ | 入力単価を代用 |
-| `UPSTASH_REDIS_REST_URL` | 任意・本番推奨 | 将来の共有Rate Limit | 準秘密 | 現状はインスタンス内制限 |
-| `UPSTASH_REDIS_REST_TOKEN` | 任意・本番推奨 | Upstash認証 | はい | 現状はインスタンス内制限 |
+| `UPSTASH_REDIS_REST_URL` | Production必須 | 共有Rate Limit | 準秘密 | 未設定だとProduction buildが失敗 |
+| `UPSTASH_REDIS_REST_TOKEN` | Production必須 | Upstash認証 | はい | 同上 |
 | `SENTRY_DSN` | 任意 | 将来のエラー監視 | 準秘密 | アプリ内ログのみ |
 
-`UPSTASH_*`と`SENTRY_DSN`は設定予約であり、現リリースでは外部サービス連携が未実装である。
+`SENTRY_DSN`は設定予約であり、現リリースでは外部サービス連携が未実装である。`UPSTASH_*`はPhase A（2026-11-29）で共有Rate Limitとして接続済み。
 
 ## 初回デプロイ
 

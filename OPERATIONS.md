@@ -26,7 +26,7 @@ seedは資格・カテゴリをupsertするが、`sourceNote=phase-1-seed`の問
 
 ## Rate Limit
 
-現在のAI Rate Limitはプロセスメモリ内であり、Vercelの複数インスタンス間では共有されない。費用上限はOpenAI側Project Limitsも設定する。共有制限が必須になった時点で`UPSTASH_*`を使用する実装へ切り替える。
+Rate LimitはUpstash Redis（`UPSTASH_*`）で全インスタンス共有する。Vercel Productionでは未設定だとbuildが失敗する。Local/Previewはプロセスメモリへフォールバックする。費用上限はOpenAI側Project Limitsも併用する。DB死活は`GET /api/health`とVercel Cron（毎日）で確認する（RUNBOOK.md「Supabase 自動pause」）。
 # Stripe sandbox billing
 
 Phase42の課金基盤はStripeテストモード専用です。`BILLING_ENFORCEMENT_ENABLED=false`

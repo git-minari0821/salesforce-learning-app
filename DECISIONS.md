@@ -1,5 +1,35 @@
 # Architecture Decision Records
 
+## Phase A（Claude Code）: 依存更新・レート制限の本番必須化・Supabase pause 対策（2026-11-29）
+
+### 指示書の競合
+
+- 背景: 旧担当 Codex 向けの `10_CODEX_INSTRUCTIONS.md` / `CODEX_FIRST_PROMPT.md` / README の初期指示（「不明点があっても止めずに進める」等）と、`CLAUDE.md`（承認が必要な操作、Phase 単位の作業）が併存する。
+- 決定: ルールの正本は `CLAUDE.md`。競合時は CLAUDE.md を優先し、旧指示書は履歴として残す。
+- 影響: 課金・秘密情報・本番データ・認証方式に関わる操作は、旧指示書の記載にかかわらずオーナー承認後に行う。
+
+### レート制限
+
+- 背景: Phase 7.5 / 9 では「単一インスタンスMVPならプロセスメモリで可」としていたが、Vercel のサーバーレスはインスタンスごとにメモリが分かれ、制限が実質的に効かない。05/08 仕様の「回答 60回/分」も未実装だった。
+- 決定:
+  - `UPSTASH_REDIS_REST_URL` / `UPSTASH_REDIS_REST_TOKEN` があれば Upstash Redis（REST の INCR + PEXPIRE、固定ウィンドウ）を共有ストアにする。SDK は追加せず fetch で呼ぶ。
+  - Vercel Production（`VERCEL_ENV=production`）の build では Upstash 未設定を `next.config.ts` で拒否する。build が失敗すれば既存の正常デプロイが公開されたまま残るため、実行時に全体を落とすより安全。
+  - Local / test / Preview はメモリへフォールバックする。
+  - 外部へ送るキーは SHA-256 でハッシュし、メールアドレスや IP を平文で送らない。
+  - 共有ストア障害時、コスト・課金・問い合わせ系（generation / tutor / billing / contact）は拒否（fail-closed）、学習継続系（演習回答 60回/分、模試回答保存 120回/分）は許可（fail-open）。
+- 代替案: `@upstash/ratelimit`（依存が増える）、Vercel KV / Edge Config（用途が合わない）、実行時の env 検証で起動拒否（設定漏れ時に本番全体が落ちる）。
+
+### Supabase pause 対策
+
+- 決定: 認証不要の `GET /api/health`（`SELECT 1`、5秒タイムアウト、障害時は詳細を出さず 503）を追加し、`vercel.json` の Cron で毎日1回呼ぶ。Phase 10 の「`vercel.json` は追加しない」はこの用途に限り変更する。
+- 理由: 延命（定期アクティビティ）と検知（外部監視の対象）を1つのエンドポイントで兼ねる。Hobby プランの Cron は1日1回まで。
+- 未決事項（オーナー判断）: 外部死活監視の導入、Supabase Pro 化（有料）。
+- 公開統計のフォールバックがエラーを黙って握り潰していたため、ログ出力を追加した（DB停止を見逃さないため）。
+
+### 依存更新
+
+- 詳細は SECURITY.md の「Phase A dependency re-audit」。Prisma は 7.10.1 を採用した（7.9.0 見送りの判断を更新）。vitest は npm 10.9.2 の不具合で更新できず保留。
+
 ## Phase45：問い合わせ・β版・正式公開準備（2026-07-29）
 
 - 問い合わせは外部メールへ送らずDB保存を正とし、返信文ドラフトを管理画面へ保存する。
