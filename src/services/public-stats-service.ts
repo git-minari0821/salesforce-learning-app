@@ -137,7 +137,11 @@ const getCachedPublicLearningStats = unstable_cache(
 export async function getPublicLearningStats(): Promise<PublicLearningStats> {
   try {
     return await getCachedPublicLearningStats();
-  } catch {
+  } catch (error) {
+    // LPはフォールバックで表示を継続するが、DB停止（Supabase pause等）を見逃さないよう記録する。
+    console.error("[public-stats] falling back to static stats", {
+      error: error instanceof Error ? error.name : "unknown",
+    });
     return { ...PUBLIC_STATS_FALLBACK };
   }
 }

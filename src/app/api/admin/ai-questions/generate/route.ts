@@ -12,7 +12,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "UNAUTHORIZED" }, { status: 401 });
   if (actor.role !== "ADMIN")
     return NextResponse.json({ error: "FORBIDDEN" }, { status: 403 });
-  const rate = checkGenerationRateLimit(actor.id);
+  const rate = await checkGenerationRateLimit(actor.id);
   if (!rate.allowed)
     return NextResponse.json(
       { error: "RATE_LIMITED", retryAfterSeconds: rate.retryAfterSeconds },

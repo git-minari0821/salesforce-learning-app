@@ -31,8 +31,8 @@
 | `OPENAI_INPUT_COST_PER_1M` | 費用推定 | 100万token単価、0以上 | 同上 | 非秘密 / 禁止 | 任意 | 未設定はドル推定を表示しない |
 | `OPENAI_OUTPUT_COST_PER_1M` | 費用推定 | 同上 | 同上 | 非秘密 / 禁止 | 任意 | 同上 |
 | `OPENAI_CACHED_INPUT_COST_PER_1M` | cached入力費用 | 同上 | 同上 | 非秘密 / 禁止 | 任意 | 未設定は入力単価を代用 |
-| `UPSTASH_REDIS_REST_URL` | 共有Rate Limit予約 | Upstash ConsoleのREST URL | 同上 | Sensitive推奨 / 禁止 | 現在任意 | 現実装は未接続。未設定時はメモリ制限 |
-| `UPSTASH_REDIS_REST_TOKEN` | Upstash認証予約 | Upstash Console | 同上 | Secret / 禁止 | 現在任意 | 現実装は未接続 |
+| `UPSTASH_REDIS_REST_URL` | 共有Rate Limit | Upstash ConsoleのREST URL | 同上 | Sensitive推奨 / 禁止 | Production必須 | 未設定だとProduction buildが失敗。Local/Previewはメモリ制限 |
+| `UPSTASH_REDIS_REST_TOKEN` | Upstash認証 | Upstash Console | 同上 | Secret / 禁止 | Production必須 | 同上 |
 | `SENTRY_DSN` | 監視予約 | Sentry Project Settings | 同上 | Sensitive推奨 / 禁止 | 現在任意 | 現実装は未接続 |
 | `STRIPE_SECRET_KEY` | Stripe Sandbox API | `sk_test_***`。Developers → API keys | 同上 | Secret / 禁止 | Sandbox利用時必須 | 再deploy。Live keyはコードが拒否 |
 | `STRIPE_WEBHOOK_SECRET` | Webhook署名 | `whsec_***`。Webhook destination | 同上 | Secret / 禁止 | Sandbox利用時必須 | 更新後再deploy。旧署名は400 |

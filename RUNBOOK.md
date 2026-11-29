@@ -36,6 +36,31 @@
 - Supabase status、接続上限、パスワード変更、SSL要件を確認する。
 - 接続文字列をログへ出さず、必要ならSecretを再登録してredeployする。
 
+## Supabase 自動pause（無料プラン）
+
+2026-11-29 に実際に発生。無料プランは一定期間（目安7日）DBへのアクティビティがないとプロジェクトが pause される。
+
+### 症状
+
+- `/certifications` など DB を読む画面が 500、ログインが Auth.js の「Server error」になる。
+- LP は公開統計のフォールバック（21資格 / 2,040問）で正常に見えるため気づきにくい。Vercel ログに `[public-stats] falling back to static stats` が出ていれば DB 停止を疑う。
+- `GET /api/health` が 503 で `{"status":"degraded","database":"timeout"|"unavailable"}` を返す。
+
+### 確認と復旧
+
+1. `https://<本番ドメイン>/api/health` を開き、503 か確認する。
+2. Supabase Dashboard でプロジェクトの状態が `Paused` か確認する（DB接続情報は画面やチケットに貼らない）。
+3. `Restore project` を実行し、完了まで待つ（数分）。
+4. `/api/health` が 200 になったら、`/certifications` の表示と Google ログインを確認する。
+5. 影響時間を記録する。
+
+### 予防
+
+- Vercel Cron が毎日 06:00 JST（UTC 21:00、Hobby は±1時間の揺れあり）に `/api/health` を呼び、`SELECT 1` で DB アクティビティを発生させる（`vercel.json`）。
+- Vercel Dashboard → Project → Cron Jobs で実行履歴と失敗を確認する。
+- 外部死活監視（例: UptimeRobot 無料枠）に `/api/health` を登録すると、pause や障害をメールで検知できる（オーナー作業・未実施）。
+- 根本対策は Supabase Pro 化（自動pauseなし・PITR利用可。有料のためオーナー承認事項）。正式公開前に判断する。
+
 ## APIキー・OAuth Secret・DB password漏洩
 
 1. 対象を直ちに失効/ローテーションする。

@@ -71,3 +71,29 @@ patch/minorでも認証・Server Action・Prisma生成物に影響するため�
 - Remaining findings are in the existing Next.js transitive image/CSS toolchain, Auth.js/Next.js dependency chain, ESLint development tooling, and Prisma CLI development tooling.
 - Automated fixes propose a major update or downgrade (`eslint` 10, `next` 9.3.3, or `next-auth` 3), so they are not safe patch/minor updates for this application and were not applied.
 - `npm audit fix --force`, unverified overrides, and dependency downgrades were not used. Reassess when mutually compatible upstream releases are available.
+
+# Phase A dependency re-audit (2026-11-29, Claude Code)
+
+- 再 audit 時点（更新前）: `npm audit` Critical 2 / High 21 / Moderate 18（計41）。
+  2026-07-30 記録（High 12 / Moderate 5）から悪化していた。Critical は `next`（≤16.4.4）と
+  `shadcn` → `@modelcontextprotocol/sdk` → `express` → `proxy-addr`。
+- 適用した更新（すべて major 以外。`npm audit fix --force`・override・downgrade は使っていない）:
+
+| パッケージ | 更新前 → 更新後 | 狙い |
+|---|---|---|
+| `next` / `eslint-config-next` | 16.2.11 → 16.4.6 | Critical（本番 Runtime）解消 |
+| `zod` | 4.4.3 → 4.6.7 | 直接依存の High 解消 |
+| `shadcn` | 4.13.0 → 4.23.1 | MCP SDK / express / proxy-addr（Critical）系の解消 |
+| `prisma` / `@prisma/client` / `@prisma/adapter-pg` | 7.8.0 → 7.10.1 | 7.9.0 で見送った advisory を含む範囲（≤7.10.0）を脱出。7.10.1 で新規 advisory 増加なしを確認 |
+| `fast-uri`（dev pin） | 3.1.4 → 3.1.9 | 直接依存の High 解消 |
+
+- 更新後: `npm audit` Critical 0 / High 9 / Moderate 9（計18）。
+  `npm audit --omit=dev`（本番依存ツリー）は High 6 / Moderate 0。
+- 本番ツリーに残る項目と到達可能性:
+  - `effect`（`@prisma/client` → `prisma` → `@prisma/config`）: Prisma CLI の設定読込用。アプリのリクエスト処理では使わない。修正は Prisma 側の更新待ち（audit の提案は 6.12.0 への downgrade で不採用）。
+  - `nanoid` / `source-map-js`（`next` → `postcss`）: build 時の CSS 処理。ユーザー入力の CSS は処理しない。
+  - `systeminformation`（`shadcn` → `@dotenvx/dotenvx`）: shadcn CLI 用。Runtime は `shadcn/tailwind.css` を build 時に読むだけ。
+- 開発専用で残す項目: `vitest` / `@vitest/mocker` / `vite`（≤8.1.5）、`typescript-eslint` 系、`brace-expansion`、`minimatch`、`js-yaml`。
+  - `vitest` 4.1.12 への更新は npm 10.9.2 の arborist の不具合（`Cannot read properties of null (reading 'edgesOut')`）で依存解決できず、`npm audit fix`（`--force` なし）も同じエラーで止まった。
+  - 対策: ローカルの npm を 11 系へ更新してから再試行する（別途）。テストランナーとdev serverは外部に公開しない。
+- 回帰確認: lint / type-check / test / build。

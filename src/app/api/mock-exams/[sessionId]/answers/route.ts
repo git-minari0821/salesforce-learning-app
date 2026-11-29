@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { getActiveActor } from "@/lib/permissions";
+import { checkMockExamAnswerRateLimit } from "@/lib/rate-limit";
 import { saveMockExamAnswerSchema } from "@/schemas/mock-exam";
 import {
   MockExamError,
@@ -23,6 +24,15 @@ export async function PUT(
   const actor = await getActiveActor();
   if (!actor)
     return NextResponse.json({ error: "UNAUTHORIZED" }, { status: 401 });
+  const rate = await checkMockExamAnswerRateLimit(actor.id);
+  if (!rate.allowed)
+    return NextResponse.json(
+      { error: "RATE_LIMITED", retryAfterSeconds: rate.retryAfterSeconds },
+      {
+        status: 429,
+        headers: { "Retry-After": String(rate.retryAfterSeconds) },
+      },
+    );
   const parsed = saveMockExamAnswerSchema.safeParse(
     await request.json().catch(() => null),
   );

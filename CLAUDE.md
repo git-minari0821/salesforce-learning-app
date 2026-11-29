@@ -1,0 +1,118 @@
+# CLAUDE.md — CertLab（旧 salesforce-learning-app）開発引き継ぎ
+
+> このファイルは Claude Code が最初に読む指示書です。旧担当は Codex で、`10_CODEX_INSTRUCTIONS.md` と `CODEX_FIRST_PROMPT.md` が存在します。ルールの正本は本ファイルとし、設計の詳細は既存ドキュメント（01〜12、docs/）を参照してください。判断が割れたら `DECISIONS.md` に記録してから進めること。
+
+## 1. プロジェクト概要
+
+- サービス名: **CertLab**（2026-11-29 決定。旧称 Salesforce Learning Platform。商標・ドメイン確認が済むまで、公開表示の変更は別途指示があるまで行わない）
+- 内容: IT資格の学習プラットフォーム。オリジナル問題の演習・復習・模試・学習分析を提供する
+- 現状（v1.15.0）: Salesforce 21資格 / 2,040問を公開中。本番 https://salesforce-learning-app.vercel.app/
+- 方向性: Salesforce 以外のベンダーへ拡張する（§8）。問題はすべてオリジナル作成で、本試験の流出問題・ダンプは絶対に扱わない
+
+## 2. 技術スタック
+
+- Next.js 16 / React 19 / TypeScript（strict）/ Tailwind CSS 4 + shadcn
+- Prisma 7.8 + PostgreSQL（Supabase、runtime は Pooler URL、migration は Direct URL）
+- Auth.js v5 beta（Google OAuth のみ、Prisma Adapter、DBセッション）
+- Stripe（Sandbox のみ稼働。`BILLING_ENFORCEMENT_ENABLED=false` の間は課金制御なし）
+- OpenAI API: 問題生成（管理側）と AIチューター（§7 の方針を厳守）
+- デプロイ: Vercel。Node 22.x
+
+## 3. 構成の要点
+
+- `src/app/` ルーティング（(auth) / (user) / admin / api）
+- 業務ロジックは `src/services/`、DB アクセスは `src/repositories/` と services 経由。UI から Prisma を直接呼ばない
+- 入力検証は Zod（`src/schemas/`）、環境変数は `src/lib/env.ts` のスキーマが正本。必須: DATABASE_URL / DIRECT_URL / AUTH_SECRET（32文字以上）
+- 認可はサーバー側で必ず再検証する（Middleware だけに依存しない）
+
+## 4. 開発コマンド（Phase 完了時は全て成功させる）
+
+```bash
+npm run lint
+npm run type-check
+npm run test
+npm run build
+npm run test:e2e   # E2E が使える場合
+```
+
+## 5. 実装原則（旧 Codex 指示書から継承）
+
+- Server Component を優先し、クライアントコンポーネントは最小限
+- `any` を安易に使わない。エラーを握り潰さない。秘密情報をログに出さない
+- 回答前に正解情報をクライアントへ渡さない。正誤判定はサーバー側
+- 既存の回答履歴を破壊しない。回答履歴のある問題を安易に物理削除しない
+- 画面にはローディング／空／エラー状態を実装する
+- 作業は Phase 単位。一度に複数 Phase を混ぜない。完了時は旧指示書 §6 の報告形式で報告する
+- 設計と異なる実装が必要なら、先に `DECISIONS.md` へ背景・決定・理由・影響・代替案を記録する
+
+## 6. 禁止事項・承認が必要な操作
+
+禁止:
+- 本試験の流出問題の収集・登録
+- `.env` のコミット、APIキーのソース直書き
+- `npm audit fix --force`（major 更新・ダウングレードの自動適用）
+- Prisma の `db push` を本番手順にすること
+- Stripe の live キー使用（Sandbox のみ許可）
+- テスト・型エラーを無視して完了扱いにすること
+
+オーナー（Minari）の承認が必要:
+- 課金が発生する外部サービスの利用・上限変更
+- 本番データの削除、認証方式の大幅変更、主要エンティティの削除
+- 秘密情報の新規入力・ローテーション
+
+## 7. AIチューター（ユーザー向けAI質問）は削除する【2026-11-29 オーナー決定】
+
+- 決定: ユーザー向けの AI質問機能（ai-tutor）は **機能ごと削除** する。理由は OpenAI API コストのリスク（月次上限が未実装で、料金ページの「Free 月3回／Pro 月50回」という約束と実装が乖離していた）
+- 削除範囲:
+  - `src/app/api/ai-tutor/`（route とテスト）
+  - `src/services/ai-tutor-service.ts` と関連テスト、`src/schemas/ai-tutor.ts`
+  - AI質問の UI コンポーネントと導線（演習・回答画面の「AIに質問」系）
+  - レート制限の tutor 専用分（`checkTutorRateLimit` 等。使用箇所がなくなれば）
+  - 料金ページ・LP・FAQ の「AIへの追加質問」表記（Free 月3回／Pro 月50回）。Pro の価値訴求は「全資格・全問題／正解するまで復習・弱点集中／学習分析」で組み直す
+  - AiTutorUsage テーブルは、既存データの扱いを DECISIONS.md に記録したうえで migration で削除する（履歴データを消す変更なので独断で進めない）
+- 削除しないもの: **管理側の問題生成 AI**（ai-generation）は別機能。こちらはオーナーが実行を管理するバッチ処理で、実行前に概算コストを提示して承認を得る運用は継続する
+- env の OPENAI_* は問題生成用に残る。チューター専用の前提で書かれた説明があれば合わせて直す
+
+## 8. ベンダー拡張の方針
+
+- 最終像: IT資格を広く網羅する「CertLab」。ただし 1 資格 = 60〜120 問の品質ゲート（生成→検証→AIレビュー→公開監査）を通すため、需要順に段階追加する
+- 追加順（推奨）: 1. AWS（Cloud Practitioner CLF-C02）→ 2. Azure（AZ-900）→ 3. Google Cloud（Cloud Digital Leader）→ 4. OutSystems（Associate Developer）→ 5. 国内資格（ITパスポート／基本情報技術者／G検定 など）
+- 前提作業: Certification にベンダー次元がない（portalCategory は Salesforce 内分類）。Vendor テーブル新設または vendor 列追加＋既存21資格への salesforce 一括付与、ポータルの「ベンダー→資格」2階層化、"Salesforce" 固定文言・SEO の変数化
+- 注意: Azure AI-900 は 2026-06-30 終了予定で後継は AI-901。OutSystems の Professional Developer は単独試験ではない
+
+### 課金モデル【2026-11-29 オーナー決定】
+
+- 方式: サブスクリプション（Pro 月額 ¥980 は現行踏襲）
+- **無料範囲: ベンダーごとに「最初に取る入門資格」を1つだけ無料**にする。それ以外の資格はすべて Pro 限定
+  - Salesforce: Platform Foundations（Associate）
+  - AWS: Cloud Practitioner（CLF-C02）
+  - Azure: AZ-900
+  - Google Cloud: Cloud Digital Leader
+  - OutSystems: Associate Developer
+  - 国内資格を追加する場合も、入門にあたる1資格を無料枠にする
+- 無料枠の資格は演習・復習・模試までフルに使える前提（「入口で体験→次の資格から課金」の導線が狙い）。ゲスト体験とは別物として、ログイン後の無料範囲として設計する
+- **現行との差分**: 現在の料金ページは Free = Administrator のみ。このモデルでは Salesforce の無料枠が Foundations に移る。料金ページ・LP の表記と、課金制御（BILLING_ENFORCEMENT_ENABLED を有効化するタイミング）も合わせて切り替える
+- 実装メモ: 無料枠は資格側のフラグ（例: Certification.isEntryFree）で管理し、ベンダー追加時はそのベンダーの入門資格にフラグを立てる。認可判定はサーバー側で行う既存原則どおり
+- 移行時の注意: 課金制御が無効な現在は全機能が無料で使えている。制御を有効化する際は、既存ユーザーの学習履歴・進捗を壊さず、有料化の告知期間を設けること（DECISIONS.md に記録）
+
+## 9. 既知の問題（優先度順）
+
+1. **Supabase 無料プランの自動 pause（2026-11-29 に実際に発生）**: DB が止まると /certifications が 500、ログインが Auth.js の Server error になる。LP は統計フォールバックで無事に見えるため気づきにくい。対策: 定期アクティビティでの延命、公開時の Pro 化、pause 検知。障害時はまず Supabase の状態を確認（RUNBOOK.md 参照）
+   - Phase A（2026-11-29）: `GET /api/health` と Vercel Cron（毎日 06:00 JST）を追加。外部死活監視と Pro 化はオーナー判断で未実施
+2. 依存パッケージの脆弱性残存。Phase A（2026-11-29）で Critical 2 / High 21 / Moderate 18 → Critical 0 / High 9 / Moderate 9 に改善（本番ツリーは High 6、いずれも build/CLI 経路）。Prisma は 7.10.1 へ更新済み。vitest は npm 10.9.2 の不具合で更新保留（SECURITY.md 参照）
+3. レート制限: Phase A で Upstash 共有ストアを実装し、Vercel Production の build で必須化した（未設定なら build 失敗）。**本番反映の前に、オーナーが Upstash を作成して Vercel に `UPSTASH_REDIS_REST_URL` / `UPSTASH_REDIS_REST_TOKEN` を登録する必要がある**
+4. UX（2026-11-29 実地確認）: 料金ページの Free ボタンが白地に白文字でほぼ不可視／ログイン画面の「社内のGoogleアカウントで続行してください」という文言／ゲスト体験なし／料金表示と「課金準備中」説明の併記が分かりにくい
+5. ログインが Google のみ。メールリンク認証の追加を検討
+
+## 10. 作業順（当面）
+
+- Phase A: 依存関係の再 audit と安全な更新、レート制限の本番必須化、Supabase pause 対策
+- Phase B: UX 修正（Free ボタン、ログイン文言、料金ページの状態説明の一本化）と AIチューター削除（§7）
+- Phase C: Vendor 次元追加＋ポータル2階層化＋CertLab リブランド反映（商標・ドメイン確認後）
+- Phase D: AWS CLF-C02 の資格登録と問題パイプライン実行
+- 並行: 正式公開手続き（法務ページの専門家確認、バーチャルオフィス、税務、Stripe Live、独自ドメイン、バックアップ/PITR 確認、βテスト）— docs/PRODUCTION_LAUNCH_CHECKLIST.md が正本
+
+## 11. 未決定事項
+
+- CertLab の商標（J-PlatPat）・ドメイン・SNS ID の空き確認（未実施）
+- ベンダー追加順の最終確定（§8 は推奨）

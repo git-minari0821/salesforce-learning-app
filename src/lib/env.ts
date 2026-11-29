@@ -64,5 +64,28 @@ export function parseClientEnv(env: NodeJS.ProcessEnv = process.env) {
   return clientEnvSchema.parse(env);
 }
 
+type EnvLike = Record<string, string | undefined>;
+
+/**
+ * Vercel Production の build 時だけ検証する必須条件。
+ * build を失敗させることで、既存の正常デプロイを公開したまま設定漏れを止める。
+ * 戻り値は不足している環境変数名（値は含めない）。
+ */
+export function findMissingProductionRequirements(
+  env: EnvLike = process.env,
+): string[] {
+  if (env.VERCEL_ENV !== "production") return [];
+  const required = ["UPSTASH_REDIS_REST_URL", "UPSTASH_REDIS_REST_TOKEN"];
+  return required.filter((name) => !env[name]?.trim());
+}
+
+export function assertProductionBuildRequirements(env: EnvLike = process.env) {
+  const missing = findMissingProductionRequirements(env);
+  if (missing.length > 0)
+    throw new Error(
+      `Production build requires shared rate limit store. Missing: ${missing.join(", ")}`,
+    );
+}
+
 export type ServerEnv = z.infer<typeof serverEnvSchema>;
 export type ClientEnv = z.infer<typeof clientEnvSchema>;
