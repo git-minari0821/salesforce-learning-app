@@ -3,7 +3,6 @@ import {
   checkAnswerRateLimit,
   checkGenerationRateLimit,
   checkRateLimit,
-  checkTutorRateLimit,
   createUpstashStore,
   hashRateLimitKey,
   rateLimitPolicies,
@@ -32,20 +31,13 @@ describe("memory rate limit", () => {
     );
   });
 
-  it("limits tutor requests to ten per user", async () => {
-    for (let index = 0; index < 10; index += 1)
-      expect((await checkTutorRateLimit("user", index)).allowed).toBe(true);
-    expect((await checkTutorRateLimit("user", 10)).allowed).toBe(false);
-    expect((await checkTutorRateLimit("other", 10)).allowed).toBe(true);
-  });
-
   it("limits answers to sixty per minute and keeps policies independent", async () => {
     for (let index = 0; index < 60; index += 1)
       expect((await checkAnswerRateLimit("user", index)).allowed).toBe(true);
     const blocked = await checkAnswerRateLimit("user", 60);
     expect(blocked.allowed).toBe(false);
     expect(blocked.retryAfterSeconds).toBeGreaterThan(0);
-    expect((await checkTutorRateLimit("user", 60)).allowed).toBe(true);
+    expect((await checkGenerationRateLimit("user", 60)).allowed).toBe(true);
     expect((await checkAnswerRateLimit("user", 60_001)).allowed).toBe(true);
   });
 });
@@ -108,9 +100,9 @@ describe("store failure mode", () => {
         throw new Error("network down");
       },
     });
-    expect((await checkRateLimit(rateLimitPolicies.tutor, "u")).allowed).toBe(
-      false,
-    );
+    expect(
+      (await checkRateLimit(rateLimitPolicies.generation, "u")).allowed,
+    ).toBe(false);
     expect((await checkRateLimit(rateLimitPolicies.answer, "u")).allowed).toBe(
       true,
     );

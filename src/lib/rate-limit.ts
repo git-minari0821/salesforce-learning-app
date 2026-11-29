@@ -28,7 +28,6 @@ export const rateLimitPolicies = {
     windowMs: 10 * 60_000,
     failClosed: true,
   },
-  tutor: { name: "tutor", limit: 10, windowMs: 10 * 60_000, failClosed: true },
   billing: {
     name: "billing",
     limit: 5,
@@ -186,8 +185,6 @@ export function resetRateLimit() {
 
 export const checkGenerationRateLimit = (key: string, now?: number) =>
   checkRateLimit(rateLimitPolicies.generation, key, now);
-export const checkTutorRateLimit = (key: string, now?: number) =>
-  checkRateLimit(rateLimitPolicies.tutor, key, now);
 export const checkBillingRateLimit = (key: string, now?: number) =>
   checkRateLimit(rateLimitPolicies.billing, key, now);
 export const checkContactRateLimit = (key: string, now?: number) =>
@@ -199,6 +196,5 @@ export const checkMockExamAnswerRateLimit = (key: string, now?: number) =>
 
 /** 既存テスト互換。 */
 export const resetGenerationRateLimit = resetRateLimit;
-export const resetTutorRateLimit = resetRateLimit;
 export const resetBillingRateLimit = resetRateLimit;
 export const resetContactRateLimit = resetRateLimit;

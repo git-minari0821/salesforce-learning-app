@@ -31,7 +31,7 @@ const comparison = (
     ["正解するまで復習", "利用可能", "利用可能"],
     ["弱点集中", "基本機能", "全資格"],
     ["学習履歴・ヒートマップ", "利用可能", "利用可能"],
-    ["AI質問", "月3回予定", "月50回予定"],
+    ["学習分析・試験Readyスコア", "利用可能", "全資格"],
     ["今後追加される資格", "—", "利用可能予定"],
   ] as const;
 
@@ -69,10 +69,22 @@ export default async function PricingPage() {
           <h1 className="mt-2 text-4xl font-black">
             学習スタイルに合うプランを
           </h1>
-          <p className="mt-4 text-slate-600">
-            現在は課金準備中です。既存ユーザーの利用は制限されません。
-          </p>
         </div>
+        <section
+          aria-labelledby="pricing-status"
+          className="mx-auto mt-8 max-w-3xl rounded-2xl border border-amber-200 bg-amber-50 p-5 text-sm leading-6 text-amber-950"
+        >
+          <h2 id="pricing-status" className="font-bold">
+            正式提供前のお知らせ
+          </h2>
+          <ul className="mt-2 list-disc space-y-1 pl-5">
+            <li>現在はすべての機能を無料でご利用いただけます。</li>
+            <li>
+              Proのお申し込みはテスト環境（Stripeサンドボックス）で動作しており、実際の請求は発生しません。
+            </li>
+            <li>有料での提供を始める前に、サイト上で事前にお知らせします。</li>
+          </ul>
+        </section>
         <div className="mt-10 grid gap-6 md:grid-cols-2">
           <PlanCard name="Free" price="¥0" features={planFeatures.FREE} />
           <PlanCard
@@ -88,9 +100,6 @@ export default async function PricingPage() {
             }
           />
         </div>
-        <p className="mt-5 rounded-xl border border-amber-200 bg-amber-50 p-4 text-center text-sm font-semibold text-amber-900">
-          Stripeサンドボックス（テスト環境）です。実際の請求は発生しません。
-        </p>
         <section className="mt-12 rounded-3xl border bg-white p-5 shadow-sm sm:p-8">
           <h2 className="text-2xl font-bold">機能比較</h2>
           <div className="mt-5 space-y-3">
@@ -120,11 +129,11 @@ export default async function PricingPage() {
             {[
               [
                 "Freeでは何が使えますか？",
-                "Administratorの演習・模試、復習、履歴、学習分析を提供する予定です。",
+                "Administratorの演習・模試、復習、履歴、学習分析をご利用いただけます。正式提供前の現在は、すべての機能を無料でお使いいただけます。",
               ],
               [
                 "Proは自動更新ですか？",
-                "月額自動更新を予定していますが、現在は決済準備中で課金されません。",
+                "正式提供後は月額の自動更新になる予定です。現在はテスト環境のため請求は発生しません。",
               ],
               [
                 "解約や返金はできますか？",

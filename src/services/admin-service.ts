@@ -26,31 +26,8 @@ function assertEditor(actor: AdminActor) {
 
 export async function getAdminDashboard(actor: AdminActor) {
   assertEditor(actor);
-  const emptyAiTutorUsage = {
-    _count: { id: 0 },
-    _sum: {
-      inputTokens: null,
-      outputTokens: null,
-      totalTokens: null,
-      cachedInputTokens: null,
-      reasoningTokens: null,
-    },
-  };
-  const aiTutorUsageQuery =
-    actor.role === "ADMIN"
-      ? (db.aiTutorUsage?.aggregate({
-          _count: { id: true },
-          _sum: {
-            inputTokens: true,
-            outputTokens: true,
-            totalTokens: true,
-            cachedInputTokens: true,
-            reasoningTokens: true,
-          },
-        }) ?? Promise.resolve(emptyAiTutorUsage))
-      : Promise.resolve(emptyAiTutorUsage);
   const since = new Date(Date.now() - 7 * 86400000);
-  const [published, draft, review, stale, recent, aiTutorUsage, operations] =
+  const [published, draft, review, stale, recent, operations] =
     await Promise.all([
       db.question.count({ where: { status: "PUBLISHED", deletedAt: null } }),
       db.question.count({ where: { status: "DRAFT", deletedAt: null } }),
@@ -71,7 +48,6 @@ export async function getAdminDashboard(actor: AdminActor) {
         take: 5,
         select: { id: true, questionText: true, status: true, updatedAt: true },
       }),
-      aiTutorUsageQuery,
       actor.role === "ADMIN"
         ? Promise.all([
             db.contactInquiry.count({ where: { createdAt: { gte: since } } }),
@@ -108,7 +84,7 @@ export async function getAdminDashboard(actor: AdminActor) {
           )
         : Promise.resolve(null),
     ]);
-  return { published, draft, review, stale, recent, aiTutorUsage, operations };
+  return { published, draft, review, stale, recent, operations };
 }
 
 export async function listCertifications(actor: AdminActor) {

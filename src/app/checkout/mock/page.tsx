@@ -20,7 +20,7 @@ export default function CheckoutMockPage() {
         <div className="mt-6 rounded-2xl bg-blue-50 p-5">
           <p className="text-3xl font-black">月額 ¥980</p>
           <p className="mt-1 text-sm text-slate-600">
-            毎月自動更新予定・AI質問 月50回予定
+            毎月自動更新予定・全資格・全問題が利用可能
           </p>
         </div>
         <ul className="mt-6 space-y-3 text-sm leading-6">

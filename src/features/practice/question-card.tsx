@@ -11,7 +11,6 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { FavoriteButton } from "@/features/favorites/favorite-button";
-import { AiTutor } from "@/features/practice/ai-tutor";
 import { QuestionFeedback } from "@/features/practice/question-feedback";
 import { cn } from "@/lib/utils";
 
@@ -286,10 +285,6 @@ export function QuestionCard({ question }: { question: Question }) {
                 </a>
               )}
             </div>
-            <AiTutor
-              answerId={result.answerId}
-              questionId={question.questionId}
-            />
             <QuestionFeedback
               questionId={question.questionId}
               answerId={result.answerId}

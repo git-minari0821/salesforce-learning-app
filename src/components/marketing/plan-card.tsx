@@ -49,9 +49,13 @@ export function PlanCard({
         {footer ?? (
           <Link
             className={cn(
-              buttonVariants({ size: "lg" }),
+              // variant を1回の呼び出しで決める。default と outline を重ねると
+              // default の白文字が残り、白地に白文字で見えなくなる。
+              buttonVariants({
+                size: "lg",
+                variant: recommended ? "default" : "outline",
+              }),
               "min-h-11 w-full",
-              !recommended && buttonVariants({ variant: "outline" }),
             )}
             href={recommended ? "/pricing" : "/login"}
           >
