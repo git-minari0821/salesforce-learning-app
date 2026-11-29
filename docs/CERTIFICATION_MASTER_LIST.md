@@ -1,0 +1,131 @@
+# 対象資格マスターリスト（2026-11-29 調査）
+
+拡張スコープ変更（オーナー指示 2026-11-29）: 各ベンダーの**現行資格を原則すべて**対象にする。追加順はベンダーごとに **入門 → アソシエイト → プロフェッショナル/専門**。問題はセッション内で執筆し、執筆とレビューを別コンテキストで行う（DECISIONS.md）。
+
+## 調査方法と確度
+
+- 各ベンダーの公式ページを直接確認した（2026-11-29）。JavaScript で描画されるページはアプリ内ブラウザで描画して読んだ。
+- 確度の表記: **確認済** = 公式ページで名称を確認／**要確認** = 公式一覧を自動取得できず、着手前に1件ずつ確認が必要。
+- 受験者規模は公式が公表している数値だけを記載し、公表がないものは「非公表」とした。
+
+## 収録の判断基準
+
+- 収録: 公式の監督付き試験があり、多肢選択式で再現できるもの。日本語受験の有無は優先度に反映する。
+- 除外: ① 終了・引退が告知されたもの ② 実技（ハンズオン／パフォーマンスベース）のみの試験 ③ 講座修了証・パートナー向け認定のみで試験がないもの ④ ベータ試験（GA 後に再検討）
+
+## 1. ベンダー別リスト
+
+### Salesforce（公開済み21資格 / 合計 2,040問）
+
+| 区分 | 資格 | 状態 |
+|---|---|---|
+| 公開済み | Platform Foundations / Administrator / Platform Administrator II / Agentforce Specialist / Platform App Builder / Platform Developer I・II / JavaScript Developer / Sales Cloud・Service Cloud・Experience Cloud・Field Service Consultant / Platform Data・Integration・Sharing and Visibility・Identity and Access Management Architect / CRM Analytics and Einstein Discovery Consultant / Platform Strategy Designer / Marketing Cloud Engagement Administrator・Developer・Email Specialist | 公開済み |
+| 追加候補（確認済） | Business Analyst / B2C Solution Architect / Heroku Architect / Marketing Cloud Engagement Foundations / Marketing Cloud Next Consultant / Tableau Next Consultant / Agentforce Life Sciences Consultant / Agentforce Nonprofit Consultant | 公式カタログで名称を確認 |
+| 追加候補（要確認） | AI Associate、Data Cloud（Data 360）Consultant、Marketing Cloud Account Engagement、OmniStudio、MuleSoft、Slack、Tableau 系、Commerce 系、Industries 系 など | 公式一覧の全件取得ができなかった。着手時に Trailhead で現行かを1件ずつ確認 |
+| 除外 | Application Architect / System Architect（他資格の組み合わせで得る称号で、単独試験ではない）、Certified Technical Architect（審査会形式）、Salesforce Accredited Professional 各種（パートナー向け） | — |
+
+- 日本語: 多くの資格に日本語試験がある（資格ごとに要確認）。受験者規模: 非公表。
+
+### AWS（確認済。全13件中、収録11件）
+
+| レベル | 資格 | 備考 |
+|---|---|---|
+| 入門 | Cloud Practitioner（CLF-C02）**公開済み65問** / AI Practitioner | 日本語あり |
+| アソシエイト | Solutions Architect / Developer / CloudOps Engineer / Data Engineer / Machine Learning Engineer | Developer は改訂中。MLA は C01→C02 へ移行中 |
+| プロフェッショナル | Solutions Architect / DevOps Engineer / Generative AI Developer | Solutions Architect は改訂中 |
+| 専門 | Security - Specialty | — |
+| 除外 | Advanced Networking - Specialty（**2026-12-31 廃止**）、AI Business Strategist（ベータ） | — |
+
+- 受験者規模: 公式発表で有効な認定 142万件超・認定者 105万人超（2025年1月時点）。
+
+### Microsoft（確認済。認定77件中、収録の目安48件）
+
+- 77件の内訳: Azure・Microsoft 365・セキュリティ・Power Platform・Dynamics 365・Fabric などの役割別認定 50件（うちベータ2件）、GitHub 7件、Microsoft Office Specialist（MOS）17件、Microsoft Certified Educator ほか。
+- 収録: 役割別認定のうち GA の48件（Fundamentals → Associate → Expert/Specialty の順）。**AZ-900 は公開済み60問**。
+  - Fundamentals: Azure Fundamentals（公開済み）/ Azure AI Fundamentals（**AI-901**。AI-900 の後継）/ Azure Data Fundamentals / Security, Compliance, and Identity Fundamentals / Power Platform Fundamentals / Microsoft 365 Copilot and Agent Administration Fundamentals など
+  - Associate: Azure Administrator / Azure AI Apps and Agents Developer / Azure Network Engineer / Azure Database Administrator / Identity and Access Administrator / Security Operations Analyst / Power BI Data Analyst / Fabric Data Engineer / Dynamics 365 各種 など
+  - Expert: Azure Solutions Architect（AZ-305）/ DevOps Engineer（AZ-400）/ Cybersecurity Architect（SC-100）/ Microsoft 365 Administrator（MS-102）/ Multi-Agent AI Solutions（AI-500）/ Agentic AI Business Solutions Architect（AB-100）
+- 除外: MOS（アプリを実際に操作する実技試験）、Educator、ベータ2件（Agentic DevOps Engineer Expert、Supply Chain Management AI Consultant）。
+- 日本語: 主要な試験で日本語あり（資格ごとに要確認）。受験者規模: 非公表。
+
+### GitHub（Microsoft Learn 掲載。確認済。収録6件）
+
+- Foundations / Actions / Administration / Advanced Security / Copilot / Agentic AI Developer。
+- 除外: Agentic AI Business Professional（ベータ）。
+
+### Google Cloud（確認済。収録15件）
+
+| レベル | 資格 |
+|---|---|
+| 基礎 | Cloud Digital Leader / Generative AI Leader |
+| アソシエイト | Cloud Engineer / Google Workspace Administrator / Data Practitioner |
+| プロフェッショナル | Agentic Architect / Cloud Architect / Cloud Database Engineer / Cloud Developer / Data Engineer / Cloud DevOps Engineer / Cloud Security Engineer / Cloud Network Engineer / Machine Learning Engineer / Security Operations Engineer |
+
+- 日本語: 公式ページは日本語で提供（試験ごとの日本語可否は要確認）。受験者規模: 非公表。
+
+### OutSystems（公式は全19試験。うち10件を確認済）
+
+- 確認済（日本語あり）: Associate Developer（ODC / O11）、Architecture Specialist（ODC / O11）、Web Developer Specialist（ODC / O11）、Mobile Developer Specialist、Front-end Developer Specialist、Security Specialist、Agentic AI Specialist（英語・日本語のみ）。
+- 収録方針: 現行プラットフォームの ODC と、O11・ODC 共通の試験を優先する。O11 専用の試験は後回し。残り9件は要確認。
+- 受験者規模: 非公表。
+
+### 国内資格
+
+| 資格 | 公式試験 | 規模の目安 | 日本語 | 注意 |
+|---|---|---|---|---|
+| ITパスポート | あり（IPA、CBT） | 統計は PDF で公表（未読） | 日本語 | 2026-12-28〜2027年1月下旬は CBT 停止。**2027年度から新試験制度へ移行予定** |
+| 情報セキュリティマネジメント | あり（IPA、CBT） | 同上 | 日本語 | 同上 |
+| 基本情報技術者 | あり（IPA、CBT） | 同上 | 日本語 | 科目B（アルゴリズム・セキュリティ）は多肢選択で再現可能 |
+| 応用情報技術者 | あり（IPA、CBT） | 同上 | 日本語 | 午後の記述式は再現不可のため、**午前（多肢選択）のみ**対象 |
+| G検定 | あり（JDLA、多肢選択） | 1回あたり受験者 14,908〜17,717人（2026年第5・6回） | 日本語 | 問題数の変更あり（約145〜160問） |
+
+- IPA の4試験は2027年度に制度が変わるため、**新しいシラバスの確定を待って着手**することを推奨。
+
+### インフラ系
+
+| 資格 | 公式試験 | 規模の目安 | 日本語 | 判断 |
+|---|---|---|---|---|
+| CCNA（200-301） | あり | 非公表 | v1.1 は英語のみ／**v2.0（2027-02-03〜）は日本語あり** | v2.0 に合わせて収録（実技形式の設問は除く） |
+| CompTIA Security+ | あり（V8 = SY0-801、2026-11-17 開始） | 非公表 | V8 は英語のみ | 日本語がないため後回し |
+| LPIC（LPI） | あり（多肢選択・記入式） | 認定者 35万人超（世界） | LPIC-1・2・3 は日本語あり | 収録候補 |
+| LinuC（LPI-Japan） | あり（Level 1〜4） | 非公表 | 日本語 | 収録候補（LPIC と出題範囲が近い） |
+| CKA | あり | 非公表 | 日本語版は確認できず | **除外（実技試験）** |
+| Terraform Associate（004） | あり（多肢選択） | 非公表 | 英語のみ | 後回し |
+
+### プラットフォーム系
+
+| ベンダー | 公式試験 | 確認状況 |
+|---|---|---|
+| Databricks | あり（監督付き試験、各200 USD）: Data Analyst Associate、Data Engineer Associate・Professional、ML Engineer Associate・Professional、Generative AI Engineer Associate、Context Engineer Associate、Apache Spark Developer Associate | 確認済（日本語の可否は未記載） |
+| ServiceNow | 要確認（公式サイトへの自動アクセスが拒否された） | 要確認 |
+| Snowflake | 要確認（同上） | 要確認 |
+| SAP | 試験はあるが、一覧は公式ページで取得できず | 要確認 |
+| Oracle Java（SE 17 / 21） | 要確認（公式ページがタイムアウト） | 要確認 |
+
+### AI ベンダーの公式認定
+
+| ベンダー | 確認結果 | 判断 |
+|---|---|---|
+| Anthropic（Claude） | Anthropic Academy（academy.claude.com）は**無料講座のみ**で、監督付き試験は確認できなかった。パートナーページは導入企業の一覧で、認定制度ではない | **対象外**（試験が存在しない） |
+| OpenAI | OpenAI Academy は講座・イベントのみで、試験は確認できなかった | **対象外**（試験が確認できない） |
+| AI 系で試験があるもの | AWS AI Practitioner、AWS Generative AI Developer - Professional、Google Generative AI Leader、Microsoft Azure AI Fundamentals（AI-901）、G検定 | 各ベンダーの枠で収録 |
+
+## 2. 見込みの規模
+
+1資格の問題数は、入門 60〜65問、アソシエイト以上 65問を目安にする（CLAUDE.md §8 の 60〜120問の範囲内）。
+
+| グループ | 収録資格数（見込み） | 問題数（見込み） | 確度 |
+|---|---|---|---|
+| Salesforce 追加 | 約8〜25 | 約520〜1,600 | 8件は確認済、残りは要確認 |
+| AWS（残り10） | 10 | 650 | 確認済 |
+| Microsoft（残り47） | 47 | 約3,050 | 確認済 |
+| GitHub | 6 | 390 | 確認済 |
+| Google Cloud | 15 | 975 | 確認済 |
+| OutSystems | 約10〜19 | 約650〜1,250 | 10件は確認済 |
+| 国内（IPA 4 + G検定） | 5 | 約400 | 確認済（IPA は2027年度の新制度待ち） |
+| インフラ（CCNA・LPIC・LinuC） | 約7 | 約450 | 確認済 |
+| **小計（確認済中心）** | **約108〜129** | **約7,100〜8,800** | — |
+| 保留（Databricks 8、ServiceNow・Snowflake・SAP・Oracle Java、Security+、Terraform） | 約15〜30 | 約1,000〜2,000 | 要確認・英語のみを含む |
+
+- 公開済みは Salesforce 21資格・AWS 1資格・Azure 1資格（合計 2,165問）。
+- 実費（API）は休眠のため 0。かかるのは Claude Code セッションの利用枠とオーナーの操作時間で、1資格（60問）あたりの目安は「執筆 → 機械チェック → 別コンテキストのレビュー → 書き直し」の1サイクル。

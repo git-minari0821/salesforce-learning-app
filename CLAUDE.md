@@ -17,8 +17,8 @@
 - Prisma 7.8 + PostgreSQL（Supabase、runtime は Pooler URL、migration は Direct URL）
 - Auth.js v5 beta（Google OAuth のみ、Prisma Adapter、DBセッション）
 - Stripe（Sandbox のみ稼働。`BILLING_ENFORCEMENT_ENABLED=false` の間は課金制御なし）
-- 問題の作り方（2026-11-29 決定）: **ハイブリッド方式**。Claude Code セッションで執筆 → 機械チェックで取り込み → Claude API（Opus 5.5）の独立最終レビュー → 公開。手順は docs/QUESTION_AUTHORING.md
-- Claude API（Anthropic）: 最終レビュー（と、残置している全段 API 生成パイプライン）。2026-11-29 に OpenAI から移行（DECISIONS.md 参照）
+- 問題の作り方（2026-11-29 決定）: **セッション完結**。Claude Code セッションで執筆 → 既存の検証コードで形式チェック → 別コンテキスト（別セッション/サブエージェント）の誤り探し専任レビュー → 既存のシード/CSV 経路で下書き投入 → レビュー通過後に公開
+- Claude API（Anthropic）のパイプライン（生成・レビュー）は**休眠**。削除せずテストも維持する（DECISIONS.md 参照）
 - デプロイ: Vercel。Node 22.x
 
 ## 3. 構成の要点
@@ -79,7 +79,7 @@ npm run test:e2e   # E2E が使える場合
 
 ## 8. ベンダー拡張の方針
 
-- 最終像: IT資格を広く網羅する「トケル」。ただし 1 資格 = 60〜120 問の品質ゲート（生成→検証→AIレビュー→公開監査）を通すため、需要順に段階追加する
+- 最終像: IT資格を広く網羅する「トケル」。**各ベンダーの現行資格を原則すべて対象**（2026-11-29 決定、対象一覧は docs/CERTIFICATION_MASTER_LIST.md）。ただし 1 資格 = 60〜120 問の品質ゲート（生成→検証→AIレビュー→公開監査）を通すため、需要順に段階追加する
 - 追加順（推奨）: 1. AWS（Cloud Practitioner CLF-C02）→ 2. Azure（AZ-900）→ 3. Google Cloud（Cloud Digital Leader）→ 4. OutSystems（Associate Developer）→ 5. 国内資格（ITパスポート／基本情報技術者／G検定 など）
 - 前提作業: Certification にベンダー次元がない（portalCategory は Salesforce 内分類）。Vendor テーブル新設または vendor 列追加＋既存21資格への salesforce 一括付与、ポータルの「ベンダー→資格」2階層化、"Salesforce" 固定文言・SEO の変数化
 - 注意: Azure AI-900 は 2026-06-30 終了予定で後継は AI-901。OutSystems の Professional Developer は単独試験ではない
