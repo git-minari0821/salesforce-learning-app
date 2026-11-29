@@ -112,6 +112,7 @@ npm run test:e2e   # E2E が使える場合
 - Phase C: Vendor 次元追加＋ポータル2階層化＋CertLab リブランド反映（商標・ドメイン確認後）
   - 2026-11-29: Vendor テーブル・ポータル2階層化・ブランド名の `src/lib/brand.ts` 集約まで実装。CertLab への表示切替は商標・ドメイン確認待ち（DECISIONS.md 参照）
 - Phase D: AWS CLF-C02 の資格登録と問題パイプライン実行
+  - 2026-11-29: 登録・生成・公開スクリプトとベンダー別プロンプト（`exam-context.ts`）を実装。登録・生成（上限 4.5 USD）・公開の実行はオーナー承認待ち（DECISIONS.md 参照）
 - 並行: 正式公開手続き（法務ページの専門家確認、バーチャルオフィス、税務、Stripe Live、独自ドメイン、バックアップ/PITR 確認、βテスト）— docs/PRODUCTION_LAUNCH_CHECKLIST.md が正本
 
 ## 11. 未決定事項
