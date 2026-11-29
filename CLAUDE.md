@@ -1,10 +1,12 @@
-# CLAUDE.md — CertLab（旧 salesforce-learning-app）開発引き継ぎ
+# CLAUDE.md — トケル（旧 Salesforce Learning Platform）開発引き継ぎ
 
 > このファイルは Claude Code が最初に読む指示書です。旧担当は Codex で、`10_CODEX_INSTRUCTIONS.md` と `CODEX_FIRST_PROMPT.md` が存在します。ルールの正本は本ファイルとし、設計の詳細は既存ドキュメント（01〜12、docs/）を参照してください。判断が割れたら `DECISIONS.md` に記録してから進めること。
 
 ## 1. プロジェクト概要
 
-- サービス名: **CertLab**（2026-11-29 決定。旧称 Salesforce Learning Platform。商標・ドメイン確認が済むまで、公開表示の変更は別途指示があるまで行わない）
+- サービス名: **トケル（旧 Salesforce Learning Platform）**（2026-11-29 決定。同日に一度決めた「CertLab」は撤回）
+  - ドメインは `tokeru.dev` を予定。**ドメイン取得とリブランドの公開反映は、全ベンダーの資格実装が完了してから行う**
+  - それまで公開表示（サイト名・メタデータ・OG画像など）は現行の「Salesforce Learning Platform」のまま維持する。表示名の正本は `src/lib/brand.ts`
 - 内容: IT資格の学習プラットフォーム。オリジナル問題の演習・復習・模試・学習分析を提供する
 - 現状（v1.15.0）: Salesforce 21資格 / 2,040問を公開中。本番 https://salesforce-learning-app.vercel.app/
 - 方向性: Salesforce 以外のベンダーへ拡張する（§8）。問題はすべてオリジナル作成で、本試験の流出問題・ダンプは絶対に扱わない
@@ -76,7 +78,7 @@ npm run test:e2e   # E2E が使える場合
 
 ## 8. ベンダー拡張の方針
 
-- 最終像: IT資格を広く網羅する「CertLab」。ただし 1 資格 = 60〜120 問の品質ゲート（生成→検証→AIレビュー→公開監査）を通すため、需要順に段階追加する
+- 最終像: IT資格を広く網羅する「トケル」。ただし 1 資格 = 60〜120 問の品質ゲート（生成→検証→AIレビュー→公開監査）を通すため、需要順に段階追加する
 - 追加順（推奨）: 1. AWS（Cloud Practitioner CLF-C02）→ 2. Azure（AZ-900）→ 3. Google Cloud（Cloud Digital Leader）→ 4. OutSystems（Associate Developer）→ 5. 国内資格（ITパスポート／基本情報技術者／G検定 など）
 - 前提作業: Certification にベンダー次元がない（portalCategory は Salesforce 内分類）。Vendor テーブル新設または vendor 列追加＋既存21資格への salesforce 一括付与、ポータルの「ベンダー→資格」2階層化、"Salesforce" 固定文言・SEO の変数化
 - 注意: Azure AI-900 は 2026-06-30 終了予定で後継は AI-901。OutSystems の Professional Developer は単独試験ではない
@@ -109,13 +111,14 @@ npm run test:e2e   # E2E が使える場合
 
 - Phase A: 依存関係の再 audit と安全な更新、レート制限の本番必須化、Supabase pause 対策
 - Phase B: UX 修正（Free ボタン、ログイン文言、料金ページの状態説明の一本化）と AIチューター削除（§7）
-- Phase C: Vendor 次元追加＋ポータル2階層化＋CertLab リブランド反映（商標・ドメイン確認後）
-  - 2026-11-29: Vendor テーブル・ポータル2階層化・ブランド名の `src/lib/brand.ts` 集約まで実装。CertLab への表示切替は商標・ドメイン確認待ち（DECISIONS.md 参照）
+- Phase C: Vendor 次元追加＋ポータル2階層化（全ベンダー実装を先行し、リブランド反映は最終段階へ移動）
+  - 2026-11-29: Vendor テーブル・ポータル2階層化・ブランド名の `src/lib/brand.ts` 集約まで実装（DECISIONS.md 参照）
 - Phase D: AWS CLF-C02 の資格登録と問題パイプライン実行
-  - 2026-11-29: 登録・生成・公開スクリプトとベンダー別プロンプト（`exam-context.ts`）を実装。登録・生成（上限 4.5 USD）・公開の実行はオーナー承認待ち（DECISIONS.md 参照）
+  - 2026-11-29: 完了。ベンダー別プロンプト（`exam-context.ts`）を実装し、CLF-C02 を65問で公開（生成費用 2.30 USD、模試有効）。次は §8 の順で Azure AZ-900
+- 最終段階: 全ベンダーの資格実装が完了したら、`tokeru.dev` の取得と「トケル」へのリブランド公開反映（`src/lib/brand.ts`、SEO・OG・LP 文言、独自ドメイン設定）
 - 並行: 正式公開手続き（法務ページの専門家確認、バーチャルオフィス、税務、Stripe Live、独自ドメイン、バックアップ/PITR 確認、βテスト）— docs/PRODUCTION_LAUNCH_CHECKLIST.md が正本
 
 ## 11. 未決定事項
 
-- CertLab の商標（J-PlatPat）・ドメイン・SNS ID の空き確認（未実施）
+- 「トケル」の商標（J-PlatPat）・`tokeru.dev`・SNS ID の空き確認（未実施。リブランド反映の前に行う）
 - ベンダー追加順の最終確定（§8 は推奨）

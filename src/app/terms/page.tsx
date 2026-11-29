@@ -15,7 +15,7 @@ export default function TermsPage() {
       sections={[
         [
           "サービス内容",
-          "本サービスはSalesforce資格学習を支援する非公式サービスです。",
+          "本サービスはSalesforce・AWSなどのIT資格学習を支援する非公式サービスです。各資格の提供元とは関係ありません。",
         ],
         [
           "アカウント",
