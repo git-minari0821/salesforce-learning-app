@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
 import {
   BILLING_ENFORCEMENT_ENABLED,
-  getAiUsageSummary,
   getMockPlan,
+  planFeatures,
 } from "@/lib/billing";
 
 describe("billing mock", () => {
@@ -13,11 +13,8 @@ describe("billing mock", () => {
     expect(getMockPlan("USER")).toBe("FREE");
     expect(getMockPlan("ADMIN")).toBe("PRO");
   });
-  it("never returns a negative remaining quota", () => {
-    expect(getAiUsageSummary("FREE", 8)).toEqual({
-      used: 8,
-      limit: 3,
-      remaining: 0,
-    });
+  it("does not advertise the removed AI tutor quota", () => {
+    for (const feature of [...planFeatures.FREE, ...planFeatures.PRO])
+      expect(feature).not.toMatch(/AI.*質問/);
   });
 });

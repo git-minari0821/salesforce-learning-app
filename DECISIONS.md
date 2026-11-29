@@ -1,5 +1,30 @@
 # Architecture Decision Records
 
+## Phase B（Claude Code）: AIチューター削除・UX修正（2026-11-29）
+
+### AIチューター（ユーザー向けAI質問）の削除
+
+- 背景: CLAUDE.md §7 のオーナー決定（2026-11-29）。OpenAI API コストの上限が未実装で、料金ページの「Free 月3回／Pro 月50回」という約束と実装が乖離していた。
+- 決定: `/api/ai-tutor`、`ai-tutor-service`、`schemas/ai-tutor`、演習画面の「AIに質問する」UI、tutor 用レート制限ポリシー、`AI_LIMITS` / `getAiUsageSummary`、料金ページ・申込モック・アカウント画面の AI質問表記、管理ダッシュボードの「AI補助解説の利用量」を削除した。
+- Pro の訴求は「全資格・全問題／正解するまで復習・弱点集中／学習分析・Readyスコア」で組み直した。アカウント画面の AI利用数カードは「プランに含まれる機能」に置き換えた。
+- 残すもの: 管理側の問題生成 AI（ai-generation）と `OPENAI_*` 環境変数。
+- 共有ストア障害時に fail-closed にするポリシーは generation / billing / contact の3つになった。
+
+### AiTutorUsage テーブルの削除（2026-11-29 オーナー承認）
+
+- 削除前の記録（2026-11-29 本番を読み取り確認）: 1行のみ（ユーザー1人、2026-07-18 09:27、合計 488 トークン）。テスト利用とみられる。
+- 決定: オーナー承認を得て、モデルと `User.aiTutorUsages` / `Answer.aiTutorUsages` の relation を削除し、migration `20261129000000_phase_b_drop_ai_tutor_usage`（`DROP TABLE IF EXISTS "AiTutorUsage"`）を追加した。上記1行は退避せず破棄する。
+- 適用: build では migration を流さない既存方針どおり、マージ後に `npm run prisma:deploy` を明示実行する。アプリはこのテーブルを参照しないため、デプロイと migration の順序はどちらが先でもよい。
+- 戻し方: 必要になれば `20260718000001_phase9_ai_tutor_usage` と同じ定義のテーブルを前方 migration で再作成する（データは戻らない）。
+- 代替案: テーブルを残したまま放置する（不要な relation と型が残り続ける）／データを別テーブルへ退避してから削除する（1行のため過剰）。
+
+### UX修正
+
+- Free プランの「無料で始める」ボタン: `buttonVariants()` の default と outline を重ねていたため、default の白文字が残って白地に白文字になっていた。variant を1回の呼び出しで決めるよう修正した（`plan-card.test.tsx` で回帰を防ぐ）。
+- ログイン画面: 社内ツール時代の「社内のGoogleアカウントで続行してください」を、一般利用者向けの文言に変更した。
+- 料金ページ: 「課金準備中」の見出し下の文と、下部の「Stripeサンドボックス」注記、FAQ の「予定です」表現が散らばっていたため、上部の「正式提供前のお知らせ」1か所に集約した（全機能が無料で使えること・テスト環境で請求が発生しないこと・有料化前に告知すること）。
+- 対象外（課金モデル切替で対応）: Free 範囲を Administrator から Platform Foundations へ移す変更（CLAUDE.md §8）。課金制御を有効化するタイミングと合わせて行う。
+
 ## Phase A（Claude Code）: 依存更新・レート制限の本番必須化・Supabase pause 対策（2026-11-29）
 
 ### 指示書の競合

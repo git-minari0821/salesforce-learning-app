@@ -18,7 +18,7 @@
 
 - Supabaseの契約プランで利用可能な自動バックアップ/PITRと保持期間を運用開始前に確認する。
 - migration前に復旧点または論理バックアップを確認する。
-- 復旧後はmigration履歴、User/Question/Answer/AiTutorUsage件数、外部キー、主要導線を確認する。
+- 復旧後はmigration履歴、User/Question/Answer件数、外部キー、主要導線を確認する。
 
 ## seed
 

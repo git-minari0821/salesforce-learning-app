@@ -141,49 +141,6 @@ export default async function AdminPage() {
           </div>
         </section>
       )}
-      {user.role === "ADMIN" && (
-        <section className="mt-6 rounded-xl border bg-white p-4 sm:p-5">
-          <h2 className="font-semibold">AI補助解説の利用量</h2>
-          <div className="mt-3 grid grid-cols-2 gap-3 text-sm sm:grid-cols-3">
-            <p>
-              質問回数{" "}
-              <strong className="block text-lg">
-                {stats.aiTutorUsage._count.id}
-              </strong>
-            </p>
-            <p>
-              入力トークン{" "}
-              <strong className="block text-lg">
-                {stats.aiTutorUsage._sum.inputTokens ?? 0}
-              </strong>
-            </p>
-            <p>
-              出力トークン{" "}
-              <strong className="block text-lg">
-                {stats.aiTutorUsage._sum.outputTokens ?? 0}
-              </strong>
-            </p>
-            <p>
-              合計トークン{" "}
-              <strong className="block text-lg">
-                {stats.aiTutorUsage._sum.totalTokens ?? 0}
-              </strong>
-            </p>
-            <p>
-              キャッシュ入力{" "}
-              <strong className="block text-lg">
-                {stats.aiTutorUsage._sum.cachedInputTokens ?? 0}
-              </strong>
-            </p>
-            <p>
-              Reasoning{" "}
-              <strong className="block text-lg">
-                {stats.aiTutorUsage._sum.reasoningTokens ?? 0}
-              </strong>
-            </p>
-          </div>
-        </section>
-      )}
       <div className="mt-6 flex flex-col gap-3 sm:flex-row">
         {user.role === "ADMIN" && (
           <Button

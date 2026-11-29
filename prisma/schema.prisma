@@ -227,7 +227,6 @@ model User {
   practiceSessions    PracticeSession[]
   answers             Answer[]
   favorites           FavoriteQuestion[]
-  aiTutorUsages       AiTutorUsage[]
   mockExamSessions    MockExamSession[]
   generationBatches   QuestionGenerationBatch[]
   finalReviewBatches  FinalReviewBatch[]
@@ -238,10 +237,10 @@ model User {
   learningGoal        UserLearningGoal?
   billingCustomer     BillingCustomer?
   subscriptions       BillingSubscription[]
-  contactInquiries    ContactInquiry[]           @relation("ContactInquiryOwner")
-  assignedInquiries   ContactInquiry[]           @relation("ContactInquiryAssignee")
-  inquiryMessages     ContactInquiryMessage[]    @relation("ContactMessageSender")
-  inquiryAuditLogs    ContactInquiryAuditLog[]   @relation("ContactAuditActor")
+  contactInquiries    ContactInquiry[]            @relation("ContactInquiryOwner")
+  assignedInquiries   ContactInquiry[]            @relation("ContactInquiryAssignee")
+  inquiryMessages     ContactInquiryMessage[]     @relation("ContactMessageSender")
+  inquiryAuditLogs    ContactInquiryAuditLog[]    @relation("ContactAuditActor")
   betaApplication     BetaApplication?
   createdAt           DateTime                    @default(now())
   updatedAt           DateTime                    @updatedAt
@@ -715,25 +714,25 @@ model QuestionFeedback {
 }
 
 model ContactInquiry {
-  id              String                 @id @default(cuid())
-  referenceNumber String                 @unique @db.VarChar(32)
+  id              String                   @id @default(cuid())
+  referenceNumber String                   @unique @db.VarChar(32)
   userId          String?
-  name            String                 @db.VarChar(100)
-  email           String                 @db.VarChar(254)
+  name            String                   @db.VarChar(100)
+  email           String                   @db.VarChar(254)
   category        ContactInquiryCategory
-  subject         String                 @db.VarChar(200)
-  body            String                 @db.VarChar(5000)
-  status          ContactInquiryStatus   @default(NEW)
-  priority        ContactInquiryPriority @default(NORMAL)
+  subject         String                   @db.VarChar(200)
+  body            String                   @db.VarChar(5000)
+  status          ContactInquiryStatus     @default(NEW)
+  priority        ContactInquiryPriority   @default(NORMAL)
   assignedAdminId String?
   lastRepliedAt   DateTime?
   resolvedAt      DateTime?
-  user            User?                  @relation("ContactInquiryOwner", fields: [userId], references: [id], onDelete: SetNull)
-  assignedAdmin   User?                  @relation("ContactInquiryAssignee", fields: [assignedAdminId], references: [id], onDelete: SetNull)
+  user            User?                    @relation("ContactInquiryOwner", fields: [userId], references: [id], onDelete: SetNull)
+  assignedAdmin   User?                    @relation("ContactInquiryAssignee", fields: [assignedAdminId], references: [id], onDelete: SetNull)
   messages        ContactInquiryMessage[]
   auditLogs       ContactInquiryAuditLog[]
-  createdAt       DateTime               @default(now())
-  updatedAt       DateTime               @updatedAt
+  createdAt       DateTime                 @default(now())
+  updatedAt       DateTime                 @updatedAt
 
   @@index([userId, createdAt])
   @@index([status, createdAt])
@@ -769,14 +768,14 @@ model ContactInquiryAuditLog {
 }
 
 model BetaApplication {
-  id                  String   @id @default(cuid())
-  userId              String   @unique
-  purpose             String   @db.VarChar(1000)
-  plannedCertification String  @db.VarChar(200)
-  canProvideFeedback  Boolean
-  user                User     @relation(fields: [userId], references: [id], onDelete: Restrict)
-  createdAt           DateTime @default(now())
-  updatedAt           DateTime @updatedAt
+  id                   String   @id @default(cuid())
+  userId               String   @unique
+  purpose              String   @db.VarChar(1000)
+  plannedCertification String   @db.VarChar(200)
+  canProvideFeedback   Boolean
+  user                 User     @relation(fields: [userId], references: [id], onDelete: Restrict)
+  createdAt            DateTime @default(now())
+  updatedAt            DateTime @updatedAt
 }
 
 model QuestionFeedbackStatusLog {
@@ -905,30 +904,11 @@ model Answer {
   question                  Question                @relation(fields: [questionId], references: [id], onDelete: Restrict)
   practiceSessionQuestion   PracticeSessionQuestion @relation(fields: [practiceSessionQuestionId], references: [id], onDelete: Cascade)
   selectedChoices           AnswerSelectedChoice[]
-  aiTutorUsages             AiTutorUsage[]
   questionFeedbacks         QuestionFeedback[]
 
   @@index([userId, answeredAt])
   @@index([userId, questionId])
   @@index([questionId, isCorrect])
-}
-
-model AiTutorUsage {
-  id                String   @id @default(cuid())
-  userId            String
-  answerId          String
-  model             String
-  inputTokens       Int      @default(0)
-  outputTokens      Int      @default(0)
-  totalTokens       Int      @default(0)
-  cachedInputTokens Int      @default(0)
-  reasoningTokens   Int      @default(0)
-  createdAt         DateTime @default(now())
-  user              User     @relation(fields: [userId], references: [id], onDelete: Cascade)
-  answer            Answer   @relation(fields: [answerId], references: [id], onDelete: Cascade)
-
-  @@index([userId, createdAt])
-  @@index([createdAt])
 }
 
 model AnswerSelectedChoice {

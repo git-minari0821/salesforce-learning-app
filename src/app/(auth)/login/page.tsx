@@ -16,7 +16,7 @@ export default async function LoginPage({
       <section className="w-full max-w-md rounded-xl border bg-white p-8 shadow-sm">
         <h1 className="text-2xl font-bold">ログイン</h1>
         <p className="text-muted-foreground mt-2">
-          社内のGoogleアカウントで続行してください。
+          Googleアカウントでログインすると、学習履歴や復習の進捗を保存できます。
         </p>
         <form
           className="mt-6"

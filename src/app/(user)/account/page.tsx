@@ -1,5 +1,5 @@
 import { BillingAction } from "@/features/billing/billing-action";
-import { getAiUsageSummary } from "@/lib/billing";
+import { planFeatures } from "@/lib/billing";
 import { getSubscriptionPeriodDisplay } from "@/lib/billing-subscription-display";
 import { requireUser } from "@/lib/permissions";
 import { getStripeSandboxConfig } from "@/lib/stripe-config";
@@ -24,7 +24,6 @@ export default async function AccountPage({
     searchParams,
   ]);
   const pro = hasActiveProStatus(subscription?.status);
-  const usage = getAiUsageSummary(pro ? "PRO" : "FREE", 0);
   const configured = Boolean(getStripeSandboxConfig());
   const periodDisplay = getSubscriptionPeriodDisplay(
     subscription?.cancelAtPeriodEnd ?? false,
@@ -92,15 +91,14 @@ export default async function AccountPage({
           </div>
         </section>
         <section className="rounded-2xl border p-6 shadow-sm">
-          <p className="text-sm text-slate-500">AI質問利用数</p>
-          <p className="mt-2 text-3xl font-black">
-            {usage.used} / {usage.limit}回
-          </p>
-          <div className="mt-4 h-2 rounded-full bg-slate-100">
-            <div className="h-full w-0 rounded-full bg-blue-600" />
-          </div>
-          <p className="mt-3 text-sm text-slate-600">
-            残り {usage.remaining}回。課金制御は現在無効です。
+          <p className="text-sm text-slate-500">プランに含まれる機能</p>
+          <ul className="mt-3 space-y-2 text-sm leading-6">
+            {planFeatures[pro ? "PRO" : "FREE"].map((feature) => (
+              <li key={feature}>・{feature}</li>
+            ))}
+          </ul>
+          <p className="mt-4 text-sm text-slate-600">
+            課金制御は現在無効のため、すべての機能を利用できます。
           </p>
         </section>
       </div>

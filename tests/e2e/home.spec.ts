@@ -108,10 +108,10 @@ test("公開LPと料金・法務導線を表示する", async ({ page }) => {
   await expect(page.getByRole("heading", { name: "Free" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Pro" })).toBeVisible();
   await expect(
-    page.getByText(
-      "Stripeサンドボックス（テスト環境）です。実際の請求は発生しません。",
-    ),
+    page.getByRole("heading", { name: "正式提供前のお知らせ" }),
   ).toBeVisible();
+  await expect(page.getByText("実際の請求は発生しません")).toBeVisible();
+  await expect(page.getByText(/AI.*質問/)).toHaveCount(0);
   await expect(page.getByRole("link", { name: "Proを始める" })).toHaveAttribute(
     "href",
     "/login?callbackUrl=%2Fpricing",
