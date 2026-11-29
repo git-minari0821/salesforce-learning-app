@@ -17,7 +17,8 @@
 - Prisma 7.8 + PostgreSQL（Supabase、runtime は Pooler URL、migration は Direct URL）
 - Auth.js v5 beta（Google OAuth のみ、Prisma Adapter、DBセッション）
 - Stripe（Sandbox のみ稼働。`BILLING_ENFORCEMENT_ENABLED=false` の間は課金制御なし）
-- OpenAI API: 問題生成（管理側）と AIチューター（§7 の方針を厳守）
+- 問題の作り方（2026-11-29 決定）: **ハイブリッド方式**。Claude Code セッションで執筆 → 機械チェックで取り込み → Claude API（Opus 5.5）の独立最終レビュー → 公開。手順は docs/QUESTION_AUTHORING.md
+- Claude API（Anthropic）: 最終レビュー（と、残置している全段 API 生成パイプライン）。2026-11-29 に OpenAI から移行（DECISIONS.md 参照）
 - デプロイ: Vercel。Node 22.x
 
 ## 3. 構成の要点
@@ -73,7 +74,7 @@ npm run test:e2e   # E2E が使える場合
   - 料金ページ・LP・FAQ の「AIへの追加質問」表記（Free 月3回／Pro 月50回）。Pro の価値訴求は「全資格・全問題／正解するまで復習・弱点集中／学習分析」で組み直す
   - AiTutorUsage テーブルは、既存データの扱いを DECISIONS.md に記録したうえで migration で削除する（履歴データを消す変更なので独断で進めない）
 - 削除しないもの: **管理側の問題生成 AI**（ai-generation）は別機能。こちらはオーナーが実行を管理するバッチ処理で、実行前に概算コストを提示して承認を得る運用は継続する
-- env の OPENAI_* は問題生成用に残る。チューター専用の前提で書かれた説明があれば合わせて直す
+- 問題生成の env は 2026-11-29 に `ANTHROPIC_API_KEY` / `ANTHROPIC_MODEL` へ移行した（OPENAI_* は廃止）
 - 進捗: Phase B（2026-11-29）で API・サービス・UI・レート制限・料金表記・管理ダッシュボード集計を削除済み。AiTutorUsage テーブルはオーナー承認のうえ削除 migration を追加（本番への `prisma:deploy` はマージ後に実行。DECISIONS.md 参照）
 
 ## 8. ベンダー拡張の方針

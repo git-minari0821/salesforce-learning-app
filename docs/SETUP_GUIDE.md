@@ -55,7 +55,7 @@ MTWorksで新しいNext.jsサービスを0から公開する標準順序です�
 ## 7. OpenAI
 
 - OpenAI Platformでサービス専用ProjectとAPI keyを作成します。
-- `OPENAI_API_KEY`はSecret、`OPENAI_MODEL`はserver-only設定です。
+- `ANTHROPIC_API_KEY`はSecret、`ANTHROPIC_MODEL`はserver-only設定です（問題生成パイプライン用）。
 - Project Limits、usage、費用単価を確認し、キーや生成全文を通常ログへ出しません。
 - 未設定時も非AI機能が継続するようにします。
 - 完了: mockテスト後、承認された最小1回だけ実API確認。

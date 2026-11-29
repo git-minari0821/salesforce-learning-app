@@ -21,11 +21,8 @@
 | `NEXT_PUBLIC_APP_URL` | 必須 | 公開Origin。ローカルと本番 | いいえ（公開値） | client環境検証失敗 |
 | `APP_TIMEZONE` | 必須 | 集計タイムゾーン。`Asia/Tokyo` | いいえ | 既定`Asia/Tokyo` |
 | `ADMIN_EMAILS` | 必須 | ADMINへ昇格可能なGoogleメール一覧 | 個人情報 | ADMIN自動付与なし |
-| `OPENAI_API_KEY` | AI利用時必須 | サーバー側AI呼び出し | はい | AI APIは503相当 |
-| `OPENAI_MODEL` | AI利用時必須 | 利用モデル名 | いいえ | AI APIは503相当 |
-| `OPENAI_INPUT_COST_PER_1M` | 任意 | 入力単価の管理表示 | いいえ | 費用非表示 |
-| `OPENAI_OUTPUT_COST_PER_1M` | 任意 | 出力単価の管理表示 | いいえ | 費用非表示 |
-| `OPENAI_CACHED_INPUT_COST_PER_1M` | 任意 | キャッシュ入力単価 | いいえ | 入力単価を代用 |
+| `ANTHROPIC_API_KEY` | AI利用時必須 | サーバー側の Claude API 呼び出し | はい | AI APIは503相当 |
+| `ANTHROPIC_MODEL` | 任意 | 生成段のモデル（既定 claude-opus-5-5） | いいえ | 既定モデルを使用 |
 | `UPSTASH_REDIS_REST_URL` | Production必須 | 共有Rate Limit | 準秘密 | 未設定だとProduction buildが失敗 |
 | `UPSTASH_REDIS_REST_TOKEN` | Production必須 | Upstash認証 | はい | 同上 |
 | `SENTRY_DSN` | 任意 | 将来のエラー監視 | 準秘密 | アプリ内ログのみ |

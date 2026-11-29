@@ -4,8 +4,8 @@ vi.hoisted(() => {
   process.env.DATABASE_URL = "postgresql://user:password@localhost:5432/test";
   process.env.DIRECT_URL = "postgresql://user:password@localhost:5432/test";
   process.env.AUTH_SECRET = "test-secret-that-is-at-least-32-characters";
-  process.env.OPENAI_API_KEY = "test-key-not-a-real-secret";
-  process.env.OPENAI_MODEL = "test-model";
+  process.env.ANTHROPIC_API_KEY = "test-key-not-a-real-secret";
+  process.env.ANTHROPIC_MODEL = "claude-opus-5-5";
 });
 vi.mock("@/lib/db", () => ({
   db: {
@@ -24,7 +24,6 @@ vi.mock("@/lib/db", () => ({
 import {
   calculateAiUsage,
   generateQuestionDrafts,
-  normalizeGenerationError,
   optimizedInstructions,
   parseGeneratedResponse,
 } from "@/services/ai-generation-service";
@@ -62,35 +61,36 @@ describe("AI response parsing", () => {
     ).toEqual([]);
   });
 
-  it("maps an aborted request to the timeout error", () => {
-    const error = new Error("aborted");
-    error.name = "AbortError";
-    expect(normalizeGenerationError(error)).toEqual(new Error("AI_TIMEOUT"));
+  const usage = (inputTokens: number, outputTokens: number) => ({
+    inputTokens,
+    cacheReadTokens: 0,
+    cacheWriteTokens: 0,
+    outputTokens,
+    reasoningTokens: 0,
   });
 
-  it("calculates usage per question and hides cost without prices", () => {
-    const usage = calculateAiUsage(
-      { input_tokens: 100, output_tokens: 300, total_tokens: 400 },
-      4,
-    );
-    expect(usage.tokensPerQuestion).toBe(100);
-    expect(usage.estimatedCostUsd).toBeUndefined();
+  it("calculates usage per question and hides cost for unknown models", () => {
+    const result = calculateAiUsage(usage(100, 300), 4, "unknown-model");
+    expect(result.tokensPerQuestion).toBe(100);
+    expect(result.estimatedCostUsd).toBeUndefined();
   });
 
-  it("calculates estimated cost from configurable prices", () => {
-    const usage = calculateAiUsage(
+  it("prices Claude usage including cache reads and thinking output", () => {
+    const result = calculateAiUsage(
       {
-        input_tokens: 1000,
-        output_tokens: 2000,
-        input_tokens_details: { cached_tokens: 400 },
-        output_tokens_details: { reasoning_tokens: 100 },
+        inputTokens: 1000,
+        cacheReadTokens: 400,
+        cacheWriteTokens: 0,
+        outputTokens: 2000,
+        reasoningTokens: 100,
       },
       2,
-      { input: 2, output: 8, cached: 0.5 },
+      "claude-sonnet-5-5",
     );
-    expect(usage.reasoningTokens).toBe(100);
-    expect(usage.cachedInputTokens).toBe(400);
-    expect(usage.estimatedCostUsd).toBeCloseTo(0.0174);
+    expect(result.reasoningTokens).toBe(100);
+    expect(result.cachedInputTokens).toBe(400);
+    // (600 × $2 + 400 × $0.10 + 2000 × $10) / 1M
+    expect(result.estimatedCostUsd).toBeCloseTo(0.02124);
   });
 
   it("generates ten mixed drafts in one API request and separates invalid rows", async () => {
@@ -101,20 +101,16 @@ describe("AI response parsing", () => {
       ...questions[4],
       choices: questions[4].choices.slice(0, 3),
     };
-    const fetcher = vi.fn(
-      async () =>
-        new Response(
-          JSON.stringify({
-            output_text: JSON.stringify({ questions }),
-            usage: {
-              input_tokens: 500,
-              output_tokens: 2500,
-              total_tokens: 3000,
-            },
-          }),
-          { status: 200, headers: { "Content-Type": "application/json" } },
-        ),
-    );
+    const stream = vi.fn(() => ({
+      finalMessage: async () => ({
+        id: "msg_test",
+        model: "claude-opus-5-5",
+        stop_reason: "end_turn",
+        content: [{ type: "text", text: JSON.stringify({ questions }) }],
+        usage: { input_tokens: 500, output_tokens: 2500 },
+      }),
+    }));
+    const client = { beta: { messages: { stream } } } as never;
     const result = await generateQuestionDrafts(
       { id: "admin", role: "ADMIN" },
       {
@@ -125,9 +121,10 @@ describe("AI response parsing", () => {
         count: 10,
         additionalInstructions: "",
       },
-      fetcher,
+      client,
     );
-    expect(fetcher).toHaveBeenCalledTimes(1);
+    expect(stream).toHaveBeenCalledTimes(1);
+    expect(result.model).toBe("claude-opus-5-5");
     expect(result.items.filter((item) => "data" in item)).toHaveLength(9);
     expect(result.items.filter((item) => "error" in item)).toHaveLength(1);
     expect(result.usage.tokensPerQuestion).toBe(333);

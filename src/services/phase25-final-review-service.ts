@@ -6,13 +6,20 @@ import { db } from "@/lib/db";
 import { parseServerEnv } from "@/lib/env";
 import { semanticSimilarity } from "@/services/phase24-review-service";
 import { calculateAiUsage } from "@/services/ai-generation-service";
+import {
+  callClaudeStructured,
+  type ClaudeUsage,
+  getStageModel,
+} from "@/lib/ai/claude";
 import { type ExamContext, getExamContext } from "@/services/exam-context";
 
 export const PHASE25_PROMPT_VERSION = "phase25-final-review-2026-07-v1";
 const PHASE23_PREFIX = "phase23-2026-07-v1";
 const GLOBAL_API_LIMIT = 50;
 const GLOBAL_BUDGET_MICROS = 3_000_000;
-const CALL_RESERVE_MICROS = 80_000;
+// 1回あたりの最大見込み額（Claude Opus 5.5、max_tokens 16000）。
+export const FINAL_REVIEW_CALL_RESERVE_MICROS = 360_000;
+const CALL_RESERVE_MICROS = FINAL_REVIEW_CALL_RESERVE_MICROS;
 
 const decisionSchema = z.enum([
   "ACCEPTED",
@@ -135,17 +142,6 @@ const sampleAuditInstructions = `${finalReviewInstructions}
 
 This is a separate blind audit path. Ignore the earlier decision supplied only for later comparison; independently classify each question. Focus especially on material factual error, ambiguity, deprecated features, and whether a publish-candidate decision is safe.`;
 
-function responseText(body: {
-  output_text?: string;
-  output?: { content?: { text?: string }[] }[];
-}) {
-  return (
-    body.output_text ??
-    body.output?.flatMap((item) => item.content ?? []).find((item) => item.text)
-      ?.text
-  );
-}
-
 async function globalUsage(promptVersion = PHASE25_PROMPT_VERSION) {
   return db.finalReviewBatch.aggregate({
     where: { promptVersion },
@@ -169,64 +165,32 @@ async function assertGlobalBudget(
 }
 
 async function callReview(model: string, instructions: string, input: unknown) {
-  const env = parseServerEnv();
-  if (!env.OPENAI_API_KEY) throw new Error("AI_NOT_CONFIGURED");
-  const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 120_000);
-  try {
-    const response = await fetch("https://api.openai.com/v1/responses", {
-      method: "POST",
-      signal: controller.signal,
-      headers: {
-        Authorization: `Bearer ${env.OPENAI_API_KEY}`,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        model,
-        instructions,
-        input: JSON.stringify(input),
-        text: {
-          format: {
-            type: "json_schema",
-            name: "phase25_final_review",
-            strict: true,
-            schema: jsonSchema,
-          },
-        },
-        max_output_tokens: 6500,
-      }),
-    });
-    if (!response.ok) throw new Error(`AI_REQUEST_FAILED_${response.status}`);
-    const body = (await response.json()) as {
-      id?: string;
-      output_text?: string;
-      output?: { content?: { text?: string }[] }[];
-      usage?: Parameters<typeof calculateAiUsage>[0];
-    };
-    const text = responseText(body);
-    if (!text) throw new Error("AI_EMPTY_RESPONSE");
-    return {
-      id: body.id,
-      reviews: responseSchema.parse(JSON.parse(text)).reviews,
-      usage: body.usage ?? {},
-    };
-  } finally {
-    clearTimeout(timeout);
-  }
+  const result = await callClaudeStructured({
+    stage: "finalReview",
+    model,
+    system: instructions,
+    input,
+    schema: jsonSchema as unknown as Record<string, unknown>,
+    // 出力には思考トークンも含まれる。
+    maxTokens: 16000,
+    timeoutMs: 300_000,
+  });
+  return {
+    id: result.id,
+    model: result.model,
+    reviews: responseSchema.parse(JSON.parse(result.text)).reviews,
+    usage: result.usage,
+  };
 }
 
-function calculateCost(
-  raw: Parameters<typeof calculateAiUsage>[0],
-  count: number,
-) {
-  const env = parseServerEnv();
-  const usage = calculateAiUsage(raw, count, {
-    input: env.OPENAI_INPUT_COST_PER_1M,
-    output: env.OPENAI_OUTPUT_COST_PER_1M,
-    cached: env.OPENAI_CACHED_INPUT_COST_PER_1M,
-  });
-  const estimated = Math.round((usage.estimatedCostUsd ?? 0) * 1_000_000);
-  return { usage, cost: Math.max(CALL_RESERVE_MICROS, estimated) };
+function calculateCost(raw: ClaudeUsage, count: number, model: string) {
+  const usage = calculateAiUsage(raw, count, model);
+  // 単価が分かるモデルは実費、分からない場合だけ予約額で計上する。
+  const cost =
+    usage.estimatedCostUsd === undefined
+      ? CALL_RESERVE_MICROS
+      : Math.round(usage.estimatedCostUsd * 1_000_000);
+  return { usage, cost };
 }
 
 async function recordCall(args: {
@@ -235,10 +199,10 @@ async function recordCall(args: {
   callType: "FINAL_REVIEW" | "SAMPLE_AUDIT";
   model: string;
   responseId?: string;
-  raw: Parameters<typeof calculateAiUsage>[0];
+  raw: ClaudeUsage;
   count: number;
 }) {
-  const { usage, cost } = calculateCost(args.raw, args.count);
+  const { usage, cost } = calculateCost(args.raw, args.count, args.model);
   await db.$transaction(async (tx) => {
     const batch = await tx.finalReviewBatch.findUniqueOrThrow({
       where: { id: args.batchId },
@@ -364,10 +328,16 @@ export async function ensurePhase25Batches(
     reviewPromptVersion?: string;
     maxApiCalls?: number;
     budgetMicrosUsd?: number;
+    /**
+     * 一次レビュー（API）の品質スコア 87 以上を対象条件にするか。
+     * ハイブリッド方式の執筆問題は機械チェックのみでスコアがないため false にする。
+     */
+    requireFirstReviewScore?: boolean;
   } = {},
 ) {
   const env = parseServerEnv();
-  if (!env.OPENAI_MODEL) throw new Error("AI_NOT_CONFIGURED");
+  if (!env.ANTHROPIC_API_KEY) throw new Error("AI_NOT_CONFIGURED");
+  const requireFirstReviewScore = options.requireFirstReviewScore ?? true;
   const sourcePromptPrefix = options.sourcePromptPrefix ?? PHASE23_PREFIX;
   const reviewPromptVersion =
     options.reviewPromptVersion ?? PHASE25_PROMPT_VERSION;
@@ -395,7 +365,7 @@ export async function ensurePhase25Batches(
         reviewedAt: null,
         isMockExamEligible: false,
         aiQualityReviewStatus: "PASSED",
-        qualityScore: { gte: 87 },
+        ...(requireFirstReviewScore ? { qualityScore: { gte: 87 } } : {}),
         deletedAt: null,
       },
       orderBy: [{ generationBatchNumber: "asc" }, { id: "asc" }],
@@ -412,7 +382,7 @@ export async function ensurePhase25Batches(
         certificationId: certification.id,
         createdById: adminId,
         targetCount: questions.length,
-        model: env.OPENAI_MODEL,
+        model: getStageModel("finalReview", env),
         promptVersion: reviewPromptVersion,
         maxApiCalls: options.maxApiCalls ?? GLOBAL_API_LIMIT,
         budgetMicrosUsd: options.budgetMicrosUsd ?? GLOBAL_BUDGET_MICROS,
@@ -587,7 +557,7 @@ export async function runPhase25FinalReviews(
           batchId: original.id,
           unitNumber,
           callType: "FINAL_REVIEW",
-          model: original.model,
+          model: result.model,
           responseId: result.id,
           raw: result.usage,
           count: reviewed.length,
@@ -719,7 +689,7 @@ export async function runPhase25SampleAudits() {
         batchId: batch.id,
         unitNumber,
         callType: "SAMPLE_AUDIT",
-        model: batch.model,
+        model: result.model,
         responseId: result.id,
         raw: result.usage,
         count: chunk.length,
