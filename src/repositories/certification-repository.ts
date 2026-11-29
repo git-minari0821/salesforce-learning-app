@@ -39,9 +39,14 @@ export async function listPublishedCertifications(userId: string) {
 
 export async function listCertificationPortal(userId?: string) {
   const certifications = await db.certification.findMany({
-    where: { isVisible: true },
-    orderBy: [{ sortOrder: "asc" }, { name: "asc" }],
+    where: { isVisible: true, vendor: { isVisible: true } },
+    orderBy: [
+      { vendor: { sortOrder: "asc" } },
+      { sortOrder: "asc" },
+      { name: "asc" },
+    ],
     include: {
+      vendor: { select: { slug: true, name: true, sortOrder: true } },
       _count: {
         select: {
           questions: { where: { status: "PUBLISHED", deletedAt: null } },
@@ -78,6 +83,9 @@ export async function listCertificationPortal(userId?: string) {
     slug: certification.slug,
     description: certification.description,
     category: certification.portalCategory,
+    vendorSlug: certification.vendor.slug,
+    vendorName: certification.vendor.name,
+    vendorSortOrder: certification.vendor.sortOrder,
     officialUrl: certification.officialUrl,
     trailheadUrl: certification.trailheadUrl,
     releaseName: certification.releaseName,

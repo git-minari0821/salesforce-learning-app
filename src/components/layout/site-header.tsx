@@ -2,6 +2,7 @@ import Link from "next/link";
 import { HeaderFrame } from "@/components/layout/header-frame";
 import { UserHeader } from "@/components/layout/user-header";
 import { buttonVariants } from "@/components/ui/button";
+import { APP_NAME, APP_SHORT_NAME } from "@/lib/brand";
 import { getActiveActor } from "@/lib/permissions";
 import { cn } from "@/lib/utils";
 
@@ -11,12 +12,12 @@ const brandClassName =
 function BrandLink() {
   return (
     <Link
-      aria-label="Salesforce Learning Platform トップへ"
+      aria-label={`${APP_NAME} トップへ`}
       className={brandClassName}
       href="/"
     >
-      <span className="hidden sm:inline">Salesforce Learning Platform</span>
-      <span className="text-sm sm:hidden">SF Learning</span>
+      <span className="hidden sm:inline">{APP_NAME}</span>
+      <span className="text-sm sm:hidden">{APP_SHORT_NAME}</span>
     </Link>
   );
 }

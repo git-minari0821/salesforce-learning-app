@@ -1,13 +1,12 @@
 import type { Metadata } from "next";
 import { ContactForm } from "@/features/contact/contact-form";
 import { getActiveActor } from "@/lib/permissions";
-import { createPublicMetadata } from "@/lib/seo";
+import { APP_NAME, createPublicMetadata } from "@/lib/seo";
 import { Breadcrumb } from "@/components/marketing/breadcrumb";
 
 export const metadata: Metadata = createPublicMetadata({
   title: "お問い合わせ",
-  description:
-    "Salesforce Learning Platformへのご質問、問題報告、β版、料金に関するお問い合わせを受け付けます。",
+  description: `${APP_NAME}へのご質問、問題報告、β版、料金に関するお問い合わせを受け付けます。`,
   path: "/contact",
 });
 

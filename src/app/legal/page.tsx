@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
 import { LegalPage } from "@/components/marketing/legal-page";
-import { createPublicMetadata } from "@/lib/seo";
+import { APP_NAME, createPublicMetadata } from "@/lib/seo";
 export const metadata: Metadata = createPublicMetadata({
   title: "特定商取引法に基づく表記",
-  description:
-    "Salesforce Learning Platformの正式販売開始前に確認・確定する販売条件を掲載しています。",
+  description: `${APP_NAME}の正式販売開始前に確認・確定する販売条件を掲載しています。`,
   path: "/legal",
 });
 export default function CommerceLawPage() {

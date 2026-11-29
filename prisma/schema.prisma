@@ -346,11 +346,28 @@ model VerificationToken {
   @@id([identifier, token])
 }
 
+/// 資格ベンダー（Salesforce / AWS / Azure など）。ポータルの第1階層。
+model Vendor {
+  id             String          @id @default(cuid())
+  slug           String          @unique
+  name           String
+  sortOrder      Int             @default(0)
+  isVisible      Boolean         @default(true)
+  certifications Certification[]
+  createdAt      DateTime        @default(now())
+  updatedAt      DateTime        @updatedAt
+}
+
 model Certification {
   id                       String                    @id @default(cuid())
   slug                     String                    @unique
   name                     String
   japaneseName             String?
+  /// 既存21資格と過去の投入スクリプト互換のため既定は Salesforce。
+  /// 他ベンダーの資格を登録するときは必ず明示する。
+  vendorId                 String                    @default("vendor_salesforce")
+  vendor                   Vendor                    @relation(fields: [vendorId], references: [id], onDelete: Restrict)
+  /// ベンダー内の分類（Salesforce なら Associate / Administrator など）。ポータルの第2階層。
   portalCategory           String                    @default("Administrator")
   description              String?
   isPublished              Boolean                   @default(false)
@@ -380,6 +397,8 @@ model Certification {
   finalReviewBatches       FinalReviewBatch[]
   createdAt                DateTime                  @default(now())
   updatedAt                DateTime                  @updatedAt
+
+  @@index([vendorId, sortOrder])
 }
 
 model Category {
