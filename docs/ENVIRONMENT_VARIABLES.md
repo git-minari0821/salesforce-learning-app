@@ -26,11 +26,8 @@
 | `ADMIN_EMAILS` | 初期管理者候補 | カンマ区切り。個人情報を含む | 同上 | Sensitive推奨 / 禁止 | 運用上必要 | 初回付与用途。既存DBロールを上書きしない |
 | `NEXT_PUBLIC_APP_URL` | 公開Origin | `http://localhost:3000`または`https://<domain>` | `.env.local` / P・Pr・D | 非秘密 / **可能** | 必須 | build・再deploy。未設定はclient検証失敗 |
 | `APP_TIMEZONE` | 日次集計 | IANA timezone。現在`Asia/Tokyo` | 同上 | 非秘密 / 禁止 | 任意（既定あり） | 再起動。誤値で集計日がずれる |
-| `OPENAI_API_KEY` | OpenAI Responses API | OpenAI PlatformのProject API key | 同上 | Secret / 禁止 | AI利用時必須 | 再deploy。未設定はAI機能のみ停止 |
-| `OPENAI_MODEL` | 利用モデル | OpenAIで利用可能なモデルID | 同上 | 非秘密 / 禁止 | AI利用時必須 | 再deploy。誤値はAI API失敗 |
-| `OPENAI_INPUT_COST_PER_1M` | 費用推定 | 100万token単価、0以上 | 同上 | 非秘密 / 禁止 | 任意 | 未設定はドル推定を表示しない |
-| `OPENAI_OUTPUT_COST_PER_1M` | 費用推定 | 同上 | 同上 | 非秘密 / 禁止 | 任意 | 同上 |
-| `OPENAI_CACHED_INPUT_COST_PER_1M` | cached入力費用 | 同上 | 同上 | 非秘密 / 禁止 | 任意 | 未設定は入力単価を代用 |
+| `ANTHROPIC_API_KEY` | Claude API（問題生成・AIレビュー） | Claude Console の API key | 同上 | Secret / 禁止 | AI利用時必須 | 再deploy。未設定はAI機能のみ停止 |
+| `ANTHROPIC_MODEL` | 生成段のモデル | 既定 `claude-opus-5-5`。一次レビュー（Sonnet 5.5）と最終レビュー（Opus 5.5）はコードで固定 | 同上 | 非秘密 / 禁止 | 任意（既定あり） | 再deploy。単価表にないモデルは費用推定が予約額になる |
 | `UPSTASH_REDIS_REST_URL` | 共有Rate Limit | Upstash ConsoleのREST URL | 同上 | Sensitive推奨 / 禁止 | Production必須 | 未設定だとProduction buildが失敗。Local/Previewはメモリ制限 |
 | `UPSTASH_REDIS_REST_TOKEN` | Upstash認証 | Upstash Console | 同上 | Secret / 禁止 | Production必須 | 同上 |
 | `SENTRY_DSN` | 監視予約 | Sentry Project Settings | 同上 | Sensitive推奨 / 禁止 | 現在任意 | 現実装は未接続 |

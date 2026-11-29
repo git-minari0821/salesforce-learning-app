@@ -1,5 +1,38 @@
 # Architecture Decision Records
 
+## 問題生成パイプラインを OpenAI から Claude API へ移行（2026-11-29 オーナー決定）
+
+### 背景・理由
+
+- オーナー指示により、AZ-900 の生成より先に、問題生成パイプラインの API を Anthropic（Claude API）へ移行する。
+- 移行前は全段（生成・一次レビュー・最終レビュー）が同じ OpenAI モデルで、単価が未設定（`OPENAI_*_COST_PER_1M`）だったため、費用は1回あたりの予約額でしか記録できず実費が分からなかった。
+- 一次レビューと最終レビューが生成と同じモデルで、独立性が弱かった。
+
+### 決定
+
+- **段ごとのモデル（オーナーが提案から選択）**
+  - 生成: Claude Opus 5.5（`ANTHROPIC_MODEL` で上書き可、effort `high`）
+  - 一次レビュー（形式・重複・明確さ）: Claude Sonnet 5.5（effort `medium`）
+  - 最終レビュー（公開判定）: Claude Opus 5.5（effort `high`）。一次レビューと別モデルにして独立性を持たせる
+- **実装**: 公式 SDK `@anthropic-ai/sdk` の `beta.messages.stream()` + `finalMessage()`。構造化出力は `output_config.format`（既存の JSON Schema をそのまま使用）。思考は adaptive（両モデルの既定）。
+  - system プロンプトに `cache_control` を付け、同じバッチ内の繰り返しを安くする。
+  - 安全分類器による拒否に備え、サーバー側フォールバック（`fallbacks: "default"`、beta `server-side-fallback-2026-07-01`）を有効にした。拒否で止まった場合は `AI_REFUSED`、出力上限到達は `AI_TRUNCATED` で止める。
+  - `max_tokens` は思考トークンを含むため、生成 32,000・一次レビュー 12,000・最終レビュー 16,000 に引き上げた。
+- **env**: `OPENAI_API_KEY` / `OPENAI_MODEL` / `OPENAI_*_COST_PER_1M` を廃止し、`ANTHROPIC_API_KEY` / `ANTHROPIC_MODEL` に置き換えた。単価はコード（`src/lib/ai/claude.ts` の `CLAUDE_PRICING`）で管理し、実際に応答したモデルの単価で実費を記録する（キャッシュ読み取り・書き込みを含む）。
+- **費用の事前見積もりと承認**: `src/services/pipeline-cost-estimate.ts` が、Phase D の実測トークン量に、トークナイザー差 1.2 倍・思考トークン分・再生成バッファ 15% を上乗せして見積もる。`scripts/vendor-cert-run.ts` は引数なしで見積もりだけを表示し、`--approve-usd=<承認額>` が見積もり以上かつ設定上限以下のときだけ実行する。
+- 管理画面の単問生成（`ai-generation-service`）も同じクライアントへ移行した。
+
+### 影響
+
+- Vercel の環境変数: 管理画面から問題生成する場合は Production に `ANTHROPIC_API_KEY` の登録が必要（オーナー作業）。`OPENAI_*` は不要になる。
+- 過去のバッチ記録（OpenAI 時代）の費用は予約額ベースのまま。新しい記録は実費ベースになるため、両者を単純比較しない。
+- 見積もりは保守的な係数で、60問あたり約 4.7 USD（AZ-900 の設定上限 4.0 USD を超える）。試行生成の実測で係数を較正し、必要なら上限の変更をオーナーに諮る。
+
+### 代替案
+
+- 全段 Opus 5.5（品質最大だが一次レビュー分が割高）／生成 Sonnet＋レビュー Opus（安いが補充回数が増える可能性）／全段 Sonnet 5.5（最安だが最終判定の厳しさが下がる懸念）。
+- SDK を使わず fetch で REST を呼ぶ（型・リトライ・ストリーミングを自前実装になるため不採用）。
+
 ## Phase E（Claude Code）: Azure AZ-900 と共通パイプライン化（2026-11-29）
 
 ### 試験情報（2026-11-29 に Microsoft Learn で確認）
