@@ -18,7 +18,8 @@ const PHASE23_PREFIX = "phase23-2026-07-v1";
 const GLOBAL_API_LIMIT = 50;
 const GLOBAL_BUDGET_MICROS = 3_000_000;
 // 1回あたりの最大見込み額（Claude Opus 5.5、max_tokens 16000）。
-const CALL_RESERVE_MICROS = 360_000;
+export const FINAL_REVIEW_CALL_RESERVE_MICROS = 360_000;
+const CALL_RESERVE_MICROS = FINAL_REVIEW_CALL_RESERVE_MICROS;
 
 const decisionSchema = z.enum([
   "ACCEPTED",
