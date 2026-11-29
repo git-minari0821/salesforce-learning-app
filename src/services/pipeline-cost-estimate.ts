@@ -69,16 +69,26 @@ export function estimatePipelineCost(
   };
 }
 
+/**
+ * ハイブリッド方式の最終レビュー（Claude Opus 5.5）の実測値（Claude のトークン、思考込み）。
+ * 2026-11-29 AZ-900 batch-01: 10問で入力 11,902 / 出力 3,315 トークン、実費 0.115 USD。
+ * 問題の長さのばらつきに備えて 1.3 倍の余裕を見る。
+ */
+const CLAUDE_FINAL_REVIEW_PER_QUESTION = { input: 1190, output: 332 };
+const FINAL_REVIEW_SAFETY = 1.3;
+
 /** ハイブリッド方式（執筆はセッション）で API を使う最終レビューだけの見積もり。 */
 export function estimateFinalReviewCost(questionCount: number) {
   const price = CLAUDE_PRICING[FINAL_REVIEW_MODEL];
-  const per = MEASURED_PER_QUESTION.finalReview;
-  const inputTokens = Math.round(questionCount * per.input * TOKENIZER_FACTOR);
+  const inputTokens = Math.round(
+    questionCount *
+      CLAUDE_FINAL_REVIEW_PER_QUESTION.input *
+      FINAL_REVIEW_SAFETY,
+  );
   const outputTokens = Math.round(
     questionCount *
-      per.output *
-      TOKENIZER_FACTOR *
-      THINKING_MULTIPLIER.finalReview,
+      CLAUDE_FINAL_REVIEW_PER_QUESTION.output *
+      FINAL_REVIEW_SAFETY,
   );
   return {
     questionCount,
