@@ -1,0 +1,182 @@
+/**
+ * Salesforce 以外のベンダー資格を「登録 → 生成 → AIレビュー → 公開」する共通パイプラインの設定。
+ * 1資格 = 1エントリ。試験情報は公式ページで確認した日付とともに記録する（DECISIONS.md 参照）。
+ *
+ * 使い方（いずれも slug を指定）:
+ *   npx tsx scripts/vendor-cert-ensure.ts <slug>           登録（OpenAI なし・非公開）
+ *   npx tsx scripts/vendor-cert-run.ts <slug>              生成＋レビュー（課金あり・要承認）
+ *   npx tsx scripts/vendor-cert-run.ts <slug> supplement N 不足分の補充（課金あり）
+ *   npx tsx scripts/vendor-cert-publish.ts <slug>          公開（要承認）
+ */
+
+type Difficulty = "EASY" | "MEDIUM" | "HARD";
+
+export type CertificationPipelineConfig = {
+  vendor: { id: string; slug: string; name: string; sortOrder: number };
+  outlineVerifiedAt: Date;
+  certification: {
+    slug: string;
+    name: string;
+    japaneseName: string;
+    portalCategory: string;
+    description: string;
+    examDurationMinutes: number;
+    /** 模試の出題数。公開目標以下にする。 */
+    examQuestionCount: number;
+    passingScorePercent: number;
+    difficultyLevel: number;
+    recommendedStudyHoursMin: number;
+    recommendedStudyHoursMax: number;
+    prerequisiteText: string;
+    releaseName: string;
+    officialUrl: string;
+    updateMemo: string;
+    sortOrder: number;
+    /** [slug, 公式名, 配点%]。配点がレンジの場合は中央値を整数化し、合計100にする。 */
+    categories: readonly (readonly [string, string, number])[];
+  };
+  generationPrefix: string;
+  reviewVersion: string;
+  /** 公開目標（CLAUDE.md §8: 60〜120問）。 */
+  target: number;
+  categoryTargets: readonly (readonly [string, number])[];
+  difficulties: readonly (readonly [Difficulty, number])[];
+  /** 生成＋レビュー＋補充の合計上限（USD マイクロ単位）。 */
+  totalBudgetMicrosUsd: number;
+  maxApiCalls: number;
+  initialGeneration: { maxApiCalls: number; budgetMicrosUsd: number };
+};
+
+const VERIFIED_2026_11_29 = new Date("2026-11-29T00:00:00.000Z");
+
+/** Phase D（2026-11-29 公開済み）。prefix は実行済みバッチと一致させるため変更しない。 */
+const awsCloudPractitioner: CertificationPipelineConfig = {
+  vendor: { id: "vendor_aws", slug: "aws", name: "AWS", sortOrder: 20 },
+  outlineVerifiedAt: VERIFIED_2026_11_29,
+  certification: {
+    slug: "aws-certified-cloud-practitioner",
+    name: "AWS Certified Cloud Practitioner (CLF-C02)",
+    japaneseName: "AWS 認定 クラウドプラクティショナー（CLF-C02）",
+    portalCategory: "Foundational",
+    description:
+      "AWSクラウドの基本概念、セキュリティとコンプライアンス、主要サービス、料金とサポートを学ぶ入門資格のコース",
+    examDurationMinutes: 90,
+    examQuestionCount: 65,
+    // 公式はスケールスコア 700/1000。アプリの模試は正答率で判定するため 70%。
+    passingScorePercent: 70,
+    difficultyLevel: 1,
+    recommendedStudyHoursMin: 20,
+    recommendedStudyHoursMax: 40,
+    prerequisiteText:
+      "なし（公式の目安は最大6か月程度のAWSクラウド利用経験。必須ではない）",
+    releaseName: "CLF-C02 Exam Guide v1.3（2026-10-29）",
+    officialUrl:
+      "https://aws.amazon.com/certification/certified-cloud-practitioner/",
+    updateMemo:
+      "AWS公式の認定ページとExam Guide（https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02.html）を2026-11-29に確認。本試験は65問（採点対象50＋採点対象外15）・90分・合格700/1000。",
+    sortOrder: 10,
+    categories: [
+      ["cloud-concepts", "Cloud Concepts", 24],
+      ["security-compliance", "Security and Compliance", 30],
+      ["cloud-technology-services", "Cloud Technology and Services", 34],
+      ["billing-pricing-support", "Billing, Pricing, and Support", 12],
+    ],
+  },
+  generationPrefix: "phase-d-aws-clf-c02-v1",
+  reviewVersion: "phase-d-final-review-aws-v1",
+  target: 65,
+  categoryTargets: [
+    ["cloud-concepts", 16],
+    ["security-compliance", 19],
+    ["cloud-technology-services", 22],
+    ["billing-pricing-support", 8],
+  ],
+  difficulties: [
+    ["EASY", 13],
+    ["MEDIUM", 39],
+    ["HARD", 13],
+  ],
+  totalBudgetMicrosUsd: 4_500_000,
+  maxApiCalls: 70,
+  initialGeneration: { maxApiCalls: 34, budgetMicrosUsd: 2_600_000 },
+};
+
+/**
+ * Azure AZ-900（2026-11-29 に Microsoft Learn で確認。Skills measured as of 2026-07-20）。
+ * 試験時間45分・合格700。問題数は公式に明記なし（Microsoft の一般説明は40〜60問）。
+ * 配点レンジ: クラウドの概念 25–30% / アーキテクチャとサービス 35–40% / 管理とガバナンス 30–35%。
+ */
+const azureFundamentals: CertificationPipelineConfig = {
+  vendor: {
+    id: "vendor_azure",
+    slug: "azure",
+    name: "Microsoft Azure",
+    sortOrder: 30,
+  },
+  outlineVerifiedAt: VERIFIED_2026_11_29,
+  certification: {
+    slug: "microsoft-azure-fundamentals",
+    name: "Microsoft Certified: Azure Fundamentals (AZ-900)",
+    japaneseName: "Microsoft 認定: Azure Fundamentals（AZ-900）",
+    portalCategory: "Fundamentals",
+    description:
+      "クラウドの概念、Azureのアーキテクチャと主要サービス、管理とガバナンスを学ぶ入門資格のコース",
+    examDurationMinutes: 45,
+    // 公式の問題数は非公表。アプリの模試は一般的な範囲（40〜60問）の中央の50問とする。
+    examQuestionCount: 50,
+    passingScorePercent: 70,
+    difficultyLevel: 1,
+    recommendedStudyHoursMin: 15,
+    recommendedStudyHoursMax: 30,
+    prerequisiteText: "なし（クラウドとAzureの基礎知識を示す入門資格）",
+    releaseName: "Skills measured as of 2026-07-20",
+    officialUrl:
+      "https://learn.microsoft.com/ja-jp/credentials/certifications/azure-fundamentals/",
+    updateMemo:
+      "Microsoft Learn の認定ページと学習ガイド（https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-900、Skills measured as of 2026-07-20）を2026-11-29に確認。試験時間45分・合格700。問題数は公式に明記なし。",
+    sortOrder: 10,
+    categories: [
+      ["cloud-concepts", "Describe cloud concepts", 28],
+      [
+        "azure-architecture-services",
+        "Describe Azure architecture and services",
+        37,
+      ],
+      [
+        "azure-management-governance",
+        "Describe Azure management and governance",
+        35,
+      ],
+    ],
+  },
+  generationPrefix: "phase-e-azure-az-900-v1",
+  reviewVersion: "phase-e-final-review-azure-v1",
+  target: 60,
+  // 各分野の比率が公式レンジ内に収まる配分（28.3% / 36.7% / 35.0%）。
+  categoryTargets: [
+    ["cloud-concepts", 17],
+    ["azure-architecture-services", 22],
+    ["azure-management-governance", 21],
+  ],
+  difficulties: [
+    ["EASY", 12],
+    ["MEDIUM", 36],
+    ["HARD", 12],
+  ],
+  totalBudgetMicrosUsd: 4_000_000,
+  maxApiCalls: 64,
+  initialGeneration: { maxApiCalls: 32, budgetMicrosUsd: 2_400_000 },
+};
+
+export const CERTIFICATION_PIPELINE_CONFIGS = [
+  awsCloudPractitioner,
+  azureFundamentals,
+] as const;
+
+export function getCertificationPipelineConfig(slug: string) {
+  const config = CERTIFICATION_PIPELINE_CONFIGS.find(
+    (item) => item.certification.slug === slug,
+  );
+  if (!config) throw new Error(`PIPELINE_CONFIG_NOT_FOUND:${slug}`);
+  return config;
+}

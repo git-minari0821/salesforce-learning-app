@@ -1,5 +1,30 @@
 # Architecture Decision Records
 
+## Phase E（Claude Code）: Azure AZ-900 と共通パイプライン化（2026-11-29）
+
+### 試験情報（2026-11-29 に Microsoft Learn で確認）
+
+- 出典: https://learn.microsoft.com/en-us/credentials/certifications/azure-fundamentals/ 、学習ガイド https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-900 （Skills measured as of 2026-07-20）、試験時間 https://learn.microsoft.com/en-us/credentials/support/exam-duration-exam-experience
+- 試験時間45分（着席65分）、合格 700 以上、日本語で受験可、受験料は国・地域で異なる。終了予定・後継試験の記載なし。
+- **問題数は AZ-900 として明記なし**（Microsoft の一般説明は「多くの試験は40〜60問」）。
+- 出題分野: Describe cloud concepts 25–30% / Describe Azure architecture and services 35–40% / Describe Azure management and governance 30–35%
+- 日本語名: 「Microsoft 認定: Azure Fundamentals」
+
+### 登録方針
+
+- 公開目標 **60問**、分野別 17 / 22 / 21（28.3% / 36.7% / 35.0%。いずれも公式レンジ内）。難易度 12 / 36 / 12。
+- 模試の出題数は公式に問題数がないため **50問**（一般的な範囲 40〜60 の中央）、制限時間は試験時間の45分。合格判定 70%。
+- カテゴリの配点（`examWeightPercent` は整数）はレンジの中央値を整数化し合計100にした（28 / 37 / 35）。
+- 無料枠（CLAUDE.md §8: Azure は AZ-900）を `FREE_PLAN_CERTIFICATION_SLUGS` に追加した。
+- Azure のプロンプトでは現行の製品名（Microsoft Entra ID、Microsoft Defender for Cloud）を使い、価格・上限値・SLA の数値・リージョン提供状況に依存する問題を除外する。
+- 費用上限は 4.0 USD・API 最大64回（60問のため CLF-C02 より少なめ）。
+
+### 共通パイプライン化
+
+- Phase D の CLF-C02 専用コードを、資格ごとの設定（`src/services/certification-pipeline-configs.ts`）と共通サービス（`certification-pipeline-service.ts`）、slug を引数に取る3スクリプト（`scripts/vendor-cert-ensure.ts` / `vendor-cert-run.ts` / `vendor-cert-publish.ts`）に置き換えた。
+- CLF-C02 の設定は実行済みバッチと照合できるよう prefix・上限をそのまま移した。
+- 以降のベンダー（Google Cloud・OutSystems・国内資格）は、設定1件と `exam-context.ts` へのベンダー文脈の追加で対応する。設定ごとの検証（目標数の合計・配点との整合・ベンダー文脈の有無）はテストで自動確認する。
+
 ## サービス名の変更: CertLab 撤回 →「トケル」（2026-11-29 オーナー決定）
 
 - 決定: 同日に決めた「CertLab」は撤回し、新名称を「トケル」とする。ドメインは `tokeru.dev` を予定。

@@ -20,9 +20,15 @@ describe("exam context", () => {
     expect(context.generationExclusions).toContain("exact prices");
   });
 
+  it("does not mention Salesforce or AWS rules for Azure", () => {
+    const text = JSON.stringify(getExamContext("azure"));
+    expect(text).not.toMatch(/Salesforce|Agentforce|Trailhead|AWS/);
+    expect(text).toContain("Microsoft Entra ID");
+  });
+
   it("rejects vendors without a reviewed context", () => {
-    expect(() => getExamContext("azure")).toThrow(
-      "EXAM_CONTEXT_NOT_SUPPORTED:azure",
+    expect(() => getExamContext("google-cloud")).toThrow(
+      "EXAM_CONTEXT_NOT_SUPPORTED:google-cloud",
     );
   });
 });

@@ -1,21 +1,20 @@
 /**
- * Phase D: AWS ベンダーと CLF-C02 を登録する（OpenAI API は呼ばない）。
+ * ベンダー資格を登録する（OpenAI API は呼ばない）。
  *
- * - AWS ベンダーは公開前のため isVisible=false で作る（ポータルに出さない）。
+ * - ベンダーが未登録なら isVisible=false で作る（公開スクリプトで表示する）。
  * - 資格は isPublished=false / availabilityStatus=PREPARING で作る。
- * - 何度実行しても同じ状態になる（問題が既にある場合は資格情報を上書きしない）。
+ * - 何度実行しても同じ状態になる。問題が既にある資格は上書きしない。
  *
- * 実行: npx tsx scripts/phase-d-ensure-aws.ts
+ * 実行: npx tsx scripts/vendor-cert-ensure.ts <certification-slug>
  */
 import "dotenv/config";
 import { db } from "../src/lib/db";
-import {
-  PHASE_D_CERTIFICATION as config,
-  PHASE_D_OUTLINE_VERIFIED_AT as verifiedAt,
-  PHASE_D_VENDOR as vendor,
-} from "../src/services/phase-d-config";
+import { getCertificationPipelineConfig } from "../src/services/certification-pipeline-configs";
 
 async function main() {
+  const pipeline = getCertificationPipelineConfig(process.argv[2] ?? "");
+  const { vendor, certification: config, outlineVerifiedAt } = pipeline;
+
   await db.vendor.upsert({
     where: { id: vendor.id },
     create: { ...vendor, isVisible: false },
@@ -47,13 +46,13 @@ async function main() {
     passingScorePercent: config.passingScorePercent,
     officialUrl: config.officialUrl,
     trailheadUrl: null,
-    outlineVerifiedAt: verifiedAt,
+    outlineVerifiedAt,
     releaseName: config.releaseName,
     difficultyLevel: config.difficultyLevel,
     recommendedStudyHoursMin: config.recommendedStudyHoursMin,
     recommendedStudyHoursMax: config.recommendedStudyHoursMax,
     prerequisiteText: config.prerequisiteText,
-    updateMemo: `AWS公式の認定ページとExam Guide（${config.examGuideUrl}）を2026-11-29に確認。本試験は65問（採点対象50＋採点対象外15）・90分・合格700/1000。`,
+    updateMemo: config.updateMemo,
     isVisible: true,
     availabilityStatus: "PREPARING",
     isPublished: false,
@@ -64,7 +63,7 @@ async function main() {
     const certification = existing
       ? await tx.certification.update({ where: { id: existing.id }, data })
       : await tx.certification.create({
-          data: { ...data, slug: config.slug, sortOrder: 10 },
+          data: { ...data, slug: config.slug, sortOrder: config.sortOrder },
         });
     let createdCategories = 0;
     for (const [index, [slug, name, weight]] of config.categories.entries()) {
@@ -75,10 +74,10 @@ async function main() {
           certificationId: certification.id,
           slug,
           name,
-          description: `${name} official exam domain (CLF-C02)`,
+          description: `${name} official exam domain`,
           sortOrder: index + 1,
           examWeightPercent: weight,
-          outlineVerifiedAt: verifiedAt,
+          outlineVerifiedAt,
           isPublished: true,
         },
       });
@@ -86,13 +85,15 @@ async function main() {
     }
     return { certificationId: certification.id, createdCategories };
   });
-  console.log(JSON.stringify({ vendor: vendor.slug, ...result }));
+  console.log(
+    JSON.stringify({ vendor: vendor.slug, slug: config.slug, ...result }),
+  );
 }
 
 main()
   .catch((error) => {
     console.error(
-      error instanceof Error ? error.message : "PHASE_D_ENSURE_FAILED",
+      error instanceof Error ? error.message : "VENDOR_CERT_ENSURE_FAILED",
     );
     process.exitCode = 1;
   })
