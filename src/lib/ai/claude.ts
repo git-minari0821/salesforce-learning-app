@@ -84,6 +84,36 @@ export function normalizeClaudeUsage(raw: RawUsage): ClaudeUsage {
   };
 }
 
+/**
+ * Claude の構造化出力が受け付けない JSON Schema キーワードを取り除く。
+ * - 配列の `maxItems`、数値の `minimum` / `maximum` 等は非対応、`minItems` は 0 / 1 のみ対応
+ *   （2026-11 時点の API の 400 応答で確認）。
+ * 件数・範囲の制約（選択肢は4つ、スコア0〜100 等）はプロンプトで指示し、受信後のコード検証で強制する。
+ */
+const UNSUPPORTED_SCHEMA_KEYWORDS = new Set([
+  "maxItems",
+  "minimum",
+  "maximum",
+  "exclusiveMinimum",
+  "exclusiveMaximum",
+  "multipleOf",
+]);
+
+export function toClaudeSchema(schema: unknown): unknown {
+  if (Array.isArray(schema)) return schema.map(toClaudeSchema);
+  if (!schema || typeof schema !== "object") return schema;
+  const result: Record<string, unknown> = {};
+  for (const [key, value] of Object.entries(schema)) {
+    if (UNSUPPORTED_SCHEMA_KEYWORDS.has(key)) continue;
+    if (key === "minItems" && typeof value === "number" && value > 1) {
+      result.minItems = 1;
+      continue;
+    }
+    result[key] = toClaudeSchema(value);
+  }
+  return result;
+}
+
 let cachedClient: Anthropic | null = null;
 function defaultClient() {
   const env = parseServerEnv();
@@ -139,7 +169,10 @@ export async function callClaudeStructured(
       messages: [{ role: "user", content: JSON.stringify(args.input) }],
       output_config: {
         effort: STAGE_EFFORT[args.stage],
-        format: { type: "json_schema", schema: args.schema },
+        format: {
+          type: "json_schema",
+          schema: toClaudeSchema(args.schema) as Record<string, unknown>,
+        },
       },
     },
     { timeout: args.timeoutMs, maxRetries: 2 },
@@ -152,8 +185,14 @@ export async function callClaudeStructured(
       throw new Error("AI_TIMEOUT");
     if (error instanceof Anthropic.RateLimitError)
       throw new Error("AI_REQUEST_FAILED_429");
-    if (error instanceof Anthropic.APIError)
+    if (error instanceof Anthropic.APIError) {
+      // API のエラーメッセージ（リクエスト内容の不備など）だけを記録する。キーや入力本文は出さない。
+      console.error("[claude] request failed", {
+        status: error.status,
+        message: error.message.slice(0, 300),
+      });
       throw new Error(`AI_REQUEST_FAILED_${error.status ?? "UNKNOWN"}`);
+    }
     throw error;
   }
   if (message.stop_reason === "refusal") throw new Error("AI_REFUSED");

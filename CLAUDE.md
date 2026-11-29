@@ -17,7 +17,8 @@
 - Prisma 7.8 + PostgreSQL（Supabase、runtime は Pooler URL、migration は Direct URL）
 - Auth.js v5 beta（Google OAuth のみ、Prisma Adapter、DBセッション）
 - Stripe（Sandbox のみ稼働。`BILLING_ENFORCEMENT_ENABLED=false` の間は課金制御なし）
-- Claude API（Anthropic）: 管理側の問題生成パイプライン（生成 Opus 5.5 → 一次レビュー Sonnet 5.5 → 最終レビュー Opus 5.5）。2026-11-29 に OpenAI から移行（DECISIONS.md 参照）
+- 問題の作り方（2026-11-29 決定）: **ハイブリッド方式**。Claude Code セッションで執筆 → 機械チェックで取り込み → Claude API（Opus 5.5）の独立最終レビュー → 公開。手順は docs/QUESTION_AUTHORING.md
+- Claude API（Anthropic）: 最終レビュー（と、残置している全段 API 生成パイプライン）。2026-11-29 に OpenAI から移行（DECISIONS.md 参照）
 - デプロイ: Vercel。Node 22.x
 
 ## 3. 構成の要点

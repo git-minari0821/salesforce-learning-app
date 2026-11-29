@@ -327,10 +327,16 @@ export async function ensurePhase25Batches(
     reviewPromptVersion?: string;
     maxApiCalls?: number;
     budgetMicrosUsd?: number;
+    /**
+     * 一次レビュー（API）の品質スコア 87 以上を対象条件にするか。
+     * ハイブリッド方式の執筆問題は機械チェックのみでスコアがないため false にする。
+     */
+    requireFirstReviewScore?: boolean;
   } = {},
 ) {
   const env = parseServerEnv();
   if (!env.ANTHROPIC_API_KEY) throw new Error("AI_NOT_CONFIGURED");
+  const requireFirstReviewScore = options.requireFirstReviewScore ?? true;
   const sourcePromptPrefix = options.sourcePromptPrefix ?? PHASE23_PREFIX;
   const reviewPromptVersion =
     options.reviewPromptVersion ?? PHASE25_PROMPT_VERSION;
@@ -358,7 +364,7 @@ export async function ensurePhase25Batches(
         reviewedAt: null,
         isMockExamEligible: false,
         aiQualityReviewStatus: "PASSED",
-        qualityScore: { gte: 87 },
+        ...(requireFirstReviewScore ? { qualityScore: { gte: 87 } } : {}),
         deletedAt: null,
       },
       orderBy: [{ generationBatchNumber: "asc" }, { id: "asc" }],
