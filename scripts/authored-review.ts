@@ -14,6 +14,7 @@ import {
 } from "../src/services/authored-import-service";
 import { CERTIFICATION_PIPELINE_CONFIGS } from "../src/services/certification-pipeline-configs";
 import {
+  FINAL_REVIEW_CALL_RESERVE_MICROS,
   ensurePhase25Batches,
   runPhase25FinalReviews,
 } from "../src/services/phase25-final-review-service";
@@ -47,8 +48,18 @@ async function main() {
     },
   });
   const estimate = estimateFinalReviewCost(pending);
+  // 呼び出し前の上限チェックは1回分の最大見込み額（予約額）で行うため、
+  // 承認額は「見積もり」と「1回分の予約額」の大きい方以上が必要。実費は見積もり程度。
+  const requiredApprovalUsd = Math.max(
+    estimate.totalUsd,
+    FINAL_REVIEW_CALL_RESERVE_MICROS / 1_000_000,
+  );
   console.log(
-    JSON.stringify({ slug, reviewPromptVersion, pending, estimate }, null, 2),
+    JSON.stringify(
+      { slug, reviewPromptVersion, pending, estimate, requiredApprovalUsd },
+      null,
+      2,
+    ),
   );
   if (!pending) return;
   if (!approveArg) {
@@ -60,7 +71,7 @@ async function main() {
   const approvedUsd = Number(approveArg.split("=")[1]);
   assertApprovedBudget({
     approvedUsd,
-    estimateUsd: estimate.totalUsd,
+    estimateUsd: requiredApprovalUsd,
     capUsd: RUN_CAP_USD,
   });
 
@@ -69,8 +80,17 @@ async function main() {
     orderBy: { lastLoginAt: "desc" },
     select: { id: true },
   });
-  const budgetMicrosUsd = Math.round(approvedUsd * 1_000_000);
-  const maxApiCalls = Math.ceil(pending / 10) + 4;
+  // phase25 の上限チェックはこのレビュー版の累計で判定するため、
+  // これまでの使用分に今回の承認額・呼び出し回数を上乗せして渡す。
+  const before = await db.finalReviewBatch.aggregate({
+    where: { promptVersion: reviewPromptVersion },
+    _sum: { apiCallCount: true, estimatedCostMicrosUsd: true },
+  });
+  const budgetMicrosUsd =
+    (before._sum.estimatedCostMicrosUsd ?? 0) +
+    Math.round(approvedUsd * 1_000_000);
+  const maxApiCalls =
+    (before._sum.apiCallCount ?? 0) + Math.ceil(pending / 10) + 4;
   await ensurePhase25Batches(admin.id, {
     sourcePromptPrefix,
     reviewPromptVersion,
