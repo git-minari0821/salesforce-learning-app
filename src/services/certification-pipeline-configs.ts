@@ -505,12 +505,69 @@ const awsCloudOpsEngineerAssociate: CertificationPipelineConfig = {
   initialGeneration: { maxApiCalls: 0, budgetMicrosUsd: 0 },
 };
 
+const awsDataEngineerAssociate: CertificationPipelineConfig = {
+  vendor: { id: "vendor_aws", slug: "aws", name: "AWS", sortOrder: 20 },
+  outlineVerifiedAt: new Date("2026-11-30T00:00:00.000Z"),
+  certification: {
+    slug: "aws-certified-data-engineer-associate",
+    name: "AWS Certified Data Engineer - Associate (DEA-C01)",
+    japaneseName: "AWS 認定データエンジニア – アソシエイト（DEA-C01）",
+    portalCategory: "Associate",
+    description:
+      "Kinesis・Glue・EMR・Lambda によるデータの取り込みと変換、Step Functions・MWAA によるパイプラインのオーケストレーション、S3・Redshift・DynamoDB などのデータストア設計とライフサイクル管理、Athena・CloudWatch による運用とデータ品質、Lake Formation・KMS・Macie によるセキュリティとガバナンスを身につけるアソシエイト資格のコース",
+    examDurationMinutes: 130,
+    examQuestionCount: 65,
+    // 公式はスケールスコア 720/1000。アプリの模試は正答率で判定するため 72%。
+    passingScorePercent: 72,
+    difficultyLevel: 2,
+    recommendedStudyHoursMin: 60,
+    recommendedStudyHoursMax: 120,
+    prerequisiteText:
+      "なし（公式の目安はデータエンジニアリングの実務経験2〜3年と AWS の実務経験1〜2年。必須ではない）",
+    releaseName: "DEA-C01 Exam Guide v1.1（2025-12-12）",
+    officialUrl:
+      "https://aws.amazon.com/certification/certified-data-engineer-associate/",
+    updateMemo:
+      "AWS公式の認定ページとExam Guide（https://docs.aws.amazon.com/aws-certification/latest/data-engineer-associate-01/data-engineer-associate-01.html）を2026-11-30に確認。本試験は65問（採点対象50＋採点対象外15）・130分・合格720/1000、選択式と複数選択式。日本語あり。分野 34/26/22/18。後継版・終了日の告知なし。",
+    sortOrder: 60,
+    categories: [
+      [
+        "data-ingestion-transformation",
+        "Data Ingestion and Transformation",
+        34,
+      ],
+      ["data-store-management", "Data Store Management", 26],
+      ["data-operations-support", "Data Operations and Support", 22],
+      ["data-security-governance", "Data Security and Governance", 18],
+    ],
+  },
+  // API パイプラインは休眠。generationPrefix は記録用。
+  generationPrefix: "dormant-api-aws-dea-c01-v1",
+  reviewVersion: "session-review-v1",
+  target: 65,
+  categoryTargets: [
+    ["data-ingestion-transformation", 22],
+    ["data-store-management", 17],
+    ["data-operations-support", 14],
+    ["data-security-governance", 12],
+  ],
+  difficulties: [
+    ["EASY", 13],
+    ["MEDIUM", 39],
+    ["HARD", 13],
+  ],
+  totalBudgetMicrosUsd: 0,
+  maxApiCalls: 0,
+  initialGeneration: { maxApiCalls: 0, budgetMicrosUsd: 0 },
+};
+
 export const CERTIFICATION_PIPELINE_CONFIGS = [
   awsCloudPractitioner,
   awsAiPractitioner,
   awsSolutionsArchitectAssociate,
   awsDeveloperAssociate,
   awsCloudOpsEngineerAssociate,
+  awsDataEngineerAssociate,
   azureFundamentals,
   googleCloudDigitalLeader,
 ] as const;
