@@ -769,6 +769,64 @@ const awsGenerativeAiDeveloperProfessional: CertificationPipelineConfig = {
   initialGeneration: { maxApiCalls: 0, budgetMicrosUsd: 0 },
 };
 
+const awsDevOpsEngineerProfessional: CertificationPipelineConfig = {
+  vendor: { id: "vendor_aws", slug: "aws", name: "AWS", sortOrder: 20 },
+  outlineVerifiedAt: new Date("2026-11-30T00:00:00.000Z"),
+  certification: {
+    slug: "aws-certified-devops-engineer-professional",
+    name: "AWS Certified DevOps Engineer - Professional (DOP-C02)",
+    japaneseName: "AWS 認定 DevOps エンジニア – プロフェッショナル（DOP-C02）",
+    portalCategory: "Professional",
+    description:
+      "CodePipeline・CodeBuild・CodeDeploy による CI/CD と自動テスト、CloudFormation・CDK・StackSets・Control Tower によるマルチアカウントの IaC とアカウント自動化、Systems Manager による構成・パッチ管理、マルチ AZ／マルチリージョンの回復性と DR、CloudWatch・X-Ray・CloudTrail による監視とログ分析、EventBridge を使ったインシデント対応と自動修復、IAM・Security Hub・GuardDuty などによるセキュリティ自動化を、複雑なシナリオで判断するプロフェッショナル資格のコース",
+    // 試験ガイドの形式（採点対象65＋採点対象外10）・180分。
+    examDurationMinutes: 180,
+    examQuestionCount: 75,
+    // 公式はスケールスコア 750/1000。アプリの模試は正答率で判定するため 75%。
+    passingScorePercent: 75,
+    difficultyLevel: 4,
+    recommendedStudyHoursMin: 120,
+    recommendedStudyHoursMax: 200,
+    prerequisiteText:
+      "なし（公式の目安は AWS 環境のプロビジョニング・運用・管理の経験2年以上と、SDLC・プログラミング／スクリプトの経験。アソシエイト資格の取得は必須ではない）",
+    releaseName: "DOP-C02",
+    officialUrl:
+      "https://aws.amazon.com/certification/certified-devops-engineer-professional/",
+    updateMemo:
+      "AWS公式の認定ページとExam Guide（https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02.html）を2026-11-30に確認。現行は DOP-C02 で、後継版や終了日の告知はない（韓国語版のみ 2026-12-31 で終了）。75問（採点対象65＋採点対象外10）・180分・合格750/1000、選択式と複数選択式、日本語あり。分野 22/17/15/15/14/17。",
+    sortOrder: 90,
+    categories: [
+      ["dop-sdlc-automation", "SDLC Automation", 22],
+      ["dop-config-management-iac", "Configuration Management and IaC", 17],
+      ["dop-resilient-cloud", "Resilient Cloud Solutions", 15],
+      ["dop-monitoring-logging", "Monitoring and Logging", 15],
+      ["dop-incident-response", "Incident and Event Response", 14],
+      ["dop-security-compliance", "Security and Compliance", 17],
+    ],
+  },
+  // API パイプラインは休眠。generationPrefix は記録用。
+  generationPrefix: "dormant-api-aws-dop-c02-v1",
+  reviewVersion: "session-review-v1",
+  target: 75,
+  categoryTargets: [
+    ["dop-sdlc-automation", 17],
+    ["dop-config-management-iac", 13],
+    ["dop-resilient-cloud", 11],
+    ["dop-monitoring-logging", 11],
+    ["dop-incident-response", 10],
+    ["dop-security-compliance", 13],
+  ],
+  // プロフェッショナルのためシナリオ型の HARD を厚くする。
+  difficulties: [
+    ["EASY", 8],
+    ["MEDIUM", 37],
+    ["HARD", 30],
+  ],
+  totalBudgetMicrosUsd: 0,
+  maxApiCalls: 0,
+  initialGeneration: { maxApiCalls: 0, budgetMicrosUsd: 0 },
+};
+
 export const CERTIFICATION_PIPELINE_CONFIGS = [
   awsCloudPractitioner,
   awsAiPractitioner,
@@ -779,6 +837,7 @@ export const CERTIFICATION_PIPELINE_CONFIGS = [
   awsMachineLearningEngineerAssociate,
   awsSolutionsArchitectProfessional,
   awsGenerativeAiDeveloperProfessional,
+  awsDevOpsEngineerProfessional,
   azureFundamentals,
   googleCloudDigitalLeader,
 ] as const;
