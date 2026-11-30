@@ -567,8 +567,7 @@ const awsMachineLearningEngineerAssociate: CertificationPipelineConfig = {
   certification: {
     slug: "aws-certified-machine-learning-engineer-associate",
     name: "AWS Certified Machine Learning Engineer - Associate (MLA-C02)",
-    japaneseName:
-      "AWS 認定機械学習エンジニア – アソシエイト（MLA-C02）",
+    japaneseName: "AWS 認定機械学習エンジニア – アソシエイト（MLA-C02）",
     portalCategory: "Associate",
     description:
       "Glue・Data Wrangler・Feature Store によるデータ準備と特徴量エンジニアリング、SageMaker AI の学習・チューニング・評価と Amazon Bedrock の基盤モデル選定・RAG・ナレッジベース、エンドポイントとパイプラインによるデプロイと MLOps、CloudWatch によるモニタリング・コスト最適化と IAM・VPC・Guardrails によるセキュリティを身につけるアソシエイト資格のコース",
@@ -696,6 +695,64 @@ const awsSolutionsArchitectProfessional: CertificationPipelineConfig = {
   initialGeneration: { maxApiCalls: 0, budgetMicrosUsd: 0 },
 };
 
+const awsSecuritySpecialty: CertificationPipelineConfig = {
+  vendor: { id: "vendor_aws", slug: "aws", name: "AWS", sortOrder: 20 },
+  outlineVerifiedAt: new Date("2026-11-30T00:00:00.000Z"),
+  certification: {
+    slug: "aws-certified-security-specialty",
+    name: "AWS Certified Security - Specialty (SCS-C03)",
+    japaneseName: "AWS 認定セキュリティ – 専門知識（SCS-C03）",
+    portalCategory: "Specialty",
+    description:
+      "GuardDuty・Security Hub CSPM・Security Lake・CloudTrail による検出とログ設計、Detective や Systems Manager を使ったインシデント対応とフォレンジック、WAF・Shield・Network Firewall・Verified Access によるエッジとネットワークの防御、IAM・Identity Center・Cognito による認証と最小権限の認可、KMS・CloudHSM・Secrets Manager・Object Lock によるデータ保護、Organizations・Control Tower・SCP/RCP によるガバナンスを、複雑なシナリオで判断する専門資格のコース",
+    // 試験ガイドの形式（採点対象50＋採点対象外15）・170分。
+    examDurationMinutes: 170,
+    examQuestionCount: 65,
+    // 公式はスケールスコア 750/1000。アプリの模試は正答率で判定するため 75%。
+    passingScorePercent: 75,
+    difficultyLevel: 4,
+    recommendedStudyHoursMin: 100,
+    recommendedStudyHoursMax: 180,
+    prerequisiteText:
+      "なし（公式の目安は AWS のセキュリティソリューションの設計・実装の経験。Associate 資格の取得は必須ではない）",
+    releaseName: "SCS-C03（2025-12-02 から出題）",
+    officialUrl:
+      "https://aws.amazon.com/certification/certified-security-specialty/",
+    updateMemo:
+      "AWS公式の認定ページとExam Guide（https://docs.aws.amazon.com/aws-certification/latest/security-specialty-03/security-specialty-03.html）を2026-11-30に確認。比較の付録に SCS-C02 は 2025-12-01 まで、SCS-C03 は 2025-12-02 から出題と記載。65問（採点対象50＋採点対象外15）・170分・合格750/1000、選択式と複数選択式、日本語あり。分野 16/14/18/20/18/14。",
+    sortOrder: 110,
+    categories: [
+      ["scs-detection", "Detection", 16],
+      ["scs-incident-response", "Incident Response", 14],
+      ["scs-infrastructure-security", "Infrastructure Security", 18],
+      ["scs-identity-access", "Identity and Access Management", 20],
+      ["scs-data-protection", "Data Protection", 18],
+      ["scs-governance", "Security Foundations and Governance", 14],
+    ],
+  },
+  // API パイプラインは休眠。generationPrefix は記録用。
+  generationPrefix: "dormant-api-aws-scs-c03-v1",
+  reviewVersion: "session-review-v1",
+  target: 65,
+  categoryTargets: [
+    ["scs-detection", 10],
+    ["scs-incident-response", 9],
+    ["scs-infrastructure-security", 12],
+    ["scs-identity-access", 13],
+    ["scs-data-protection", 12],
+    ["scs-governance", 9],
+  ],
+  // 専門資格のためシナリオ型の HARD を厚くする。
+  difficulties: [
+    ["EASY", 6],
+    ["MEDIUM", 28],
+    ["HARD", 31],
+  ],
+  totalBudgetMicrosUsd: 0,
+  maxApiCalls: 0,
+  initialGeneration: { maxApiCalls: 0, budgetMicrosUsd: 0 },
+};
+
 export const CERTIFICATION_PIPELINE_CONFIGS = [
   awsCloudPractitioner,
   awsAiPractitioner,
@@ -705,6 +762,7 @@ export const CERTIFICATION_PIPELINE_CONFIGS = [
   awsDataEngineerAssociate,
   awsMachineLearningEngineerAssociate,
   awsSolutionsArchitectProfessional,
+  awsSecuritySpecialty,
   azureFundamentals,
   googleCloudDigitalLeader,
 ] as const;

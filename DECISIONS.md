@@ -1,5 +1,16 @@
 # Architecture Decision Records
 
+## AWS Security - Specialty は SCS-C03 で作成する（2026-11-30）
+
+- 背景: オーナーの「もうAWSの資格入れていってね 承認は不要だよ」の指示に沿って、SAP・DOP・Generative AI Developer に続き Security - Specialty を追加する（DOP / Generative AI Developer は別セッションで並行作業）。
+- 公式の認定ページと試験ガイド（security-specialty-03）を 2026-11-30 に確認。認定ページの試験ガイドへのリンクは SCS-C03 を指し、試験ガイドの付録（SCS-C02 との比較）に **SCS-C02 は 2025-12-01 まで、SCS-C03 は 2025-12-02 から出題**と記載。65問（採点対象50＋採点対象外15）・170分・合格750/1000、選択式と複数選択式、日本語あり。C03 の後継や終了日の告知はない（2026-12-31 で簡体字中国語・スペイン語・ポルトガル語版が終了する告知のみ）。
+- 決定: **C03 で作成する。** 分野は C03 の 16/14/18/20/18/14（Detection / Incident Response / Infrastructure Security / Identity and Access Management / Data Protection / Security Foundations and Governance）。アプリの試験形式は 65問・170分・合格 75%（750/1000 を正答率に換算）。
+- 目標65問の分野別配分は 10/9/12/13/12/9。専門資格のためシナリオ型の HARD を厚くした（設定は EASY 6 / MEDIUM 28 / HARD 31、作成70問の内訳は EASY 6 / MEDIUM 30 / HARD 34）。70問を作成し、執筆時に全 sourceUrl を別のサブエージェントで公式ドキュメントと照合（誤りなし、根拠の弱い URL を差し替え）。別コンテキストのレビューで全問合格（ACCEPTED 67 / ACCEPTED_WITH_NOTES 3、書き直しなし）。予備5問は下書きのまま。
+- 名称: Security Hub は現行名の **Security Hub CSPM** と表記した。
+- レビューの軽微な指摘（次回の改訂候補）: ロールのセッション取り消しの問題で、取り消し直後は正規のインスタンスも認証情報の更新まで一時的に拒否されうる点が解説にない／アクセス許可の境界の問題文に読みにくい一文がある／KMS のインポートしたキーマテリアルは 2025 年からオンデマンドローテーションに対応したため、「別のキーマテリアルを再インポート」の誤答の言い回しがやや曖昧。
+- 扱わなかったもの: Automated Forensics Orchestrator for Amazon EC2、Amazon Q Developer / CodeGuru Security によるパイプライン内の脆弱性検出、Security Lake の OCSF 以外の連携（サードパーティ WAF ルール）、Resilience Hub、User Notifications は、今回は公式資料で仕様を確認するところまで進めず出題しなかった。試験ガイドには公式ドキュメントで確認できない新サービスは見当たらなかった。
+- 運用メモ: 取り込みは1ファイル10問以上だとトランザクションが切れたため、5問ずつに分けて取り込んだ。レビューの記録は10件ずつ。
+
 ## AWS Solutions Architect - Professional は SAP-C03 で作成する（2026-11-30）
 
 - 背景: オーナーの「もうAWSの資格入れていってね 承認は不要だよ」の指示に沿って、MLA に続き SAP を追加する。マスターリストでは「改訂中」としていた。
