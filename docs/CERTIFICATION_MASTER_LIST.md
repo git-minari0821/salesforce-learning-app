@@ -10,6 +10,7 @@
 
 1. **AWS**: Solutions Architect - Associate（SAA）/ Developer - Associate（DVA）/ CloudOps Engineer - Associate（SOA）/ AI Practitioner / Solutions Architect - Professional（SAP）/ Data Engineer - Associate（DEA）
    - AI Practitioner（AIF-C01）は 2026-11-30 に65問で公開済み（66問作成・レビュー合格、予備1問は下書きのまま）
+   - Solutions Architect - Associate（SAA-C03、Exam Guide v1.1）は 2026-11-30 に65問で公開済み（67問作成・レビュー全問合格、予備2問は下書きのまま）。次は Developer - Associate（DVA）
 2. **Azure**: AZ-104 / AZ-204 / AI-102 / DP-900 / SC-900 / AZ-305
 3. **Google Cloud**: Associate Cloud Engineer / Professional Cloud Architect / Professional Data Engineer / Professional Machine Learning Engineer
 4. **Salesforce**: Agentforce Specialist / Data Cloud（Data 360）Consultant
@@ -54,7 +55,7 @@
 | レベル | 資格 | 備考 |
 |---|---|---|
 | 入門 | Cloud Practitioner（CLF-C02）**公開済み65問** / AI Practitioner（AIF-C01）**公開済み65問** | 日本語あり |
-| アソシエイト | Solutions Architect / Developer / CloudOps Engineer / Data Engineer / Machine Learning Engineer | Developer は改訂中。MLA は C01→C02 へ移行中 |
+| アソシエイト | Solutions Architect（SAA-C03）**公開済み65問** / Developer / CloudOps Engineer / Data Engineer / Machine Learning Engineer | Developer は改訂中。MLA は C01→C02 へ移行中 |
 | プロフェッショナル | Solutions Architect / DevOps Engineer / Generative AI Developer | Solutions Architect は改訂中 |
 | 専門 | Security - Specialty | — |
 | 除外 | Advanced Networking - Specialty（**2026-12-31 廃止**）、AI Business Strategist（ベータ） | — |

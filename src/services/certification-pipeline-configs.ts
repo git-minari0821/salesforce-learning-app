@@ -317,9 +317,70 @@ const awsAiPractitioner: CertificationPipelineConfig = {
   initialGeneration: { maxApiCalls: 0, budgetMicrosUsd: 0 },
 };
 
+const awsSolutionsArchitectAssociate: CertificationPipelineConfig = {
+  vendor: { id: "vendor_aws", slug: "aws", name: "AWS", sortOrder: 20 },
+  outlineVerifiedAt: new Date("2026-11-30T00:00:00.000Z"),
+  certification: {
+    slug: "aws-certified-solutions-architect-associate",
+    name: "AWS Certified Solutions Architect - Associate (SAA-C03)",
+    japaneseName: "AWS 認定ソリューションアーキテクト – アソシエイト（SAA-C03）",
+    portalCategory: "Associate",
+    description:
+      "Well-Architected フレームワークに沿って、セキュア・高い回復性・高パフォーマンス・コスト最適化の観点から AWS 上のアーキテクチャを設計する力を身につけるアソシエイト資格のコース",
+    examDurationMinutes: 130,
+    examQuestionCount: 65,
+    // 公式はスケールスコア 720/1000。アプリの模試は正答率で判定するため 72%。
+    passingScorePercent: 72,
+    difficultyLevel: 2,
+    recommendedStudyHoursMin: 60,
+    recommendedStudyHoursMax: 120,
+    prerequisiteText:
+      "なし（公式の目安は AWS のサービスを使ったクラウドソリューション設計の実務経験1年以上。必須ではない）",
+    releaseName: "SAA-C03 Exam Guide v1.1（2026-10-29）",
+    officialUrl:
+      "https://aws.amazon.com/certification/certified-solutions-architect-associate/",
+    updateMemo:
+      "AWS公式の認定ページとExam Guide（https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03.html）を2026-11-30に確認。本試験は65問（採点対象50＋採点対象外15）・130分・合格720/1000。日本語あり（イタリア語版のみ2026-12-31終了）。",
+    sortOrder: 30,
+    categories: [
+      ["secure-architectures", "Design Secure Architectures", 30],
+      ["resilient-architectures", "Design Resilient Architectures", 26],
+      [
+        "high-performing-architectures",
+        "Design High-Performing Architectures",
+        24,
+      ],
+      [
+        "cost-optimized-architectures",
+        "Design Cost-Optimized Architectures",
+        20,
+      ],
+    ],
+  },
+  // API パイプラインは休眠。generationPrefix は記録用。
+  generationPrefix: "dormant-api-aws-saa-c03-v1",
+  reviewVersion: "session-review-v1",
+  target: 65,
+  categoryTargets: [
+    ["secure-architectures", 20],
+    ["resilient-architectures", 17],
+    ["high-performing-architectures", 15],
+    ["cost-optimized-architectures", 13],
+  ],
+  difficulties: [
+    ["EASY", 13],
+    ["MEDIUM", 39],
+    ["HARD", 13],
+  ],
+  totalBudgetMicrosUsd: 0,
+  maxApiCalls: 0,
+  initialGeneration: { maxApiCalls: 0, budgetMicrosUsd: 0 },
+};
+
 export const CERTIFICATION_PIPELINE_CONFIGS = [
   awsCloudPractitioner,
   awsAiPractitioner,
+  awsSolutionsArchitectAssociate,
   azureFundamentals,
   googleCloudDigitalLeader,
 ] as const;
