@@ -1,5 +1,14 @@
 # Architecture Decision Records
 
+## AWS Machine Learning Engineer - Associate は MLA-C02 で作成する（2026-11-30）
+
+- 背景: 第1期の決定では MLA は第2期に回していたが、オーナーが親セッションに「もうAWSの資格入れていってね 承認は不要だよ」と指示したため、AWS の残り資格（MLA → SAP → DevOps Engineer - Professional → Generative AI Developer - Professional → Security - Specialty。Advanced Networking は除外）を続けて追加する。
+- 公式の認定ページと試験ガイド（machine-learning-engineer-associate-02）を 2026-11-30 に確認。MLA-C01 の英語版は 2026-09-28 で終了し、日本語・韓国語・簡体字中国語版は C02 の一般提供まで継続。C02 は 2026-09-01 にベータ登録開始、2026-09-29 からベータ出題（英語のみ・85問・170分）。一般提供の日程は未定で、日本語は一般提供時に追加予定。C01 の試験ガイドは公式ドキュメントから削除済み（404）。
+- 決定: **C02 で作成する。** C01 は日本語版も C02 の一般提供で終わるため、残り続ける版は C02 だけ。分野は C02 の 28/24/24/24（Data Preparation for ML and AI / ML Model and FM Development / Deployment and Orchestration of ML and AI Workflows / Operating, Monitoring, and Securing ML and AI Solutions）。アプリの試験形式は試験ガイドの記載（採点対象50＋採点対象外15＝65問・合格720/1000）に合わせ、時間はアソシエイト共通の130分とした（ベータの85問・170分は一般提供で変わる可能性があるため採らない）。一般提供時に形式が変わったら設定を直す。
+- 目標65問の分野別配分は 18/16/16/15。70問を作成し、別コンテキストのレビューで全問合格（ACCEPTED 67 / ACCEPTED_WITH_NOTES 3、書き直しなし）。予備5問は下書きのまま。
+- 扱わなかったもの: 公式ドキュメントで新規のお客様の受付終了と表示されている SageMaker Clarify・SageMaker Ground Truth・SageMaker Model Monitor と、新規登録を終えた Bedrock Agents（Classic）は正解の根拠にしなかった（ドリフトやモデル品質の監視は概念として出題）。C02 で追加された Bedrock AgentCore（Observability を含む）・CloudWatch の生成 AI オブザーバビリティ・Bedrock API キー・Custom Model Import・エージェントの状態管理と通信プロトコル・強化学習によるファインチューニングは、公式資料で詳細を確認しきれなかったため扱わなかった（次回の改訂候補）。カスタムモデルに Provisioned Throughput が必須という記載も変わりやすいため避けた。
+- 運用メモ: `authored-import.ts` は1ファイルの問題数が多いとトランザクションが5秒で切れ、`QuestionTag_questionId_fkey` の外部キー違反で失敗する。5問ずつのファイルに分けて取り込んだ。
+
 ## AWS Data Engineer - Associate は DEA-C01（Exam Guide v1.1）で作成する（2026-11-30）
 
 - 公式の認定ページと試験ガイド（data-engineer-associate-01、v1.1 は 2025-12-12 公開）を 2026-11-30 に確認。65問（採点対象50）・130分・合格720/1000、選択式と複数選択式、日本語あり。分野 34/26/22/18。後継版や終了日の告知はない。
