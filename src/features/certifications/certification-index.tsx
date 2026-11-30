@@ -46,84 +46,79 @@ function CertificationRow({
   const available = item.isPublished && item.publishedQuestionCount > 0;
   const free = isFreePlanCertification(item.slug);
   const progress = certificationProgressPercent(item);
-  const showJapanese = item.japaneseName && item.japaneseName !== item.name;
+  // 日本語名を主タイトルにし、英語名は小さな補足にする（日本語名がなければ英語名をタイトルに）
+  const hasJapanese = Boolean(
+    item.japaneseName && item.japaneseName !== item.name,
+  );
+  const title = hasJapanese ? item.japaneseName : item.name;
 
   const content = (
-    <>
-      <span className="min-w-0 flex-1">
-        <span className="block font-semibold break-words text-slate-950">
+    <span className="min-w-0 flex-1">
+      <span
+        className="block leading-snug font-semibold break-words text-slate-900"
+        data-row-section="title"
+      >
+        {title}
+      </span>
+      {hasJapanese && (
+        <span
+          className="mt-1 block text-xs leading-relaxed break-words text-slate-400"
+          data-row-section="english"
+        >
           {item.name}
         </span>
-        {showJapanese && (
-          <span className="mt-0.5 block text-xs break-words text-slate-500">
-            {item.japaneseName}
-          </span>
-        )}
-      </span>
+      )}
       <span
-        className={cn(
-          "flex flex-wrap items-center gap-2 text-xs sm:grid sm:shrink-0 sm:gap-3",
-          isAuthenticated
-            ? "sm:grid-cols-[3.5rem_4.5rem_6rem_4.5rem]"
-            : "sm:grid-cols-[3.5rem_4.5rem_6rem]",
-        )}
+        className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs leading-relaxed text-slate-500"
         data-row-section="meta"
       >
-        <span
-          className="font-semibold text-slate-700 tabular-nums sm:text-right"
-          data-row-section="count"
-        >
+        <span className="tabular-nums" data-row-section="count">
           {available ? `${item.publishedQuestionCount}問` : "—"}
         </span>
-        <span
-          className={cn(
-            "rounded-full px-2 py-0.5 text-center font-bold",
-            free
-              ? "bg-emerald-50 text-emerald-800"
-              : "bg-violet-50 text-violet-800",
-          )}
-        >
+        <span aria-hidden className="text-slate-300">
+          ·
+        </span>
+        <span className={free ? "text-emerald-700" : "text-violet-700"}>
           {free ? "Free予定" : "Pro予定"}
         </span>
-        <span
-          className={cn(
-            "rounded-full px-2 py-0.5 text-center font-bold",
-            available
-              ? "bg-sky-50 text-sky-800"
-              : "bg-slate-100 text-slate-500",
-          )}
-        >
+        <span aria-hidden className="text-slate-300">
+          ·
+        </span>
+        <span className={available ? "text-sky-700" : undefined}>
           {available ? "公開中" : "Coming Soon"}
         </span>
         {isAuthenticated && (
-          <span
-            className="flex items-center gap-1.5"
-            data-row-section="progress"
-          >
+          <>
+            <span aria-hidden className="text-slate-300">
+              ·
+            </span>
             <span
-              className="h-1.5 w-8 overflow-hidden rounded-full bg-slate-100"
-              role="progressbar"
-              aria-label={`${item.name}の学習進捗`}
-              aria-valuenow={progress}
-              aria-valuemin={0}
-              aria-valuemax={100}
+              className="inline-flex items-center gap-1.5"
+              data-row-section="progress"
             >
+              学習進捗
               <span
-                className="block h-full rounded-full bg-blue-600"
-                style={{ width: `${progress}%` }}
-              />
+                className="h-1 w-10 overflow-hidden rounded-full bg-slate-100"
+                role="progressbar"
+                aria-label={`${item.name}の学習進捗`}
+                aria-valuenow={progress}
+                aria-valuemin={0}
+                aria-valuemax={100}
+              >
+                <span
+                  className="block h-full rounded-full bg-blue-500"
+                  style={{ width: `${progress}%` }}
+                />
+              </span>
+              <span className="tabular-nums">{progress}%</span>
             </span>
-            <span className="font-semibold text-slate-600 tabular-nums">
-              {progress}%
-            </span>
-          </span>
+          </>
         )}
       </span>
-    </>
+    </span>
   );
 
-  const rowClass =
-    "flex min-h-14 flex-col gap-2 px-4 py-3 sm:flex-row sm:items-center sm:gap-4";
+  const rowClass = "flex items-center gap-4 px-5 py-4";
 
   // 詳細ページは公開済みの資格だけを表示するため、未公開（Coming Soon）はリンクにしない
   return (
@@ -139,13 +134,13 @@ function CertificationRow({
           {content}
           <ChevronRight
             aria-hidden
-            className="hidden size-4 shrink-0 text-slate-400 group-hover:text-sky-700 sm:block"
+            className="size-4 shrink-0 text-slate-300 group-hover:text-sky-700"
           />
         </Link>
       ) : (
-        <div className={cn(rowClass, "text-slate-500")} aria-disabled>
+        <div className={cn(rowClass, "opacity-70")} aria-disabled>
           {content}
-          <span aria-hidden className="hidden size-4 shrink-0 sm:block" />
+          <span aria-hidden className="size-4 shrink-0" />
         </div>
       )}
     </li>
@@ -200,7 +195,7 @@ export function CertificationIndex({
         {total}資格を表示中
       </p>
 
-      <div className="mt-4 space-y-10">
+      <div className="mt-6 space-y-14">
         {groups.map((group) => (
           <section
             key={group.slug}
@@ -217,23 +212,23 @@ export function CertificationIndex({
               </span>
             </h2>
             {/* 広い画面ではカテゴリのブロックを2段組にして、50資格規模でも一覧性を保つ */}
-            <div className="mt-4 gap-x-8 xl:columns-2">
+            <div className="mt-8 gap-x-10 xl:columns-2">
               {group.categories.map((entry) => (
                 <section
                   key={entry.key}
                   aria-labelledby={`category-${entry.key}`}
-                  className="mb-6 break-inside-avoid"
+                  className="mb-10 break-inside-avoid"
                 >
                   <h3
                     id={`category-${entry.key}`}
-                    className="mb-2 flex items-baseline gap-2 border-l-4 border-blue-700 pl-3 text-base font-bold text-slate-800"
+                    className="mb-4 flex items-baseline gap-2 border-l-4 border-blue-700 pl-3 text-base font-bold text-slate-800"
                   >
                     {entry.name}
                     <span className="text-xs font-medium text-slate-500">
                       {entry.items.length}資格
                     </span>
                   </h3>
-                  <ul className="grid divide-y divide-slate-100 overflow-hidden rounded-2xl border border-slate-200 bg-white">
+                  <ul className="grid divide-y divide-slate-100 overflow-hidden rounded-2xl border border-slate-200/80 bg-white">
                     {entry.items.map((item) => (
                       <CertificationRow
                         key={item.id}

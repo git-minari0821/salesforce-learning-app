@@ -172,6 +172,38 @@ describe("certification index with ~50 certifications", () => {
     );
   });
 
+  it("leads with the Japanese name and puts meta on a muted second line", () => {
+    render(<CertificationIndex items={fixture} isAuthenticated />);
+    const [first] = screen.getAllByTestId("certification-row");
+    const title = first.querySelector('[data-row-section="title"]');
+    const english = first.querySelector('[data-row-section="english"]');
+    const meta = first.querySelector('[data-row-section="meta"]');
+    expect(title).toHaveTextContent("Salesforce 認定 Associate 1（日本語）");
+    expect(english).toHaveTextContent("Salesforce Certified Associate 1");
+    expect(english?.className).toMatch(/text-xs/);
+    // 問題数・プラン・公開状態・進捗は名前の下の1行にまとめる
+    expect(meta?.className).toMatch(/text-xs/);
+    expect(meta).toHaveTextContent(/60問.*(Free|Pro)予定.*公開中.*25%/);
+    expect(
+      (title as Node).compareDocumentPosition(meta as Node) &
+        Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+  });
+
+  it("falls back to the English name as the title without a Japanese name", () => {
+    render(
+      <CertificationIndex
+        items={[{ ...fixture[0], japaneseName: null }]}
+        isAuthenticated={false}
+      />,
+    );
+    const row = screen.getByTestId("certification-row");
+    expect(row.querySelector('[data-row-section="title"]')).toHaveTextContent(
+      "Salesforce Certified Associate 1",
+    );
+    expect(row.querySelector('[data-row-section="english"]')).toBeNull();
+  });
+
   it("lists Coming Soon certifications without a dead detail link", () => {
     render(<CertificationIndex items={fixture} isAuthenticated />);
     const comingSoon = screen
