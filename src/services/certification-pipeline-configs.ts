@@ -885,6 +885,146 @@ const awsSecuritySpecialty: CertificationPipelineConfig = {
   initialGeneration: { maxApiCalls: 0, budgetMicrosUsd: 0 },
 };
 
+const azureDataFundamentals: CertificationPipelineConfig = {
+  vendor: {
+    id: "vendor_azure",
+    slug: "azure",
+    name: "Microsoft Azure",
+    sortOrder: 30,
+  },
+  outlineVerifiedAt: new Date("2026-11-30T00:00:00.000Z"),
+  certification: {
+    slug: "microsoft-azure-data-fundamentals",
+    name: "Microsoft Certified: Azure Data Fundamentals (DP-900)",
+    japaneseName: "Microsoft 認定: Azure Data Fundamentals（DP-900）",
+    portalCategory: "Fundamentals",
+    description:
+      "構造化・半構造化・非構造化データとトランザクション／分析ワークロードの基礎、正規化と SQL、Azure SQL ファミリーとオープンソース DB、Blob・Files・Table ストレージと Azure Cosmos DB、Microsoft Fabric・Azure Databricks による大規模分析とリアルタイム分析、Power BI の可視化を学ぶ入門資格のコース",
+    examDurationMinutes: 45,
+    // 公式の問題数は非公表。AZ-900 と同じく模試は50問とする。
+    examQuestionCount: 50,
+    passingScorePercent: 70,
+    difficultyLevel: 1,
+    recommendedStudyHoursMin: 15,
+    recommendedStudyHoursMax: 30,
+    prerequisiteText:
+      "なし（データの基本概念と Azure のデータサービスの基礎知識を示す入門資格）",
+    releaseName: "Skills measured as of 2026-07-21",
+    officialUrl:
+      "https://learn.microsoft.com/ja-jp/credentials/certifications/azure-data-fundamentals/",
+    updateMemo:
+      "Microsoft Learn の認定ページと学習ガイド（https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-900、Skills measured as of 2026-07-21）を2026-11-30に確認。試験時間45分・合格700/1000、日本語あり、終了・後継の告知なし。問題数は公式に明記なし。分野 25-30/20-25/15-20/25-30%。",
+    sortOrder: 31,
+    // レンジの中央値（27.5/22.5/17.5/27.5、合計95）を合計100に換算して整数化。
+    categories: [
+      ["dp900-core-data-concepts", "Describe core data concepts", 29],
+      [
+        "dp900-relational-data",
+        "Identify considerations for relational data on Azure",
+        24,
+      ],
+      [
+        "dp900-non-relational-data",
+        "Describe considerations for working with non-relational data on Azure",
+        18,
+      ],
+      [
+        "dp900-analytics-workload",
+        "Describe an analytics workload on Azure",
+        29,
+      ],
+    ],
+  },
+  // API パイプラインは休眠。generationPrefix は記録用。
+  generationPrefix: "dormant-api-azure-dp-900-v1",
+  reviewVersion: "session-review-v1",
+  target: 60,
+  // 各分野の比率が公式レンジ内に収まる配分（28.3% / 23.3% / 18.3% / 30.0%）。
+  categoryTargets: [
+    ["dp900-core-data-concepts", 17],
+    ["dp900-relational-data", 14],
+    ["dp900-non-relational-data", 11],
+    ["dp900-analytics-workload", 18],
+  ],
+  difficulties: [
+    ["EASY", 14],
+    ["MEDIUM", 36],
+    ["HARD", 10],
+  ],
+  totalBudgetMicrosUsd: 0,
+  maxApiCalls: 0,
+  initialGeneration: { maxApiCalls: 0, budgetMicrosUsd: 0 },
+};
+
+const azureAiAppsAgentsDeveloper: CertificationPipelineConfig = {
+  vendor: {
+    id: "vendor_azure",
+    slug: "azure",
+    name: "Microsoft Azure",
+    sortOrder: 30,
+  },
+  outlineVerifiedAt: new Date("2026-11-30T00:00:00.000Z"),
+  certification: {
+    slug: "microsoft-azure-ai-apps-agents-developer",
+    name: "Microsoft Certified: Azure AI Apps and Agents Developer Associate (AI-103)",
+    japaneseName:
+      "Microsoft 認定: Azure AI Apps and Agents Developer Associate（AI-103）",
+    portalCategory: "Associate",
+    description:
+      "Microsoft Foundry でのモデル選定・デプロイ・監視・セキュリティ、責任ある AI（コンテンツフィルターやプロンプトシールド）、RAG とエージェント（Foundry Agent Service・ツール・マルチエージェント）の構築と評価、画像生成やマルチモーダル理解、Language・Translator・Speech によるテキストと音声の分析、Azure AI Search と Content Understanding による情報抽出を学ぶアソシエイト資格のコース（AI-102 の後継）",
+    examDurationMinutes: 120,
+    // 公式の問題数は非公表。アプリの模試は一般的な範囲（40〜60問）の中央の50問とする。
+    examQuestionCount: 50,
+    passingScorePercent: 70,
+    difficultyLevel: 3,
+    recommendedStudyHoursMin: 60,
+    recommendedStudyHoursMax: 120,
+    prerequisiteText:
+      "なし（公式の目安は Python でのアプリ開発経験と、生成 AI と Azure サービスの基礎知識）",
+    releaseName: "AI-103 Skills measured as of 2026-04-16",
+    officialUrl:
+      "https://learn.microsoft.com/ja-jp/credentials/certifications/azure-ai-apps-and-agents-developer-associate/",
+    updateMemo:
+      "Microsoft Learn の認定ページと学習ガイド（https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ai-103、Skills measured as of 2026-04-16）を2026-11-30に確認。120分・合格700、日本語あり。AI-102（Azure AI Engineer Associate）は 2026-06-30 に終了済みのため後継の AI-103 で作成。分野 25-30/30-35/10-15/10-15/10-15%。",
+    sortOrder: 42,
+    categories: [
+      ["ai103-plan-manage", "Plan and manage an Azure AI solution", 28],
+      [
+        "ai103-generative-agentic",
+        "Implement generative AI and agentic solutions",
+        33,
+      ],
+      ["ai103-computer-vision", "Implement computer vision solutions", 13],
+      ["ai103-text-analysis", "Implement text analysis solutions", 13],
+      [
+        "ai103-information-extraction",
+        "Implement information extraction solutions",
+        13,
+      ],
+    ],
+  },
+  // API パイプラインは休眠。generationPrefix は記録用。
+  generationPrefix: "dormant-api-azure-ai-103-v1",
+  reviewVersion: "session-review-v1",
+  target: 60,
+  // 各分野のレンジ中央で按分し、比率がレンジ内に収まる配分（26.7% / 33.3% / 13.3% ×3）。
+  categoryTargets: [
+    ["ai103-plan-manage", 16],
+    ["ai103-generative-agentic", 20],
+    ["ai103-computer-vision", 8],
+    ["ai103-text-analysis", 8],
+    ["ai103-information-extraction", 8],
+  ],
+  difficulties: [
+    ["EASY", 12],
+    ["MEDIUM", 36],
+    ["HARD", 12],
+  ],
+  totalBudgetMicrosUsd: 0,
+  maxApiCalls: 0,
+  initialGeneration: { maxApiCalls: 0, budgetMicrosUsd: 0 },
+};
+
 const azureAdministratorAssociate: CertificationPipelineConfig = {
   vendor: {
     id: "vendor_azure",
@@ -958,6 +1098,8 @@ export const CERTIFICATION_PIPELINE_CONFIGS = [
   awsDevOpsEngineerProfessional,
   awsSecuritySpecialty,
   azureFundamentals,
+  azureDataFundamentals,
+  azureAiAppsAgentsDeveloper,
   azureAdministratorAssociate,
   googleCloudDigitalLeader,
 ] as const;

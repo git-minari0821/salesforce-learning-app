@@ -9,6 +9,26 @@
 - 66問を作成し、執筆時に全 sourceUrl を別のサブエージェントで Microsoft Learn と照合（事実の誤りなし。根拠の弱い URL 5件を差し替え、Bastion の問題文を Developer SKU の例外が出ないよう Standard SKU に限定、VM Insights の問題は Dependency Agent とマップ機能が非推奨のため「Azure Monitor エージェント＋データ収集ルール」の問いに書き換え）。別コンテキストのレビューで全問合格（ACCEPTED 64 / ACCEPTED_WITH_NOTES 2、書き直しなし）。公開60問の難易度は EASY 14 / MEDIUM 33 / HARD 13。予備6問は下書きのまま。
 - レビューの軽微な指摘（次回の改訂候補）: カスタムロールの問題の解説で「停止（割り当て解除）」と書いたが、powerOff と deallocate は別の操作／Complete モードの問題の「Microsoft は推奨していない」という一文は、公式の「デプロイスタックへの移行を案内」より強い言い方。
 - 扱わなかったもの: 学習ガイドの項目はすべて GA 機能で、確認できない新サービスは見当たらなかった。Basic SKU のパブリック IP（2025-09-30 廃止）や、価格レベルごとの上限値・料金に依存する問題は出題しなかった。
+
+## Azure AI-102 は後継の AI-103 で作成する（2026-12-01）
+
+- 背景: 第1期の Azure 6資格（AZ-104 / AZ-204 / AI-102 / DP-900 / SC-900 / AZ-305）を1資格1セッションで並行追加する。マスターリストには AI-102 の後継候補として「Azure AI Apps and Agents Developer」が記載されていた。
+- 公式の確認（2026-11-30〜12-01、Microsoft Learn）: AI-102 の学習ガイドに「2026-06-30 23:59（米国中部時間）に終了」、Azure AI Engineer Associate の認定ページに「認定と更新評価は終了」と記載。後継の **AI-103「Developing AI Apps and Agents on Azure」（Microsoft Certified: Azure AI Apps and Agents Developer Associate）** は認定ページ・学習ガイドが公開中で、Skills measured as of 2026-04-16。120分・合格700/1000、日本語あり。問題数は非公表。AI-103 のページ自体は AI-102 の後継と明記していないが、AI-102 の終了告知と対象スキル（Foundry・生成 AI・エージェント・ビジョン・テキスト・情報抽出）が引き継がれている。
+- 決定: **AI-103 で作成する。** slug は `microsoft-azure-ai-apps-agents-developer`、portalCategory は Associate、sortOrder 42。分野は 25-30 / 30-35 / 10-15 / 10-15 / 10-15%（Plan and manage / Generative AI and agentic / Computer vision / Text analysis / Information extraction）。アプリの模試は 50問・120分・合格 70%。
+- 目標60問の分野別配分はレンジ中央で按分した 16/20/8/8/8（26.7% / 33.3% / 13.3%×3、いずれもレンジ内）。難易度は EASY 12 / MEDIUM 36 / HARD 12。63問（17/21/9/8/8、EASY 13 / MEDIUM 37 / HARD 13）を作成し、執筆後に全 sourceUrl（56件）を別のサブエージェントで公式ドキュメントと照合した。照合で見つかった誤り（max_tokens がレート制限の見積もりに数えられるという記述、DALL-E 3 を現行モデルとして挙げた記述、接続エージェントを現行の推奨とした記述）は取り込み前に修正し、Bing グラウンディングとマルチエージェントの出典を新しい Foundry のドキュメントに差し替えた。別コンテキストのレビューで全問合格（ACCEPTED 59 / ACCEPTED_WITH_NOTES 4、書き直しなし）。60問を公開し、予備3問は下書きのまま。
+- レビューの軽微な指摘（次回の改訂候補）: 根拠性検出がプレビューである点の明記／finish_reason の問題で、推論モデルは max_tokens ではなく max_completion_tokens を使う点の補足／レイアウト モデルの問題の誤答「名刺から連絡先を抽出するカスタム分類モデル」は分類モデルが項目を抽出しないため不自然／画像編集の問題で、gpt-image-1 はマスク外の領域がピクセル単位で完全に保たれる保証まではない点。
+- 名称: Microsoft Foundry、Azure OpenAI in Foundry Models、Azure Content Understanding / Translator / Speech in Foundry Tools、Microsoft Entra ID など現行名を使った。
+- 扱わなかったもの: Microsoft Agent Framework の API 詳細、Foundry Agent Service の新しいワークフローの細かな設定、Content Understanding の pro モード、エージェントのメモリ機能、Azure Custom Vision（後継が明確でない）、DALL-E 3（2026-03-04 退役）。仕様が変わりやすい、または公式資料で詳細を確認しきれなかったため出題していない。AI レッド チーミング エージェント（プレビュー）と根拠性検出（2027-04-30 退役予定）は、学習ガイドの安全性評価・リスク検出に対応する現行機能として出題した。
+- 運用メモ: 取り込みは5問ずつ13ファイル。選択肢の長さ偏りチェックで4問が弾かれ、選択肢の文言をそろえて通した。
+
+## Azure Data Fundamentals は DP-900（Skills measured as of 2026-07-21）で作成する（2026-12-01）
+
+- 背景: 第1期の Azure ブロック（AZ-104 / AZ-204 / AI-102 / DP-900 / SC-900 / AZ-305）を1資格1セッションで並行作成する。本エントリは DP-900。
+- Microsoft Learn の認定ページと学習ガイド（study-guides/dp-900）を 2026-11-30 に確認。試験コードは DP-900 のまま、**終了・後継の告知なし**。Skills measured as of 2026-07-21（変更履歴は「Minor」のみ）。45分・合格700/1000、日本語あり。問題数は公式に明記なし。分野は Describe core data concepts 25–30% / Identify considerations for relational data on Azure 20–25% / Describe considerations for working with non-relational data on Azure 15–20% / Describe an analytics workload on Azure 25–30%。
+- 決定: **DP-900 で作成する。** portalCategory は Fundamentals、sortOrder 31。配点はレンジの中央値（27.5/22.5/17.5/27.5、合計95）を合計100に換算して 29/24/18/29。目標60問の分野別配分は 17/14/11/18（28.3% / 23.3% / 18.3% / 30.0% で、いずれも公式レンジ内）。模試は AZ-900 と同じく50問・45分・合格70%。
+- 63問を作成（EASY 16 / MEDIUM 38 / HARD 9）。全 sourceUrl（learn.microsoft.com のみ）を執筆時に開いて照合し、ページに記述がない事実は書き換えるか出典を差し替えた（例: Power BI の視覚化一覧の URL 移転、Cosmos DB の API 別ページ、メダリオンのシルバー層の定義を公式の表現に合わせた）。別コンテキストのレビューで全問合格（ACCEPTED 60 / ACCEPTED_WITH_NOTES 3、書き直しなし）。予備3問は下書きのまま。
+- レビューの軽微な指摘（次回の改訂候補）: Avro の解説「各レコードにヘッダー」は Learn モジュールの表現どおりだが、実際の Avro ファイルはファイル先頭に1つのヘッダー（JSON のスキーマ）を持つ／ドキュメントデータベースの問題文の冒頭が正解を示唆している／OneLake の問題文「全テナントで共有」は「テナント全体で共有」の誤記。
+- 扱わなかったもの: Azure Cosmos DB for PostgreSQL と Azure DocumentDB（旧 Cosmos DB for MongoDB vCore）は、学習ガイドの範囲外か位置づけが変わっているため出題しなかった。Power BI の Q&A ビジュアル（2026-12 に非推奨予定）も扱っていない。学習ガイドには、公式ドキュメントで確認できない新サービスは見当たらなかった。
 - 運用メモ: 取り込みは5問ずつ、レビューの記録は10件ずつ。
 
 ## AWS Security - Specialty は SCS-C03 で作成する（2026-11-30）
