@@ -252,8 +252,74 @@ const googleCloudDigitalLeader: CertificationPipelineConfig = {
   initialGeneration: { maxApiCalls: 0, budgetMicrosUsd: 0 },
 };
 
+/**
+ * AWS AI Practitioner（AIF-C01）。2026-11-30 に公式の認定ページと Exam Guide v1.2（2026-10-29）で確認。
+ * 65問（採点対象50＋採点対象外15）・90分・合格700/1000・日本語あり・100 USD。新版・終了の告知なし
+ * （伊・独の言語版のみ 2026-10-15 以降に終了）。
+ * 配点: 1 AI と ML の基礎 20% / 2 生成 AI の基礎 24% / 3 基盤モデルの応用 28% /
+ *       4 責任ある AI 14% / 5 AI ソリューションのセキュリティ・コンプライアンス・ガバナンス 14%
+ * 問題はセッション完結方式で作る（Cloud Digital Leader と同じ流れ）。
+ */
+const awsAiPractitioner: CertificationPipelineConfig = {
+  vendor: { id: "vendor_aws", slug: "aws", name: "AWS", sortOrder: 20 },
+  outlineVerifiedAt: new Date("2026-11-30T00:00:00.000Z"),
+  certification: {
+    slug: "aws-certified-ai-practitioner",
+    name: "AWS Certified AI Practitioner (AIF-C01)",
+    japaneseName: "AWS 認定 AI プラクティショナー（AIF-C01）",
+    portalCategory: "Foundational",
+    description:
+      "AI・機械学習と生成AIの基礎、基盤モデルの活用（プロンプト・RAG・ファインチューニング・評価）、責任あるAI、AIのセキュリティとガバナンスを、AWSのサービスと結び付けて学ぶ入門資格のコース",
+    examDurationMinutes: 90,
+    examQuestionCount: 65,
+    // 公式はスケールスコア 700/1000。アプリの模試は正答率で判定するため 70%。
+    passingScorePercent: 70,
+    difficultyLevel: 1,
+    recommendedStudyHoursMin: 20,
+    recommendedStudyHoursMax: 40,
+    prerequisiteText:
+      "なし（公式の目安は最大6か月程度の AWS 上の AI/ML 技術に触れた経験。必須ではない）",
+    releaseName: "AIF-C01 Exam Guide v1.2（2026-10-29）",
+    officialUrl: "https://aws.amazon.com/certification/certified-ai-practitioner/",
+    updateMemo:
+      "AWS公式の認定ページとExam Guide（https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01.html）を2026-11-30に確認。本試験は65問（採点対象50＋採点対象外15）・90分・合格700/1000。",
+    sortOrder: 20,
+    categories: [
+      ["ai-ml-fundamentals", "Fundamentals of AI and ML", 20],
+      ["genai-fundamentals", "Fundamentals of GenAI", 24],
+      ["foundation-model-applications", "Applications of Foundation Models", 28],
+      ["responsible-ai", "Guidelines for Responsible AI", 14],
+      [
+        "ai-security-governance",
+        "Security, Compliance, and Governance for AI Solutions",
+        14,
+      ],
+    ],
+  },
+  // API パイプラインは休眠。generationPrefix は記録用。
+  generationPrefix: "dormant-api-aws-aif-c01-v1",
+  reviewVersion: "session-review-v1",
+  target: 65,
+  categoryTargets: [
+    ["ai-ml-fundamentals", 13],
+    ["genai-fundamentals", 16],
+    ["foundation-model-applications", 18],
+    ["responsible-ai", 9],
+    ["ai-security-governance", 9],
+  ],
+  difficulties: [
+    ["EASY", 13],
+    ["MEDIUM", 39],
+    ["HARD", 13],
+  ],
+  totalBudgetMicrosUsd: 0,
+  maxApiCalls: 0,
+  initialGeneration: { maxApiCalls: 0, budgetMicrosUsd: 0 },
+};
+
 export const CERTIFICATION_PIPELINE_CONFIGS = [
   awsCloudPractitioner,
+  awsAiPractitioner,
   azureFundamentals,
   googleCloudDigitalLeader,
 ] as const;
