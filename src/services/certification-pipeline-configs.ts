@@ -885,6 +885,77 @@ const awsSecuritySpecialty: CertificationPipelineConfig = {
   initialGeneration: { maxApiCalls: 0, budgetMicrosUsd: 0 },
 };
 
+const securityComplianceIdentityFundamentals: CertificationPipelineConfig = {
+  vendor: {
+    id: "vendor_azure",
+    slug: "azure",
+    name: "Microsoft Azure",
+    sortOrder: 30,
+  },
+  outlineVerifiedAt: new Date("2026-11-30T00:00:00.000Z"),
+  certification: {
+    slug: "microsoft-security-compliance-identity-fundamentals",
+    name: "Microsoft Certified: Security, Compliance, and Identity Fundamentals (SC-900)",
+    japaneseName:
+      "Microsoft 認定: セキュリティ、コンプライアンス、ID の基礎（SC-900）",
+    portalCategory: "Fundamentals",
+    description:
+      "ゼロトラスト・多層防御・責任共有モデルなどの基本概念、Microsoft Entra ID の認証・条件付きアクセス・ID ガバナンス、Defender for Cloud・Microsoft Sentinel・Defender XDR によるセキュリティ、Microsoft Purview によるコンプライアンスと情報保護を学ぶ入門資格のコース",
+    examDurationMinutes: 45,
+    // 公式の問題数は非公表。AZ-900 と同じく模試は50問とする。
+    examQuestionCount: 50,
+    passingScorePercent: 70,
+    difficultyLevel: 1,
+    recommendedStudyHoursMin: 15,
+    recommendedStudyHoursMax: 30,
+    prerequisiteText:
+      "なし（Microsoft のセキュリティ・コンプライアンス・ID の基礎知識を示す入門資格）",
+    releaseName: "Skills measured as of 2026-10-21",
+    officialUrl:
+      "https://learn.microsoft.com/ja-jp/credentials/certifications/security-compliance-and-identity-fundamentals/",
+    updateMemo:
+      "Microsoft Learn の認定ページと学習ガイド（https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/sc-900、Skills measured as of 2026-10-21）を2026-11-30に確認。試験時間45分・合格700、日本語あり。問題数は公式に明記なし。終了・後継の告知なし。分野 10-15/25-30/35-40/20-25%。",
+    sortOrder: 32,
+    categories: [
+      [
+        "sc900-concepts",
+        "Describe the concepts of security, compliance, and identity",
+        13,
+      ],
+      ["sc900-entra", "Describe the capabilities of Microsoft Entra", 27],
+      [
+        "sc900-security-solutions",
+        "Describe the capabilities of Microsoft security solutions",
+        38,
+      ],
+      [
+        "sc900-compliance-solutions",
+        "Describe the capabilities of Microsoft compliance solutions",
+        22,
+      ],
+    ],
+  },
+  // API パイプラインは休眠。generationPrefix は記録用。
+  generationPrefix: "dormant-api-azure-sc-900-v1",
+  reviewVersion: "session-review-v1",
+  target: 60,
+  // 各分野の重みレンジの中央値で配分（13.3% / 26.7% / 38.3% / 21.7%、いずれも公式レンジ内）。
+  categoryTargets: [
+    ["sc900-concepts", 8],
+    ["sc900-entra", 16],
+    ["sc900-security-solutions", 23],
+    ["sc900-compliance-solutions", 13],
+  ],
+  difficulties: [
+    ["EASY", 12],
+    ["MEDIUM", 36],
+    ["HARD", 12],
+  ],
+  totalBudgetMicrosUsd: 0,
+  maxApiCalls: 0,
+  initialGeneration: { maxApiCalls: 0, budgetMicrosUsd: 0 },
+};
+
 export const CERTIFICATION_PIPELINE_CONFIGS = [
   awsCloudPractitioner,
   awsAiPractitioner,
@@ -898,6 +969,7 @@ export const CERTIFICATION_PIPELINE_CONFIGS = [
   awsDevOpsEngineerProfessional,
   awsSecuritySpecialty,
   azureFundamentals,
+  securityComplianceIdentityFundamentals,
   googleCloudDigitalLeader,
 ] as const;
 

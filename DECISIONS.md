@@ -1,5 +1,16 @@
 # Architecture Decision Records
 
+## Microsoft Security, Compliance, and Identity Fundamentals は SC-900（2026-10-21 版）で作成する（2026-12-01）
+
+- 背景: 第1期の Azure 6資格（AZ-104 / AZ-204 / AI-102 / DP-900 / SC-900 / AZ-305）を1資格1セッションで並行追加する。本エントリは SC-900 分。
+- Microsoft Learn の認定ページ（英語・日本語）と学習ガイドを 2026-11-30 に確認。試験コードは **SC-900** のまま、終了・後継の告知なし。Skills measured as of **2026-10-21**（変更履歴は Entra ID の ID の種類と Defender XDR の項目が Minor のみ）。試験時間45分・合格700/1000、日本語あり。問題数は公式に明記なし。
+- 決定: **SC-900 の 2026-10-21 版で作成する。** 分野は Concepts 10–15% / Microsoft Entra 25–30% / Microsoft security solutions 35–40% / Microsoft compliance solutions 20–25%。アプリの試験形式は AZ-900 と同じ 50問・45分・合格 70%。portalCategory は Fundamentals、ベンダー内の並び順は 32。
+- 目標60問の分野別配分は各レンジの中央値から 8/16/23/13（13.3% / 26.7% / 38.3% / 21.7%、いずれも公式レンジ内）。難易度は EASY 12 / MEDIUM 36 / HARD 12（作成69問の内訳は EASY 14 / MEDIUM 40 / HARD 15）。
+- 69問を作成し、取り込み前に全 sourceUrl を別のサブエージェントで公式ドキュメントと照合（404 の1件、根拠が弱い3件を差し替え。Microsoft のプライバシー原則の問題は、現行の学習モジュールが「6原則」ではなく4つの約束（データの管理・保存場所・保存時と転送時の保護・Microsoft による防御）と広告への不使用で説明しているため、問題文と解説をそれに合わせて書き換えた）。別コンテキストのレビューで全問合格（ACCEPTED 66 / ACCEPTED_WITH_NOTES 3、書き直しなし）。60問を公開し、予備9問は下書きのまま。
+- レビューの軽微な指摘（次回の改訂候補）: データ主権とデータ所在地の区別を問題文でもう少し強調する／条件付きアクセスの許可制御の解説にある「承認済みクライアントアプリの要求」は廃止が告知されているため、アプリ保護ポリシーだけを挙げる／WAF の展開先に Application Gateway for Containers もある。
+- 扱わなかったもの: Microsoft Security Copilot、Microsoft Priva、Communication Compliance、Exposure Management は学習ガイドの出題範囲にないため出題しなかった。学習ガイドに、公式ドキュメントで確認できない新サービスやプレビュー機能は見当たらなかった。
+- 運用メモ: 取り込みは5問ずつ、レビューの記録は10件ずつ。
+
 ## AWS Security - Specialty は SCS-C03 で作成する（2026-11-30）
 
 - 背景: オーナーの「もうAWSの資格入れていってね 承認は不要だよ」の指示に沿って、SAP・DOP・Generative AI Developer に続き Security - Specialty を追加する（DOP / Generative AI Developer は別セッションで並行作業）。
