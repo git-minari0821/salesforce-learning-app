@@ -11,6 +11,16 @@
 - 扱わなかったもの: Microsoft Agent Framework の API 詳細、Foundry Agent Service の新しいワークフローの細かな設定、Content Understanding の pro モード、エージェントのメモリ機能、Azure Custom Vision（後継が明確でない）、DALL-E 3（2026-03-04 退役）。仕様が変わりやすい、または公式資料で詳細を確認しきれなかったため出題していない。AI レッド チーミング エージェント（プレビュー）と根拠性検出（2027-04-30 退役予定）は、学習ガイドの安全性評価・リスク検出に対応する現行機能として出題した。
 - 運用メモ: 取り込みは5問ずつ13ファイル。選択肢の長さ偏りチェックで4問が弾かれ、選択肢の文言をそろえて通した。
 
+## Azure Data Fundamentals は DP-900（Skills measured as of 2026-07-21）で作成する（2026-12-01）
+
+- 背景: 第1期の Azure ブロック（AZ-104 / AZ-204 / AI-102 / DP-900 / SC-900 / AZ-305）を1資格1セッションで並行作成する。本エントリは DP-900。
+- Microsoft Learn の認定ページと学習ガイド（study-guides/dp-900）を 2026-11-30 に確認。試験コードは DP-900 のまま、**終了・後継の告知なし**。Skills measured as of 2026-07-21（変更履歴は「Minor」のみ）。45分・合格700/1000、日本語あり。問題数は公式に明記なし。分野は Describe core data concepts 25–30% / Identify considerations for relational data on Azure 20–25% / Describe considerations for working with non-relational data on Azure 15–20% / Describe an analytics workload on Azure 25–30%。
+- 決定: **DP-900 で作成する。** portalCategory は Fundamentals、sortOrder 31。配点はレンジの中央値（27.5/22.5/17.5/27.5、合計95）を合計100に換算して 29/24/18/29。目標60問の分野別配分は 17/14/11/18（28.3% / 23.3% / 18.3% / 30.0% で、いずれも公式レンジ内）。模試は AZ-900 と同じく50問・45分・合格70%。
+- 63問を作成（EASY 16 / MEDIUM 38 / HARD 9）。全 sourceUrl（learn.microsoft.com のみ）を執筆時に開いて照合し、ページに記述がない事実は書き換えるか出典を差し替えた（例: Power BI の視覚化一覧の URL 移転、Cosmos DB の API 別ページ、メダリオンのシルバー層の定義を公式の表現に合わせた）。別コンテキストのレビューで全問合格（ACCEPTED 60 / ACCEPTED_WITH_NOTES 3、書き直しなし）。予備3問は下書きのまま。
+- レビューの軽微な指摘（次回の改訂候補）: Avro の解説「各レコードにヘッダー」は Learn モジュールの表現どおりだが、実際の Avro ファイルはファイル先頭に1つのヘッダー（JSON のスキーマ）を持つ／ドキュメントデータベースの問題文の冒頭が正解を示唆している／OneLake の問題文「全テナントで共有」は「テナント全体で共有」の誤記。
+- 扱わなかったもの: Azure Cosmos DB for PostgreSQL と Azure DocumentDB（旧 Cosmos DB for MongoDB vCore）は、学習ガイドの範囲外か位置づけが変わっているため出題しなかった。Power BI の Q&A ビジュアル（2026-12 に非推奨予定）も扱っていない。学習ガイドには、公式ドキュメントで確認できない新サービスは見当たらなかった。
+- 運用メモ: 取り込みは5問ずつ、レビューの記録は10件ずつ。
+
 ## AWS Security - Specialty は SCS-C03 で作成する（2026-11-30）
 
 - 背景: オーナーの「もうAWSの資格入れていってね 承認は不要だよ」の指示に沿って、SAP・DOP・Generative AI Developer に続き Security - Specialty を追加する（DOP / Generative AI Developer は別セッションで並行作業）。
