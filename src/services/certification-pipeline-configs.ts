@@ -627,6 +627,75 @@ const awsMachineLearningEngineerAssociate: CertificationPipelineConfig = {
   initialGeneration: { maxApiCalls: 0, budgetMicrosUsd: 0 },
 };
 
+const awsSolutionsArchitectProfessional: CertificationPipelineConfig = {
+  vendor: { id: "vendor_aws", slug: "aws", name: "AWS", sortOrder: 20 },
+  outlineVerifiedAt: new Date("2026-11-30T00:00:00.000Z"),
+  certification: {
+    slug: "aws-certified-solutions-architect-professional",
+    name: "AWS Certified Solutions Architect - Professional (SAP-C03)",
+    japaneseName:
+      "AWS 認定ソリューションアーキテクト – プロフェッショナル（SAP-C03）",
+    portalCategory: "Professional",
+    description:
+      "イベント駆動・コンテナ・サーバーレスと Amazon Bedrock を組み込んだクラウドネイティブ設計、ハイブリッド接続とマルチアカウントのネットワーク、Organizations・Control Tower・IAM・KMS によるガバナンスとセキュリティ、料金モデルとデータ転送のコスト最適化、移行戦略と DR、IaC・CI/CD・オブザーバビリティによる運用自動化を、複雑なシナリオで判断するプロフェッショナル資格のコース",
+    // 試験ガイドの形式（採点対象65＋採点対象外10）・180分。
+    examDurationMinutes: 180,
+    examQuestionCount: 75,
+    // 公式はスケールスコア 750/1000。アプリの模試は正答率で判定するため 75%。
+    passingScorePercent: 75,
+    difficultyLevel: 4,
+    recommendedStudyHoursMin: 120,
+    recommendedStudyHoursMax: 200,
+    prerequisiteText:
+      "なし（公式の目安は AWS でのソリューション設計・実装の経験2年以上。Solutions Architect - Associate の取得は必須ではない）",
+    releaseName: "SAP-C03（2026-11-17 から出題）",
+    officialUrl:
+      "https://aws.amazon.com/certification/certified-solutions-architect-professional/",
+    updateMemo:
+      "AWS公式の認定ページとExam Guide（https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-03/solutions-architect-professional-03.html）を2026-11-30に確認。比較ページ（sap-03-comparison）に SAP-C02 は 2026-11-16 まで、SAP-C03 は 2026-11-17 から出題と記載。75問（採点対象65＋採点対象外10）・180分・合格750/1000、選択式と複数選択式、日本語あり。分野 25/25/15/15/20。",
+    sortOrder: 80,
+    categories: [
+      [
+        "sap-cloud-architecture",
+        "Architecture Design and Implementation Built for the Cloud",
+        25,
+      ],
+      ["sap-security-governance", "Security, Compliance, and Governance", 25],
+      ["sap-cost-optimization", "Cost-Optimized Architecture Design", 15],
+      [
+        "sap-resilience-migration",
+        "Resilience, Migration, and Business Continuity",
+        15,
+      ],
+      [
+        "sap-operational-excellence",
+        "Operational Excellence and Automation",
+        20,
+      ],
+    ],
+  },
+  // API パイプラインは休眠。generationPrefix は記録用。
+  generationPrefix: "dormant-api-aws-sap-c03-v1",
+  reviewVersion: "session-review-v1",
+  target: 75,
+  categoryTargets: [
+    ["sap-cloud-architecture", 19],
+    ["sap-security-governance", 19],
+    ["sap-cost-optimization", 11],
+    ["sap-resilience-migration", 11],
+    ["sap-operational-excellence", 15],
+  ],
+  // プロフェッショナルのためシナリオ型の HARD を厚くする。
+  difficulties: [
+    ["EASY", 8],
+    ["MEDIUM", 37],
+    ["HARD", 30],
+  ],
+  totalBudgetMicrosUsd: 0,
+  maxApiCalls: 0,
+  initialGeneration: { maxApiCalls: 0, budgetMicrosUsd: 0 },
+};
+
 export const CERTIFICATION_PIPELINE_CONFIGS = [
   awsCloudPractitioner,
   awsAiPractitioner,
@@ -635,6 +704,7 @@ export const CERTIFICATION_PIPELINE_CONFIGS = [
   awsCloudOpsEngineerAssociate,
   awsDataEngineerAssociate,
   awsMachineLearningEngineerAssociate,
+  awsSolutionsArchitectProfessional,
   azureFundamentals,
   googleCloudDigitalLeader,
 ] as const;

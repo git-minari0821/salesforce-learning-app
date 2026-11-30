@@ -1,5 +1,15 @@
 # Architecture Decision Records
 
+## AWS Solutions Architect - Professional は SAP-C03 で作成する（2026-11-30）
+
+- 背景: オーナーの「もうAWSの資格入れていってね 承認は不要だよ」の指示に沿って、MLA に続き SAP を追加する。マスターリストでは「改訂中」としていた。
+- 公式の認定ページと試験ガイド（solutions-architect-professional-03）を 2026-11-30 に確認。認定ページの試験ガイドへのリンクは SAP-C03 を指し、比較ページ（sap-03-comparison）に **SAP-C02 は 2026-11-16 まで、SAP-C03 は 2026-11-17 から出題**と記載。75問（採点対象65＋採点対象外10）・180分・合格750/1000、選択式と複数選択式、日本語あり。C03 の後継や終了日の告知はない。
+- 決定: **C03 で作成する。** C02 はすでに終了しており、受験できるのは C03 だけ。分野は C03 の 25/25/15/15/20（Architecture Design and Implementation Built for the Cloud / Security, Compliance, and Governance / Cost-Optimized Architecture Design / Resilience, Migration, and Business Continuity / Operational Excellence and Automation）。アプリの試験形式は 75問・180分・合格 75%（750/1000 を正答率に換算）。
+- 目標75問の分野別配分は 19/19/11/11/15。プロフェッショナルのため難易度は HARD を厚くした（設定は EASY 8 / MEDIUM 37 / HARD 30、公開分の実績は 8/38/29）。80問を作成し、別コンテキストのレビューで全問合格（ACCEPTED 77 / ACCEPTED_WITH_NOTES 3、書き直しなし）。予備5問は下書きのまま。
+- 名称: 公式ドキュメントの現行名に合わせ、AWS Transform MGN（旧 Application Migration Service）、Route 53 VPC Resolver（旧 Route 53 Resolver）、CloudWatch Logs の Essentials ログクラス（旧 Infrequent Access）と表記した。レビューの軽微な指摘として、ARC の現行名は Amazon Application Recovery Controller（問題文は旧称の Route 53 Application Recovery Controller のまま。次回の改訂候補）。
+- 扱わなかったもの: 試験ガイドにある durable Lambda functions（Skill 1.1.4）、AWS Data Transfer Terminal、AWS Transform によるメインフレームなどのモダナイゼーション、KMS の ML-KEM（耐量子は ML-DSA の署名だけを出題）、Bedrock AgentCore Identity、Amazon Verified Permissions、Security Hub CSPM は、今回は公式資料で仕様を確認するところまで進めず出題しなかった（次回の改訂候補）。
+- 運用メモ: 取り込みは MLA と同じく5問ずつのファイルに分け、レビューの記録は10件ずつに分けた。
+
 ## AWS Machine Learning Engineer - Associate は MLA-C02 で作成する（2026-11-30）
 
 - 背景: 第1期の決定では MLA は第2期に回していたが、オーナーが親セッションに「もうAWSの資格入れていってね 承認は不要だよ」と指示したため、AWS の残り資格（MLA → SAP → DevOps Engineer - Professional → Generative AI Developer - Professional → Security - Specialty。Advanced Networking は除外）を続けて追加する。
