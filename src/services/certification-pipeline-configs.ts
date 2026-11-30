@@ -280,14 +280,19 @@ const awsAiPractitioner: CertificationPipelineConfig = {
     prerequisiteText:
       "なし（公式の目安は最大6か月程度の AWS 上の AI/ML 技術に触れた経験。必須ではない）",
     releaseName: "AIF-C01 Exam Guide v1.2（2026-10-29）",
-    officialUrl: "https://aws.amazon.com/certification/certified-ai-practitioner/",
+    officialUrl:
+      "https://aws.amazon.com/certification/certified-ai-practitioner/",
     updateMemo:
       "AWS公式の認定ページとExam Guide（https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01.html）を2026-11-30に確認。本試験は65問（採点対象50＋採点対象外15）・90分・合格700/1000。",
     sortOrder: 20,
     categories: [
       ["ai-ml-fundamentals", "Fundamentals of AI and ML", 20],
       ["genai-fundamentals", "Fundamentals of GenAI", 24],
-      ["foundation-model-applications", "Applications of Foundation Models", 28],
+      [
+        "foundation-model-applications",
+        "Applications of Foundation Models",
+        28,
+      ],
       ["responsible-ai", "Guidelines for Responsible AI", 14],
       [
         "ai-security-governance",
@@ -323,7 +328,8 @@ const awsSolutionsArchitectAssociate: CertificationPipelineConfig = {
   certification: {
     slug: "aws-certified-solutions-architect-associate",
     name: "AWS Certified Solutions Architect - Associate (SAA-C03)",
-    japaneseName: "AWS 認定ソリューションアーキテクト – アソシエイト（SAA-C03）",
+    japaneseName:
+      "AWS 認定ソリューションアーキテクト – アソシエイト（SAA-C03）",
     portalCategory: "Associate",
     description:
       "Well-Architected フレームワークに沿って、セキュア・高い回復性・高パフォーマンス・コスト最適化の観点から AWS 上のアーキテクチャを設計する力を身につけるアソシエイト資格のコース",
@@ -433,11 +439,78 @@ const awsDeveloperAssociate: CertificationPipelineConfig = {
   initialGeneration: { maxApiCalls: 0, budgetMicrosUsd: 0 },
 };
 
+const awsCloudOpsEngineerAssociate: CertificationPipelineConfig = {
+  vendor: { id: "vendor_aws", slug: "aws", name: "AWS", sortOrder: 20 },
+  outlineVerifiedAt: new Date("2026-11-30T00:00:00.000Z"),
+  certification: {
+    slug: "aws-certified-cloudops-engineer-associate",
+    name: "AWS Certified CloudOps Engineer - Associate (SOA-C03)",
+    japaneseName: "AWS 認定 CloudOps エンジニア – アソシエイト（SOA-C03）",
+    portalCategory: "Associate",
+    description:
+      "CloudWatch による監視と自動修復、Auto Scaling とバックアップによる信頼性、CloudFormation と Systems Manager による自動化、IAM・KMS などのセキュリティ運用、VPC・Route 53・CloudFront のネットワーク運用を身につけるアソシエイト資格のコース（旧 SysOps Administrator - Associate）",
+    examDurationMinutes: 130,
+    examQuestionCount: 65,
+    // 公式はスケールスコア 720/1000。アプリの模試は正答率で判定するため 72%。
+    passingScorePercent: 72,
+    difficultyLevel: 2,
+    recommendedStudyHoursMin: 60,
+    recommendedStudyHoursMax: 120,
+    prerequisiteText:
+      "なし（公式の目安は AWS でのクラウド運用の実務経験1年以上。必須ではない）",
+    releaseName: "SOA-C03 Exam Guide",
+    officialUrl:
+      "https://aws.amazon.com/certification/certified-cloudops-engineer-associate/",
+    updateMemo:
+      "AWS公式の認定ページとExam Guide（https://docs.aws.amazon.com/aws-certification/latest/sysops-administrator-associate-03/sysops-administrator-associate-03.html）を2026-11-30に確認。旧称 SysOps Administrator - Associate。本試験は65問（採点対象50＋採点対象外15）・130分・合格720/1000、選択式と複数選択式のみ（ラボなし）。日本語あり（中国語簡体字・韓国語版は2026-11-19以降に終了と告知）。分野 22/22/22/16/18。",
+    sortOrder: 50,
+    categories: [
+      [
+        "monitoring-logging-remediation",
+        "Monitoring, Logging, Analysis, Remediation, and Performance Optimization",
+        22,
+      ],
+      [
+        "reliability-business-continuity",
+        "Reliability and Business Continuity",
+        22,
+      ],
+      [
+        "deployment-provisioning-automation",
+        "Deployment, Provisioning, and Automation",
+        22,
+      ],
+      ["security-compliance", "Security and Compliance", 16],
+      ["networking-content-delivery", "Networking and Content Delivery", 18],
+    ],
+  },
+  // API パイプラインは休眠。generationPrefix は記録用。
+  generationPrefix: "dormant-api-aws-soa-c03-v1",
+  reviewVersion: "session-review-v1",
+  target: 65,
+  categoryTargets: [
+    ["monitoring-logging-remediation", 14],
+    ["reliability-business-continuity", 14],
+    ["deployment-provisioning-automation", 14],
+    ["security-compliance", 11],
+    ["networking-content-delivery", 12],
+  ],
+  difficulties: [
+    ["EASY", 13],
+    ["MEDIUM", 39],
+    ["HARD", 13],
+  ],
+  totalBudgetMicrosUsd: 0,
+  maxApiCalls: 0,
+  initialGeneration: { maxApiCalls: 0, budgetMicrosUsd: 0 },
+};
+
 export const CERTIFICATION_PIPELINE_CONFIGS = [
   awsCloudPractitioner,
   awsAiPractitioner,
   awsSolutionsArchitectAssociate,
   awsDeveloperAssociate,
+  awsCloudOpsEngineerAssociate,
   azureFundamentals,
   googleCloudDigitalLeader,
 ] as const;

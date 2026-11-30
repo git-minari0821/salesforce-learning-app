@@ -1,5 +1,10 @@
 # Architecture Decision Records
 
+## AWS CloudOps Engineer - Associate は SOA-C03 で作成する（2026-11-30）
+
+- 公式の認定ページと試験ガイド（sysops-administrator-associate-03）を 2026-11-30 に確認。旧称 SysOps Administrator - Associate。65問（採点対象50）・130分・合格720/1000、選択式と複数選択式のみ（ラボなし）、日本語あり。分野 22/22/22/16/18。
+- 試験ガイドに Kiro・AWS DevOps Agent・AWS Security Agent・S3 Files などの新しいサービスの記載があるが、公式資料での確認が不十分なため今回の問題では扱わず、定着したサービスに絞った（次回の改訂候補）。
+
 ## AWS Developer - Associate は DVA-C03 で作成する（2026-11-30）
 
 - 背景: 公式の試験ガイドを 2026-11-30 に確認したところ、DVA-C02 の受験は 2026-11-30 で終了し、DVA-C03 が 2026-12-01 から出題される（登録は 2026-10-27 開始）。
