@@ -17,6 +17,7 @@
    - Machine Learning Engineer - Associate は MLA-C02（2026-09-29 からベータ出題。C01 の英語版は 2026-09-28 で終了、日本語版は C02 の一般提供まで継続）で作成し、2026-11-30 に65問で公開済み（70問作成・レビュー全問合格、分野別 18/16/16/15、予備5問は下書きのまま）。オーナーの指示（AWS の残り資格を続けて追加）で第2期から前倒し
    - Solutions Architect - Professional は SAP-C03（2026-11-17 から出題。SAP-C02 は 2026-11-16 で終了）で作成し、2026-11-30 に75問で公開済み（80問作成・レビュー全問合格、分野別 19/19/11/11/15、予備5問は下書きのまま）
    - DevOps Engineer - Professional は DOP-C02（後継版・終了日の告知なし。韓国語版のみ 2026-12-31 で終了）で作成し、2026-11-30 に75問で公開済み（81問作成・レビュー全問合格、分野別 17/13/11/11/10/13、予備6問は下書きのまま）
+   - Generative AI Developer - Professional（AIP-C01、一般提供）は 2026-11-30 に75問で公開済み（79問作成・レビュー全問合格、分野別 23/20/15/9/8、予備4問は下書きのまま）
 2. **Azure**: AZ-104 / AZ-204 / AI-102 / DP-900 / SC-900 / AZ-305
 3. **Google Cloud**: Associate Cloud Engineer / Professional Cloud Architect / Professional Data Engineer / Professional Machine Learning Engineer
 4. **Salesforce**: Agentforce Specialist / Data Cloud（Data 360）Consultant
@@ -62,7 +63,7 @@
 |---|---|---|
 | 入門 | Cloud Practitioner（CLF-C02）**公開済み65問** / AI Practitioner（AIF-C01）**公開済み65問** | 日本語あり |
 | アソシエイト | Solutions Architect（SAA-C03）**公開済み65問** / Developer（DVA-C03）**公開済み65問** / CloudOps Engineer（SOA-C03）**公開済み65問** / Data Engineer（DEA-C01）**公開済み65問** / Machine Learning Engineer（MLA-C02）**公開済み65問** | Developer は DVA-C03 へ移行済み（2026-12-01〜）。MLA は C02 で作成（C02 はベータ中、一般提供の日程は未定） |
-| プロフェッショナル | Solutions Architect（SAP-C03）**公開済み75問** / DevOps Engineer（DOP-C02）**公開済み75問** / Generative AI Developer | Solutions Architect は SAP-C03 へ移行済み（2026-11-17〜） |
+| プロフェッショナル | Solutions Architect（SAP-C03）**公開済み75問** / DevOps Engineer（DOP-C02）**公開済み75問** / Generative AI Developer（AIP-C01）**公開済み75問** | Solutions Architect は SAP-C03 へ移行済み（2026-11-17〜） |
 | 専門 | Security - Specialty | — |
 | 除外 | Advanced Networking - Specialty（**2026-12-31 廃止**）、AI Business Strategist（ベータ） | — |
 
