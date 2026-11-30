@@ -1223,6 +1223,72 @@ const azureAiCloudDeveloperAssociate: CertificationPipelineConfig = {
   initialGeneration: { maxApiCalls: 0, budgetMicrosUsd: 0 },
 };
 
+const azureSolutionsArchitectExpert: CertificationPipelineConfig = {
+  vendor: {
+    id: "vendor_azure",
+    slug: "azure",
+    name: "Microsoft Azure",
+    sortOrder: 30,
+  },
+  outlineVerifiedAt: new Date("2026-11-30T00:00:00.000Z"),
+  certification: {
+    slug: "microsoft-azure-solutions-architect-expert",
+    name: "Microsoft Certified: Azure Solutions Architect Expert (AZ-305)",
+    japaneseName:
+      "Microsoft 認定: Azure Solutions Architect Expert（AZ-305）",
+    portalCategory: "Expert",
+    description:
+      "Azure Monitor・Microsoft Entra ID・Key Vault・Azure Policy によるID・ガバナンス・監視の設計、Azure SQL・Cosmos DB・Blob Storage・Data Factory によるデータストレージと統合の設計、Azure Backup・Site Recovery・可用性ゾーンによる事業継続の設計、VM・コンテナー・サーバーレス・メッセージング・移行・ネットワークのインフラ設計を、要件に沿ったシナリオで判断するエキスパート資格のコース",
+    // 公式ページに試験時間・問題数の記載なし。ロールベース試験で一般的な100分とし、
+    // 模試は一般的な範囲（40〜60問）の中央の50問とする。
+    examDurationMinutes: 100,
+    examQuestionCount: 50,
+    // 公式は 700/1000。アプリの模試は正答率で判定するため 70%。
+    passingScorePercent: 70,
+    difficultyLevel: 4,
+    recommendedStudyHoursMin: 80,
+    recommendedStudyHoursMax: 150,
+    prerequisiteText:
+      "Microsoft Certified: Azure Administrator Associate（AZ-104）の取得が認定の必須条件（AZ-305 の受験自体は先に可能）",
+    releaseName: "Skills measured as of 2026-04-17",
+    officialUrl:
+      "https://learn.microsoft.com/ja-jp/credentials/certifications/azure-solutions-architect/",
+    updateMemo:
+      "Microsoft Learn の認定ページ・試験ページ・学習ガイド（https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-305、Skills measured as of 2026-04-17）を2026-11-30に確認。合格700、日本語あり、終了日の告知なし。試験時間・問題数は公式ページに記載なし。分野 25–30/20–25/15–20/30–35%。",
+    sortOrder: 50,
+    categories: [
+      [
+        "az305-identity-governance-monitoring",
+        "Design identity, governance, and monitoring solutions",
+        27,
+      ],
+      ["az305-data-storage", "Design data storage solutions", 23],
+      ["az305-business-continuity", "Design business continuity solutions", 18],
+      ["az305-infrastructure", "Design infrastructure solutions", 32],
+    ],
+  },
+  // API パイプラインは休眠。generationPrefix は記録用。
+  generationPrefix: "dormant-api-azure-az-305-v1",
+  reviewVersion: "session-review-v1",
+  target: 60,
+  // 各分野のレンジ中央（27.5 / 22.5 / 17.5 / 32.5%）に沿った配分。比率 26.7 / 23.3 / 18.3 / 31.7% で全分野が公式レンジ内。
+  categoryTargets: [
+    ["az305-identity-governance-monitoring", 16],
+    ["az305-data-storage", 14],
+    ["az305-business-continuity", 11],
+    ["az305-infrastructure", 19],
+  ],
+  // エキスパート資格のためシナリオ型の HARD を厚くする。
+  difficulties: [
+    ["EASY", 5],
+    ["MEDIUM", 27],
+    ["HARD", 28],
+  ],
+  totalBudgetMicrosUsd: 0,
+  maxApiCalls: 0,
+  initialGeneration: { maxApiCalls: 0, budgetMicrosUsd: 0 },
+};
+
 export const CERTIFICATION_PIPELINE_CONFIGS = [
   awsCloudPractitioner,
   awsAiPractitioner,
@@ -1240,6 +1306,7 @@ export const CERTIFICATION_PIPELINE_CONFIGS = [
   azureAiAppsAgentsDeveloper,
   azureAdministratorAssociate,
   azureAiCloudDeveloperAssociate,
+  azureSolutionsArchitectExpert,
   googleCloudDigitalLeader,
   securityComplianceIdentityFundamentals,
 ] as const;
