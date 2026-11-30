@@ -885,6 +885,66 @@ const awsSecuritySpecialty: CertificationPipelineConfig = {
   initialGeneration: { maxApiCalls: 0, budgetMicrosUsd: 0 },
 };
 
+const azureAdministratorAssociate: CertificationPipelineConfig = {
+  vendor: {
+    id: "vendor_azure",
+    slug: "azure",
+    name: "Microsoft Azure",
+    sortOrder: 30,
+  },
+  outlineVerifiedAt: new Date("2026-11-30T00:00:00.000Z"),
+  certification: {
+    slug: "microsoft-azure-administrator-associate",
+    name: "Microsoft Certified: Azure Administrator Associate (AZ-104)",
+    japaneseName: "Microsoft 認定: Azure Administrator Associate（AZ-104）",
+    portalCategory: "Associate",
+    description:
+      "Microsoft Entra ID のユーザー・グループと Azure RBAC・Azure Policy によるガバナンス、ストレージアカウントと Azure Files / Blob Storage、ARM テンプレート・Bicep・仮想マシン・コンテナー・App Service、仮想ネットワーク・NSG・プライベートエンドポイント・負荷分散、Azure Monitor と Azure Backup / Site Recovery による監視と復旧を扱う、Azure 管理者向けアソシエイト資格のコース",
+    examDurationMinutes: 100,
+    // 公式の問題数は非公表。アプリの模試は 60問とする。
+    examQuestionCount: 60,
+    passingScorePercent: 70,
+    difficultyLevel: 2,
+    recommendedStudyHoursMin: 60,
+    recommendedStudyHoursMax: 120,
+    prerequisiteText:
+      "なし（公式の目安は Azure 環境の実装・管理・監視の経験と、PowerShell・Azure CLI・Azure portal・ARM テンプレート/Bicep・Microsoft Entra ID の利用経験）",
+    releaseName: "Skills measured as of 2026-04-17",
+    officialUrl:
+      "https://learn.microsoft.com/ja-jp/credentials/certifications/azure-administrator/",
+    updateMemo:
+      "Microsoft Learn の認定ページと学習ガイド（https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-104、Skills measured as of 2026-04-17）を2026-11-30に確認。試験時間100分・合格700/1000、日本語あり、終了・後継の告知なし。問題数は公式に明記なし。分野 20-25/15-20/20-25/15-20/10-15%（各レンジの中央値を合計100に換算して 24/19/24/19/14）。",
+    sortOrder: 40,
+    categories: [
+      ["az104-identity-governance", "Manage Azure identities and governance", 24],
+      ["az104-storage", "Implement and manage storage", 19],
+      ["az104-compute", "Deploy and manage Azure compute resources", 24],
+      ["az104-networking", "Implement and manage virtual networking", 19],
+      ["az104-monitor-maintain", "Monitor and maintain Azure resources", 14],
+    ],
+  },
+  // API パイプラインは休眠。generationPrefix は記録用。
+  generationPrefix: "dormant-api-azure-az-104-v1",
+  reviewVersion: "session-review-v1",
+  target: 60,
+  // 各レンジの中央値（22.5/17.5/22.5/17.5/12.5）の比で 60問を配分。
+  categoryTargets: [
+    ["az104-identity-governance", 15],
+    ["az104-storage", 11],
+    ["az104-compute", 15],
+    ["az104-networking", 11],
+    ["az104-monitor-maintain", 8],
+  ],
+  difficulties: [
+    ["EASY", 12],
+    ["MEDIUM", 36],
+    ["HARD", 12],
+  ],
+  totalBudgetMicrosUsd: 0,
+  maxApiCalls: 0,
+  initialGeneration: { maxApiCalls: 0, budgetMicrosUsd: 0 },
+};
+
 export const CERTIFICATION_PIPELINE_CONFIGS = [
   awsCloudPractitioner,
   awsAiPractitioner,
@@ -898,6 +958,7 @@ export const CERTIFICATION_PIPELINE_CONFIGS = [
   awsDevOpsEngineerProfessional,
   awsSecuritySpecialty,
   azureFundamentals,
+  azureAdministratorAssociate,
   googleCloudDigitalLeader,
 ] as const;
 

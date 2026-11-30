@@ -1,5 +1,16 @@
 # Architecture Decision Records
 
+## Azure Administrator Associate は AZ-104（Skills measured as of 2026-04-17）で作成する（2026-12-01）
+
+- 背景: 第1期の Azure 6資格（AZ-104 / AZ-204 / AI-102 / DP-900 / SC-900 / AZ-305）を1資格1セッションで並行して追加する。本エントリは AZ-104。
+- Microsoft Learn の認定ページと学習ガイド（https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-104）を 2026-11-30 に確認。試験コードは AZ-104 のまま、**Skills measured as of 2026-04-17**（それ以前の版との差分は学習ガイドの変更表で「軽微」のみ）。試験時間100分・合格 700/1000、日本語あり、試験の終了・後継の告知はない。問題数は公式に明記がない。
+- 決定: **AZ-104 で作成する。** アプリの試験形式は 60問・100分・合格 70%（700/1000 を正答率に換算）。portalCategory は Associate、sortOrder 40。
+- 分野の重みは公式レンジ 20-25 / 15-20 / 20-25 / 15-20 / 10-15%（ID とガバナンス / ストレージ / コンピューティング / 仮想ネットワーク / 監視と保守）。各レンジの中央値を合計100に換算した 24/19/24/19/14 を設定の重みとし、目標60問を 15/11/15/11/8 に配分。難易度の設定は EASY 12 / MEDIUM 36 / HARD 12。
+- 66問を作成し、執筆時に全 sourceUrl を別のサブエージェントで Microsoft Learn と照合（事実の誤りなし。根拠の弱い URL 5件を差し替え、Bastion の問題文を Developer SKU の例外が出ないよう Standard SKU に限定、VM Insights の問題は Dependency Agent とマップ機能が非推奨のため「Azure Monitor エージェント＋データ収集ルール」の問いに書き換え）。別コンテキストのレビューで全問合格（ACCEPTED 64 / ACCEPTED_WITH_NOTES 2、書き直しなし）。公開60問の難易度は EASY 14 / MEDIUM 33 / HARD 13。予備6問は下書きのまま。
+- レビューの軽微な指摘（次回の改訂候補）: カスタムロールの問題の解説で「停止（割り当て解除）」と書いたが、powerOff と deallocate は別の操作／Complete モードの問題の「Microsoft は推奨していない」という一文は、公式の「デプロイスタックへの移行を案内」より強い言い方。
+- 扱わなかったもの: 学習ガイドの項目はすべて GA 機能で、確認できない新サービスは見当たらなかった。Basic SKU のパブリック IP（2025-09-30 廃止）や、価格レベルごとの上限値・料金に依存する問題は出題しなかった。
+- 運用メモ: 取り込みは5問ずつ、レビューの記録は10件ずつ。
+
 ## AWS Security - Specialty は SCS-C03 で作成する（2026-11-30）
 
 - 背景: オーナーの「もうAWSの資格入れていってね 承認は不要だよ」の指示に沿って、SAP・DOP・Generative AI Developer に続き Security - Specialty を追加する（DOP / Generative AI Developer は別セッションで並行作業）。
