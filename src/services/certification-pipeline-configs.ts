@@ -252,8 +252,265 @@ const googleCloudDigitalLeader: CertificationPipelineConfig = {
   initialGeneration: { maxApiCalls: 0, budgetMicrosUsd: 0 },
 };
 
+/**
+ * AWS AI Practitioner（AIF-C01）。2026-11-30 に公式の認定ページと Exam Guide v1.2（2026-10-29）で確認。
+ * 65問（採点対象50＋採点対象外15）・90分・合格700/1000・日本語あり・100 USD。新版・終了の告知なし
+ * （伊・独の言語版のみ 2026-10-15 以降に終了）。
+ * 配点: 1 AI と ML の基礎 20% / 2 生成 AI の基礎 24% / 3 基盤モデルの応用 28% /
+ *       4 責任ある AI 14% / 5 AI ソリューションのセキュリティ・コンプライアンス・ガバナンス 14%
+ * 問題はセッション完結方式で作る（Cloud Digital Leader と同じ流れ）。
+ */
+const awsAiPractitioner: CertificationPipelineConfig = {
+  vendor: { id: "vendor_aws", slug: "aws", name: "AWS", sortOrder: 20 },
+  outlineVerifiedAt: new Date("2026-11-30T00:00:00.000Z"),
+  certification: {
+    slug: "aws-certified-ai-practitioner",
+    name: "AWS Certified AI Practitioner (AIF-C01)",
+    japaneseName: "AWS 認定 AI プラクティショナー（AIF-C01）",
+    portalCategory: "Foundational",
+    description:
+      "AI・機械学習と生成AIの基礎、基盤モデルの活用（プロンプト・RAG・ファインチューニング・評価）、責任あるAI、AIのセキュリティとガバナンスを、AWSのサービスと結び付けて学ぶ入門資格のコース",
+    examDurationMinutes: 90,
+    examQuestionCount: 65,
+    // 公式はスケールスコア 700/1000。アプリの模試は正答率で判定するため 70%。
+    passingScorePercent: 70,
+    difficultyLevel: 1,
+    recommendedStudyHoursMin: 20,
+    recommendedStudyHoursMax: 40,
+    prerequisiteText:
+      "なし（公式の目安は最大6か月程度の AWS 上の AI/ML 技術に触れた経験。必須ではない）",
+    releaseName: "AIF-C01 Exam Guide v1.2（2026-10-29）",
+    officialUrl:
+      "https://aws.amazon.com/certification/certified-ai-practitioner/",
+    updateMemo:
+      "AWS公式の認定ページとExam Guide（https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01.html）を2026-11-30に確認。本試験は65問（採点対象50＋採点対象外15）・90分・合格700/1000。",
+    sortOrder: 20,
+    categories: [
+      ["ai-ml-fundamentals", "Fundamentals of AI and ML", 20],
+      ["genai-fundamentals", "Fundamentals of GenAI", 24],
+      [
+        "foundation-model-applications",
+        "Applications of Foundation Models",
+        28,
+      ],
+      ["responsible-ai", "Guidelines for Responsible AI", 14],
+      [
+        "ai-security-governance",
+        "Security, Compliance, and Governance for AI Solutions",
+        14,
+      ],
+    ],
+  },
+  // API パイプラインは休眠。generationPrefix は記録用。
+  generationPrefix: "dormant-api-aws-aif-c01-v1",
+  reviewVersion: "session-review-v1",
+  target: 65,
+  categoryTargets: [
+    ["ai-ml-fundamentals", 13],
+    ["genai-fundamentals", 16],
+    ["foundation-model-applications", 18],
+    ["responsible-ai", 9],
+    ["ai-security-governance", 9],
+  ],
+  difficulties: [
+    ["EASY", 13],
+    ["MEDIUM", 39],
+    ["HARD", 13],
+  ],
+  totalBudgetMicrosUsd: 0,
+  maxApiCalls: 0,
+  initialGeneration: { maxApiCalls: 0, budgetMicrosUsd: 0 },
+};
+
+const awsSolutionsArchitectAssociate: CertificationPipelineConfig = {
+  vendor: { id: "vendor_aws", slug: "aws", name: "AWS", sortOrder: 20 },
+  outlineVerifiedAt: new Date("2026-11-30T00:00:00.000Z"),
+  certification: {
+    slug: "aws-certified-solutions-architect-associate",
+    name: "AWS Certified Solutions Architect - Associate (SAA-C03)",
+    japaneseName:
+      "AWS 認定ソリューションアーキテクト – アソシエイト（SAA-C03）",
+    portalCategory: "Associate",
+    description:
+      "Well-Architected フレームワークに沿って、セキュア・高い回復性・高パフォーマンス・コスト最適化の観点から AWS 上のアーキテクチャを設計する力を身につけるアソシエイト資格のコース",
+    examDurationMinutes: 130,
+    examQuestionCount: 65,
+    // 公式はスケールスコア 720/1000。アプリの模試は正答率で判定するため 72%。
+    passingScorePercent: 72,
+    difficultyLevel: 2,
+    recommendedStudyHoursMin: 60,
+    recommendedStudyHoursMax: 120,
+    prerequisiteText:
+      "なし（公式の目安は AWS のサービスを使ったクラウドソリューション設計の実務経験1年以上。必須ではない）",
+    releaseName: "SAA-C03 Exam Guide v1.1（2026-10-29）",
+    officialUrl:
+      "https://aws.amazon.com/certification/certified-solutions-architect-associate/",
+    updateMemo:
+      "AWS公式の認定ページとExam Guide（https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03.html）を2026-11-30に確認。本試験は65問（採点対象50＋採点対象外15）・130分・合格720/1000。日本語あり（イタリア語版のみ2026-12-31終了）。",
+    sortOrder: 30,
+    categories: [
+      ["secure-architectures", "Design Secure Architectures", 30],
+      ["resilient-architectures", "Design Resilient Architectures", 26],
+      [
+        "high-performing-architectures",
+        "Design High-Performing Architectures",
+        24,
+      ],
+      [
+        "cost-optimized-architectures",
+        "Design Cost-Optimized Architectures",
+        20,
+      ],
+    ],
+  },
+  // API パイプラインは休眠。generationPrefix は記録用。
+  generationPrefix: "dormant-api-aws-saa-c03-v1",
+  reviewVersion: "session-review-v1",
+  target: 65,
+  categoryTargets: [
+    ["secure-architectures", 20],
+    ["resilient-architectures", 17],
+    ["high-performing-architectures", 15],
+    ["cost-optimized-architectures", 13],
+  ],
+  difficulties: [
+    ["EASY", 13],
+    ["MEDIUM", 39],
+    ["HARD", 13],
+  ],
+  totalBudgetMicrosUsd: 0,
+  maxApiCalls: 0,
+  initialGeneration: { maxApiCalls: 0, budgetMicrosUsd: 0 },
+};
+
+const awsDeveloperAssociate: CertificationPipelineConfig = {
+  vendor: { id: "vendor_aws", slug: "aws", name: "AWS", sortOrder: 20 },
+  outlineVerifiedAt: new Date("2026-11-30T00:00:00.000Z"),
+  certification: {
+    slug: "aws-certified-developer-associate",
+    name: "AWS Certified Developer - Associate (DVA-C03)",
+    japaneseName: "AWS 認定デベロッパー – アソシエイト（DVA-C03）",
+    portalCategory: "Associate",
+    description:
+      "Lambda・API Gateway・DynamoDB などを使ったアプリケーション開発、認証認可と暗号化、テストと CI/CD によるデプロイ、監視とトラブルシューティング、AI サービスの安全な組み込みを身につけるアソシエイト資格のコース",
+    examDurationMinutes: 130,
+    examQuestionCount: 65,
+    // 公式はスケールスコア 720/1000。アプリの模試は正答率で判定するため 72%。
+    passingScorePercent: 72,
+    difficultyLevel: 2,
+    recommendedStudyHoursMin: 60,
+    recommendedStudyHoursMax: 120,
+    prerequisiteText:
+      "なし（公式の目安は AWS を使ったクラウドアプリケーションの開発・保守の実務経験1年以上。必須ではない）",
+    releaseName: "DVA-C03 Exam Guide（2026-12-01 から出題）",
+    officialUrl:
+      "https://aws.amazon.com/certification/certified-developer-associate/",
+    updateMemo:
+      "AWS公式の認定ページとExam Guide（https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03.html）を2026-11-30に確認。DVA-C02 の受験は2026-11-30まで、DVA-C03 は2026-12-01から（登録は2026-10-27開始）。本試験は65問（採点対象50＋採点対象外15）・130分・合格720/1000。日本語あり。C03 で AI 支援開発ツールと AI サービスのセキュリティ（Task 2.3）、署名付き URL、コンテナ（ECR/ECS/EKS）が追加。",
+    sortOrder: 40,
+    categories: [
+      ["development-with-aws-services", "Development with AWS Services", 30],
+      ["security", "Security", 26],
+      ["testing-and-deployment", "Testing and Deployment", 22],
+      [
+        "troubleshooting-and-optimization",
+        "Troubleshooting and Optimization",
+        22,
+      ],
+    ],
+  },
+  // API パイプラインは休眠。generationPrefix は記録用。
+  generationPrefix: "dormant-api-aws-dva-c03-v1",
+  reviewVersion: "session-review-v1",
+  target: 65,
+  categoryTargets: [
+    ["development-with-aws-services", 20],
+    ["security", 17],
+    ["testing-and-deployment", 14],
+    ["troubleshooting-and-optimization", 14],
+  ],
+  difficulties: [
+    ["EASY", 13],
+    ["MEDIUM", 39],
+    ["HARD", 13],
+  ],
+  totalBudgetMicrosUsd: 0,
+  maxApiCalls: 0,
+  initialGeneration: { maxApiCalls: 0, budgetMicrosUsd: 0 },
+};
+
+const awsCloudOpsEngineerAssociate: CertificationPipelineConfig = {
+  vendor: { id: "vendor_aws", slug: "aws", name: "AWS", sortOrder: 20 },
+  outlineVerifiedAt: new Date("2026-11-30T00:00:00.000Z"),
+  certification: {
+    slug: "aws-certified-cloudops-engineer-associate",
+    name: "AWS Certified CloudOps Engineer - Associate (SOA-C03)",
+    japaneseName: "AWS 認定 CloudOps エンジニア – アソシエイト（SOA-C03）",
+    portalCategory: "Associate",
+    description:
+      "CloudWatch による監視と自動修復、Auto Scaling とバックアップによる信頼性、CloudFormation と Systems Manager による自動化、IAM・KMS などのセキュリティ運用、VPC・Route 53・CloudFront のネットワーク運用を身につけるアソシエイト資格のコース（旧 SysOps Administrator - Associate）",
+    examDurationMinutes: 130,
+    examQuestionCount: 65,
+    // 公式はスケールスコア 720/1000。アプリの模試は正答率で判定するため 72%。
+    passingScorePercent: 72,
+    difficultyLevel: 2,
+    recommendedStudyHoursMin: 60,
+    recommendedStudyHoursMax: 120,
+    prerequisiteText:
+      "なし（公式の目安は AWS でのクラウド運用の実務経験1年以上。必須ではない）",
+    releaseName: "SOA-C03 Exam Guide",
+    officialUrl:
+      "https://aws.amazon.com/certification/certified-cloudops-engineer-associate/",
+    updateMemo:
+      "AWS公式の認定ページとExam Guide（https://docs.aws.amazon.com/aws-certification/latest/sysops-administrator-associate-03/sysops-administrator-associate-03.html）を2026-11-30に確認。旧称 SysOps Administrator - Associate。本試験は65問（採点対象50＋採点対象外15）・130分・合格720/1000、選択式と複数選択式のみ（ラボなし）。日本語あり（中国語簡体字・韓国語版は2026-11-19以降に終了と告知）。分野 22/22/22/16/18。",
+    sortOrder: 50,
+    categories: [
+      [
+        "monitoring-logging-remediation",
+        "Monitoring, Logging, Analysis, Remediation, and Performance Optimization",
+        22,
+      ],
+      [
+        "reliability-business-continuity",
+        "Reliability and Business Continuity",
+        22,
+      ],
+      [
+        "deployment-provisioning-automation",
+        "Deployment, Provisioning, and Automation",
+        22,
+      ],
+      ["security-compliance", "Security and Compliance", 16],
+      ["networking-content-delivery", "Networking and Content Delivery", 18],
+    ],
+  },
+  // API パイプラインは休眠。generationPrefix は記録用。
+  generationPrefix: "dormant-api-aws-soa-c03-v1",
+  reviewVersion: "session-review-v1",
+  target: 65,
+  categoryTargets: [
+    ["monitoring-logging-remediation", 14],
+    ["reliability-business-continuity", 14],
+    ["deployment-provisioning-automation", 14],
+    ["security-compliance", 11],
+    ["networking-content-delivery", 12],
+  ],
+  difficulties: [
+    ["EASY", 13],
+    ["MEDIUM", 39],
+    ["HARD", 13],
+  ],
+  totalBudgetMicrosUsd: 0,
+  maxApiCalls: 0,
+  initialGeneration: { maxApiCalls: 0, budgetMicrosUsd: 0 },
+};
+
 export const CERTIFICATION_PIPELINE_CONFIGS = [
   awsCloudPractitioner,
+  awsAiPractitioner,
+  awsSolutionsArchitectAssociate,
+  awsDeveloperAssociate,
+  awsCloudOpsEngineerAssociate,
   azureFundamentals,
   googleCloudDigitalLeader,
 ] as const;

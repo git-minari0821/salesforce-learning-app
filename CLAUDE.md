@@ -80,7 +80,16 @@ npm run test:e2e   # E2E が使える場合
 ## 8. ベンダー拡張の方針
 
 - 最終像: IT資格を広く網羅する「トケル」。**各ベンダーの現行資格を原則すべて対象**（2026-11-29 決定、対象一覧は docs/CERTIFICATION_MASTER_LIST.md）。ただし 1 資格 = 60〜120 問の品質ゲート（生成→検証→AIレビュー→公開監査）を通すため、需要順に段階追加する
-- 追加順（推奨）: 1. AWS（Cloud Practitioner CLF-C02）→ 2. Azure（AZ-900）→ 3. Google Cloud（Cloud Digital Leader）→ 4. OutSystems（Associate Developer）→ 5. 国内資格（ITパスポート／基本情報技術者／G検定 など）
+- **第1期（2026-11-30 オーナー決定）: 新規26資格だけを対象にし、それ以外は第2期以降に回す。** 実施順は AWS → Azure → Google Cloud → Salesforce → OutSystems → 国内 → インフラ。対象の一覧と注記は docs/CERTIFICATION_MASTER_LIST.md の「着手順」が正本（DECISIONS.md 参照）
+  - AWS: SAA / DVA / SOA / AI Practitioner / SAP / Data Engineer Associate
+  - Azure: AZ-104 / AZ-204 / AI-102 / DP-900 / SC-900 / AZ-305
+  - Google Cloud: ACE / Professional Cloud Architect / Professional Data Engineer / Professional ML Engineer
+  - Salesforce: Agentforce Specialist（公開済みのため改訂扱いを確認）/ Data Cloud Consultant
+  - OutSystems: Associate Developer
+  - 国内: ITパスポート / 基本情報技術者 / 応用情報技術者（午前のみ）/ 情報セキュリティマネジメント / G検定
+  - インフラ: CCNA（v2.0）/ LinuC レベル1
+  - IPA の4試験と CCNA は、制度移行の注記を公式で確認してから着手する
+- 入門資格の公開済み（第1期の前に完了）: AWS CLF-C02 / Azure AZ-900 / Google Cloud Digital Leader
 - 前提作業: Certification にベンダー次元がない（portalCategory は Salesforce 内分類）。Vendor テーブル新設または vendor 列追加＋既存21資格への salesforce 一括付与、ポータルの「ベンダー→資格」2階層化、"Salesforce" 固定文言・SEO の変数化
 - 注意: Azure AI-900 は 2026-06-30 終了予定で後継は AI-901。OutSystems の Professional Developer は単独試験ではない
 
@@ -118,6 +127,11 @@ npm run test:e2e   # E2E が使える場合
   - 2026-11-29: 完了。ベンダー別プロンプト（`exam-context.ts`）を実装し、CLF-C02 を65問で公開（生成費用 2.30 USD、模試有効）
 - Phase E: Azure AZ-900 と共通パイプライン化
   - 2026-11-29: ベンダー資格を設定1件で追加できる共通パイプライン（`certification-pipeline-configs.ts` ＋ `scripts/vendor-cert-*.ts`）に置き換え、AZ-900 の設定と Azure のプロンプト文脈を追加。登録・生成（上限 4.0 USD）・公開はオーナー承認後に実行
+- 第1期（2026-11-30〜）: §8 の26資格を、1資格1セッションで順に作成する。レビューは別コンテキストで1資格1回・全問まとめて行い、修正するのは「正解の誤り」「解説の事実誤認」だけ（軽微な指摘は記録して通す）。書き直し分の再確認は次の資格のレビューに同梱する（docs/QUESTION_AUTHORING.md）。公開条件を満たせば**承認なしで公開**し、次の資格へ進む（2026-11-30 オーナー決定。費用が発生する操作は従来どおり承認）
+  - 2026-11-30: AWS AI Practitioner（AIF-C01）を66問作成・レビュー合格し、オーナー承認のうえ65問で公開（模試有効）
+  - 2026-11-30: AWS Solutions Architect - Associate（SAA-C03）を67問作成・レビュー全問合格し、承認なしの運用で65問を公開（分野別 20/17/15/13、予備2問は下書き）
+  - 2026-11-30: AWS Developer - Associate を DVA-C03（2026-12-01 から出題、C02 は同日終了）で68問作成・レビュー全問合格し、65問を公開（分野別 20/17/14/14、予備3問は下書き）
+  - 2026-11-30: AWS CloudOps Engineer - Associate（SOA-C03）を69問作成・レビュー全問合格し、65問を公開（分野別 14/14/14/11/12、予備4問は下書き）
 - 最終段階: 全ベンダーの資格実装が完了したら、`tokeru.dev` の取得と「トケル」へのリブランド公開反映（`src/lib/brand.ts`、SEO・OG・LP 文言、独自ドメイン設定）
 - 並行: 正式公開手続き（法務ページの専門家確認、バーチャルオフィス、税務、Stripe Live、独自ドメイン、バックアップ/PITR 確認、βテスト）— docs/PRODUCTION_LAUNCH_CHECKLIST.md が正本
 

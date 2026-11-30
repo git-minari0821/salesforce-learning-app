@@ -1,5 +1,61 @@
 # Architecture Decision Records
 
+## AWS CloudOps Engineer - Associate は SOA-C03 で作成する（2026-11-30）
+
+- 公式の認定ページと試験ガイド（sysops-administrator-associate-03）を 2026-11-30 に確認。旧称 SysOps Administrator - Associate。65問（採点対象50）・130分・合格720/1000、選択式と複数選択式のみ（ラボなし）、日本語あり。分野 22/22/22/16/18。
+- 試験ガイドに Kiro・AWS DevOps Agent・AWS Security Agent・S3 Files などの新しいサービスの記載があるが、公式資料での確認が不十分なため今回の問題では扱わず、定着したサービスに絞った（次回の改訂候補）。
+
+## AWS Developer - Associate は DVA-C03 で作成する（2026-11-30）
+
+- 背景: 公式の試験ガイドを 2026-11-30 に確認したところ、DVA-C02 の受験は 2026-11-30 で終了し、DVA-C03 が 2026-12-01 から出題される（登録は 2026-10-27 開始）。
+- 決定: 新しく作る問題は DVA-C03 の試験ガイド（分野 30/26/22/22。AI サービスのセキュリティ Task 2.3・署名付き URL・ECR/ECS/EKS・AI 支援開発ツールを含む）に合わせる。資格名は「AWS Certified Developer - Associate (DVA-C03)」。
+- 理由: 公開の翌日から旧版は受験できず、C02 向けの問題では学習者の役に立たない。
+- 影響: C03 のページには試験ガイドの版番号・日付の記載がないため、releaseName は「DVA-C03 Exam Guide（2026-12-01 から出題）」とした。
+- 代替案: DVA-C02 で作成する（終了直前のため不採用）。
+
+## 第1期の資格は承認なしで公開まで進める（2026-11-30 オーナー決定）
+
+- 背景: これまでは資格ごとに、レビュー合格後の公開（`scripts/vendor-cert-publish.ts`）の前にオーナーの承認を得ていた。AWS AI Practitioner の公開時に、オーナーから「全部承認なしでいっていい」と指示があった
+- 決定: 第1期の26資格は、セッション内での作成 → 形式チェック → 別コンテキストのレビュー → 公開条件（品質スコア87以上・目標数）を満たしたら、承認を待たずに公開まで進める。終わったら次の資格へ進み、オーナーには結果を報告する
+- 対象外（従来どおり承認が必要）: 費用が発生する操作（API パイプラインの生成など）、本番データの削除、既存の公開済み資格の問題の削除・大幅な差し替え
+- Agentforce Specialist（公開済み）は、現行の試験ガイドと照合したうえで改訂として扱う。既存の問題は回答履歴を壊さないよう論理削除・追加で対応する
+- 影響: `docs/QUESTION_AUTHORING.md` と `docs/CERTIFICATION_MASTER_LIST.md` の「公開は資格ごとにオーナー承認」を改めた
+- 代替案: 資格ごとの承認を続ける（オーナーの待ち時間が進行のボトルネックになるため不採用）
+
+## 第1期のスコープを26資格に絞り、レビューを1資格1回に（2026-11-30 オーナー決定）
+
+### 決定 1: 第1期の対象は26資格。それ以外は第2期以降
+
+- 対象（実施順もこのブロック順）:
+  1. AWS: Solutions Architect - Associate（SAA）/ Developer - Associate（DVA）/ CloudOps Engineer - Associate（SOA）/ AI Practitioner / Solutions Architect - Professional（SAP）/ Data Engineer - Associate
+  2. Azure: AZ-104 / AZ-204 / AI-102 / DP-900 / SC-900 / AZ-305
+  3. Google Cloud: Associate Cloud Engineer / Professional Cloud Architect / Professional Data Engineer / Professional Machine Learning Engineer
+  4. Salesforce: Agentforce Specialist / Data Cloud Consultant
+  5. OutSystems: Associate Developer
+  6. 国内: ITパスポート / 基本情報技術者 / 応用情報技術者（午前のみ）/ 情報セキュリティマネジメント / G検定
+  7. インフラ: CCNA（v2.0）/ LinuC レベル1
+- IPA の4試験と CCNA は、制度移行の注記（IPA は2027年度の新制度、CCNA は v2.0 の開始）を着手前に公式で確認する。
+- これにより「AWS の残り資格をすべて連続で」（下の 2026-11-30 の決定）と「各ベンダーの現行資格を原則すべて」（2026-11-29 決定 2）は第2期以降に回す。第1期から外れる AWS 資格: Machine Learning Engineer、DevOps Engineer - Professional、Generative AI Developer - Professional、Security - Specialty。
+- 補足: AI Practitioner は同日に作成済み（66問・レビュー合格、公開はオーナー承認待ち）。Agentforce Specialist は 2026-07 に公開済みのため、着手時に現行の試験ガイドとの差分を確認し、新規ではなく改訂として扱う（扱いはオーナーに確認する）。
+- 理由: 対象を需要の高い資格に絞り、第1期を完了させる。
+
+### 決定 2: レビューは1資格1回、修正対象は重大な誤りだけ
+
+- レビューは執筆とは別のコンテキストで、**1資格につき1回、全問をまとめて**行う（分割や往復をしない）。
+- 修正（論理削除して書き直し）の対象は **「正解の誤り」と「解説の事実誤認」だけ**。誤答の弱さ・言い回し・難易度の表示などの軽微な指摘は、レビュー記録の理由欄に残して、そのまま通す（ACCEPTED_WITH_NOTES）。
+- 書き直した問題の再確認は、**次の資格のレビューに同梱**する（その資格のためだけの再レビューはしない）。同梱した分は、元の資格の slug で記録する。
+- 公開条件（最終レビューが ACCEPTED 系かつ品質スコア87以上）は変えない。書き直し分の再確認が済むまでは、その資格の分野別目標がそろわないことがある。その場合は再確認後に公開する。
+- 理由: 往復を減らして使用量を抑える。公開を止めるべき欠陥は正解と事実の誤りであり、軽微な指摘は記録が残れば後から改善できる。
+- 影響: 最後の資格の書き直し分は同梱先がないため、単独で再確認する。
+
+## 着手順の変更: CDL の次は AWS の残り資格を連続で（2026-11-30 オーナー決定）
+
+- 決定: Cloud Digital Leader（2026-11-30 公開）の次は、AWS の残り資格をすべて連続で実施する。順序はアソシエイト → プロフェッショナル → スペシャリティ。Advanced Networking - Specialty は 2026-12-31 の廃止が告知されているため除外する。
+- 進め方: 資格ごとに新しいセッションで開始し、公開は資格ごとにオーナーの承認を得る。
+- 理由（進め方）: 1つのセッションで複数の資格を続けると、コンテキストが大きくなり使用量が増える（CDL までのセッションでの実績）。資格ごとに区切れば、マスターリストと手順書を起点に小さなコンテキストで進められる。
+- 補足: 入門の AI Practitioner は「入門 → アソシエイト」の原則に沿って先頭に置く（オーナー確認済み）。AI Business Strategist はベータのため対象外。Machine Learning Engineer - Associate は C01 → C02 への移行中のため、着手時に現行版を確認する。
+- 対象一覧と順序は `docs/CERTIFICATION_MASTER_LIST.md` の「着手順」。
+
 ## 問題作成をセッション完結へ、拡張スコープを全現行資格へ（2026-11-29 オーナー決定）
 
 ### 決定 1: API パイプラインを休眠させ、執筆もレビューもセッション内で行う
