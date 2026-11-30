@@ -567,7 +567,8 @@ const awsMachineLearningEngineerAssociate: CertificationPipelineConfig = {
   certification: {
     slug: "aws-certified-machine-learning-engineer-associate",
     name: "AWS Certified Machine Learning Engineer - Associate (MLA-C02)",
-    japaneseName: "AWS 認定機械学習エンジニア – アソシエイト（MLA-C02）",
+    japaneseName:
+      "AWS 認定機械学習エンジニア – アソシエイト（MLA-C02）",
     portalCategory: "Associate",
     description:
       "Glue・Data Wrangler・Feature Store によるデータ準備と特徴量エンジニアリング、SageMaker AI の学習・チューニング・評価と Amazon Bedrock の基盤モデル選定・RAG・ナレッジベース、エンドポイントとパイプラインによるデプロイと MLOps、CloudWatch によるモニタリング・コスト最適化と IAM・VPC・Guardrails によるセキュリティを身につけるアソシエイト資格のコース",
@@ -695,6 +696,137 @@ const awsSolutionsArchitectProfessional: CertificationPipelineConfig = {
   initialGeneration: { maxApiCalls: 0, budgetMicrosUsd: 0 },
 };
 
+const awsGenerativeAiDeveloperProfessional: CertificationPipelineConfig = {
+  vendor: { id: "vendor_aws", slug: "aws", name: "AWS", sortOrder: 20 },
+  outlineVerifiedAt: new Date("2026-11-30T00:00:00.000Z"),
+  certification: {
+    slug: "aws-certified-generative-ai-developer-professional",
+    name: "AWS Certified Generative AI Developer - Professional (AIP-C01)",
+    japaneseName:
+      "AWS 認定生成 AI デベロッパー – プロフェッショナル（AIP-C01）",
+    portalCategory: "Professional",
+    description:
+      "Amazon Bedrock の基盤モデル選定とクロスリージョン推論、Knowledge Bases・ベクトルストア・チャンキング・リランキングによる RAG、Prompt Management と Flows、Strands Agents・AgentCore・MCP によるエージェント、Guardrails・PII 保護・ガバナンスと責任ある AI、トークンコストとレイテンシの最適化、モデル評価とトラブルシューティングを、本番運用のシナリオで判断するプロフェッショナル資格のコース",
+    // 試験ガイドの形式（採点対象65＋採点対象外10）・180分。
+    examDurationMinutes: 180,
+    examQuestionCount: 75,
+    // 公式はスケールスコア 750/1000。アプリの模試は正答率で判定するため 75%。
+    passingScorePercent: 75,
+    difficultyLevel: 4,
+    recommendedStudyHoursMin: 100,
+    recommendedStudyHoursMax: 180,
+    prerequisiteText:
+      "なし（公式の目安は AWS などでの本番アプリ構築経験2年以上と、生成 AI ソリューションの実装経験1年。必須ではない）",
+    releaseName: "AIP-C01",
+    officialUrl:
+      "https://aws.amazon.com/certification/certified-generative-ai-developer-professional/",
+    updateMemo:
+      "AWS公式の認定ページとExam Guide（https://docs.aws.amazon.com/aws-certification/latest/ai-professional-01/ai-professional-01.html）を2026-11-30に確認。ベータ表記はなく、75問（採点対象65＋採点対象外10）・180分・合格750/1000・300 USD、選択式と複数選択式、英語・日本語・韓国語・中国語（簡体字）。分野 31/26/20/12/11。",
+    sortOrder: 100,
+    categories: [
+      [
+        "aip-fm-integration-data",
+        "Foundation Model Integration, Data Management, and Compliance",
+        31,
+      ],
+      ["aip-implementation-integration", "Implementation and Integration", 26],
+      [
+        "aip-safety-security-governance",
+        "AI Safety, Security, and Governance",
+        20,
+      ],
+      [
+        "aip-operational-efficiency",
+        "Operational Efficiency and Optimization for GenAI Applications",
+        12,
+      ],
+      [
+        "aip-testing-troubleshooting",
+        "Testing, Validation, and Troubleshooting",
+        11,
+      ],
+    ],
+  },
+  // API パイプラインは休眠。generationPrefix は記録用。
+  generationPrefix: "dormant-api-aws-aip-c01-v1",
+  reviewVersion: "session-review-v1",
+  target: 75,
+  categoryTargets: [
+    ["aip-fm-integration-data", 23],
+    ["aip-implementation-integration", 20],
+    ["aip-safety-security-governance", 15],
+    ["aip-operational-efficiency", 9],
+    ["aip-testing-troubleshooting", 8],
+  ],
+  // プロフェッショナルのためシナリオ型の HARD を厚くする。
+  difficulties: [
+    ["EASY", 8],
+    ["MEDIUM", 37],
+    ["HARD", 30],
+  ],
+  totalBudgetMicrosUsd: 0,
+  maxApiCalls: 0,
+  initialGeneration: { maxApiCalls: 0, budgetMicrosUsd: 0 },
+};
+
+const awsDevOpsEngineerProfessional: CertificationPipelineConfig = {
+  vendor: { id: "vendor_aws", slug: "aws", name: "AWS", sortOrder: 20 },
+  outlineVerifiedAt: new Date("2026-11-30T00:00:00.000Z"),
+  certification: {
+    slug: "aws-certified-devops-engineer-professional",
+    name: "AWS Certified DevOps Engineer - Professional (DOP-C02)",
+    japaneseName: "AWS 認定 DevOps エンジニア – プロフェッショナル（DOP-C02）",
+    portalCategory: "Professional",
+    description:
+      "CodePipeline・CodeBuild・CodeDeploy による CI/CD と自動テスト、CloudFormation・CDK・StackSets・Control Tower によるマルチアカウントの IaC とアカウント自動化、Systems Manager による構成・パッチ管理、マルチ AZ／マルチリージョンの回復性と DR、CloudWatch・X-Ray・CloudTrail による監視とログ分析、EventBridge を使ったインシデント対応と自動修復、IAM・Security Hub・GuardDuty などによるセキュリティ自動化を、複雑なシナリオで判断するプロフェッショナル資格のコース",
+    // 試験ガイドの形式（採点対象65＋採点対象外10）・180分。
+    examDurationMinutes: 180,
+    examQuestionCount: 75,
+    // 公式はスケールスコア 750/1000。アプリの模試は正答率で判定するため 75%。
+    passingScorePercent: 75,
+    difficultyLevel: 4,
+    recommendedStudyHoursMin: 120,
+    recommendedStudyHoursMax: 200,
+    prerequisiteText:
+      "なし（公式の目安は AWS 環境のプロビジョニング・運用・管理の経験2年以上と、SDLC・プログラミング／スクリプトの経験。アソシエイト資格の取得は必須ではない）",
+    releaseName: "DOP-C02",
+    officialUrl:
+      "https://aws.amazon.com/certification/certified-devops-engineer-professional/",
+    updateMemo:
+      "AWS公式の認定ページとExam Guide（https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02.html）を2026-11-30に確認。現行は DOP-C02 で、後継版や終了日の告知はない（韓国語版のみ 2026-12-31 で終了）。75問（採点対象65＋採点対象外10）・180分・合格750/1000、選択式と複数選択式、日本語あり。分野 22/17/15/15/14/17。",
+    sortOrder: 90,
+    categories: [
+      ["dop-sdlc-automation", "SDLC Automation", 22],
+      ["dop-config-management-iac", "Configuration Management and IaC", 17],
+      ["dop-resilient-cloud", "Resilient Cloud Solutions", 15],
+      ["dop-monitoring-logging", "Monitoring and Logging", 15],
+      ["dop-incident-response", "Incident and Event Response", 14],
+      ["dop-security-compliance", "Security and Compliance", 17],
+    ],
+  },
+  // API パイプラインは休眠。generationPrefix は記録用。
+  generationPrefix: "dormant-api-aws-dop-c02-v1",
+  reviewVersion: "session-review-v1",
+  target: 75,
+  categoryTargets: [
+    ["dop-sdlc-automation", 17],
+    ["dop-config-management-iac", 13],
+    ["dop-resilient-cloud", 11],
+    ["dop-monitoring-logging", 11],
+    ["dop-incident-response", 10],
+    ["dop-security-compliance", 13],
+  ],
+  // プロフェッショナルのためシナリオ型の HARD を厚くする。
+  difficulties: [
+    ["EASY", 8],
+    ["MEDIUM", 37],
+    ["HARD", 30],
+  ],
+  totalBudgetMicrosUsd: 0,
+  maxApiCalls: 0,
+  initialGeneration: { maxApiCalls: 0, budgetMicrosUsd: 0 },
+};
+
 const awsSecuritySpecialty: CertificationPipelineConfig = {
   vendor: { id: "vendor_aws", slug: "aws", name: "AWS", sortOrder: 20 },
   outlineVerifiedAt: new Date("2026-11-30T00:00:00.000Z"),
@@ -762,6 +894,8 @@ export const CERTIFICATION_PIPELINE_CONFIGS = [
   awsDataEngineerAssociate,
   awsMachineLearningEngineerAssociate,
   awsSolutionsArchitectProfessional,
+  awsGenerativeAiDeveloperProfessional,
+  awsDevOpsEngineerProfessional,
   awsSecuritySpecialty,
   azureFundamentals,
   googleCloudDigitalLeader,

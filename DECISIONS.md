@@ -11,6 +11,28 @@
 - 扱わなかったもの: Automated Forensics Orchestrator for Amazon EC2、Amazon Q Developer / CodeGuru Security によるパイプライン内の脆弱性検出、Security Lake の OCSF 以外の連携（サードパーティ WAF ルール）、Resilience Hub、User Notifications は、今回は公式資料で仕様を確認するところまで進めず出題しなかった。試験ガイドには公式ドキュメントで確認できない新サービスは見当たらなかった。
 - 運用メモ: 取り込みは1ファイル10問以上だとトランザクションが切れたため、5問ずつに分けて取り込んだ。レビューの記録は10件ずつ。
 
+## AWS DevOps Engineer - Professional は DOP-C02 で作成する（2026-11-30）
+
+- 背景: オーナーの「もうAWSの資格入れていってね 承認は不要だよ」の指示に沿って、SAP に続き DOP を追加する。
+- 公式の認定ページと試験ガイド（devops-engineer-professional-02）を 2026-11-30 に確認。現行は **DOP-C02** で、認定ページに後継版（C03）や比較ページへのリンクはなく、C02 の終了日の告知もない（`devops-engineer-pro-03` の URL も存在しない）。認定ページの告知は「韓国語版は 2026-12-31 で終了」の1件だけで、日本語は引き続き提供。75問（採点対象65＋採点対象外10）・180分・合格750/1000、選択式と複数選択式。
+- 決定: **DOP-C02 で作成する。** 分野は 22/17/15/15/14/17（SDLC Automation / Configuration Management and IaC / Resilient Cloud Solutions / Monitoring and Logging / Incident and Event Response / Security and Compliance）。アプリの試験形式は 75問・180分・合格 75%（750/1000 を正答率に換算）。
+- 目標75問の分野別配分は 17/13/11/11/10/13。プロフェッショナルのため難易度は HARD を厚くした（設定は EASY 8 / MEDIUM 37 / HARD 30、公開分の実績は 8/36/31）。81問を作成し、別コンテキストのレビューで全問合格（ACCEPTED 78 / ACCEPTED_WITH_NOTES 3、書き直しなし）。予備6問は下書きのまま。
+- レビューの軽微な指摘（次回の改訂候補）: ECS のキャパシティープロバイダー問題の「タスクが PROVISIONING のまま」はキャパシティープロバイダー未使用時の状況説明としてやや不正確／Inventory 問題の誤答解説「Config では一元化できない」は、アグリゲーターの高度なクエリを踏まえると言い過ぎ／ECR のクロスアカウント問題の誤答「公開リポジトリに変更」は、ECR Public が別サービスである点が解説にない。
+- 扱わなかったもの: 試験ガイドの対象サービス一覧に残っているが提供を終了した AWS OpsWorks と AWS CodeStar は出題しなかった。ソースリポジトリは GitHub＋CodeConnections を前提にし、CodeCommit は出題していない。CodeGuru、Proton、App2Container、Copilot なども今回は出題していない。試験ガイドに Kiro や DevOps Agent などの新サービスの記載はなかった。ECS のブルー/グリーンは CodeDeploy 経由の出題に限定し、ECS ネイティブのブルー/グリーンデプロイは扱っていない。
+- 名称・注意: X-Ray SDK とデーモンは 2026-02-25 からメンテナンスモード（公式は OpenTelemetry への移行を推奨）。ECS のトレース問題は「デーモン（またはコレクター）がタスクロールの権限で送信する」点を問うもので、デーモン自体の推奨は問わない。Aurora Global Database は現行名のスイッチオーバー（旧称: マネージド型の計画的フェイルオーバー）で表記した。
+- 運用メモ: 14問以上のファイルは取り込みのトランザクションが切れたため（ロールバック済み）、5問ずつのファイルに分けて取り込んだ。
+
+## AWS Generative AI Developer - Professional は AIP-C01 で作成する（2026-11-30）
+
+- 背景: オーナーの「もうAWSの資格入れていってね 承認は不要だよ」の指示に沿って、SAP に続き Generative AI Developer - Professional を追加する（DOP・Security - Specialty は別セッションで並行作業）。
+- 公式の認定ページと試験ガイド（ai-professional-01）を 2026-11-30 に確認。試験コードは AIP-C01。認定ページ・試験ガイドともにベータの表記はなく、形式は通常の75問（採点対象65＋採点対象外10）・180分・合格750/1000・300 USD、選択式と複数選択式、英語・日本語・韓国語・中国語（簡体字）。一般提供の開始日、ベータ期間の日付、後継・終了日の告知はページに記載がない。
+- 決定: **AIP-C01（一般提供）で作成する。** 分野は 31/26/20/12/11（Foundation Model Integration, Data Management, and Compliance / Implementation and Integration / AI Safety, Security, and Governance / Operational Efficiency and Optimization for GenAI Applications / Testing, Validation, and Troubleshooting）。アプリの試験形式は 75問・180分・合格 75%（750/1000 を正答率に換算）。
+- 目標75問の分野別配分は 23/20/15/9/8。プロフェッショナルのためシナリオ型で HARD を厚くした（設定は EASY 8 / MEDIUM 37 / HARD 30、公開分の実績は 7/41/27）。79問を作成し、別コンテキストのレビューで全問合格（ACCEPTED 77 / ACCEPTED_WITH_NOTES 2、書き直しなし）。予備4問は下書きのまま。
+- 確認した現行仕様: Bedrock の機能は変化が速いため、出題した機能はすべて 2026-11-30 時点の公式ドキュメントで確認した。Bedrock Agents は「Agents Classic」として新規受付を終了しメンテナンスモードのため、エージェントは AgentCore（Runtime / Gateway / Memory / Observability）と Strands Agents を中心に出題した。ほかに構造化出力（outputConfig.textFormat）、サービスティア（Reserved / Priority / Standard / Flex）、Knowledge Bases の暗黙的フィルター・クエリ分解・ハイブリッド検索・GraphRAG、Guardrails の入力タグと自動推論チェックを現行仕様で扱った。
+- レビューの軽微な指摘（次回の改訂候補）: カスタムモデルの利用を Provisioned Throughput のページに沿って書いた問題は、一部のカスタムモデルにオンデマンドのデプロイもあるため、解説の言い切りを和らげる余地がある。REST API のレスポンスストリーミングの問題は、Lambda 側もストリーミングで返す必要がある点を解説に足せる。
+- 扱わなかったもの: 試験ガイドの対象サービスにある Kiro、AWS Agent Squad、Amazon Quick（Quick Sight 以外）、AgentCore の Identity / Policy / Evaluations などの新しい機能、レイテンシ最適化推論（プレビュー表記）、ElastiCache のベクトル検索（公式ページを開けず確認できなかった）は、今回は公式資料で仕様を確かめるところまで進めず出題しなかった（次回の改訂候補）。
+- 運用メモ: 取り込みは SAP と同じく5問ずつのファイルに分け、レビューの記録は10件ずつに分けた。執筆時は正解を先頭に書き、取り込み前に固定シードで選択肢の順を並べ替えた。
+
 ## AWS Solutions Architect - Professional は SAP-C03 で作成する（2026-11-30）
 
 - 背景: オーナーの「もうAWSの資格入れていってね 承認は不要だよ」の指示に沿って、MLA に続き SAP を追加する。マスターリストでは「改訂中」としていた。
