@@ -128,7 +128,7 @@ npm run test:e2e   # E2E が使える場合
 - Phase E: Azure AZ-900 と共通パイプライン化
   - 2026-11-29: ベンダー資格を設定1件で追加できる共通パイプライン（`certification-pipeline-configs.ts` ＋ `scripts/vendor-cert-*.ts`）に置き換え、AZ-900 の設定と Azure のプロンプト文脈を追加。登録・生成（上限 4.0 USD）・公開はオーナー承認後に実行
 - 第1期（2026-11-30〜）: §8 の26資格を、1資格1セッションで順に作成する。レビューは別コンテキストで1資格1回・全問まとめて行い、修正するのは「正解の誤り」「解説の事実誤認」だけ（軽微な指摘は記録して通す）。書き直し分の再確認は次の資格のレビューに同梱する（docs/QUESTION_AUTHORING.md）
-  - 2026-11-30: AWS AI Practitioner（AIF-C01）を66問作成・レビュー合格。公開はオーナー承認待ち
+  - 2026-11-30: AWS AI Practitioner（AIF-C01）を66問作成・レビュー合格し、オーナー承認のうえ65問で公開（模試有効）
 - 最終段階: 全ベンダーの資格実装が完了したら、`tokeru.dev` の取得と「トケル」へのリブランド公開反映（`src/lib/brand.ts`、SEO・OG・LP 文言、独自ドメイン設定）
 - 並行: 正式公開手続き（法務ページの専門家確認、バーチャルオフィス、税務、Stripe Live、独自ドメイン、バックアップ/PITR 確認、βテスト）— docs/PRODUCTION_LAUNCH_CHECKLIST.md が正本
 
