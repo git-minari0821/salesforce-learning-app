@@ -561,6 +561,72 @@ const awsDataEngineerAssociate: CertificationPipelineConfig = {
   initialGeneration: { maxApiCalls: 0, budgetMicrosUsd: 0 },
 };
 
+const awsMachineLearningEngineerAssociate: CertificationPipelineConfig = {
+  vendor: { id: "vendor_aws", slug: "aws", name: "AWS", sortOrder: 20 },
+  outlineVerifiedAt: new Date("2026-11-30T00:00:00.000Z"),
+  certification: {
+    slug: "aws-certified-machine-learning-engineer-associate",
+    name: "AWS Certified Machine Learning Engineer - Associate (MLA-C02)",
+    japaneseName:
+      "AWS 認定機械学習エンジニア – アソシエイト（MLA-C02）",
+    portalCategory: "Associate",
+    description:
+      "Glue・Data Wrangler・Feature Store によるデータ準備と特徴量エンジニアリング、SageMaker AI の学習・チューニング・評価と Amazon Bedrock の基盤モデル選定・RAG・ナレッジベース、エンドポイントとパイプラインによるデプロイと MLOps、CloudWatch によるモニタリング・コスト最適化と IAM・VPC・Guardrails によるセキュリティを身につけるアソシエイト資格のコース",
+    // 試験ガイドの形式（採点対象50＋採点対象外15）。ベータは85問・170分。
+    examDurationMinutes: 130,
+    examQuestionCount: 65,
+    // 公式はスケールスコア 720/1000。アプリの模試は正答率で判定するため 72%。
+    passingScorePercent: 72,
+    difficultyLevel: 2,
+    recommendedStudyHoursMin: 60,
+    recommendedStudyHoursMax: 120,
+    prerequisiteText:
+      "なし（公式の目安は SageMaker AI・Amazon Bedrock などの AWS の ML サービスの利用経験1年以上と、関連職種での経験約1年。必須ではない）",
+    releaseName: "MLA-C02（2026-09-29 からベータ出題）",
+    officialUrl:
+      "https://aws.amazon.com/certification/certified-machine-learning-engineer-associate/",
+    updateMemo:
+      "AWS公式の認定ページとExam Guide（https://docs.aws.amazon.com/aws-certification/latest/machine-learning-engineer-associate-02/machine-learning-engineer-associate-02.html）を2026-11-30に確認。MLA-C01 は英語版が 2026-09-28 で終了し、日本語版は C02 の一般提供まで継続。C02 は 2026-09-29 からベータ（英語のみ・85問・170分）、一般提供の日程は未定で日本語は一般提供時に追加予定。試験ガイドの形式は採点対象50＋採点対象外15・合格720/1000、選択式と複数選択式。分野 28/24/24/24。",
+    sortOrder: 70,
+    categories: [
+      ["ml-data-preparation", "Data Preparation for ML and AI", 28],
+      [
+        "ml-model-development",
+        "ML Model and Foundation Model (FM) Development",
+        24,
+      ],
+      [
+        "ml-deployment-orchestration",
+        "Deployment and Orchestration of ML and AI Workflows",
+        24,
+      ],
+      [
+        "ml-operations-security",
+        "Operating, Monitoring, and Securing ML and AI Solutions",
+        24,
+      ],
+    ],
+  },
+  // API パイプラインは休眠。generationPrefix は記録用。
+  generationPrefix: "dormant-api-aws-mla-c02-v1",
+  reviewVersion: "session-review-v1",
+  target: 65,
+  categoryTargets: [
+    ["ml-data-preparation", 18],
+    ["ml-model-development", 16],
+    ["ml-deployment-orchestration", 16],
+    ["ml-operations-security", 15],
+  ],
+  difficulties: [
+    ["EASY", 13],
+    ["MEDIUM", 39],
+    ["HARD", 13],
+  ],
+  totalBudgetMicrosUsd: 0,
+  maxApiCalls: 0,
+  initialGeneration: { maxApiCalls: 0, budgetMicrosUsd: 0 },
+};
+
 export const CERTIFICATION_PIPELINE_CONFIGS = [
   awsCloudPractitioner,
   awsAiPractitioner,
@@ -568,6 +634,7 @@ export const CERTIFICATION_PIPELINE_CONFIGS = [
   awsDeveloperAssociate,
   awsCloudOpsEngineerAssociate,
   awsDataEngineerAssociate,
+  awsMachineLearningEngineerAssociate,
   azureFundamentals,
   googleCloudDigitalLeader,
 ] as const;
