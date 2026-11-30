@@ -1156,6 +1156,73 @@ const securityComplianceIdentityFundamentals: CertificationPipelineConfig = {
   initialGeneration: { maxApiCalls: 0, budgetMicrosUsd: 0 },
 };
 
+const azureAiCloudDeveloperAssociate: CertificationPipelineConfig = {
+  vendor: {
+    id: "vendor_azure",
+    slug: "azure",
+    name: "Microsoft Azure",
+    sortOrder: 30,
+  },
+  outlineVerifiedAt: new Date("2026-11-30T00:00:00.000Z"),
+  certification: {
+    slug: "microsoft-azure-ai-cloud-developer-associate",
+    name: "Microsoft Certified: Azure AI Cloud Developer Associate (AI-200)",
+    japaneseName: "Microsoft 認定: Azure AI Cloud Developer Associate（AI-200）",
+    portalCategory: "Associate",
+    description:
+      "Container Registry・Container Apps・AKS によるコンテナーのホスト、Cosmos DB for NoSQL・Azure Database for PostgreSQL（pgvector）・Azure Managed Redis を使ったベクトル検索と RAG のデータ層、Service Bus・Event Grid・Azure Functions によるイベント駆動の処理、Key Vault・App Configuration・OpenTelemetry・KQL によるセキュリティと監視を学ぶ、AI アプリのバックエンド開発者向けアソシエイト資格のコース（旧 AZ-204 の後継）",
+    examDurationMinutes: 120,
+    // 公式の問題数は非公表。アプリの模試は60問とする。
+    examQuestionCount: 60,
+    passingScorePercent: 70,
+    difficultyLevel: 3,
+    recommendedStudyHoursMin: 60,
+    recommendedStudyHoursMax: 120,
+    prerequisiteText:
+      "なし（公式の目安は Azure SDK と Python によるバックエンド開発、コンテナー、ベクトルデータベースの実務経験）",
+    releaseName: "AI-200（AZ-204 の後継。認定ページ 2026-10-07 更新）",
+    officialUrl:
+      "https://learn.microsoft.com/ja-jp/credentials/certifications/azure-ai-cloud-developer-associate/",
+    updateMemo:
+      "Microsoft Learn の AZ-204 学習ガイドに「2026-07-31 に廃止」と表示され、Skills Hub Blog の廃止一覧で後継は AI-200（Azure AI Cloud Developer Associate）と案内。AI-200 の認定ページ（2026-10-07 更新、120分、日本語あり）と学習ガイド（https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ai-200）を2026-11-30に確認。合格700/1000。問題数は公式に明記なし。分野 20–25/25–30/20–25/20–25%。",
+    sortOrder: 41,
+    categories: [
+      ["ai200-containerized", "Develop containerized solutions on Azure", 24],
+      [
+        "ai200-data-management",
+        "Develop AI solutions by using Azure data management services",
+        28,
+      ],
+      ["ai200-connect-services", "Connect to and consume Azure services", 24],
+      [
+        "ai200-secure-monitor",
+        "Secure, monitor, and troubleshoot Azure solutions",
+        24,
+      ],
+    ],
+  },
+  // API パイプラインは休眠。generationPrefix は記録用。
+  generationPrefix: "dormant-api-azure-ai-200-v1",
+  reviewVersion: "session-review-v1",
+  target: 60,
+  // 各分野レンジの中央値（22.5/27.5/22.5/22.5）を合計100に正規化した 24/28/24/24 で按分（23.3% / 28.3% / 23.3% / 25.0%）。
+  categoryTargets: [
+    ["ai200-containerized", 14],
+    ["ai200-data-management", 17],
+    ["ai200-connect-services", 14],
+    ["ai200-secure-monitor", 15],
+  ],
+  // アソシエイトだがシナリオ判断の問題を厚めにする。
+  difficulties: [
+    ["EASY", 12],
+    ["MEDIUM", 32],
+    ["HARD", 16],
+  ],
+  totalBudgetMicrosUsd: 0,
+  maxApiCalls: 0,
+  initialGeneration: { maxApiCalls: 0, budgetMicrosUsd: 0 },
+};
+
 export const CERTIFICATION_PIPELINE_CONFIGS = [
   awsCloudPractitioner,
   awsAiPractitioner,
@@ -1172,6 +1239,7 @@ export const CERTIFICATION_PIPELINE_CONFIGS = [
   azureDataFundamentals,
   azureAiAppsAgentsDeveloper,
   azureAdministratorAssociate,
+  azureAiCloudDeveloperAssociate,
   googleCloudDigitalLeader,
   securityComplianceIdentityFundamentals,
 ] as const;

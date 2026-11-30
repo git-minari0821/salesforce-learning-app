@@ -20,6 +20,7 @@
    - DevOps Engineer - Professional は DOP-C02（後継版・終了日の告知なし。韓国語版のみ 2026-12-31 で終了）で作成し、2026-11-30 に75問で公開済み（81問作成・レビュー全問合格、分野別 17/13/11/11/10/13、予備6問は下書きのまま）
    - Generative AI Developer - Professional（AIP-C01、一般提供）は 2026-11-30 に75問で公開済み（79問作成・レビュー全問合格、分野別 23/20/15/9/8、予備4問は下書きのまま）
 2. **Azure**: AZ-104 / AZ-204 / AI-102 / DP-900 / SC-900 / AZ-305
+   - AZ-204（Azure Developer Associate）は 2026-07-31 に廃止。後継の AI-200（Azure AI Cloud Developer Associate、120分・合格700・日本語あり）で作成し、2026-12-01 に60問で公開済み（66問作成・レビュー全問合格、分野別 14/17/14/15、予備6問は下書きのまま）
    - Security, Compliance, and Identity Fundamentals（SC-900、Skills measured as of 2026-10-21、終了・後継の告知なし）は 2026-12-01 に60問で公開済み（69問作成・レビュー全問合格、分野別 8/16/23/13、予備9問は下書きのまま）
    - Administrator Associate（AZ-104、Skills measured as of 2026-04-17、終了・後継の告知なし）は 2026-12-01 に60問で公開済み（66問作成・レビュー全問合格、分野別 15/11/15/11/8、予備6問は下書きのまま）
    - AI-102（Azure AI Engineer Associate）は 2026-06-30 に終了済みのため、後継の **AI-103（Azure AI Apps and Agents Developer Associate、Skills measured as of 2026-04-16）** で作成し、2026-12-01 に60問で公開済み（63問作成・レビュー全問合格、分野別 16/20/8/8/8、予備3問は下書きのまま）
@@ -79,7 +80,7 @@
 - 77件の内訳: Azure・Microsoft 365・セキュリティ・Power Platform・Dynamics 365・Fabric などの役割別認定 50件（うちベータ2件）、GitHub 7件、Microsoft Office Specialist（MOS）17件、Microsoft Certified Educator ほか。
 - 収録: 役割別認定のうち GA の48件（Fundamentals → Associate → Expert/Specialty の順）。**AZ-900 は公開済み60問**。
   - Fundamentals: Azure Fundamentals（AZ-900）**公開済み60問** / Azure AI Fundamentals（**AI-901**。AI-900 の後継）/ Azure Data Fundamentals（DP-900）**公開済み60問** / Security, Compliance, and Identity Fundamentals（SC-900）**公開済み60問** / Power Platform Fundamentals / Microsoft 365 Copilot and Agent Administration Fundamentals など
-  - Associate: Azure Administrator（AZ-104）**公開済み60問** / Azure AI Apps and Agents Developer（AI-103、AI-102 の後継）**公開済み60問** / Azure Network Engineer / Azure Database Administrator / Identity and Access Administrator / Security Operations Analyst / Power BI Data Analyst / Fabric Data Engineer / Dynamics 365 各種 など
+  - Associate: Azure Administrator（AZ-104）**公開済み60問** / Azure AI Cloud Developer（AI-200、AZ-204 の後継）**公開済み60問** / Azure AI Apps and Agents Developer（AI-103、AI-102 の後継）**公開済み60問** / Azure Network Engineer / Azure Database Administrator / Identity and Access Administrator / Security Operations Analyst / Power BI Data Analyst / Fabric Data Engineer / Dynamics 365 各種 など
   - Expert: Azure Solutions Architect（AZ-305）/ DevOps Engineer（AZ-400）/ Cybersecurity Architect（SC-100）/ Microsoft 365 Administrator（MS-102）/ Multi-Agent AI Solutions（AI-500）/ Agentic AI Business Solutions Architect（AB-100）
 - 除外: MOS（アプリを実際に操作する実技試験）、Educator、ベータ2件（Agentic DevOps Engineer Expert、Supply Chain Management AI Consultant）。
 - 日本語: 主要な試験で日本語あり（資格ごとに要確認）。受験者規模: 非公表。
