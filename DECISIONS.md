@@ -1,5 +1,18 @@
 # Architecture Decision Records
 
+## Azure Developer Associate（AZ-204）は後継の AI-200 で作成する（2026-12-01）
+
+- 背景: 第1期の Azure 6資格（AZ-104 / AZ-204 / AI-102 / DP-900 / SC-900 / AZ-305）を1資格1セッションで並行作成する。本エントリは AZ-204 枠。
+- 確認（2026-11-30〜12-01、Microsoft Learn）: AZ-204 の学習ガイドに「2026-07-31 に廃止」と表示され、Azure Developer Associate の認定ページも廃止表示。Microsoft Skills Hub Blog の廃止一覧（2026-05-28 更新）で、AZ-204 の後継は **AI-200（Microsoft Certified: Azure AI Cloud Developer Associate）** と案内（同じ表に AI-102 → AI-103、AI-900 → AI-901、AZ-500 → SC-500 も記載）。AI-200 の認定ページは 2026-10-07 更新、試験時間120分、日本語あり、ベータ表示なし。学習ガイドに「skills measured as of」の日付はない。合格 700/1000。問題数は非公表。
+- 決定: **AI-200 で作成する。** slug は microsoft-azure-ai-cloud-developer-associate、portalCategory は Associate、sortOrder は割り当てどおり 41。分野は 20–25 / 25–30 / 20–25 / 20–25%（コンテナー / データ管理サービスによる AI ソリューション / Azure サービスへの接続 / セキュリティ・監視）。
+- 配分: 目標60問。各分野レンジの中央値（22.5/27.5/22.5/22.5）を合計100に正規化した 24/28/24/24 を設定の比率とし、分野別 14/17/14/15。アプリの模試は 60問・120分・合格 70%。難易度の設定は EASY 12 / MEDIUM 32 / HARD 16（作成66問の内訳は EASY 15 / MEDIUM 34 / HARD 17）。
+- 作業: 66問を作成。sourceUrl はすべて learn.microsoft.com で、執筆時に各ページを取得して事実を照合した。別コンテキストのレビューで全問合格（ACCEPTED 63 / ACCEPTED_WITH_NOTES 3、書き直しなし）。60問を公開し、予備6問は下書きのまま。
+- DB の分野比率: vendor-cert-ensure を実行した時点の設定は 22/28/22/22 で、その値が Category.examWeightPercent に登録された。後でテスト（比率の合計100）に合わせて設定を 24/28/24/24 に直したが、DB への追加書き込みは避けたため DB は 22/28/22/22 のまま。差は小さく、必要なら後で揃える。
+- 仕様変更への注意: Python の Azure Monitor OpenTelemetry は公式ドキュメント上で Microsoft OpenTelemetry Distro（microsoft-opentelemetry パッケージ）に移っているため、パッケージ名や関数名に依存する問題は避けた。Cosmos DB はリクエスト単位でより強い読み取り整合性を指定できる ReadConsistencyStrategy が追加されたため、「上書きは弱める方向だけ」という旧来の前提の問題は書かなかった。Azure Managed Redis の Redis 8.2（プレビュー）は全モジュール同梱のため、「モジュールは作成時に有効化」という記述は現行 GA（7.4）を前提にしている。
+- レビューの軽微な指摘（次回の改訂候補）: Container Apps のトラフィック分割の問題で、ラベルによるルーティングにも触れるとよい／KEDA の Service Bus スケーラーの問題で、マネージド ID に付けるロール名（Azure Service Bus Data Receiver など）を解説に明記するとよい／AKS の Service の問題で、Headless は type の値ではなく ClusterIP に clusterIP: None を指定した構成である。
+- 扱わなかったもの: 学習ガイドに、公式ドキュメントで確認できない新サービスは見当たらなかった。Cosmos DB の all versions and deletes モード、pg_diskann、Container Apps ジョブは出題しなかった。
+- 運用メモ: 取り込みは5問ずつ、レビューの記録は10件ずつに分けた。
+
 ## AWS Security - Specialty は SCS-C03 で作成する（2026-11-30）
 
 - 背景: オーナーの「もうAWSの資格入れていってね 承認は不要だよ」の指示に沿って、SAP・DOP・Generative AI Developer に続き Security - Specialty を追加する（DOP / Generative AI Developer は別セッションで並行作業）。
