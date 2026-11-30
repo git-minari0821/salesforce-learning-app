@@ -20,6 +20,7 @@
    - DevOps Engineer - Professional は DOP-C02（後継版・終了日の告知なし。韓国語版のみ 2026-12-31 で終了）で作成し、2026-11-30 に75問で公開済み（81問作成・レビュー全問合格、分野別 17/13/11/11/10/13、予備6問は下書きのまま）
    - Generative AI Developer - Professional（AIP-C01、一般提供）は 2026-11-30 に75問で公開済み（79問作成・レビュー全問合格、分野別 23/20/15/9/8、予備4問は下書きのまま）
 2. **Azure**: AZ-104 / AZ-204 / AI-102 / DP-900 / SC-900 / AZ-305
+   - AI-102（Azure AI Engineer Associate）は 2026-06-30 に終了済みのため、後継の **AI-103（Azure AI Apps and Agents Developer Associate、Skills measured as of 2026-04-16）** で作成し、2026-12-01 に60問で公開済み（63問作成・レビュー全問合格、分野別 16/20/8/8/8、予備3問は下書きのまま）
 3. **Google Cloud**: Associate Cloud Engineer / Professional Cloud Architect / Professional Data Engineer / Professional Machine Learning Engineer
 4. **Salesforce**: Agentforce Specialist / Data Cloud（Data 360）Consultant
    - Agentforce Specialist は公開済み。現行の試験ガイドとの差分を確認し、改訂として扱う（扱いはオーナーに確認）

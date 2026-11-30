@@ -1,5 +1,16 @@
 # Architecture Decision Records
 
+## Azure AI-102 は後継の AI-103 で作成する（2026-12-01）
+
+- 背景: 第1期の Azure 6資格（AZ-104 / AZ-204 / AI-102 / DP-900 / SC-900 / AZ-305）を1資格1セッションで並行追加する。マスターリストには AI-102 の後継候補として「Azure AI Apps and Agents Developer」が記載されていた。
+- 公式の確認（2026-11-30〜12-01、Microsoft Learn）: AI-102 の学習ガイドに「2026-06-30 23:59（米国中部時間）に終了」、Azure AI Engineer Associate の認定ページに「認定と更新評価は終了」と記載。後継の **AI-103「Developing AI Apps and Agents on Azure」（Microsoft Certified: Azure AI Apps and Agents Developer Associate）** は認定ページ・学習ガイドが公開中で、Skills measured as of 2026-04-16。120分・合格700/1000、日本語あり。問題数は非公表。AI-103 のページ自体は AI-102 の後継と明記していないが、AI-102 の終了告知と対象スキル（Foundry・生成 AI・エージェント・ビジョン・テキスト・情報抽出）が引き継がれている。
+- 決定: **AI-103 で作成する。** slug は `microsoft-azure-ai-apps-agents-developer`、portalCategory は Associate、sortOrder 42。分野は 25-30 / 30-35 / 10-15 / 10-15 / 10-15%（Plan and manage / Generative AI and agentic / Computer vision / Text analysis / Information extraction）。アプリの模試は 50問・120分・合格 70%。
+- 目標60問の分野別配分はレンジ中央で按分した 16/20/8/8/8（26.7% / 33.3% / 13.3%×3、いずれもレンジ内）。難易度は EASY 12 / MEDIUM 36 / HARD 12。63問（17/21/9/8/8、EASY 13 / MEDIUM 37 / HARD 13）を作成し、執筆後に全 sourceUrl（56件）を別のサブエージェントで公式ドキュメントと照合した。照合で見つかった誤り（max_tokens がレート制限の見積もりに数えられるという記述、DALL-E 3 を現行モデルとして挙げた記述、接続エージェントを現行の推奨とした記述）は取り込み前に修正し、Bing グラウンディングとマルチエージェントの出典を新しい Foundry のドキュメントに差し替えた。別コンテキストのレビューで全問合格（ACCEPTED 59 / ACCEPTED_WITH_NOTES 4、書き直しなし）。60問を公開し、予備3問は下書きのまま。
+- レビューの軽微な指摘（次回の改訂候補）: 根拠性検出がプレビューである点の明記／finish_reason の問題で、推論モデルは max_tokens ではなく max_completion_tokens を使う点の補足／レイアウト モデルの問題の誤答「名刺から連絡先を抽出するカスタム分類モデル」は分類モデルが項目を抽出しないため不自然／画像編集の問題で、gpt-image-1 はマスク外の領域がピクセル単位で完全に保たれる保証まではない点。
+- 名称: Microsoft Foundry、Azure OpenAI in Foundry Models、Azure Content Understanding / Translator / Speech in Foundry Tools、Microsoft Entra ID など現行名を使った。
+- 扱わなかったもの: Microsoft Agent Framework の API 詳細、Foundry Agent Service の新しいワークフローの細かな設定、Content Understanding の pro モード、エージェントのメモリ機能、Azure Custom Vision（後継が明確でない）、DALL-E 3（2026-03-04 退役）。仕様が変わりやすい、または公式資料で詳細を確認しきれなかったため出題していない。AI レッド チーミング エージェント（プレビュー）と根拠性検出（2027-04-30 退役予定）は、学習ガイドの安全性評価・リスク検出に対応する現行機能として出題した。
+- 運用メモ: 取り込みは5問ずつ13ファイル。選択肢の長さ偏りチェックで4問が弾かれ、選択肢の文言をそろえて通した。
+
 ## AWS Security - Specialty は SCS-C03 で作成する（2026-11-30）
 
 - 背景: オーナーの「もうAWSの資格入れていってね 承認は不要だよ」の指示に沿って、SAP・DOP・Generative AI Developer に続き Security - Specialty を追加する（DOP / Generative AI Developer は別セッションで並行作業）。
