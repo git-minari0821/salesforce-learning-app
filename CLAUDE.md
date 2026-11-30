@@ -138,6 +138,7 @@ npm run test:e2e   # E2E が使える場合
   - 2026-11-30: AWS Security - Specialty を SCS-C03（2025-12-02 から出題、C02 は 2025-12-01 終了）で70問作成・レビュー全問合格し、65問を公開（分野別 10/9/12/13/12/9、予備5問は下書き）
   - 2026-11-30: AWS DevOps Engineer - Professional（DOP-C02、後継版の告知なし）を81問作成・レビュー全問合格し、75問を公開（分野別 17/13/11/11/10/13、難易度 EASY 8 / MEDIUM 36 / HARD 31、予備6問は下書き）
   - 2026-11-30: AWS Generative AI Developer - Professional（AIP-C01）を79問作成・レビュー全問合格し、75問を公開（分野別 23/20/15/9/8、難易度 EASY 7 / MEDIUM 41 / HARD 27、予備4問は下書き）
+  - 2026-12-01: Microsoft Security, Compliance, and Identity Fundamentals（SC-900、Skills measured as of 2026-10-21）を69問作成・レビュー全問合格し、60問を公開（分野別 8/16/23/13、予備9問は下書き）
   - 2026-12-01: Microsoft Azure Administrator Associate（AZ-104、Skills measured as of 2026-04-17）を66問作成・レビュー全問合格し、60問を公開（分野別 15/11/15/11/8、難易度 EASY 14 / MEDIUM 33 / HARD 13、予備6問は下書き）
   - 2026-12-01: Azure AI-102 は 2026-06-30 に終了済みのため、後継の AI-103（Azure AI Apps and Agents Developer Associate）で63問作成・レビュー全問合格、60問を公開（分野別 16/20/8/8/8、予備3問は下書き）
   - 2026-12-01: Azure Data Fundamentals（DP-900、Skills measured as of 2026-07-21）を63問作成・レビュー全問合格し、60問を公開（分野別 17/14/11/18、予備3問は下書き）
