@@ -135,6 +135,7 @@ npm run test:e2e   # E2E が使える場合
   - 2026-11-30: AWS Data Engineer - Associate（DEA-C01、Exam Guide v1.1）を68問作成・レビュー全問合格し、65問を公開（分野別 22/17/14/12、予備3問は下書き）
   - 2026-11-30: AWS Machine Learning Engineer - Associate を MLA-C02（2026-09-29 からベータ出題、C01 英語版は 2026-09-28 終了）で70問作成・レビュー全問合格し、65問を公開（分野別 18/16/16/15、予備5問は下書き）。オーナー指示で AWS の残り資格を第2期から前倒し
   - 2026-11-30: AWS Solutions Architect - Professional を SAP-C03（2026-11-17 から出題、C02 は 2026-11-16 終了）で80問作成・レビュー全問合格し、75問を公開（分野別 19/19/11/11/15、難易度 EASY 8 / MEDIUM 38 / HARD 29、予備5問は下書き）
+  - 2026-11-30: AWS Generative AI Developer - Professional（AIP-C01）を79問作成・レビュー全問合格し、75問を公開（分野別 23/20/15/9/8、難易度 EASY 7 / MEDIUM 41 / HARD 27、予備4問は下書き）
 - 最終段階: 全ベンダーの資格実装が完了したら、`tokeru.dev` の取得と「トケル」へのリブランド公開反映（`src/lib/brand.ts`、SEO・OG・LP 文言、独自ドメイン設定）
 - 並行: 正式公開手続き（法務ページの専門家確認、バーチャルオフィス、税務、Stripe Live、独自ドメイン、バックアップ/PITR 確認、βテスト）— docs/PRODUCTION_LAUNCH_CHECKLIST.md が正本
 

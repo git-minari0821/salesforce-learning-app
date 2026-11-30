@@ -1,5 +1,16 @@
 # Architecture Decision Records
 
+## AWS Generative AI Developer - Professional は AIP-C01 で作成する（2026-11-30）
+
+- 背景: オーナーの「もうAWSの資格入れていってね 承認は不要だよ」の指示に沿って、SAP に続き Generative AI Developer - Professional を追加する（DOP・Security - Specialty は別セッションで並行作業）。
+- 公式の認定ページと試験ガイド（ai-professional-01）を 2026-11-30 に確認。試験コードは AIP-C01。認定ページ・試験ガイドともにベータの表記はなく、形式は通常の75問（採点対象65＋採点対象外10）・180分・合格750/1000・300 USD、選択式と複数選択式、英語・日本語・韓国語・中国語（簡体字）。一般提供の開始日、ベータ期間の日付、後継・終了日の告知はページに記載がない。
+- 決定: **AIP-C01（一般提供）で作成する。** 分野は 31/26/20/12/11（Foundation Model Integration, Data Management, and Compliance / Implementation and Integration / AI Safety, Security, and Governance / Operational Efficiency and Optimization for GenAI Applications / Testing, Validation, and Troubleshooting）。アプリの試験形式は 75問・180分・合格 75%（750/1000 を正答率に換算）。
+- 目標75問の分野別配分は 23/20/15/9/8。プロフェッショナルのためシナリオ型で HARD を厚くした（設定は EASY 8 / MEDIUM 37 / HARD 30、公開分の実績は 7/41/27）。79問を作成し、別コンテキストのレビューで全問合格（ACCEPTED 77 / ACCEPTED_WITH_NOTES 2、書き直しなし）。予備4問は下書きのまま。
+- 確認した現行仕様: Bedrock の機能は変化が速いため、出題した機能はすべて 2026-11-30 時点の公式ドキュメントで確認した。Bedrock Agents は「Agents Classic」として新規受付を終了しメンテナンスモードのため、エージェントは AgentCore（Runtime / Gateway / Memory / Observability）と Strands Agents を中心に出題した。ほかに構造化出力（outputConfig.textFormat）、サービスティア（Reserved / Priority / Standard / Flex）、Knowledge Bases の暗黙的フィルター・クエリ分解・ハイブリッド検索・GraphRAG、Guardrails の入力タグと自動推論チェックを現行仕様で扱った。
+- レビューの軽微な指摘（次回の改訂候補）: カスタムモデルの利用を Provisioned Throughput のページに沿って書いた問題は、一部のカスタムモデルにオンデマンドのデプロイもあるため、解説の言い切りを和らげる余地がある。REST API のレスポンスストリーミングの問題は、Lambda 側もストリーミングで返す必要がある点を解説に足せる。
+- 扱わなかったもの: 試験ガイドの対象サービスにある Kiro、AWS Agent Squad、Amazon Quick（Quick Sight 以外）、AgentCore の Identity / Policy / Evaluations などの新しい機能、レイテンシ最適化推論（プレビュー表記）、ElastiCache のベクトル検索（公式ページを開けず確認できなかった）は、今回は公式資料で仕様を確かめるところまで進めず出題しなかった（次回の改訂候補）。
+- 運用メモ: 取り込みは SAP と同じく5問ずつのファイルに分け、レビューの記録は10件ずつに分けた。執筆時は正解を先頭に書き、取り込み前に固定シードで選択肢の順を並べ替えた。
+
 ## AWS Solutions Architect - Professional は SAP-C03 で作成する（2026-11-30）
 
 - 背景: オーナーの「もうAWSの資格入れていってね 承認は不要だよ」の指示に沿って、MLA に続き SAP を追加する。マスターリストでは「改訂中」としていた。
