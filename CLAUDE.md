@@ -139,6 +139,10 @@ npm run test:e2e   # E2E が使える場合
   - 2026-11-30: AWS DevOps Engineer - Professional（DOP-C02、後継版の告知なし）を81問作成・レビュー全問合格し、75問を公開（分野別 17/13/11/11/10/13、難易度 EASY 8 / MEDIUM 36 / HARD 31、予備6問は下書き）
   - 2026-11-30: AWS Generative AI Developer - Professional（AIP-C01）を79問作成・レビュー全問合格し、75問を公開（分野別 23/20/15/9/8、難易度 EASY 7 / MEDIUM 41 / HARD 27、予備4問は下書き）
   - 2026-12-01: Azure の AZ-204 は 2026-07-31 に廃止のため、後継の AI-200（Azure AI Cloud Developer Associate）を66問作成・レビュー全問合格し、60問を公開（分野別 14/17/14/15、予備6問は下書き）
+  - 2026-12-01: Microsoft Security, Compliance, and Identity Fundamentals（SC-900、Skills measured as of 2026-10-21）を69問作成・レビュー全問合格し、60問を公開（分野別 8/16/23/13、予備9問は下書き）
+  - 2026-12-01: Microsoft Azure Administrator Associate（AZ-104、Skills measured as of 2026-04-17）を66問作成・レビュー全問合格し、60問を公開（分野別 15/11/15/11/8、難易度 EASY 14 / MEDIUM 33 / HARD 13、予備6問は下書き）
+  - 2026-12-01: Azure AI-102 は 2026-06-30 に終了済みのため、後継の AI-103（Azure AI Apps and Agents Developer Associate）で63問作成・レビュー全問合格、60問を公開（分野別 16/20/8/8/8、予備3問は下書き）
+  - 2026-12-01: Azure Data Fundamentals（DP-900、Skills measured as of 2026-07-21）を63問作成・レビュー全問合格し、60問を公開（分野別 17/14/11/18、予備3問は下書き）
 - 最終段階: 全ベンダーの資格実装が完了したら、`tokeru.dev` の取得と「トケル」へのリブランド公開反映（`src/lib/brand.ts`、SEO・OG・LP 文言、独自ドメイン設定）
 - 並行: 正式公開手続き（法務ページの専門家確認、バーチャルオフィス、税務、Stripe Live、独自ドメイン、バックアップ/PITR 確認、βテスト）— docs/PRODUCTION_LAUNCH_CHECKLIST.md が正本
 
