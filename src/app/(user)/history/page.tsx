@@ -9,12 +9,14 @@ import {
 import { Button } from "@/components/ui/button";
 import { buildHistoryPageHref } from "@/lib/history-query";
 import { requireUser } from "@/lib/permissions";
+import { describeHistoryCount } from "@/lib/review-scope";
 import { historyFilterSchema } from "@/schemas/history";
 import {
   getHistoryFilterOptions,
   listLearningHistory,
   listMasterySessionHistory,
 } from "@/services/history-service";
+import { countIncorrectQuestions } from "@/services/review-service";
 
 type SearchParams = Record<string, string | string[] | undefined>;
 
@@ -34,11 +36,22 @@ export default async function HistoryPage({
     result: value("result"),
     page: value("page"),
   });
-  const [history, certifications, masterySessions] = await Promise.all([
-    listLearningHistory(user.id, filters),
-    getHistoryFilterOptions(),
-    listMasterySessionHistory(user.id),
-  ]);
+  const [history, certifications, masterySessions, reviewQuestionCount] =
+    await Promise.all([
+      listLearningHistory(user.id, filters),
+      getHistoryFilterOptions(),
+      listMasterySessionHistory(user.id),
+      filters.result === "incorrect"
+        ? countIncorrectQuestions(user.id)
+        : Promise.resolve(0),
+    ]);
+  const count = describeHistoryCount({
+    answerCount: history.totalItems,
+    questionCount: history.totalQuestions,
+    result: filters.result,
+    period: filters.period,
+    reviewQuestionCount,
+  });
   const categories = filters.certificationId
     ? (certifications.find(({ id }) => id === filters.certificationId)
         ?.categories ?? [])
@@ -153,11 +166,19 @@ export default async function HistoryPage({
         )}
       </details>
       <div className="mt-6 flex items-center justify-between text-sm">
-        <p>{history.totalItems}件</p>
+        <p data-testid="history-count">{count.label}</p>
         <p>
           {history.page} / {history.totalPages}ページ
         </p>
       </div>
+      {count.reviewNote && (
+        <p className="mt-2 rounded-lg bg-amber-50 p-3 text-sm text-amber-950">
+          {count.reviewNote}{" "}
+          <Link href="/review" className="font-bold text-blue-700 underline">
+            復習ページへ
+          </Link>
+        </p>
+      )}
       {history.items.length ? (
         <ol className="mt-3 space-y-3">
           {history.items.map((answer) => (

@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { PlanCard } from "@/components/marketing/plan-card";
 import { BillingAction } from "@/features/billing/billing-action";
-import { planFeatures } from "@/lib/billing";
+import { FREE_PLAN_CERTIFICATION_LABEL, planFeatures } from "@/lib/billing";
+import { getPlanStatusDisplay } from "@/lib/plan-status-display";
 import { getActiveActor } from "@/lib/permissions";
 import { getStripeSandboxConfig } from "@/lib/stripe-config";
 import { getSubscriptionStatus } from "@/services/stripe-billing-service";
@@ -27,11 +28,11 @@ const comparison = (
   [
     [
       "利用可能資格",
-      "Administrator・AWS Cloud Practitioner",
+      `各ベンダーの入門資格（${FREE_PLAN_CERTIFICATION_LABEL}）`,
       `公開中の全${certificationCount}資格`,
     ],
-    ["問題数", "上記2資格の公開問題", `全${questionCount}問`],
-    ["通常演習・模試", "上記2資格", `全${mockCount}資格で模試対応`],
+    ["問題数", "入門資格の公開問題", `全${questionCount}問`],
+    ["通常演習・模試", "入門資格", `全${mockCount}資格で模試対応`],
     ["正解するまで復習", "利用可能", "利用可能"],
     ["弱点集中", "基本機能", "全資格"],
     ["学習履歴・ヒートマップ", "利用可能", "利用可能"],
@@ -45,14 +46,9 @@ export default async function PricingPage() {
     getActiveActor(),
   ]);
   const subscription = actor ? await getSubscriptionStatus(actor.id) : null;
-  const billingAction = !actor
-    ? "LOGIN"
-    : subscription &&
-        ["ACTIVE", "TRIALING", "PAST_DUE", "UNPAID", "PAUSED"].includes(
-          subscription.status,
-        )
-      ? "PORTAL"
-      : "CHECKOUT";
+  // アカウントページと同じ判定・文言を使う（src/lib/plan-status-display.ts）
+  const plan = getPlanStatusDisplay(subscription);
+  const billingAction = actor ? plan.action : "LOGIN";
   const rows = comparison(
     formatPublicCount(publicStats.publishedCertificationCount),
     formatPublicCount(publicStats.publishedQuestionCount),
@@ -81,13 +77,15 @@ export default async function PricingPage() {
           <h2 id="pricing-status" className="font-bold">
             正式提供前のお知らせ
           </h2>
-          <ul className="mt-2 list-disc space-y-1 pl-5">
-            <li>現在はすべての機能を無料でご利用いただけます。</li>
-            <li>
-              Proのお申し込みはテスト環境（Stripeサンドボックス）で動作しており、実際の請求は発生しません。
-            </li>
-            <li>有料での提供を始める前に、サイト上で事前にお知らせします。</li>
-          </ul>
+          <p className="mt-2">{plan.notice ?? "Proは月額の自動更新です。"}</p>
+          <p className="mt-1">
+            有料での提供を始める前に、サイト上で事前にお知らせします。
+          </p>
+          {actor && (
+            <p className="mt-3 font-bold" data-testid="pricing-current-plan">
+              あなたの現在のプラン: {plan.planLabel}。{plan.summary}
+            </p>
+          )}
         </section>
         <div className="mt-10 grid gap-6 md:grid-cols-2">
           <PlanCard name="Free" price="¥0" features={planFeatures.FREE} />
@@ -133,7 +131,7 @@ export default async function PricingPage() {
             {[
               [
                 "Freeでは何が使えますか？",
-                "各ベンダーの入門資格（Salesforce Administrator・AWS Cloud Practitioner）の演習・模試、復習、履歴、学習分析をご利用いただけます。正式提供前の現在は、すべての機能を無料でお使いいただけます。",
+                `各ベンダーの入門資格（${FREE_PLAN_CERTIFICATION_LABEL}）の演習・模試、復習、履歴、学習分析をご利用いただけます。正式提供前の現在は、すべての機能を無料でお使いいただけます。`,
               ],
               [
                 "Proは自動更新ですか？",

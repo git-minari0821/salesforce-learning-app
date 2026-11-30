@@ -15,6 +15,7 @@ import { cn } from "@/lib/utils";
 type CertificationInsight = {
   id: string;
   name: string;
+  vendorName: string;
   examReadyScore: number;
   recommendation: { reason: string; href: string; action: string };
   masteryCounts: {
@@ -45,6 +46,28 @@ type CalendarDay = {
   minutes: number;
   certifications: number;
 };
+
+/**
+ * 資格切替ドロップダウンの選択肢。ベンダーごとの optgroup にまとめ、元の並び順を保つ。
+ * 公開資格が増えてタブが折り返していたため、タブからドロップダウンに置き換えた。
+ */
+export function groupCertificationOptions<
+  T extends { id: string; name: string; vendorName: string },
+>(certifications: T[]) {
+  const groups: {
+    vendorName: string;
+    options: { id: string; label: string }[];
+  }[] = [];
+  for (const item of certifications) {
+    let group = groups.find(({ vendorName }) => vendorName === item.vendorName);
+    if (!group) {
+      group = { vendorName: item.vendorName, options: [] };
+      groups.push(group);
+    }
+    group.options.push({ id: item.id, label: shortName(item.name) });
+  }
+  return groups;
+}
 
 const shortName = (name: string) =>
   name
@@ -233,29 +256,26 @@ export function LearningInsights({
               今日の学習フォーカス
             </h2>
           </div>
-          <div
-            className="flex max-w-full gap-1 rounded-xl bg-slate-100 p-1"
-            role="tablist"
-            aria-label="資格切替"
-          >
-            {certifications.map((item) => (
-              <button
-                key={item.id}
-                type="button"
-                role="tab"
-                aria-selected={certification.id === item.id}
-                onClick={() => setCertificationId(item.id)}
-                className={cn(
-                  "min-h-11 min-w-0 rounded-lg px-3 text-xs font-bold break-words focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 sm:text-sm",
-                  certification.id === item.id
-                    ? "bg-white text-blue-800 shadow-sm"
-                    : "text-slate-600 hover:bg-white/70",
-                )}
-              >
-                {shortName(item.name)}
-              </button>
-            ))}
-          </div>
+          <label className="block w-full min-w-0 sm:w-80">
+            <span className="mb-1 block text-xs font-bold text-slate-600">
+              表示する資格
+            </span>
+            <select
+              value={certification.id}
+              onChange={(event) => setCertificationId(event.target.value)}
+              className="h-11 w-full min-w-0 truncate rounded-xl border border-slate-200 bg-white px-3 text-sm font-bold text-slate-800 shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
+            >
+              {groupCertificationOptions(certifications).map((group) => (
+                <optgroup key={group.vendorName} label={group.vendorName}>
+                  {group.options.map((option) => (
+                    <option key={option.id} value={option.id}>
+                      {option.label}
+                    </option>
+                  ))}
+                </optgroup>
+              ))}
+            </select>
+          </label>
         </div>
 
         <div className="grid gap-5 lg:grid-cols-[1.15fr_0.85fr]">

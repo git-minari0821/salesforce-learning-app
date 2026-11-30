@@ -262,8 +262,13 @@ export function CertificationPortal({
   return (
     <>
       <section className="rounded-3xl border border-sky-100 bg-gradient-to-br from-sky-50 via-white to-blue-50 p-5 shadow-sm sm:p-7">
-        <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
-          <label className="block">
+        {/*
+          検索欄・ベンダー・カテゴリを縦に固定配置する。以前は横2列（右列 auto 幅）で、
+          ベンダー切替でカテゴリ数が変わると右列の幅が変わり、検索欄とボタンの位置が動いていた。
+          各行は1行固定（はみ出す分は横スクロール）なので、高さも変わらない。
+        */}
+        <div className="grid gap-4" data-testid="portal-filter-panel">
+          <label className="block max-w-2xl">
             <span className="mb-2 block text-sm font-semibold text-slate-700">
               資格名で検索
             </span>
@@ -272,7 +277,7 @@ export function CertificationPortal({
               <input
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
-                placeholder="Administrator、Developer など"
+                placeholder="例: アドミニストレーター、クラウドプラクティショナー、AZ-900"
                 className="min-h-12 w-full rounded-xl border border-slate-200 bg-white pr-4 pl-12 outline-none focus:border-sky-500 focus:ring-4 focus:ring-sky-100"
               />
             </span>
@@ -283,7 +288,7 @@ export function CertificationPortal({
                 <p className="mb-2 text-sm font-semibold text-slate-700">
                   ベンダー
                 </p>
-                <div className="flex max-w-full gap-2 overflow-x-auto pb-1">
+                <div className="flex h-14 max-w-full [scrollbar-width:thin] flex-nowrap items-start gap-2 overflow-x-auto overflow-y-hidden">
                   {[{ slug: ALL, name: ALL }, ...vendors].map((entry) => (
                     <button
                       key={entry.slug}
@@ -310,7 +315,7 @@ export function CertificationPortal({
               <p className="mb-2 text-sm font-semibold text-slate-700">
                 カテゴリ
               </p>
-              <div className="flex max-w-full gap-2 overflow-x-auto pb-1">
+              <div className="flex h-14 max-w-full [scrollbar-width:thin] flex-nowrap items-start gap-2 overflow-x-auto overflow-y-hidden">
                 {[ALL, ...categories].map((value) => (
                   <button
                     key={value}

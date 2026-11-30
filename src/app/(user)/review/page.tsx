@@ -24,8 +24,13 @@ export default async function ReviewPage() {
         <h1 className="text-2xl font-bold sm:text-3xl">間違えた問題</h1>
       </div>
       <p className="text-muted-foreground mt-2 text-sm">
-        一度でも不正解になった問題が対象です。
+        一度でも不正解になった問題が対象です（全期間・問題単位。公開中の問題のみ。あとで正解した問題も含みます）。
       </p>
+      {questions.length > 0 && (
+        <p className="mt-3 text-sm font-bold" data-testid="review-count">
+          {questions.length}問
+        </p>
+      )}
       {questions.length ? (
         <div className="mt-8 space-y-10">
           {[...groups.values()].map((items) => {

@@ -1,13 +1,14 @@
 import { db } from "@/lib/db";
+import { incorrectQuestionWhere } from "@/lib/review-scope";
+
+/** 復習ページの「間違えた問題」の件数（学習履歴の説明にも使う） */
+export function countIncorrectQuestions(userId: string) {
+  return db.question.count({ where: incorrectQuestionWhere(userId) });
+}
 
 export async function listIncorrectQuestions(userId: string) {
   const questions = await db.question.findMany({
-    where: {
-      status: "PUBLISHED",
-      deletedAt: null,
-      certification: { isPublished: true, isVisible: true },
-      answers: { some: { userId, isCorrect: false } },
-    },
+    where: incorrectQuestionWhere(userId),
     orderBy: [
       { certification: { sortOrder: "asc" } },
       { category: { sortOrder: "asc" } },
