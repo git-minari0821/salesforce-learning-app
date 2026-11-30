@@ -377,10 +377,67 @@ const awsSolutionsArchitectAssociate: CertificationPipelineConfig = {
   initialGeneration: { maxApiCalls: 0, budgetMicrosUsd: 0 },
 };
 
+const awsDeveloperAssociate: CertificationPipelineConfig = {
+  vendor: { id: "vendor_aws", slug: "aws", name: "AWS", sortOrder: 20 },
+  outlineVerifiedAt: new Date("2026-11-30T00:00:00.000Z"),
+  certification: {
+    slug: "aws-certified-developer-associate",
+    name: "AWS Certified Developer - Associate (DVA-C03)",
+    japaneseName: "AWS 認定デベロッパー – アソシエイト（DVA-C03）",
+    portalCategory: "Associate",
+    description:
+      "Lambda・API Gateway・DynamoDB などを使ったアプリケーション開発、認証認可と暗号化、テストと CI/CD によるデプロイ、監視とトラブルシューティング、AI サービスの安全な組み込みを身につけるアソシエイト資格のコース",
+    examDurationMinutes: 130,
+    examQuestionCount: 65,
+    // 公式はスケールスコア 720/1000。アプリの模試は正答率で判定するため 72%。
+    passingScorePercent: 72,
+    difficultyLevel: 2,
+    recommendedStudyHoursMin: 60,
+    recommendedStudyHoursMax: 120,
+    prerequisiteText:
+      "なし（公式の目安は AWS を使ったクラウドアプリケーションの開発・保守の実務経験1年以上。必須ではない）",
+    releaseName: "DVA-C03 Exam Guide（2026-12-01 から出題）",
+    officialUrl:
+      "https://aws.amazon.com/certification/certified-developer-associate/",
+    updateMemo:
+      "AWS公式の認定ページとExam Guide（https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03.html）を2026-11-30に確認。DVA-C02 の受験は2026-11-30まで、DVA-C03 は2026-12-01から（登録は2026-10-27開始）。本試験は65問（採点対象50＋採点対象外15）・130分・合格720/1000。日本語あり。C03 で AI 支援開発ツールと AI サービスのセキュリティ（Task 2.3）、署名付き URL、コンテナ（ECR/ECS/EKS）が追加。",
+    sortOrder: 40,
+    categories: [
+      ["development-with-aws-services", "Development with AWS Services", 30],
+      ["security", "Security", 26],
+      ["testing-and-deployment", "Testing and Deployment", 22],
+      [
+        "troubleshooting-and-optimization",
+        "Troubleshooting and Optimization",
+        22,
+      ],
+    ],
+  },
+  // API パイプラインは休眠。generationPrefix は記録用。
+  generationPrefix: "dormant-api-aws-dva-c03-v1",
+  reviewVersion: "session-review-v1",
+  target: 65,
+  categoryTargets: [
+    ["development-with-aws-services", 20],
+    ["security", 17],
+    ["testing-and-deployment", 14],
+    ["troubleshooting-and-optimization", 14],
+  ],
+  difficulties: [
+    ["EASY", 13],
+    ["MEDIUM", 39],
+    ["HARD", 13],
+  ],
+  totalBudgetMicrosUsd: 0,
+  maxApiCalls: 0,
+  initialGeneration: { maxApiCalls: 0, budgetMicrosUsd: 0 },
+};
+
 export const CERTIFICATION_PIPELINE_CONFIGS = [
   awsCloudPractitioner,
   awsAiPractitioner,
   awsSolutionsArchitectAssociate,
+  awsDeveloperAssociate,
   azureFundamentals,
   googleCloudDigitalLeader,
 ] as const;
