@@ -23,7 +23,7 @@
 - 第2期以降: 上記以外のすべて。例として AWS の Machine Learning Engineer / DevOps Engineer - Professional / Generative AI Developer - Professional / Security - Specialty
 - 進め方: **資格ごとに新しいセッションで開始**する（コンテキストを小さく保つため）。各セッションは CLAUDE.md・本リスト・docs/QUESTION_AUTHORING.md を読んでから始める。
 - レビュー: 別コンテキストで**1資格1回・全問まとめて**。修正するのは「正解の誤り」「解説の事実誤認」だけで、軽微な指摘は記録して通す。書き直し分の再確認は次の資格のレビューに同梱する（docs/QUESTION_AUTHORING.md）。
-- 公開は**資格ごとにオーナーの承認**を得る。まとめての自動公開はしない。
+- 公開は、レビューに合格し公開条件を満たした資格から**承認なしで**行う（2026-11-30 オーナー決定）。結果はオーナーに報告する。
 
 ## 調査方法と確度
 

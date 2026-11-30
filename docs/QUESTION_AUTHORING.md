@@ -10,7 +10,7 @@
 | 2. 形式チェック・下書き投入 | `scripts/authored-import.ts`（既存の検証コード `codeReview`・`validateGeneratedQuestion`・重複検出） | なし | 合格分を DRAFT 登録。不合格は理由つきで表示 |
 | 3. レビュー | 執筆とは別のコンテキスト（サブエージェント／別セッション）の**誤り探し専任**レビュー役。`scripts/session-review.ts export` で書き出した下書きと、公式の試験ガイド・採点基準だけを渡す | なし | `scripts/session-review.ts record` で FinalReviewItem（判定・スコア・理由）に記録し、品質スコアに反映 |
 | 4. 書き直し | 「正解の誤り」「解説の事実誤認」の問題だけ、元の下書きを論理削除し、新しい batchLabel で書き直して取り込む。再確認は次の資格のレビューに同梱する | なし | — |
-| 5. 公開 | `scripts/vendor-cert-publish.ts`（**資格ごとにオーナー承認**） | なし | 公開監査ログ |
+| 5. 公開 | `scripts/vendor-cert-publish.ts`（第1期はレビュー合格後に承認なしで実行。2026-11-30 オーナー決定） | なし | 公開監査ログ |
 
 公開条件は従来どおり「最終レビューが ACCEPTED 系、かつ品質スコア87以上」です。レビュー役の判定は ACCEPTED（90〜100）／ACCEPTED_WITH_NOTES（軽微な指摘のみ）／NEEDS_REVISION（87未満）／EXCLUDED。
 
@@ -96,7 +96,7 @@ npx tsx scripts/vendor-cert-publish.ts <slug>
 
 - `--dry-run` は機械チェックの結果だけを表示し、DB には書き込まない。
 - レビューで NEEDS_REVISION / EXCLUDED になった問題は公開されない。直す場合は元の下書きを論理削除し、新しい `batchLabel` で書き直して取り込む（再確認は次の資格のレビューに同梱）。
-- 公開は資格ごとにオーナーの承認後に行う。
+- 第1期の資格は、公開条件を満たせば承認を待たずに公開する（2026-11-30 オーナー決定、DECISIONS.md 参照）。費用が発生する操作は従来どおり承認を得る。
 - 休眠中（API）: `scripts/authored-review.ts`（API の最終レビュー）、`scripts/vendor-cert-run.ts`（全段 API 生成）。
 
 ## 注意
