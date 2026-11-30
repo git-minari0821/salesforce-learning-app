@@ -5,8 +5,13 @@
 
 export const ALL = "すべて";
 
-/** Salesforce の既知カテゴリの表示順。ここにないカテゴリは後ろへ名前順で並べる。 */
+/**
+ * カテゴリの表示順。入門（Foundational / Fundamentals）→ Salesforce のロール系 → 上位（Professional / Expert / Specialty）。
+ * ここにないカテゴリは後ろへ名前順で並べる。
+ */
 export const KNOWN_CATEGORY_ORDER = [
+  "Foundational",
+  "Fundamentals",
   "Associate",
   "Administrator",
   "Developer",
@@ -16,6 +21,9 @@ export const KNOWN_CATEGORY_ORDER = [
   "AI",
   "Data",
   "Designer",
+  "Professional",
+  "Expert",
+  "Specialty",
 ] as const;
 
 export type PortalFilterItem = {
@@ -166,6 +174,35 @@ export function groupPortalItems<T extends PortalFilterItem>(
       title: showVendor ? `${entry.name} / ${category}` : category,
       items: vendorItems.filter((item) => item.category === category),
     }));
+  });
+}
+
+export type PortalVendorGroup<T> = {
+  slug: string;
+  name: string;
+  count: number;
+  categories: { key: string; name: string; items: T[] }[];
+};
+
+/**
+ * 資格一覧（インデックス表示）用の「ベンダー見出し → カテゴリ小見出し」2階層。
+ * count は絞り込み後にそのベンダーで表示される資格数。
+ */
+export function groupPortalItemsByVendor<T extends PortalFilterItem>(
+  items: T[],
+): PortalVendorGroup<T>[] {
+  return listPortalVendors(items).map((entry) => {
+    const vendorItems = items.filter((item) => item.vendorSlug === entry.slug);
+    return {
+      slug: entry.slug,
+      name: entry.name,
+      count: vendorItems.length,
+      categories: listPortalCategories(vendorItems, ALL).map((category) => ({
+        key: `${entry.slug}-${category}`,
+        name: category,
+        items: vendorItems.filter((item) => item.category === category),
+      })),
+    };
   });
 }
 

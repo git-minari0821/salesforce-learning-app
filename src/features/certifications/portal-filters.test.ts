@@ -3,6 +3,7 @@ import {
   ALL,
   filterPortalItems,
   groupPortalItems,
+  groupPortalItemsByVendor,
   listPortalCategories,
   listPortalVendors,
   normalizeSearchText,
@@ -75,6 +76,30 @@ describe("portal vendor filters", () => {
       ({ vendorSlug }) => vendorSlug === "salesforce",
     );
     expect(groupPortalItems(salesforceOnly, ALL)[0].title).toBe("Associate");
+  });
+
+  it("groups the index by vendor with counts, then by category", () => {
+    const groups = groupPortalItemsByVendor(items);
+    expect(
+      groups.map(({ name, count, categories }) => ({
+        name,
+        count,
+        categories: categories.map(({ name }) => name),
+      })),
+    ).toEqual([
+      {
+        name: "Salesforce",
+        count: items.filter(({ vendorSlug }) => vendorSlug === "salesforce")
+          .length,
+        categories: ["Associate", "Administrator", "Developer"],
+      },
+      { name: "AWS", count: 1, categories: ["Foundational"] },
+    ]);
+    expect(
+      groups.flatMap(({ categories }) =>
+        categories.flatMap(({ items }) => items),
+      ),
+    ).toHaveLength(items.length);
   });
 
   it("falls back to all vendors for unknown query values", () => {

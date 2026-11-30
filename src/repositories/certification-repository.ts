@@ -115,6 +115,11 @@ export async function getPublishedCertificationDetail(
   const certification = await db.certification.findFirst({
     where: { id, isPublished: true, isVisible: true },
     include: {
+      _count: {
+        select: {
+          questions: { where: { status: "PUBLISHED", deletedAt: null } },
+        },
+      },
       categories: {
         where: { isPublished: true },
         orderBy: [{ sortOrder: "asc" }, { name: "asc" }],
@@ -134,12 +139,16 @@ export async function getPublishedCertificationDetail(
         where: { userId, question: { certificationId: id } },
         select: {
           isCorrect: true,
+          questionId: true,
           question: { select: { categoryId: true } },
         },
       })
     : [];
   return {
     ...certification,
+    publishedQuestionCount: certification._count.questions,
+    answeredQuestionCount: new Set(answers.map(({ questionId }) => questionId))
+      .size,
     categories: certification.categories.map((category) => {
       const categoryAnswers = answers.filter(
         ({ question }) => question.categoryId === category.id,

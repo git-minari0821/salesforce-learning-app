@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { CertificationPortal } from "@/features/certifications/certification-portal";
+import { CertificationIndex } from "@/features/certifications/certification-index";
 import { auth } from "@/auth";
 import { listCertificationPortal } from "@/repositories/certification-repository";
 import { Breadcrumb } from "@/components/marketing/breadcrumb";
@@ -8,7 +8,7 @@ import { createPublicMetadata } from "@/lib/seo";
 export const metadata: Metadata = createPublicMetadata({
   title: "IT資格一覧・試験対策",
   description:
-    "対応中のSalesforce・AWS認定資格の問題数、模試対応状況、学習時間、試験情報をベンダー別に一覧で確認できます。",
+    "対応中のSalesforce・AWS・Azure・Google Cloud認定資格を、ベンダー・カテゴリ別の一覧で問題数や公開状況とあわせて確認できます。",
   path: "/certifications",
 });
 
@@ -27,7 +27,7 @@ export default async function CertificationsPage({
           { name: "資格一覧", path: "/certifications" },
         ]}
       />
-      <div className="mb-8 max-w-3xl">
+      <div className="mb-6 max-w-3xl">
         <p className="text-sm font-bold tracking-wide text-blue-700">
           CERTIFICATION PORTAL
         </p>
@@ -35,12 +35,24 @@ export default async function CertificationsPage({
           次のキャリアにつながる資格を探す
         </h1>
         <p className="mt-4 text-base leading-7 text-slate-600">
-          ベンダーやロール・専門領域から資格を探し、問題演習と模試で学習を進められます。
+          ベンダー・カテゴリ別の資格一覧です。資格名を選ぶと、試験情報と演習・復習・模試の入口がある詳細ページへ進みます。
         </p>
       </div>
-      <CertificationPortal
-        items={certifications}
-        mode="learning"
+      <CertificationIndex
+        // 一覧に必要な項目だけをクライアントへ渡す（説明・難易度などは詳細ページ）
+        items={certifications.map((item) => ({
+          id: item.id,
+          name: item.name,
+          japaneseName: item.japaneseName,
+          slug: item.slug,
+          category: item.category,
+          vendorSlug: item.vendorSlug,
+          vendorName: item.vendorName,
+          vendorSortOrder: item.vendorSortOrder,
+          isPublished: item.isPublished,
+          publishedQuestionCount: item.publishedQuestionCount,
+          answeredQuestionCount: item.answeredQuestionCount,
+        }))}
         isAuthenticated={Boolean(session?.user?.id)}
         initialVendor={
           typeof params.vendor === "string" ? params.vendor : undefined
