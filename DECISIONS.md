@@ -1,5 +1,12 @@
 # Architecture Decision Records
 
+## AWS Data Engineer - Associate は DEA-C01（Exam Guide v1.1）で作成する（2026-11-30）
+
+- 公式の認定ページと試験ガイド（data-engineer-associate-01、v1.1 は 2025-12-12 公開）を 2026-11-30 に確認。65問（採点対象50）・130分・合格720/1000、選択式と複数選択式、日本語あり。分野 34/26/22/18。後継版や終了日の告知はない。
+- 目標65問の分野別配分は 22/17/14/12。68問を作成し、別コンテキストのレビューで全問合格（ACCEPTED 66 / ACCEPTED_WITH_NOTES 2、書き直しなし）。
+- v1.1 で追加された SageMaker Unified Studio・SageMaker Catalog・Amazon Q・Kendra・AWS Data Exchange・LLM によるデータ処理・ベクトルインデックスの種類（HNSW/IVF）は、公式資料で詳細を確認しきれなかったため扱わなかった。扱ったのは Bedrock ナレッジベース・Iceberg・S3 Tables まで（次回の改訂候補）。
+- 公式資料で変化を確認したため、次の点を避けた: Lambda のタイムアウト上限（クォータ表は現在 1,800 秒）、新規受付を 2026-05-31 に終えた CloudTrail Lake、AWS Quick に改称した QuickSight。
+
 ## AWS CloudOps Engineer - Associate は SOA-C03 で作成する（2026-11-30）
 
 - 公式の認定ページと試験ガイド（sysops-administrator-associate-03）を 2026-11-30 に確認。旧称 SysOps Administrator - Associate。65問（採点対象50）・130分・合格720/1000、選択式と複数選択式のみ（ラボなし）、日本語あり。分野 22/22/22/16/18。
