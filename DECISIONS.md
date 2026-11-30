@@ -1,5 +1,18 @@
 # Architecture Decision Records
 
+## Azure Solutions Architect Expert は AZ-305（Skills measured as of 2026-04-17）で作成する（2026-12-01）
+
+- 背景: 第1期の Azure 6資格（AZ-104 / AZ-204 / AI-102 / DP-900 / SC-900 / AZ-305）を1資格1セッションで並行追加する。本エントリは AZ-305。
+- Microsoft Learn の認定ページ・試験ページ・学習ガイドを 2026-11-30 に確認。試験コードは **AZ-305**（Designing Microsoft Azure Infrastructure Solutions）、英語版は 2026-04-17 に更新（ローカライズ版は約8週間後に反映）。分野は 25–30 / 20–25 / 15–20 / 30–35%（ID・ガバナンス・監視 / データストレージ / 事業継続 / インフラ）。合格 700、日本語あり、終了日の告知なし（Retirement date: none）、後継試験の告知なし。認定には **Azure Administrator Associate（AZ-104）の取得が必須**。試験時間・問題数は公式ページに記載がない。
+- 決定: **AZ-305 で作成する。** アプリの試験形式は 100分・50問・合格 70%（試験時間はロールベース試験の一般的な時間、問題数は一般的な範囲の中央。いずれも公式には非公表）。portalCategory は Expert、sortOrder 50。
+- 目標60問の分野別配分は各レンジ中央に沿った 16/14/11/19（比率 26.7/23.3/18.3/31.7% で全分野が公式レンジ内。設定の重みは 27/23/18/32）。エキスパート資格のためシナリオ型の HARD を厚くした（設定は EASY 5 / MEDIUM 27 / HARD 28）。
+- 64問を作成（分野別 17/15/12/20、EASY 6 / MEDIUM 28 / HARD 30）。執筆後に全 sourceUrl を別のサブエージェントで Microsoft Learn と照合し、正解の誤りはなし。リダイレクトする URL 5件を移転先に差し替え、名称変更 1件を反映した（下記）。別コンテキストのレビューで ACCEPTED 60 / ACCEPTED_WITH_NOTES 3 / NEEDS_REVISION 1。60問を公開（EASY 5 / MEDIUM 27 / HARD 28）、予備4問は下書きのまま。
+- NEEDS_REVISION の1問（データストレージ、Cosmos DB の複数リージョン書き込み）: 誤答「GRS の Table Storage」の解説が、GRS のセカンダリを読み取り可能と書いていた（読み取りは RA-GRS / RA-GZRS のみ）。分野目標を満たせたため書き直さず、下書きのまま公開対象外とした。
+- 名称: Azure Migrate は Microsoft Learn 上で **Azure Catalyst（旧 Azure Migrate）** に改称されていたため、選択肢と解説を現行名にした。ほかに Microsoft Entra External ID（Azure AD B2C は 2025-05-01 から新規販売なし）、Azure Managed Redis、Functions の Flex 従量課金プラン、Cosmos DB のサービスマネージド フェールオーバー、Entra アプリケーション プロキシ／プライベート ネットワーク コネクタの現行名を使った。
+- レビューの軽微な指摘（次回の改訂候補）: Blob のライフサイクルの問題で、正解の「クールまたはアーカイブ層」は費用最小ならアーカイブ層と言い切るほうが正確／Front Door の問題で、Application Gateway が「リージョン間の振り分けができない」は言い過ぎ（他リージョンのバックエンドも FQDN で指定できる。正しくはグローバル負荷分散とエッジ キャッシュがない）／管理グループの問題で、「1つのサブスクリプションに統合」の誤答の解説が曖昧。
+- 扱わなかったもの: 学習ガイドには、プレビュー機能も一部出題されうるとの注記がある。プレビュー機能と、仕様を公式ドキュメントで確かめきれなかった新機能（Cosmos DB のパーティション単位の自動フェールオーバーなど）は出題しなかった。
+- 運用メモ: 取り込みは5問ずつ、レビューの記録は10件ずつ行った。
+
 ## AWS Security - Specialty は SCS-C03 で作成する（2026-11-30）
 
 - 背景: オーナーの「もうAWSの資格入れていってね 承認は不要だよ」の指示に沿って、SAP・DOP・Generative AI Developer に続き Security - Specialty を追加する（DOP / Generative AI Developer は別セッションで並行作業）。

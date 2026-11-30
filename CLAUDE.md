@@ -138,6 +138,7 @@ npm run test:e2e   # E2E が使える場合
   - 2026-11-30: AWS Security - Specialty を SCS-C03（2025-12-02 から出題、C02 は 2025-12-01 終了）で70問作成・レビュー全問合格し、65問を公開（分野別 10/9/12/13/12/9、予備5問は下書き）
   - 2026-11-30: AWS DevOps Engineer - Professional（DOP-C02、後継版の告知なし）を81問作成・レビュー全問合格し、75問を公開（分野別 17/13/11/11/10/13、難易度 EASY 8 / MEDIUM 36 / HARD 31、予備6問は下書き）
   - 2026-11-30: AWS Generative AI Developer - Professional（AIP-C01）を79問作成・レビュー全問合格し、75問を公開（分野別 23/20/15/9/8、難易度 EASY 7 / MEDIUM 41 / HARD 27、予備4問は下書き）
+  - 2026-12-01: Azure Solutions Architect Expert（AZ-305、Skills measured as of 2026-04-17）を64問作成・レビュー 63問合格し、60問を公開（分野別 16/14/11/19、難易度 EASY 5 / MEDIUM 27 / HARD 28、予備4問は下書き）
 - 最終段階: 全ベンダーの資格実装が完了したら、`tokeru.dev` の取得と「トケル」へのリブランド公開反映（`src/lib/brand.ts`、SEO・OG・LP 文言、独自ドメイン設定）
 - 並行: 正式公開手続き（法務ページの専門家確認、バーチャルオフィス、税務、Stripe Live、独自ドメイン、バックアップ/PITR 確認、βテスト）— docs/PRODUCTION_LAUNCH_CHECKLIST.md が正本
 

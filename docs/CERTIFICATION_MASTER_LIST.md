@@ -20,6 +20,7 @@
    - DevOps Engineer - Professional は DOP-C02（後継版・終了日の告知なし。韓国語版のみ 2026-12-31 で終了）で作成し、2026-11-30 に75問で公開済み（81問作成・レビュー全問合格、分野別 17/13/11/11/10/13、予備6問は下書きのまま）
    - Generative AI Developer - Professional（AIP-C01、一般提供）は 2026-11-30 に75問で公開済み（79問作成・レビュー全問合格、分野別 23/20/15/9/8、予備4問は下書きのまま）
 2. **Azure**: AZ-104 / AZ-204 / AI-102 / DP-900 / SC-900 / AZ-305
+   - Azure Solutions Architect Expert は AZ-305（Skills measured as of 2026-04-17、終了日の告知なし。認定には Azure Administrator Associate が必須）で作成し、2026-12-01 に60問で公開済み（64問作成・レビュー 63問合格／1問は解説の誤りで下書きのまま、分野別 16/14/11/19、予備4問は下書きのまま）
 3. **Google Cloud**: Associate Cloud Engineer / Professional Cloud Architect / Professional Data Engineer / Professional Machine Learning Engineer
 4. **Salesforce**: Agentforce Specialist / Data Cloud（Data 360）Consultant
    - Agentforce Specialist は公開済み。現行の試験ガイドとの差分を確認し、改訂として扱う（扱いはオーナーに確認）
@@ -76,7 +77,7 @@
 - 収録: 役割別認定のうち GA の48件（Fundamentals → Associate → Expert/Specialty の順）。**AZ-900 は公開済み60問**。
   - Fundamentals: Azure Fundamentals（公開済み）/ Azure AI Fundamentals（**AI-901**。AI-900 の後継）/ Azure Data Fundamentals / Security, Compliance, and Identity Fundamentals / Power Platform Fundamentals / Microsoft 365 Copilot and Agent Administration Fundamentals など
   - Associate: Azure Administrator / Azure AI Apps and Agents Developer / Azure Network Engineer / Azure Database Administrator / Identity and Access Administrator / Security Operations Analyst / Power BI Data Analyst / Fabric Data Engineer / Dynamics 365 各種 など
-  - Expert: Azure Solutions Architect（AZ-305）/ DevOps Engineer（AZ-400）/ Cybersecurity Architect（SC-100）/ Microsoft 365 Administrator（MS-102）/ Multi-Agent AI Solutions（AI-500）/ Agentic AI Business Solutions Architect（AB-100）
+  - Expert: Azure Solutions Architect（AZ-305）**公開済み60問** / DevOps Engineer（AZ-400）/ Cybersecurity Architect（SC-100）/ Microsoft 365 Administrator（MS-102）/ Multi-Agent AI Solutions（AI-500）/ Agentic AI Business Solutions Architect（AB-100）
 - 除外: MOS（アプリを実際に操作する実技試験）、Educator、ベータ2件（Agentic DevOps Engineer Expert、Supply Chain Management AI Consultant）。
 - 日本語: 主要な試験で日本語あり（資格ごとに要確認）。受験者規模: 非公表。
 
