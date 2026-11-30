@@ -956,6 +956,75 @@ const azureDataFundamentals: CertificationPipelineConfig = {
   initialGeneration: { maxApiCalls: 0, budgetMicrosUsd: 0 },
 };
 
+const azureAiAppsAgentsDeveloper: CertificationPipelineConfig = {
+  vendor: {
+    id: "vendor_azure",
+    slug: "azure",
+    name: "Microsoft Azure",
+    sortOrder: 30,
+  },
+  outlineVerifiedAt: new Date("2026-11-30T00:00:00.000Z"),
+  certification: {
+    slug: "microsoft-azure-ai-apps-agents-developer",
+    name: "Microsoft Certified: Azure AI Apps and Agents Developer Associate (AI-103)",
+    japaneseName:
+      "Microsoft 認定: Azure AI Apps and Agents Developer Associate（AI-103）",
+    portalCategory: "Associate",
+    description:
+      "Microsoft Foundry でのモデル選定・デプロイ・監視・セキュリティ、責任ある AI（コンテンツフィルターやプロンプトシールド）、RAG とエージェント（Foundry Agent Service・ツール・マルチエージェント）の構築と評価、画像生成やマルチモーダル理解、Language・Translator・Speech によるテキストと音声の分析、Azure AI Search と Content Understanding による情報抽出を学ぶアソシエイト資格のコース（AI-102 の後継）",
+    examDurationMinutes: 120,
+    // 公式の問題数は非公表。アプリの模試は一般的な範囲（40〜60問）の中央の50問とする。
+    examQuestionCount: 50,
+    passingScorePercent: 70,
+    difficultyLevel: 3,
+    recommendedStudyHoursMin: 60,
+    recommendedStudyHoursMax: 120,
+    prerequisiteText:
+      "なし（公式の目安は Python でのアプリ開発経験と、生成 AI と Azure サービスの基礎知識）",
+    releaseName: "AI-103 Skills measured as of 2026-04-16",
+    officialUrl:
+      "https://learn.microsoft.com/ja-jp/credentials/certifications/azure-ai-apps-and-agents-developer-associate/",
+    updateMemo:
+      "Microsoft Learn の認定ページと学習ガイド（https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ai-103、Skills measured as of 2026-04-16）を2026-11-30に確認。120分・合格700、日本語あり。AI-102（Azure AI Engineer Associate）は 2026-06-30 に終了済みのため後継の AI-103 で作成。分野 25-30/30-35/10-15/10-15/10-15%。",
+    sortOrder: 42,
+    categories: [
+      ["ai103-plan-manage", "Plan and manage an Azure AI solution", 28],
+      [
+        "ai103-generative-agentic",
+        "Implement generative AI and agentic solutions",
+        33,
+      ],
+      ["ai103-computer-vision", "Implement computer vision solutions", 13],
+      ["ai103-text-analysis", "Implement text analysis solutions", 13],
+      [
+        "ai103-information-extraction",
+        "Implement information extraction solutions",
+        13,
+      ],
+    ],
+  },
+  // API パイプラインは休眠。generationPrefix は記録用。
+  generationPrefix: "dormant-api-azure-ai-103-v1",
+  reviewVersion: "session-review-v1",
+  target: 60,
+  // 各分野のレンジ中央で按分し、比率がレンジ内に収まる配分（26.7% / 33.3% / 13.3% ×3）。
+  categoryTargets: [
+    ["ai103-plan-manage", 16],
+    ["ai103-generative-agentic", 20],
+    ["ai103-computer-vision", 8],
+    ["ai103-text-analysis", 8],
+    ["ai103-information-extraction", 8],
+  ],
+  difficulties: [
+    ["EASY", 12],
+    ["MEDIUM", 36],
+    ["HARD", 12],
+  ],
+  totalBudgetMicrosUsd: 0,
+  maxApiCalls: 0,
+  initialGeneration: { maxApiCalls: 0, budgetMicrosUsd: 0 },
+};
+
 export const CERTIFICATION_PIPELINE_CONFIGS = [
   awsCloudPractitioner,
   awsAiPractitioner,
@@ -970,6 +1039,7 @@ export const CERTIFICATION_PIPELINE_CONFIGS = [
   awsSecuritySpecialty,
   azureFundamentals,
   azureDataFundamentals,
+  azureAiAppsAgentsDeveloper,
   googleCloudDigitalLeader,
 ] as const;
 
