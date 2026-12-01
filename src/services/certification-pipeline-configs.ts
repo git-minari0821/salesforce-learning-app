@@ -1644,6 +1644,69 @@ const googleCloudProfessionalMachineLearningEngineer: CertificationPipelineConfi
   initialGeneration: { maxApiCalls: 0, budgetMicrosUsd: 0 },
 };
 
+/** 国内: IPA 基本情報技術者試験（FE）。科目A（知識）中心、科目B は文章で読める範囲だけ（DECISIONS.md 参照）。 */
+const ipaFundamentalInformationTechnologyEngineer: CertificationPipelineConfig = {
+  vendor: {
+    id: "vendor_ipa",
+    slug: "ipa",
+    name: "IPA（情報処理技術者試験）",
+    sortOrder: 60,
+  },
+  outlineVerifiedAt: new Date("2026-12-01T00:00:00.000Z"),
+  certification: {
+    slug: "ipa-fundamental-information-technology-engineer",
+    name: "Fundamental Information Technology Engineer Examination (FE)",
+    japaneseName: "基本情報技術者試験",
+    portalCategory: "国家試験（基礎）",
+    description:
+      "IPA の国家試験「基本情報技術者試験」（レベル2）の科目A（テクノロジ・マネジメント・ストラテジ）を中心に、科目B（アルゴリズムと情報セキュリティ）の考え方を学ぶコース",
+    // 公式: 科目A 90分・60問（四肢択一）、科目B 100分・20問。アプリの模試は科目A相当。
+    examDurationMinutes: 90,
+    examQuestionCount: 60,
+    // 公式は IRT で 600点／1,000点満点。アプリの判定の目安として60%。
+    passingScorePercent: 60,
+    difficultyLevel: 2,
+    recommendedStudyHoursMin: 100,
+    recommendedStudyHoursMax: 200,
+    prerequisiteText: "なし（ITパスポート相当の知識があると望ましい）",
+    releaseName: "シラバス Ver.9.2・試験要綱 Ver.5.6（2026-12-01 確認）",
+    officialUrl: "https://www.ipa.go.jp/shiken/kubun/fe.html",
+    updateMemo:
+      "IPA 公式の試験区分ページ・試験要綱 Ver.5.6・FE シラバス Ver.9.2・2027年度の新試験制度の検討状況ページを2026-12-01に確認。CBT、科目A 90分60問・科目B 100分20問、IRT で各科目600点以上が合格。科目A の分野別出題数は非公表のためアプリ独自の配点。",
+    sortOrder: 20,
+    categories: [
+      ["basic-theory", "基礎理論（アルゴリズムとプログラミングを含む）", 15],
+      ["computer-systems", "コンピュータシステム", 15],
+      ["technical-elements", "技術要素（DB・ネットワーク・セキュリティ等）", 25],
+      ["development-technology", "開発技術", 5],
+      ["management", "マネジメント系", 10],
+      ["strategy", "ストラテジ系", 15],
+      ["subject-b", "科目B形式（アルゴリズムと情報セキュリティ）", 15],
+    ],
+  },
+  // API パイプラインは休眠。generationPrefix は記録用。
+  generationPrefix: "dormant-api-ipa-fe-v1",
+  reviewVersion: "session-review-v1",
+  target: 60,
+  categoryTargets: [
+    ["basic-theory", 9],
+    ["computer-systems", 9],
+    ["technical-elements", 15],
+    ["development-technology", 3],
+    ["management", 6],
+    ["strategy", 9],
+    ["subject-b", 9],
+  ],
+  difficulties: [
+    ["EASY", 14],
+    ["MEDIUM", 32],
+    ["HARD", 14],
+  ],
+  totalBudgetMicrosUsd: 0,
+  maxApiCalls: 0,
+  initialGeneration: { maxApiCalls: 0, budgetMicrosUsd: 0 },
+};
+
 export const CERTIFICATION_PIPELINE_CONFIGS = [
   awsCloudPractitioner,
   awsAiPractitioner,
@@ -1669,6 +1732,7 @@ export const CERTIFICATION_PIPELINE_CONFIGS = [
   googleCloudProfessionalDataEngineer,
   googleCloudProfessionalMachineLearningEngineer,
   outsystemsAssociateDeveloper,
+  ipaFundamentalInformationTechnologyEngineer,
 ] as const;
 
 export function getCertificationPipelineConfig(slug: string) {
