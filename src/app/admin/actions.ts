@@ -48,6 +48,7 @@ export async function saveCertificationAction(
   _state: AdminActionState,
   form: FormData,
 ): Promise<AdminActionState> {
+  const actor = await adminActor();
   const parsed = certificationInputSchema.safeParse({
     slug: value(form, "slug"),
     name: value(form, "name"),
@@ -68,7 +69,7 @@ export async function saveCertificationAction(
   if (!parsed.success) return { error: parsed.error.issues[0]?.message };
   try {
     await saveCertification(
-      await adminActor(),
+      actor,
       parsed.data,
       value(form, "id") || undefined,
     );
@@ -101,6 +102,7 @@ export async function saveCategoryAction(
   _state: AdminActionState,
   form: FormData,
 ): Promise<AdminActionState> {
+  const actor = await adminActor();
   const parsed = categoryInputSchema.safeParse({
     certificationId: value(form, "certificationId"),
     slug: value(form, "slug"),
@@ -114,7 +116,7 @@ export async function saveCategoryAction(
   if (!parsed.success) return { error: parsed.error.issues[0]?.message };
   try {
     await saveCategory(
-      await adminActor(),
+      actor,
       parsed.data,
       value(form, "id") || undefined,
     );
@@ -135,6 +137,7 @@ export async function saveQuestionAction(
   _state: AdminActionState,
   form: FormData,
 ): Promise<AdminActionState> {
+  const actor = await editorActor();
   let raw: unknown;
   try {
     raw = JSON.parse(value(form, "payload"));
@@ -145,8 +148,8 @@ export async function saveQuestionAction(
   if (!parsed.success) return { error: parsed.error.issues[0]?.message };
   try {
     const id = value(form, "id");
-    if (id) await updateAdminQuestion(await editorActor(), id, parsed.data);
-    else await createAdminQuestion(await editorActor(), parsed.data);
+    if (id) await updateAdminQuestion(actor, id, parsed.data);
+    else await createAdminQuestion(actor, parsed.data);
   } catch (error) {
     return {
       error: error instanceof Error ? error.message : "保存できませんでした。",
@@ -161,6 +164,7 @@ export async function archiveQuestionAction(form: FormData) {
 }
 
 export async function savePhase22ReviewDecisionAction(form: FormData) {
+  const actor = await adminActor();
   const parsed = phase22ReviewDecisionSchema.safeParse({
     questionId: value(form, "questionId"),
     version: Number(value(form, "version")),
@@ -168,11 +172,12 @@ export async function savePhase22ReviewDecisionAction(form: FormData) {
     note: value(form, "note"),
   });
   if (!parsed.success) throw new Error("INVALID_REVIEW_DECISION");
-  await setPhase22ReviewDecision(await adminActor(), parsed.data);
+  await setPhase22ReviewDecision(actor, parsed.data);
   revalidatePath("/admin/questions/phase20");
 }
 
 export async function publishPhase22QuestionsAction(form: FormData) {
+  const actor = await adminActor();
   let raw: unknown;
   try {
     raw = JSON.parse(value(form, "payload"));
@@ -181,7 +186,7 @@ export async function publishPhase22QuestionsAction(form: FormData) {
   }
   const parsed = phase22PublishSchema.safeParse(raw);
   if (!parsed.success) throw new Error("INVALID_PUBLISH_PAYLOAD");
-  await publishPhase22Questions(await adminActor(), parsed.data);
+  await publishPhase22Questions(actor, parsed.data);
   revalidatePath("/admin/questions/phase20");
   revalidatePath("/mock-exams");
   redirect("/admin/questions/phase20?published=1");

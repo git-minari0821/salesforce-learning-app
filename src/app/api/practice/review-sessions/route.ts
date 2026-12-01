@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { getActiveActor } from "@/lib/permissions";
+import { checkSessionCreateRateLimit } from "@/lib/rate-limit";
 import { createReviewSessionSchema } from "@/schemas/practice";
 import {
   createReviewSession,
@@ -12,6 +13,21 @@ export async function POST(request: Request) {
     return NextResponse.json(
       { error: { code: "UNAUTHORIZED" } },
       { status: 401 },
+    );
+  const rate = await checkSessionCreateRateLimit(actor.id);
+  if (!rate.allowed)
+    return NextResponse.json(
+      {
+        error: {
+          code: "RATE_LIMITED",
+          message:
+            "短時間に多くの演習を開始しています。少し待ってから再試行してください。",
+        },
+      },
+      {
+        status: 429,
+        headers: { "Retry-After": String(rate.retryAfterSeconds) },
+      },
     );
   const parsed = createReviewSessionSchema.safeParse(
     await request.json().catch(() => null),

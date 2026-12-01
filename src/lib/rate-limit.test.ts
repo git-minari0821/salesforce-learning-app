@@ -1,7 +1,9 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   checkAnswerRateLimit,
+  checkFeedbackRateLimit,
   checkGenerationRateLimit,
+  checkSessionCreateRateLimit,
   checkRateLimit,
   createUpstashStore,
   hashRateLimitKey,
@@ -21,6 +23,18 @@ describe("memory rate limit", () => {
       );
     expect((await checkGenerationRateLimit("admin", 5)).allowed).toBe(false);
     expect((await checkGenerationRateLimit("other", 5)).allowed).toBe(true);
+  });
+
+  it("limits session creation to thirty and feedback to twenty per ten minutes", async () => {
+    for (let index = 0; index < 30; index += 1)
+      expect((await checkSessionCreateRateLimit("user", index)).allowed).toBe(
+        true,
+      );
+    expect((await checkSessionCreateRateLimit("user", 30)).allowed).toBe(false);
+    for (let index = 0; index < 20; index += 1)
+      expect((await checkFeedbackRateLimit("user", index)).allowed).toBe(true);
+    expect((await checkFeedbackRateLimit("user", 20)).allowed).toBe(false);
+    expect((await checkSessionCreateRateLimit("other", 30)).allowed).toBe(true);
   });
 
   it("allows requests again after the window", async () => {
