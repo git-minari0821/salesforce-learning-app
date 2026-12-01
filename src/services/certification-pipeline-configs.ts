@@ -1506,6 +1506,79 @@ const googleCloudProfessionalCloudArchitect: CertificationPipelineConfig = {
   initialGeneration: { maxApiCalls: 0, budgetMicrosUsd: 0 },
 };
 
+const googleCloudProfessionalMachineLearningEngineer: CertificationPipelineConfig = {
+  vendor: {
+    id: "vendor_google_cloud",
+    slug: "google-cloud",
+    name: "Google Cloud",
+    sortOrder: 40,
+  },
+  outlineVerifiedAt: new Date("2026-12-01T00:00:00.000Z"),
+  certification: {
+    slug: "google-cloud-professional-machine-learning-engineer",
+    name: "Google Cloud Certified Professional Machine Learning Engineer",
+    japaneseName: "Google Cloud 認定 Professional Machine Learning Engineer",
+    portalCategory: "Professional",
+    description:
+      "BigQuery ML・AutoML・Model Garden の Gemini によるローコード AI、Feature Store・Workbench・Experiments によるデータとモデルの管理、サーバーレス トレーニング・分散学習・ハイパーパラメータ調整、エンドポイントへのデプロイとスケーリング、Pipelines による MLOps、Model Monitoring・Model Armor による監視と安全対策を、Gemini Enterprise Agent Platform（旧 Vertex AI）を中心にシナリオで判断するプロフェッショナル資格のコース",
+    examDurationMinutes: 120,
+    // 公式は50〜60問。アプリの模試は中央の55問とする。
+    examQuestionCount: 55,
+    // 合格点は非公表のため、アプリの判定の目安として70%。
+    passingScorePercent: 70,
+    difficultyLevel: 4,
+    recommendedStudyHoursMin: 80,
+    recommendedStudyHoursMax: 150,
+    prerequisiteText:
+      "なし（推奨: 業界経験3年以上、うち Google Cloud でのソリューション設計・運用1年以上）",
+    releaseName: "Exam guide as of 2026-06-01",
+    officialUrl:
+      "https://cloud.google.com/learn/certification/machine-learning-engineer",
+    updateMemo:
+      "Google Cloud 公式の認定ページと試験ガイド（Certification exam guide as of June 1, 2026。Vertex AI から Gemini Enterprise Agent Platform への移行を反映）を2026-12-01に確認。120分・50〜60問・英語/日本語。合格点は非公表。分野 13/16/21/20/18/13%。",
+    sortOrder: 52,
+    categories: [
+      ["pmle-low-code-ai", "Architecting low-code AI solutions", 13],
+      [
+        "pmle-data-model-collaboration",
+        "Collaborating within and across teams to manage data and models",
+        16,
+      ],
+      ["pmle-scaling-prototypes", "Scaling prototypes into ML models", 21],
+      ["pmle-serving-scaling", "Serving and scaling models", 20],
+      [
+        "pmle-ml-pipelines",
+        "Automating and orchestrating ML pipelines",
+        18,
+      ],
+      // 公式は約13%。公式の重みの合計が101%になるため、設定の合計を100にそろえて12とする。
+      ["pmle-monitoring-ai", "Monitoring AI solutions", 12],
+    ],
+  },
+  // API パイプラインは休眠。generationPrefix は記録用。
+  generationPrefix: "dormant-api-gcp-pmle-v1",
+  reviewVersion: "session-review-v1",
+  target: 60,
+  // 公式の重み（13/16/21/20/18/13%）を60問に最大剰余法で割り当てた配分。
+  categoryTargets: [
+    ["pmle-low-code-ai", 8],
+    ["pmle-data-model-collaboration", 9],
+    ["pmle-scaling-prototypes", 12],
+    ["pmle-serving-scaling", 12],
+    ["pmle-ml-pipelines", 11],
+    ["pmle-monitoring-ai", 8],
+  ],
+  // プロフェッショナル資格のためシナリオ型の HARD を厚くする。
+  difficulties: [
+    ["EASY", 6],
+    ["MEDIUM", 28],
+    ["HARD", 26],
+  ],
+  totalBudgetMicrosUsd: 0,
+  maxApiCalls: 0,
+  initialGeneration: { maxApiCalls: 0, budgetMicrosUsd: 0 },
+};
+
 export const CERTIFICATION_PIPELINE_CONFIGS = [
   awsCloudPractitioner,
   awsAiPractitioner,
@@ -1526,6 +1599,7 @@ export const CERTIFICATION_PIPELINE_CONFIGS = [
   azureSolutionsArchitectExpert,
   googleCloudDigitalLeader,
   googleCloudAssociateCloudEngineer,
+  googleCloudProfessionalMachineLearningEngineer,
   securityComplianceIdentityFundamentals,
   googleCloudProfessionalCloudArchitect,
   outsystemsAssociateDeveloper,

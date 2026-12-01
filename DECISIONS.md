@@ -40,6 +40,18 @@
 - 扱わなかったもの: 試験ガイドにある Gemini Enterprise Agent Platform（旧 Vertex AI Agent Engine / Workbench）の Agent Runtime、Gemini Cloud Assist、Gemini CLI、Google Antigravity、Application Design Center、Cloud Hub、Database Center、Fabric FAST、Google Cloud Managed Lustre は、改称・提供開始が新しく、操作や仕様を公式ドキュメントで確かめきれなかったため出題しなかった。GPU / TPU の選び分けも今回は見送った。次回の改訂候補とする。
 - 運用メモ: 取り込みは5問ずつ、レビューの記録は10件ずつ行った。
 
+## Google Cloud Professional Machine Learning Engineer は Gemini Enterprise Agent Platform 対応の試験ガイド（as of 2026-06-01）で作成する（2026-12-01）
+
+- 背景: 第1期の Google Cloud 4資格（ACE / PCA / PDE / PMLE）と OutSystems Associate Developer を1資格1セッションで並行追加する。本エントリは PMLE。
+- 公式の認定ページと試験ガイド（PDF「Certification exam guide as of June 1, 2026」）を 2026-12-01 に確認。認定ページに「Vertex AI から Gemini Enterprise Agent Platform への移行、データ・分析スタックの更新を反映して試験を更新した」との注記あり。**120分・50〜60問（多肢選択）・英語/日本語**、受験料 $200、有効期間2年、前提なし（推奨: 業界経験3年以上・うち Google Cloud 1年以上）。合格点は非公表。分野は約 13 / 16 / 21 / 20 / 18 / 13%（ローコード AI / チーム間のデータとモデル管理 / プロトタイプのスケール / サービングとスケーリング / パイプラインの自動化 / AI ソリューションの監視）。
+- 決定: アプリの試験形式は 120分・55問（50〜60問の中央）・合格 70%（目安）。portalCategory は Professional、sortOrder 52。
+- 配分: 公式の重みの合計が101%になるため、設定の重みは最後の分野を12として合計100にそろえた。目標60問は最大剰余法で 8/9/12/12/11/8。プロフェッショナル資格のためシナリオ型の HARD を厚くした（EASY 6 / MEDIUM 28 / HARD 26）。
+- 作成と結果: 63問を作成（分野別 8/10/13/13/11/8、EASY 7 / MEDIUM 29 / HARD 27）。事実は docs.cloud.google.com の現行ページ（gemini-enterprise-agent-platform 配下に移転済み）で確認した。別コンテキストのレビューで ACCEPTED 60 / ACCEPTED_WITH_NOTES 3 / NEEDS_REVISION 0。60問を公開し、予備3問は下書きのまま。
+- 名称: ドキュメントの現行名（Agent Platform Pipelines / Feature Store / Experiments / Workbench、Model Registry、サーバーレス トレーニング（旧カスタム トレーニング）、Gen AI evaluation service、Managed Service for Apache Airflow（旧 Cloud Composer）、Ray on Agent Platform）を使い、初出で「旧 Vertex AI」と補った。Vertex ML Metadata などドキュメントに旧名が残るものはそのまま使った。
+- 扱わなかったもの: Vertex Explainable AI は 2026-03-16 に非推奨（2027-03-16 に提供終了）のため出題せず、説明可能性は BigQuery ML の ML.EXPLAIN_PREDICT で扱った。プレビューの機能（Model Monitoring v2、オンライン推論の Scale To Zero）に正解が依存する問題は書かなかった。Feature Store の最適化されたオンライン サービングは非推奨（2026-05-17 から新機能なし、2027-02-17 に提供終了）のため、正解は Bigtable オンライン サービングとした。Gemini のモデル世代ごとの対応状況や割引率など変わりやすい数値には正解を依存させなかった。
+- レビューの軽微な指摘（次回の改訂候補）: 仮名化の問題で「全文字をマスキングするとすべての値が同じになる」は不正確（長さの違いは残る。結合キーに使えない結論は正しい）／モデル並列の問題に sourceUrl がない／アクセラレータの問題で誤答「自動選択に任せる」の解説が弱い。
+- 運用メモ: 取り込みは5問ずつ、レビューの記録は10件ずつ行った。レビュー役のサブエージェントは利用上限で一度中断し、再開して全問を1回でレビューした。
+
 ## Azure Solutions Architect Expert は AZ-305（Skills measured as of 2026-04-17）で作成する（2026-12-01）
 
 - 背景: 第1期の Azure 6資格（AZ-104 / AZ-204 / AI-102 / DP-900 / SC-900 / AZ-305）を1資格1セッションで並行追加する。本エントリは AZ-305。
