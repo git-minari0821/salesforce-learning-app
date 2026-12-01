@@ -31,11 +31,13 @@ export const FREE_PLAN_CERTIFICATION_SLUGS: readonly string[] = [
   "microsoft-azure-fundamentals",
   "google-cloud-digital-leader",
   "outsystems-associate-developer-odc",
+  // 国内資格の入門枠（2026-12-01 追加。問題の公開は別 PR）
+  "ipa-it-passport",
 ];
 
 /** 料金ページ・アカウントページで無料枠の資格を案内するときの表示名 */
 export const FREE_PLAN_CERTIFICATION_LABEL =
-  "Salesforce Administrator・AWS Cloud Practitioner・Azure Fundamentals（AZ-900）・Google Cloud Digital Leader・OutSystems Associate Developer";
+  "Salesforce Administrator・AWS Cloud Practitioner・Azure Fundamentals（AZ-900）・Google Cloud Digital Leader・OutSystems Associate Developer・ITパスポート";
 
 export function isFreePlanCertification(slug: string) {
   return FREE_PLAN_CERTIFICATION_SLUGS.includes(slug);
