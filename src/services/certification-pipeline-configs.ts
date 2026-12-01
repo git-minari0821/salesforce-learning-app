@@ -1644,6 +1644,76 @@ const googleCloudProfessionalMachineLearningEngineer: CertificationPipelineConfi
   initialGeneration: { maxApiCalls: 0, budgetMicrosUsd: 0 },
 };
 
+/**
+ * JDLA G検定（ジェネラリスト検定）。シラバス「G検定 試験出題範囲（シラバス2024）」第1.4版（2026-05-11）、
+ * G2024#6（2024年11月試験）から適用。分野別の配点は非公表のため、シラバスの大項目を
+ * アプリ独自に8分野へまとめて配分した（DECISIONS.md 参照）。
+ */
+const jdlaGKentei: CertificationPipelineConfig = {
+  vendor: {
+    id: "vendor_jdla",
+    slug: "jdla",
+    name: "JDLA（日本ディープラーニング協会）",
+    sortOrder: 70,
+  },
+  outlineVerifiedAt: new Date("2026-12-01T00:00:00.000Z"),
+  certification: {
+    slug: "jdla-g-kentei",
+    name: "JDLA Deep Learning for GENERAL (G検定)",
+    japaneseName: "G検定（ジェネラリスト検定）",
+    portalCategory: "民間資格（AI）",
+    description:
+      "AI・ディープラーニングの基礎知識と、事業に活用するための法律・倫理を問うJDLAのジェネラリスト検定。人工知能の歴史、機械学習、ディープラーニングの手法と応用、生成AI、社会実装、AIに関する法律・契約とAI倫理・ガバナンスを学ぶコース",
+    // 公式: オンライン（自宅受験）100分・145問程度、会場受験120分・145問程度（多肢選択式）。
+    examDurationMinutes: 100,
+    // アプリの模試は公開目標以内の60問とする。
+    examQuestionCount: 60,
+    // 合格基準は非公表。アプリの判定の目安として70%。
+    passingScorePercent: 70,
+    difficultyLevel: 2,
+    recommendedStudyHoursMin: 30,
+    recommendedStudyHoursMax: 60,
+    prerequisiteText: "受験資格の制限なし",
+    releaseName: "シラバス2024 第1.4版（G2024#6〜適用、2026-12-01 確認）",
+    officialUrl: "https://www.jdla.org/certificate/general/",
+    updateMemo:
+      "JDLA 公式の G検定ページとシラバスPDFを2026-12-01に確認。シラバス2024 第1.4版（2026-05-11）、G2024#6（2024年11月試験）から適用。オンライン100分・145問程度（会場120分）、多肢選択式、合格基準と分野別配点は非公表。法律問題は著作権法・個人情報保護法・AI推進法（令和7年法律第53号）・AI事業者ガイドライン第1.2版（2026-03-31）の現行版に基づく。",
+    sortOrder: 10,
+    categories: [
+      ["ai-overview-history", "人工知能とは・人工知能をめぐる動向", 12],
+      ["machine-learning", "機械学習の概要・数理統計", 17],
+      ["deep-learning-fundamentals", "ディープラーニングの概要・要素技術", 18],
+      ["deep-learning-applications", "ディープラーニングの応用例", 13],
+      ["generative-ai", "生成AI・基盤モデル", 10],
+      ["ai-social-implementation", "AIの社会実装に向けて", 8],
+      ["ai-law-contracts", "AIに関する法律と契約", 12],
+      ["ai-ethics-governance", "AI倫理・AIガバナンス", 10],
+    ],
+  },
+  // API パイプラインは休眠。generationPrefix は記録用。
+  generationPrefix: "dormant-api-jdla-g-kentei-v1",
+  reviewVersion: "session-review-v1",
+  target: 60,
+  categoryTargets: [
+    ["ai-overview-history", 7],
+    ["machine-learning", 10],
+    ["deep-learning-fundamentals", 11],
+    ["deep-learning-applications", 8],
+    ["generative-ai", 6],
+    ["ai-social-implementation", 5],
+    ["ai-law-contracts", 7],
+    ["ai-ethics-governance", 6],
+  ],
+  difficulties: [
+    ["EASY", 15],
+    ["MEDIUM", 33],
+    ["HARD", 12],
+  ],
+  totalBudgetMicrosUsd: 0,
+  maxApiCalls: 0,
+  initialGeneration: { maxApiCalls: 0, budgetMicrosUsd: 0 },
+};
+
 export const CERTIFICATION_PIPELINE_CONFIGS = [
   awsCloudPractitioner,
   awsAiPractitioner,
@@ -1669,6 +1739,7 @@ export const CERTIFICATION_PIPELINE_CONFIGS = [
   googleCloudProfessionalDataEngineer,
   googleCloudProfessionalMachineLearningEngineer,
   outsystemsAssociateDeveloper,
+  jdlaGKentei,
 ] as const;
 
 export function getCertificationPipelineConfig(slug: string) {
