@@ -1,5 +1,24 @@
 # Architecture Decision Records
 
+## LinuC レベル1 は Version 11.0 の出題範囲で、101・102 の2試験を1資格にまとめて作成する（2026-12-01）
+
+- 背景: 第1期のインフラ枠の最終バッチ（Databricks 4資格・CCNA・LinuC）を1資格1セッションで並行追加する。本エントリは LinuC レベル1。slug `linuc-level1` は PR #43 で無料入門資格に設定済み、`lpi-japan` の試験文脈と sourceUrl の許可（linuc.org / lpi.or.jp / man7.org / kernel.org）も PR #43 で追加済み。
+- 公式情報（2026-12-01 に linuc.org で確認）:
+  - 試験概要 https://linuc.org/linuc1/ : 現行の出題範囲ページは **LinuC-1 Version 11.0**。101試験（LinuC Level1 Exam 101）と102試験（Exam 102）の**2試験に合格するとレベル1に認定**（順序は自由、5年以内に両方合格）。各試験 CBT・**約60問・90分**（試験後アンケート5分を含み、解答は実質85分）、受験料は1試験 16,500円（税込）、前提条件なし、学習期間の目安1〜3か月。マウス選択式が中心でキーボード入力問題も多少ある。
+  - Version 11.0 の開始日: 公式記事 https://linuc.org/linucplus/linuc-level1-2-v11-interview/ に「改訂版（Version 11.0）の受験は、**2027年1月12日**に始まります」。ベータ試験は 2026-10-13〜11-02 に実施済み（https://linuc.org/linuc/beta-exam-202609.html）。**Version 10.0（101/102）は 2028-01-11 まで受験可**（https://linuc.org/linuc1/index_v1000.html）。FAQ（https://linuc.org/faq/）では、バージョンの異なる 101 と 102 の組み合わせでも認定を取得できる。
+  - 合格点: 公表していない。FAQ の目安は正解率65〜75%程度。
+  - 出題範囲と重要度（https://linuc.org/linuc1/range/101.html 、 https://linuc.org/linuc1/range/102.html ）。主題ごとの重要度の合計は各試験60:
+    - 101: 1.01 Linux環境の利用とインストール 8（3/3/2）/ 1.02 システムの起動とプロセス管理 7（3/4）/ 1.03 ファイル・ディレクトリの操作と管理 13（4/5/2/2）/ 1.04 GNUとUnixのコマンド 15（4/3/4/2/2）/ 1.05 リポジトリとパッケージ管理 6（3/3）/ 1.06 ディスクとファイルシステムの構築 9（3/3/3）/ 1.07 オープンソースの文化 2
+    - 102: 1.08 シェルおよびスクリプト 9（4/5）/ 1.09 ネットワークの構成と利用 14（3/4/4/3）/ 1.10 システム管理 12（5/4/3）/ 1.11 重要なシステムサービス 8（3/5）/ 1.12 セキュリティ 12（4/4/4）/ 1.13 仮想化とクラウド環境の基礎 5（2/3）
+- 決定:
+  - **Version 11.0 で作成する**。公式の出題範囲ページが 11.0 に切り替わっており、受験開始（2027-01-12）まで6週間で、10.0 は1年余りで終了するため。ifconfig→ip、yum→dnf、Wayland、systemd timer、Netplan、firewalld/ufw、Docker、クラウドの基礎など 11.0 の範囲で書き、10.0 だけの項目（X11 の設定など）は扱わない。
+  - 101 と 102 を**1資格にまとめ**、分野は主題（13個）単位で、名前の先頭に「101: 1.01 …」「102: 1.08 …」と試験番号を付ける（slug も `linuc101-*` / `linuc102-*`）。配点は重要度の合計を120で割って整数化し 7/6/11/12/5/7/2（101 計50）・7/12/10/7/10/4（102 計50）。目標60問を各試験30問とし、4/4/6/7/3/4/2・5/7/6/4/6/2 に按分した。
+  - vendor `vendor_lpi_japan`（slug `lpi-japan`、名称「LPI-Japan（LinuC）」、sortOrder 100）、portalCategory「Level 1」、sortOrder 10。模試は1試験に合わせて 90分・60問・合格目安65%（公式は非公表、FAQ の目安の下限）。無料入門資格（PR #43）。
+  - コマンドとファイルの問題は1行で読める形にした。シェルスクリプトは「shift; echo "$1 $#"」のように1行で書き、空欄補充は「ip ＿＿ 192.168.1.10/24 dev eth0」の形式にした。
+- 出典: 出題範囲は linuc.org の 101/102 ページ、コマンドの事実は man7.org の man ページ（ssh・shutdown・systemctl・signal・chmod・umask・find・tar・ln・uniq・tee・sed・grep・regex・bash・dpkg・rpm・fstab・mkswap・insmod・ip-address・ss・resolv.conf・sha256sum・useradd・usermod・crontab(1)(5)・iconv・timedatectl・journalctl・rsyslog.conf・shadow・chage・visudo・sudoers・sshd_config・ssh-keygen・hier・nohup）で本文を開いて確認した。man7.org にページのない nmcli・chronyc・firewall-cmd・dpkg-reconfigure は linuc.org の出題範囲を出典にした。cron.allow/cron.deny の動作は cronie の crontab(1) の記述に合わせ、問題文で cronie と明記した。過去問題・ダンプ・再現問題は使っていない。
+- 作成とレビュー: 66問を作成（101 33問・102 33問、EASY 20 / MEDIUM 35 / HARD 11）。機械チェックで正規表現の問題が選択肢の類似で弾かれたため、選択肢を作り直してから取り込んだ。20問のファイルがトランザクションの5秒制限に当たったため、5問ずつに分けて取り込んだ。別コンテキストのレビュー（1回・全66問）は ACCEPTED 62 / ACCEPTED_WITH_NOTES 4 / NEEDS_REVISION 0 で、書き直しはなし。公開スクリプトは1回目が DB の書き込み競合（並行セッション）でロールバックし、再実行で60問を公開した（分野別 4/4/6/7/3/4/2・5/7/6/4/6/2、EASY 19 / MEDIUM 31 / HARD 10、模試有効）。予備6問（kill -9 / FHS の /var / export / sha256sum -c / iconv / /etc/shadow の !）は下書きのまま。
+- レビューの軽微な指摘（次回の改訂候補。いずれも正解には影響しない）: /etc/shadow の問題（予備）で、パスワード欄が空のときにログインできるかは PAM の nullok にも依存する／仮想化の問題で KVM をハイパーバイザー型とする分類は資料により異なる／journalctl -b -1 の問題で dmesg -T は「現在のカーネルリングバッファ」と書く方が正確／ライセンスの問題で GPL が求めるのは改変部分だけでなく派生物全体の対応するソースコード。
+
 ## Databricks Certified Machine Learning Associate を 2026-12-09 からの新試験の範囲で作成する（2026-12-01）
 
 - 背景: 最終バッチ（Databricks 4資格・CCNA・LinuC）を1資格1セッションで並行追加する。本エントリは Machine Learning Associate。ベンダーは並行セッションと共通の `vendor_databricks`（slug `databricks`、名称 Databricks、sortOrder 80）。Databricks の出典許可・exam context・無料入門資格（Data Engineer Associate）は PR #43 で追加済み。
