@@ -1,5 +1,19 @@
 # Architecture Decision Records
 
+## Google Cloud Professional Cloud Architect は標準試験の現行ガイド（ケーススタディ v6.1）で作成する（2026-12-01）
+
+- 背景: 第1期の Google Cloud 4資格（ACE / PCA / PDE / PMLE）と OutSystems Associate Developer を1資格1セッションで並行追加する。本エントリは Professional Cloud Architect（PCA）。
+- 公式の認定ページ（https://cloud.google.com/learn/certification/cloud-architect）と標準試験の試験ガイド PDF を 2026-12-01 に確認。**120分・50〜60問（多肢選択・複数選択）・英語/日本語**、推奨経験は業界3年以上（うち Google Cloud で1年以上）、前提資格なし、有効期間2年、合格点は非公表。ガイドの表紙に版番号の記載はなく、ケーススタディのファイル名が v6.1。分野は ~25 / ~17.5 / ~17.5 / ~15 / ~12.5 / ~12.5%（設計と計画 / 管理とプロビジョニング / セキュリティとコンプライアンス / 技術・業務プロセスの分析と最適化 / 実装の管理 / ソリューションと運用の優秀性）。Well-Architected Framework への習熟が重要な前提として明記されている。
+- ケーススタディ: ガイドに掲載の4件（Altostrat Media / Cymbal Retail / EHR Healthcare / KnightMotives Automotive）から試験ごとに2件が出題され、設問の20〜30%を占める。**公式のケーススタディ本文は転載・要約せず**、架空の会社を使った独自のシナリオ問題として作成した。
+- 更新用の短縮版（Renewal exam、60分・25問・生成 AI のケーススタディ1件が90〜100%）が新設されているが、初回受験者は標準試験が必須のため、本コースは標準試験を対象とした。
+- 決定: slug `google-cloud-professional-cloud-architect`、portalCategory は Professional、sortOrder 50。模試は 120分・55問（50〜60問の中央）・合格目安70%。配点（整数化）25/18/17/15/13/12。目標60問の分野別配分は配点の按分で 15/11/10/9/8/7。プロフェッショナル資格のためシナリオ型の HARD を厚くした（EASY 5 / MEDIUM 27 / HARD 28）。
+- 64問を作成（分野別 16/12/11/10/8/7、EASY 6 / MEDIUM 29 / HARD 29）。執筆後に全 sourceUrl を別のサブエージェントで docs.cloud.google.com と照合し、正解の誤りはなし。支持しないページ・索引ページだった URL 5件を差し替え（裏付けとなる公式ページが見つからなかったブルー／グリーンと負荷テストの2問は sourceUrl を外した）、KMS の専用プロジェクトを「推奨」と言い切っていた解説を和らげ、SQL Server（License Mobility の対象で単一テナントノードは不要）を BYOL の問題文から外した。
+- 別コンテキストのレビュー（1回・全64問）: ACCEPTED 61 / ACCEPTED_WITH_NOTES 3 / NEEDS_REVISION 0。60問を公開、予備4問（Transfer Appliance / Cloud Run の Direct VPC egress / Model Armor / CapEx→OpEx）は下書きのまま。
+- レビューの軽微な指摘（次回の改訂候補）: Cloud Deploy の問題の誤答 Cloud Source Repositories は新規提供が終了しており古い選択肢／CapEx→OpEx の問題は問題文が正解を言い換えていて易しすぎる（予備で非公開）／bq の問題の誤答 gcloud storage と gsutil がどちらも Cloud Storage 用で重複している。
+- 名称: Dataproc は公式ドキュメント上 **Managed Service for Apache Spark** と表記されているため「Managed Service for Apache Spark（旧 Dataproc）」とした。ほかに Cloud Run functions、Sensitive Data Protection、Google Cloud Migration Center、Direct VPC egress、gcloud storage の現行名を使った。
+- 扱わなかったもの: 試験ガイドの 2.4 / 2.5（Gemini Enterprise Agent Platform による ML ワークフロー、AI API、Model Garden）は、Vertex AI が **Gemini Enterprise Agent Platform** に改称された直後で、Pipelines や Model Garden の現行名と仕様を公式ドキュメントで確認しきれなかったため出題しなかった（AI 関連は Model Armor と Sensitive Data Protection のみ）。Gemini Cloud Assist はプレビュー表記があるため出題しなかった。
+- 運用メモ: 取り込みは5問ずつ、レビューの記録は10件ずつ行った。
+
 ## Azure Solutions Architect Expert は AZ-305（Skills measured as of 2026-04-17）で作成する（2026-12-01）
 
 - 背景: 第1期の Azure 6資格（AZ-104 / AZ-204 / AI-102 / DP-900 / SC-900 / AZ-305）を1資格1セッションで並行追加する。本エントリは AZ-305。

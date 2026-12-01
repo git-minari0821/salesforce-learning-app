@@ -1289,6 +1289,85 @@ const azureSolutionsArchitectExpert: CertificationPipelineConfig = {
   initialGeneration: { maxApiCalls: 0, budgetMicrosUsd: 0 },
 };
 
+const googleCloudProfessionalCloudArchitect: CertificationPipelineConfig = {
+  vendor: {
+    id: "vendor_google_cloud",
+    slug: "google-cloud",
+    name: "Google Cloud",
+    sortOrder: 40,
+  },
+  outlineVerifiedAt: new Date("2026-12-01T00:00:00.000Z"),
+  certification: {
+    slug: "google-cloud-professional-cloud-architect",
+    name: "Google Cloud Certified Professional Cloud Architect",
+    japaneseName: "Google Cloud 認定 Professional Cloud Architect",
+    portalCategory: "Professional",
+    description:
+      "ビジネス要件・技術要件からのアーキテクチャ設計と移行計画、VPC・ハイブリッド接続・ストレージ・GKE／Cloud Run などの構成、IAM・VPC Service Controls・Cloud KMS によるセキュリティとコンプライアンス、SDLC・CI/CD・DR などのプロセス最適化、実装支援、Google Cloud Observability による運用を、シナリオで判断するプロフェッショナル資格のコース",
+    examDurationMinutes: 120,
+    // 公式は50〜60問（うちケーススタディ設問が20〜30%）。アプリの模試は中央の55問とする。
+    examQuestionCount: 55,
+    // 合格点は非公表のため、アプリの判定の目安として70%。
+    passingScorePercent: 70,
+    difficultyLevel: 4,
+    recommendedStudyHoursMin: 80,
+    recommendedStudyHoursMax: 150,
+    prerequisiteText:
+      "なし（業界経験3年以上、うち Google Cloud でのソリューション設計・管理1年以上を推奨）",
+    releaseName: "Exam guide（ケーススタディ v6.1）",
+    officialUrl: "https://cloud.google.com/learn/certification/cloud-architect",
+    updateMemo:
+      "Google Cloud 公式の認定ページと標準試験の試験ガイドを2026-12-01に確認。120分・50〜60問・日本語あり、ケーススタディ4件（Altostrat Media / Cymbal Retail / EHR Healthcare / KnightMotives Automotive、v6.1）から2件が出題され設問の20〜30%。合格点は非公表。分野 ~25/17.5/17.5/15/12.5/12.5%。更新用の短縮版（Renewal exam、60分・25問）は対象外。",
+    sortOrder: 50,
+    categories: [
+      [
+        "pca-design-planning",
+        "Designing and planning a cloud solution architecture",
+        25,
+      ],
+      [
+        "pca-manage-provision",
+        "Managing and provisioning a cloud solution infrastructure",
+        18,
+      ],
+      ["pca-security-compliance", "Designing for security and compliance", 17],
+      [
+        "pca-analyze-optimize",
+        "Analyzing and optimizing technical and business processes",
+        15,
+      ],
+      ["pca-manage-implementation", "Managing implementation", 13],
+      [
+        "pca-operations-excellence",
+        "Ensuring solution and operations excellence",
+        12,
+      ],
+    ],
+  },
+  // API パイプラインは休眠。generationPrefix は記録用。
+  generationPrefix: "dormant-api-gcp-pca-v1",
+  reviewVersion: "session-review-v1",
+  target: 60,
+  // 公式の配点（~25 / 17.5 / 17.5 / 15 / 12.5 / 12.5%）を60問に按分。
+  categoryTargets: [
+    ["pca-design-planning", 15],
+    ["pca-manage-provision", 11],
+    ["pca-security-compliance", 10],
+    ["pca-analyze-optimize", 9],
+    ["pca-manage-implementation", 8],
+    ["pca-operations-excellence", 7],
+  ],
+  // プロフェッショナル資格のためシナリオ型の HARD を厚くする。
+  difficulties: [
+    ["EASY", 5],
+    ["MEDIUM", 27],
+    ["HARD", 28],
+  ],
+  totalBudgetMicrosUsd: 0,
+  maxApiCalls: 0,
+  initialGeneration: { maxApiCalls: 0, budgetMicrosUsd: 0 },
+};
+
 export const CERTIFICATION_PIPELINE_CONFIGS = [
   awsCloudPractitioner,
   awsAiPractitioner,
@@ -1308,6 +1387,7 @@ export const CERTIFICATION_PIPELINE_CONFIGS = [
   azureAiCloudDeveloperAssociate,
   azureSolutionsArchitectExpert,
   googleCloudDigitalLeader,
+  googleCloudProfessionalCloudArchitect,
   securityComplianceIdentityFundamentals,
 ] as const;
 
