@@ -1644,13 +1644,190 @@ const googleCloudProfessionalMachineLearningEngineer: CertificationPipelineConfi
   initialGeneration: { maxApiCalls: 0, budgetMicrosUsd: 0 },
 };
 
-/**
- * IPA 情報セキュリティマネジメント試験（SG、レベル2）。2026-12-01 に IPA 公式の試験区分ページ・出題範囲ページ・
- * シラバス（Ver.4.1、2025-04-17 掲載）・試験制度見直しページで確認。CBT 随時実施、120分・60問
- * （科目A 48問：四肢択一／科目B 12問：多肢選択の事例問題）、IRT による総合評価点 600/1000 以上で合格。
- * 2027年度春頃に新制度へ移行予定（SG は継続、科目Aの出題範囲体系の変更・科目Bの一部変更、問う範囲は不変）。
- * 分野は科目Aの重点分野（シラバスの小分類）と関連分野、科目Bの事例を合わせたアプリ独自の区分。
- */
+/** 国内: IPA 基本情報技術者試験（FE）。科目A（知識）中心、科目B は文章で読める範囲だけ（DECISIONS.md 参照）。 */
+const ipaFundamentalInformationTechnologyEngineer: CertificationPipelineConfig = {
+  vendor: {
+    id: "vendor_ipa",
+    slug: "ipa",
+    name: "IPA（情報処理技術者試験）",
+    sortOrder: 60,
+  },
+  outlineVerifiedAt: new Date("2026-12-01T00:00:00.000Z"),
+  certification: {
+    slug: "ipa-fundamental-information-technology-engineer",
+    name: "Fundamental Information Technology Engineer Examination (FE)",
+    japaneseName: "基本情報技術者試験",
+    portalCategory: "国家試験（基礎）",
+    description:
+      "IPA の国家試験「基本情報技術者試験」（レベル2）の科目A（テクノロジ・マネジメント・ストラテジ）を中心に、科目B（アルゴリズムと情報セキュリティ）の考え方を学ぶコース",
+    // 公式: 科目A 90分・60問（四肢択一）、科目B 100分・20問。アプリの模試は科目A相当。
+    examDurationMinutes: 90,
+    examQuestionCount: 60,
+    // 公式は IRT で 600点／1,000点満点。アプリの判定の目安として60%。
+    passingScorePercent: 60,
+    difficultyLevel: 2,
+    recommendedStudyHoursMin: 100,
+    recommendedStudyHoursMax: 200,
+    prerequisiteText: "なし（ITパスポート相当の知識があると望ましい）",
+    releaseName: "シラバス Ver.9.2・試験要綱 Ver.5.6（2026-12-01 確認）",
+    officialUrl: "https://www.ipa.go.jp/shiken/kubun/fe.html",
+    updateMemo:
+      "IPA 公式の試験区分ページ・試験要綱 Ver.5.6・FE シラバス Ver.9.2・2027年度の新試験制度の検討状況ページを2026-12-01に確認。CBT、科目A 90分60問・科目B 100分20問、IRT で各科目600点以上が合格。科目A の分野別出題数は非公表のためアプリ独自の配点。",
+    sortOrder: 20,
+    categories: [
+      ["basic-theory", "基礎理論（アルゴリズムとプログラミングを含む）", 15],
+      ["computer-systems", "コンピュータシステム", 15],
+      ["technical-elements", "技術要素（DB・ネットワーク・セキュリティ等）", 25],
+      ["development-technology", "開発技術", 5],
+      ["management", "マネジメント系", 10],
+      ["strategy", "ストラテジ系", 15],
+      ["subject-b", "科目B形式（アルゴリズムと情報セキュリティ）", 15],
+    ],
+  },
+  // API パイプラインは休眠。generationPrefix は記録用。
+  generationPrefix: "dormant-api-ipa-fe-v1",
+  reviewVersion: "session-review-v1",
+  target: 60,
+  categoryTargets: [
+    ["basic-theory", 9],
+    ["computer-systems", 9],
+    ["technical-elements", 15],
+    ["development-technology", 3],
+    ["management", 6],
+    ["strategy", 9],
+    ["subject-b", 9],
+  ],
+  difficulties: [
+    ["EASY", 14],
+    ["MEDIUM", 32],
+    ["HARD", 14],
+  ],
+  totalBudgetMicrosUsd: 0,
+  maxApiCalls: 0,
+  initialGeneration: { maxApiCalls: 0, budgetMicrosUsd: 0 },
+};
+
+const jdlaGKentei: CertificationPipelineConfig = {
+  vendor: {
+    id: "vendor_jdla",
+    slug: "jdla",
+    name: "JDLA（日本ディープラーニング協会）",
+    sortOrder: 70,
+  },
+  outlineVerifiedAt: new Date("2026-12-01T00:00:00.000Z"),
+  certification: {
+    slug: "jdla-g-kentei",
+    name: "JDLA Deep Learning for GENERAL (G検定)",
+    japaneseName: "G検定（ジェネラリスト検定）",
+    portalCategory: "民間資格（AI）",
+    description:
+      "AI・ディープラーニングの基礎知識と、事業に活用するための法律・倫理を問うJDLAのジェネラリスト検定。人工知能の歴史、機械学習、ディープラーニングの手法と応用、生成AI、社会実装、AIに関する法律・契約とAI倫理・ガバナンスを学ぶコース",
+    // 公式: オンライン（自宅受験）100分・145問程度、会場受験120分・145問程度（多肢選択式）。
+    examDurationMinutes: 100,
+    // アプリの模試は公開目標以内の60問とする。
+    examQuestionCount: 60,
+    // 合格基準は非公表。アプリの判定の目安として70%。
+    passingScorePercent: 70,
+    difficultyLevel: 2,
+    recommendedStudyHoursMin: 30,
+    recommendedStudyHoursMax: 60,
+    prerequisiteText: "受験資格の制限なし",
+    releaseName: "シラバス2024 第1.4版（G2024#6〜適用、2026-12-01 確認）",
+    officialUrl: "https://www.jdla.org/certificate/general/",
+    updateMemo:
+      "JDLA 公式の G検定ページとシラバスPDFを2026-12-01に確認。シラバス2024 第1.4版（2026-05-11）、G2024#6（2024年11月試験）から適用。オンライン100分・145問程度（会場120分）、多肢選択式、合格基準と分野別配点は非公表。法律問題は著作権法・個人情報保護法・AI推進法（令和7年法律第53号）・AI事業者ガイドライン第1.2版（2026-03-31）の現行版に基づく。",
+    sortOrder: 10,
+    categories: [
+      ["ai-overview-history", "人工知能とは・人工知能をめぐる動向", 12],
+      ["machine-learning", "機械学習の概要・数理統計", 17],
+      ["deep-learning-fundamentals", "ディープラーニングの概要・要素技術", 18],
+      ["deep-learning-applications", "ディープラーニングの応用例", 13],
+      ["generative-ai", "生成AI・基盤モデル", 10],
+      ["ai-social-implementation", "AIの社会実装に向けて", 8],
+      ["ai-law-contracts", "AIに関する法律と契約", 12],
+      ["ai-ethics-governance", "AI倫理・AIガバナンス", 10],
+    ],
+  },
+  // API パイプラインは休眠。generationPrefix は記録用。
+  generationPrefix: "dormant-api-jdla-g-kentei-v1",
+  reviewVersion: "session-review-v1",
+  target: 60,
+  categoryTargets: [
+    ["ai-overview-history", 7],
+    ["machine-learning", 10],
+    ["deep-learning-fundamentals", 11],
+    ["deep-learning-applications", 8],
+    ["generative-ai", 6],
+    ["ai-social-implementation", 5],
+    ["ai-law-contracts", 7],
+    ["ai-ethics-governance", 6],
+  ],
+  difficulties: [
+    ["EASY", 15],
+    ["MEDIUM", 33],
+    ["HARD", 12],
+  ],
+  totalBudgetMicrosUsd: 0,
+  maxApiCalls: 0,
+  initialGeneration: { maxApiCalls: 0, budgetMicrosUsd: 0 },
+};
+
+const ipaItPassport: CertificationPipelineConfig = {
+  vendor: {
+    id: "vendor_ipa",
+    slug: "ipa",
+    name: "IPA（情報処理技術者試験）",
+    sortOrder: 60,
+  },
+  outlineVerifiedAt: new Date("2026-12-01T00:00:00.000Z"),
+  certification: {
+    slug: "ipa-it-passport",
+    name: "ITパスポート試験",
+    japaneseName: "ITパスポート試験（iパス）",
+    portalCategory: "国家試験（入門）",
+    description:
+      "企業活動・法務・経営戦略・システム戦略（ストラテジ系）、開発技術・プロジェクトマネジメント・サービスマネジメント・システム監査（マネジメント系）、基礎理論・コンピュータシステム・データベース・ネットワーク・情報セキュリティ（テクノロジ系）を学ぶ、IPA の国家試験の入門資格のコース",
+    examDurationMinutes: 120,
+    // 本試験と同じ100問（本試験は92問で採点、8問は評価用）。
+    examQuestionCount: 100,
+    // 本試験は IRT による1,000点満点で総合600点以上かつ各分野300点以上。アプリの判定は正答率60%で代用する。
+    passingScorePercent: 60,
+    difficultyLevel: 1,
+    recommendedStudyHoursMin: 50,
+    recommendedStudyHoursMax: 180,
+    prerequisiteText: "なし（受験資格の制限なし）",
+    releaseName: "シラバス Ver.6.5（2026-01-08 掲載）",
+    officialUrl: "https://www3.jitec.ipa.go.jp/JitesCbt/html/about/range.html",
+    updateMemo:
+      "IPA 公式の試験内容ページとシラバス Ver.6.5（令和8年1月改訂、下請法を削除し中小受託取引適正化法を追加）を2026-12-01に確認。CBT・120分・四肢択一100問（総合評価92問、分野別はストラテジ32/マネジメント18/テクノロジ42問、残り8問は評価用）。IRTで1,000点満点、総合600点以上かつ各分野300点以上で合格。2027年度春頃に新試験制度（分野をビジネス／テクノロジ／セキュリティ・倫理へ再整理、120分・100問）へ移行予定。",
+    sortOrder: 10,
+    categories: [
+      ["ip-strategy", "ストラテジ系（経営全般）", 35],
+      ["ip-management", "マネジメント系（IT管理）", 20],
+      ["ip-technology", "テクノロジ系（IT技術）", 45],
+    ],
+  },
+  // API パイプラインは休眠。generationPrefix は記録用。
+  generationPrefix: "dormant-api-ipa-it-passport-v1",
+  reviewVersion: "session-review-v1",
+  target: 100,
+  // 公式の出題数（35/20/45問程度）どおりの配分。
+  categoryTargets: [
+    ["ip-strategy", 35],
+    ["ip-management", 20],
+    ["ip-technology", 45],
+  ],
+  // 入門資格のため EASY・MEDIUM を厚くする（公開した100問の実績）。
+  difficulties: [
+    ["EASY", 42],
+    ["MEDIUM", 52],
+    ["HARD", 6],
+  ],
+  totalBudgetMicrosUsd: 0,
+  maxApiCalls: 0,
+  initialGeneration: { maxApiCalls: 0, budgetMicrosUsd: 0 },
+};
+
 const ipaInformationSecurityManagement: CertificationPipelineConfig = {
   vendor: {
     id: "vendor_ipa",
@@ -1737,7 +1914,10 @@ export const CERTIFICATION_PIPELINE_CONFIGS = [
   googleCloudProfessionalDataEngineer,
   googleCloudProfessionalMachineLearningEngineer,
   outsystemsAssociateDeveloper,
+  ipaItPassport,
+  ipaFundamentalInformationTechnologyEngineer,
   ipaInformationSecurityManagement,
+  jdlaGKentei,
 ] as const;
 
 export function getCertificationPipelineConfig(slug: string) {
