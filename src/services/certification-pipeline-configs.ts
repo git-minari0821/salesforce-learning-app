@@ -1828,6 +1828,67 @@ const ipaItPassport: CertificationPipelineConfig = {
   initialGeneration: { maxApiCalls: 0, budgetMicrosUsd: 0 },
 };
 
+const ipaInformationSecurityManagement: CertificationPipelineConfig = {
+  vendor: {
+    id: "vendor_ipa",
+    slug: "ipa",
+    name: "IPA（情報処理技術者試験）",
+    sortOrder: 60,
+  },
+  outlineVerifiedAt: new Date("2026-12-01T00:00:00.000Z"),
+  certification: {
+    slug: "ipa-information-security-management",
+    name: "Information Security Management Examination (SG)",
+    japaneseName: "情報セキュリティマネジメント試験（SG）",
+    portalCategory: "国家試験（基礎）",
+    description:
+      "情報セキュリティの概念と脅威・攻撃手法、ISMS とリスクマネジメント、技術的・人的・物理的対策、個人情報保護法・不正アクセス禁止法・サイバーセキュリティ基本法などの関連法規とガイドライン、関連分野（ネットワーク・システム監査・企業活動など）を学び、科目B形式の事例問題で業務現場の判断を練習する国家試験のコース",
+    examDurationMinutes: 120,
+    // 公式は科目A 48問＋科目B 12問の計60問・120分。アプリの模試は60問とする。
+    examQuestionCount: 60,
+    // 公式は IRT による総合評価点 600/1000。アプリの模試は正答率で判定するため 60%。
+    passingScorePercent: 60,
+    difficultyLevel: 2,
+    recommendedStudyHoursMin: 50,
+    recommendedStudyHoursMax: 100,
+    prerequisiteText: "なし（受験資格の制限なし）",
+    releaseName: "シラバス Ver.4.1（2025-04-17 掲載）",
+    officialUrl: "https://www.ipa.go.jp/shiken/kubun/sg.html",
+    updateMemo:
+      "IPA 公式の試験区分ページ・出題範囲ページ・シラバス Ver.4.1・試験制度見直しページを2026-12-01に確認。CBT 随時実施、120分・60問（科目A 48問・科目B 12問）、IRT で600/1000以上が合格。2027年度春頃に新制度へ移行予定（SG は継続）。2026-12-28〜2027年1月下旬は CBT のシステム更改で休止。",
+    sortOrder: 30,
+    categories: [
+      ["sg-security-concepts", "情報セキュリティ全般（概念・脅威・攻撃手法・暗号と認証）", 18],
+      ["sg-security-management", "情報セキュリティ管理（ISMS・リスクマネジメント・インシデント管理）", 17],
+      ["sg-security-measures", "情報セキュリティ対策（技術的・人的・物理的対策）", 17],
+      ["sg-laws-guidelines", "情報セキュリティ関連法規・ガイドライン", 15],
+      ["sg-related-fields", "関連分野（テクノロジ・マネジメント・ストラテジ）", 13],
+      ["sg-case-studies", "科目B 事例（業務現場の情報セキュリティ管理）", 20],
+    ],
+  },
+  // API パイプラインは休眠。generationPrefix は記録用。
+  generationPrefix: "dormant-api-ipa-sg-v1",
+  reviewVersion: "session-review-v1",
+  target: 60,
+  // 科目A 48問（重点分野40＋関連分野8）と科目B 12問の構成に合わせた配分。
+  categoryTargets: [
+    ["sg-security-concepts", 11],
+    ["sg-security-management", 10],
+    ["sg-security-measures", 10],
+    ["sg-laws-guidelines", 9],
+    ["sg-related-fields", 8],
+    ["sg-case-studies", 12],
+  ],
+  difficulties: [
+    ["EASY", 14],
+    ["MEDIUM", 34],
+    ["HARD", 12],
+  ],
+  totalBudgetMicrosUsd: 0,
+  maxApiCalls: 0,
+  initialGeneration: { maxApiCalls: 0, budgetMicrosUsd: 0 },
+};
+
 export const CERTIFICATION_PIPELINE_CONFIGS = [
   awsCloudPractitioner,
   awsAiPractitioner,
@@ -1855,6 +1916,7 @@ export const CERTIFICATION_PIPELINE_CONFIGS = [
   outsystemsAssociateDeveloper,
   ipaItPassport,
   ipaFundamentalInformationTechnologyEngineer,
+  ipaInformationSecurityManagement,
   jdlaGKentei,
 ] as const;
 
