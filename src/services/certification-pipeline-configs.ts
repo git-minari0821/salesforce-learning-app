@@ -2025,6 +2025,93 @@ const databricksGenerativeAiEngineerAssociate: CertificationPipelineConfig = {
   initialGeneration: { maxApiCalls: 0, budgetMicrosUsd: 0 },
 };
 
+const databricksDataAnalystAssociate: CertificationPipelineConfig = {
+  vendor: {
+    id: "vendor_databricks",
+    slug: "databricks",
+    name: "Databricks",
+    sortOrder: 80,
+  },
+  outlineVerifiedAt: new Date("2026-12-01T00:00:00.000Z"),
+  certification: {
+    slug: "databricks-certified-data-analyst-associate",
+    name: "Databricks Certified Data Analyst Associate",
+    japaneseName: "Databricks 認定 データアナリスト アソシエイト",
+    portalCategory: "Associate",
+    description:
+      "Databricks Data Intelligence Platform と Unity Catalog によるデータ管理、データの取り込み、Databricks SQL と SQL ウェアハウスでのクエリ実行・分析と最適化、AI/BI ダッシュボードと可視化、AI/BI Genie スペース、データモデリング、データ保護を学ぶデータアナリスト向けのコース",
+    examDurationMinutes: 90,
+    // 公式は採点対象45問（採点対象外が最大10問加わることがある）・90分。アプリの模試は採点対象と同じ45問。
+    examQuestionCount: 45,
+    // 合格点は非公表（統計的に設定）。アプリの判定の目安として70%。
+    passingScorePercent: 70,
+    difficultyLevel: 2,
+    recommendedStudyHoursMin: 30,
+    recommendedStudyHoursMax: 60,
+    prerequisiteText:
+      "なし（関連トレーニングの受講と、試験範囲の作業について6か月以上の実務経験を強く推奨）",
+    releaseName:
+      "Exam Guide August 2026（2026-10-19 用語更新版、2026-12-01 確認）",
+    officialUrl:
+      "https://www.databricks.com/learn/certification/data-analyst-associate",
+    updateMemo:
+      "Databricks 公式の認定ページと Exam Guide（August 2026、Exam Guide 更新 2026-10-08・試験反映 2026-10-19 の用語更新）を2026-12-01に確認。採点対象45問の多肢選択式（採点対象外が最大10問）、90分、英語のみ、オンライン監督または会場、合格点は非公表、有効期間2年。SQL は ANSI SQL、Python は出題なし。",
+    sortOrder: 30,
+    categories: [
+      [
+        "dbx-da-platform",
+        "Understanding of Databricks Data Intelligence Platform",
+        11,
+      ],
+      ["dbx-da-managing-data", "Managing Data", 8],
+      ["dbx-da-importing-data", "Importing Data", 5],
+      [
+        "dbx-da-sql-queries",
+        "Executing queries using Databricks SQL and SQL Warehouses",
+        20,
+      ],
+      ["dbx-da-analyzing-queries", "Analyzing Queries", 15],
+      [
+        "dbx-da-dashboards",
+        "Working with Dashboards and Visualizations",
+        16,
+      ],
+      [
+        "dbx-da-genie",
+        "Developing, Sharing, and Maintaining AI/BI Genie Agents (Genie Spaces)",
+        12,
+      ],
+      ["dbx-da-data-modeling", "Data Modeling with Databricks SQL", 5],
+      ["dbx-da-securing-data", "Securing Data", 8],
+    ],
+  },
+  // API パイプラインは休眠。generationPrefix は記録用。
+  generationPrefix: "dormant-api-databricks-data-analyst-associate-v1",
+  reviewVersion: "session-review-v1",
+  // 本試験は45問だが、公開の品質ゲート（CLAUDE.md §8: 60〜120問）に合わせて60問を公開目標にする。
+  target: 60,
+  categoryTargets: [
+    ["dbx-da-platform", 6],
+    ["dbx-da-managing-data", 5],
+    ["dbx-da-importing-data", 3],
+    ["dbx-da-sql-queries", 12],
+    ["dbx-da-analyzing-queries", 9],
+    ["dbx-da-dashboards", 10],
+    ["dbx-da-genie", 7],
+    ["dbx-da-data-modeling", 3],
+    ["dbx-da-securing-data", 5],
+  ],
+  // 公開した60問の実績。
+  difficulties: [
+    ["EASY", 8],
+    ["MEDIUM", 40],
+    ["HARD", 12],
+  ],
+  totalBudgetMicrosUsd: 0,
+  maxApiCalls: 0,
+  initialGeneration: { maxApiCalls: 0, budgetMicrosUsd: 0 },
+};
+
 export const CERTIFICATION_PIPELINE_CONFIGS = [
   awsCloudPractitioner,
   awsAiPractitioner,
@@ -2056,6 +2143,7 @@ export const CERTIFICATION_PIPELINE_CONFIGS = [
   jdlaGKentei,
   databricksDataEngineerAssociate,
   databricksGenerativeAiEngineerAssociate,
+  databricksDataAnalystAssociate,
 ] as const;
 
 export function getCertificationPipelineConfig(slug: string) {

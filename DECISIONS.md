@@ -1,5 +1,24 @@
 # Architecture Decision Records
 
+## Databricks Certified Data Analyst Associate は現行の Exam Guide（August 2026）で作成し、公開目標は60問、模試は本試験と同じ45問にする（2026-12-01）
+
+- 背景: 最終バッチ（Databricks 4資格・CCNA・LinuC）を1資格1セッションで並行追加する。ベンダーは並行セッションと共通の `vendor_databricks`（slug `databricks`、名称「Databricks」、sortOrder 80）。Databricks の出典許可と `databricks` の試験文脈は PR #43 で追加済み。
+- 公式情報（2026-12-01 確認）:
+  - 認定ページ（https://www.databricks.com/learn/certification/data-analyst-associate）と Exam Guide（https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Data-Analyst-Associate-Exam-Guide-August-2026.pdf）。
+  - 版と日付: Exam Guide **August 2026**。Exam Guide 更新 2026-10-08、試験への反映 2026-10-19（いずれも用語の更新）。次の版の告知はなし。
+  - 形式: 採点対象 **45問**の多肢選択式（採点対象外が最大10問加わることがあり、その分の時間は含まれる）、**90分**、言語は**英語のみ**、オンライン監督または会場、受験料 200 USD、参考資料の持ち込み不可、前提条件なし（関連トレーニングと6か月以上の実務経験を推奨）、有効期間2年（再認定は現行の試験を再受験）。
+  - 合格点: **非公表**（統計的に設定され、変わることがある）。アプリの判定の目安は 70%。
+  - 分野と配点: Databricks Data Intelligence Platform 11% / Managing Data 8% / Importing Data 5% / Executing queries using Databricks SQL and SQL Warehouses 20% / Analyzing Queries 15% / Dashboards and Visualizations 16% / AI/BI Genie Agents（Genie Spaces）12% / Data Modeling 5% / Securing Data 8%。SQL は ANSI SQL、Python は出題なし。
+- 決定:
+  - slug `databricks-certified-data-analyst-associate`、portalCategory「Associate」、資格の sortOrder 30、Pro 限定（Databricks の無料枠は Data Engineer Associate）。
+  - **公開目標は60問**（分野別 6/5/3/12/9/10/7/3/5）。指示は「問題数が固定ならその数」だったが、本試験の45問は CLAUDE.md §8 の品質ゲート（1資格60〜120問）と設定テスト（`target >= 60`）を下回るため、公開目標は60問、**模試の出題数（examQuestionCount）は本試験と同じ45問**とした。他の Databricks 資格（45問の試験）も同じ扱いにすると一貫する（共有ノートに記載）。
+  - 73問を作成し、別コンテキストのレビューで全問合格（ACCEPTED 65 / ACCEPTED_WITH_NOTES 8、修正なし）。公開した60問の難易度は EASY 8 / MEDIUM 40 / HARD 12、予備13問は下書き。
+  - 用語は現行のドキュメントに合わせた: Delta Sharing は「OpenSharing（Delta Sharing）」、Databricks Assistant は「Genie Code（旧 Databricks Assistant）」、Genie スペースは「Genie エージェント（旧 Genie スペース）」。
+- 公式で確認できず書かなかったもの: ワークスペース UI のファイルアップロードで扱える形式の一覧（記事の URL を特定できなかった）、Genie の Microsoft Teams / Slack アプリでの配布、ダッシュボードのテキストウィジェットでの画像表示、SQL ウェアハウスの自動停止の詳細、データプロファイルの列ごとのヒストグラム。データモデリング（スター・スノーフレーク・データボールト）は業界標準の一般論のみで、Databricks 固有の主張はメダリオンのページで確認できる範囲（ゴールドの役割に次元モデリングと集計を含む）に限った。
+- レビューの軽微な指摘（記録のみ）: approx_count_distinct の解説の「誤差 5% 以内」は、正確には既定の相対標準偏差 0.05（公式も「既定で 5% 以内の精度」と表現）。ほかは誤答が弱い・易しすぎる等の指摘6件、可視化の問題で選択肢にない積み上げ棒グラフに触れた解説1件。
+- 影響: 公開資格が1件増える。設定・ドキュメント以外のコード変更なし。
+- 代替案: 公開目標を45問にする（テストと品質ゲートの変更が必要なため不採用）。
+
 ## Databricks Certified Generative AI Engineer Associate を 2026-03-18 公開の試験ガイドで作成し、公開60問・模試45問とする（2026-12-01）
 
 - 背景: 最終バッチ（Databricks 4資格・CCNA・LinuC）の1資格。ベンダーは並行セッションと共通の `vendor_databricks`（slug `databricks`、名称 Databricks、sortOrder 80）。
