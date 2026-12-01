@@ -1506,6 +1506,71 @@ const googleCloudProfessionalCloudArchitect: CertificationPipelineConfig = {
   initialGeneration: { maxApiCalls: 0, budgetMicrosUsd: 0 },
 };
 
+/**
+ * Google Cloud Professional Data Engineer。2026-12-01 に公式の認定ページと試験ガイド（v4.2）で確認。
+ * 120分・40〜50問・日本語あり・200 USD。新版・終了の告知なし。分野 ~22/~25/~20/~15/~18%。
+ */
+const googleCloudProfessionalDataEngineer: CertificationPipelineConfig = {
+  vendor: {
+    id: "vendor_google_cloud",
+    slug: "google-cloud",
+    name: "Google Cloud",
+    sortOrder: 40,
+  },
+  outlineVerifiedAt: new Date("2026-12-01T00:00:00.000Z"),
+  certification: {
+    slug: "google-cloud-professional-data-engineer",
+    name: "Google Cloud Certified Professional Data Engineer",
+    japaneseName: "Google Cloud 認定 Professional Data Engineer",
+    portalCategory: "Professional",
+    description:
+      "BigQuery・Dataflow・Pub/Sub・Managed Service for Apache Spark（旧 Dataproc）・Managed Service for Apache Kafka・Cloud Composer・Knowledge Catalog（旧 Dataplex Universal Catalog）などを使い、データ処理システムの設計、取り込みと処理、保存、分析と AI への活用、運用の自動化を、要件に沿ったシナリオで判断するプロフェッショナル資格のコース",
+    examDurationMinutes: 120,
+    // 公式は40〜50問。アプリの模試は上限の50問とする。
+    examQuestionCount: 50,
+    // 合格点は非公表のため、アプリの判定の目安として70%。
+    passingScorePercent: 70,
+    difficultyLevel: 4,
+    recommendedStudyHoursMin: 80,
+    recommendedStudyHoursMax: 150,
+    prerequisiteText:
+      "なし（業界経験3年以上、うち Google Cloud でのデータソリューションの設計・管理1年以上を推奨）",
+    releaseName: "Exam guide v4.2",
+    officialUrl: "https://cloud.google.com/learn/certification/data-engineer",
+    updateMemo:
+      "Google Cloud 公式の認定ページと試験ガイド v4.2 を2026-12-01に確認。120分・40〜50問（単一選択・複数選択）・日本語あり・200 USD。合格点は非公表。分野 ~22/~25/~20/~15/~18%。",
+    sortOrder: 51,
+    categories: [
+      ["pde-design", "Designing data processing systems", 22],
+      ["pde-ingest-process", "Ingesting and processing the data", 25],
+      ["pde-store", "Storing the data", 20],
+      ["pde-analysis", "Preparing and using data for analysis", 15],
+      ["pde-maintain-automate", "Maintaining and automating data workloads", 18],
+    ],
+  },
+  // API パイプラインは休眠。generationPrefix は記録用。
+  generationPrefix: "dormant-api-gcp-pde-v1",
+  reviewVersion: "session-review-v1",
+  target: 60,
+  // 公式の比率（22 / 25 / 20 / 15 / 18%）を60問に按分（13.2 / 15 / 12 / 9 / 10.8）。
+  categoryTargets: [
+    ["pde-design", 13],
+    ["pde-ingest-process", 15],
+    ["pde-store", 12],
+    ["pde-analysis", 9],
+    ["pde-maintain-automate", 11],
+  ],
+  // プロフェッショナル資格のためシナリオ型の HARD を厚くする。
+  difficulties: [
+    ["EASY", 6],
+    ["MEDIUM", 30],
+    ["HARD", 24],
+  ],
+  totalBudgetMicrosUsd: 0,
+  maxApiCalls: 0,
+  initialGeneration: { maxApiCalls: 0, budgetMicrosUsd: 0 },
+};
+
 const googleCloudProfessionalMachineLearningEngineer: CertificationPipelineConfig = {
   vendor: {
     id: "vendor_google_cloud",
@@ -1599,9 +1664,10 @@ export const CERTIFICATION_PIPELINE_CONFIGS = [
   azureSolutionsArchitectExpert,
   googleCloudDigitalLeader,
   googleCloudAssociateCloudEngineer,
-  googleCloudProfessionalMachineLearningEngineer,
   securityComplianceIdentityFundamentals,
   googleCloudProfessionalCloudArchitect,
+  googleCloudProfessionalDataEngineer,
+  googleCloudProfessionalMachineLearningEngineer,
   outsystemsAssociateDeveloper,
 ] as const;
 

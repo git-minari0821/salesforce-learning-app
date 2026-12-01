@@ -30,6 +30,7 @@
    - Professional Cloud Architect（標準試験の試験ガイド、ケーススタディ v6.1。120分・50〜60問・日本語あり）は 2026-12-01 に60問で公開済み（64問作成・レビュー全問合格、分野別 15/11/10/9/8/7、予備4問は下書きのまま）。更新用の短縮版（Renewal exam）は対象外
    - Associate Cloud Engineer（2時間・50〜60問・日本語あり、分野 ~20/~30/~30/~20%、後継の告知なし）は 2026-12-01 に60問で公開済み（64問作成・レビュー 62問合格／2問は解説の誤りで下書きのまま、分野別 12/18/18/12、予備4問は下書きのまま）
    - Professional Machine Learning Engineer（Exam guide as of 2026-06-01。Vertex AI から Gemini Enterprise Agent Platform への移行を反映、120分・50〜60問・英語/日本語）は 2026-12-01 に60問で公開済み（63問作成・レビュー全問合格、分野別 8/9/12/12/11/8、予備3問は下書きのまま）
+   - Professional Data Engineer（試験ガイド v4.2、120分・40〜50問・日本語あり、新版・終了の告知なし）は 2026-12-01 に60問で公開済み（63問作成・レビュー全問合格、分野別 13/15/12/9/11、予備3問は下書きのまま）
 4. **Salesforce**: Agentforce Specialist / Data Cloud（Data 360）Consultant
    - Agentforce Specialist は公開済み。現行の試験ガイドとの差分を確認し、改訂として扱う（扱いはオーナーに確認）
 5. **OutSystems**: Associate Developer
@@ -101,7 +102,7 @@
 |---|---|
 | 基礎 | Cloud Digital Leader / Generative AI Leader |
 | アソシエイト | Cloud Engineer **公開済み60問** / Google Workspace Administrator / Data Practitioner |
-| プロフェッショナル | Agentic Architect / Cloud Architect **公開済み60問** / Cloud Database Engineer / Cloud Developer / Data Engineer / Cloud DevOps Engineer / Cloud Security Engineer / Cloud Network Engineer / Machine Learning Engineer **公開済み60問** / Security Operations Engineer |
+| プロフェッショナル | Agentic Architect / Cloud Architect **公開済み60問** / Cloud Database Engineer / Cloud Developer / Data Engineer **公開済み60問** / Cloud DevOps Engineer / Cloud Security Engineer / Cloud Network Engineer / Machine Learning Engineer **公開済み60問** / Security Operations Engineer |
 
 - 日本語: 公式ページは日本語で提供（試験ごとの日本語可否は要確認）。受験者規模: 非公表。
 

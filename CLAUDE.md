@@ -139,6 +139,7 @@ npm run test:e2e   # E2E が使える場合
   - 2026-11-30: AWS DevOps Engineer - Professional（DOP-C02、後継版の告知なし）を81問作成・レビュー全問合格し、75問を公開（分野別 17/13/11/11/10/13、難易度 EASY 8 / MEDIUM 36 / HARD 31、予備6問は下書き）
   - 2026-11-30: AWS Generative AI Developer - Professional（AIP-C01）を79問作成・レビュー全問合格し、75問を公開（分野別 23/20/15/9/8、難易度 EASY 7 / MEDIUM 41 / HARD 27、予備4問は下書き）
   - 2026-12-01: Google Cloud Associate Cloud Engineer（試験ガイドの分野 ~20/~30/~30/~20%）を64問作成・レビュー 62問合格し、60問を公開（分野別 12/18/18/12、難易度 EASY 14 / MEDIUM 32 / HARD 14、予備4問は下書き）
+  - 2026-12-01: Google Cloud Professional Data Engineer（試験ガイド v4.2）を63問作成・レビュー全問合格し、60問を公開（分野別 13/15/12/9/11、難易度 EASY 6 / MEDIUM 30 / HARD 24、予備3問は下書き）
   - 2026-12-01: Azure Solutions Architect Expert（AZ-305、Skills measured as of 2026-04-17）を64問作成・レビュー 63問合格し、60問を公開（分野別 16/14/11/19、難易度 EASY 5 / MEDIUM 27 / HARD 28、予備4問は下書き）
   - 2026-12-01: Azure の AZ-204 は 2026-07-31 に廃止のため、後継の AI-200（Azure AI Cloud Developer Associate）を66問作成・レビュー全問合格し、60問を公開（分野別 14/17/14/15、予備6問は下書き）
   - 2026-12-01: Microsoft Security, Compliance, and Identity Fundamentals（SC-900、Skills measured as of 2026-10-21）を69問作成・レビュー全問合格し、60問を公開（分野別 8/16/23/13、予備9問は下書き）
