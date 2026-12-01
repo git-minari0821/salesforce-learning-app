@@ -26,6 +26,14 @@ export const OFFICIAL_SOURCE_HOSTS = [
   "azure.microsoft.com",
   "cloud.google.com",
   "success.outsystems.com",
+  // 国内資格: IPA（ITパスポート・基本情報・情報セキュリティマネジメント）と JDLA（G検定）
+  "ipa.go.jp",
+  "jdla.org",
+  // 国内資格の法令・ガイドライン問題の出典（e-Gov 法令検索、個人情報保護委員会、経済産業省、NISC）
+  "elaws.e-gov.go.jp",
+  "ppc.go.jp",
+  "meti.go.jp",
+  "nisc.go.jp",
 ];
 
 export function isOfficialSourceUrl(value: string) {

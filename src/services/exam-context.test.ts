@@ -33,6 +33,15 @@ describe("exam context", () => {
     expect(text).toContain("O11-only");
   });
 
+  it("targets the current syllabus for the domestic IPA and JDLA exams", () => {
+    for (const vendor of ["ipa", "jdla"]) {
+      const text = JSON.stringify(getExamContext(vendor));
+      expect(text).not.toMatch(/Salesforce|Agentforce|Trailhead|AWS|Azure/);
+      expect(text).toContain("syllabus");
+      expect(text).toContain("past exam questions");
+    }
+  });
+
   it("rejects vendors without a reviewed context", () => {
     expect(() => getExamContext("oracle")).toThrow(
       "EXAM_CONTEXT_NOT_SUPPORTED:oracle",

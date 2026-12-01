@@ -25,6 +25,7 @@ describe("billing mock", () => {
     expect(isFreePlanCertification("outsystems-associate-developer-odc")).toBe(
       true,
     );
+    expect(isFreePlanCertification("ipa-it-passport")).toBe(true);
     expect(
       isFreePlanCertification("salesforce-certified-platform-developer"),
     ).toBe(false);
