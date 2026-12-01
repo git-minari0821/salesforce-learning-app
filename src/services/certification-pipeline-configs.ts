@@ -1957,6 +1957,74 @@ const databricksDataEngineerAssociate: CertificationPipelineConfig = {
   initialGeneration: { maxApiCalls: 0, budgetMicrosUsd: 0 },
 };
 
+const databricksGenerativeAiEngineerAssociate: CertificationPipelineConfig = {
+  vendor: {
+    id: "vendor_databricks",
+    slug: "databricks",
+    name: "Databricks",
+    sortOrder: 80,
+  },
+  outlineVerifiedAt: new Date("2026-12-01T00:00:00.000Z"),
+  certification: {
+    slug: "databricks-certified-generative-ai-engineer-associate",
+    name: "Databricks Certified Generative AI Engineer Associate",
+    japaneseName: "Databricks 認定 Generative AI Engineer Associate",
+    portalCategory: "Associate",
+    description:
+      "プロンプト設計とチェーン設計、RAG 向けのチャンク分割・文書抽出・再ランキング、AI Search（旧 Vector Search）のインデックスとエンドポイントの選び方、MLflow によるエージェントの記録と Unity Catalog への登録、Model Serving・Foundation Model APIs・ai_query() によるデプロイと推論、ガードレールとライセンスの考え方、MLflow の評価・トレース・推論テーブルによる評価と監視を学ぶアソシエイト資格のコース",
+    examDurationMinutes: 90,
+    // 公式: 採点対象45問（未採点問題が最大10問加わることがある）。
+    examQuestionCount: 45,
+    // 合格点は非公表のため、アプリの判定の目安として70%。
+    passingScorePercent: 70,
+    difficultyLevel: 3,
+    recommendedStudyHoursMin: 40,
+    recommendedStudyHoursMax: 80,
+    prerequisiteText:
+      "なし（推奨: 試験ガイドの生成 AI ソリューション業務の実務経験6か月以上）",
+    releaseName: "Exam guide (Exam Published 2026-03-18)",
+    officialUrl:
+      "https://www.databricks.com/learn/certification/genai-engineer-associate",
+    updateMemo:
+      "Databricks 公式の認定ページと試験ガイド（Exam Published / Exam Guide Updated: 2026-03-18）を2026-12-01に確認。90分・採点対象45問（未採点最大10問）・英語/日本語/ポルトガル語(BR)/韓国語。合格点は非公表。分野 14/14/30/22/8/12%。",
+    sortOrder: 20,
+    categories: [
+      ["dbx-genai-design-applications", "Design Applications", 14],
+      ["dbx-genai-data-preparation", "Data Preparation", 14],
+      ["dbx-genai-application-development", "Application Development", 30],
+      [
+        "dbx-genai-assembling-deploying",
+        "Assembling and Deploying Applications",
+        22,
+      ],
+      ["dbx-genai-governance", "Governance", 8],
+      ["dbx-genai-evaluation-monitoring", "Evaluation and Monitoring", 12],
+    ],
+  },
+  // API パイプラインは休眠。generationPrefix は記録用。
+  generationPrefix: "dormant-api-dbx-genai-v1",
+  reviewVersion: "session-review-v1",
+  // 公式は採点対象45問だが、公開ゲート（1資格60〜120問）に合わせて60問を公開し、模試は45問とする（DECISIONS.md 参照）。
+  target: 60,
+  // 公式の重み（14/14/30/22/8/12%）を60問に最大剰余法で割り当てた配分（同率の端数は先の分野へ）。
+  categoryTargets: [
+    ["dbx-genai-design-applications", 9],
+    ["dbx-genai-data-preparation", 8],
+    ["dbx-genai-application-development", 18],
+    ["dbx-genai-assembling-deploying", 13],
+    ["dbx-genai-governance", 5],
+    ["dbx-genai-evaluation-monitoring", 7],
+  ],
+  difficulties: [
+    ["EASY", 12],
+    ["MEDIUM", 34],
+    ["HARD", 14],
+  ],
+  totalBudgetMicrosUsd: 0,
+  maxApiCalls: 0,
+  initialGeneration: { maxApiCalls: 0, budgetMicrosUsd: 0 },
+};
+
 export const CERTIFICATION_PIPELINE_CONFIGS = [
   awsCloudPractitioner,
   awsAiPractitioner,
@@ -1987,6 +2055,7 @@ export const CERTIFICATION_PIPELINE_CONFIGS = [
   ipaInformationSecurityManagement,
   jdlaGKentei,
   databricksDataEngineerAssociate,
+  databricksGenerativeAiEngineerAssociate,
 ] as const;
 
 export function getCertificationPipelineConfig(slug: string) {
