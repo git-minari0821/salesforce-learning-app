@@ -138,6 +138,7 @@ npm run test:e2e   # E2E が使える場合
   - 2026-11-30: AWS Security - Specialty を SCS-C03（2025-12-02 から出題、C02 は 2025-12-01 終了）で70問作成・レビュー全問合格し、65問を公開（分野別 10/9/12/13/12/9、予備5問は下書き）
   - 2026-11-30: AWS DevOps Engineer - Professional（DOP-C02、後継版の告知なし）を81問作成・レビュー全問合格し、75問を公開（分野別 17/13/11/11/10/13、難易度 EASY 8 / MEDIUM 36 / HARD 31、予備6問は下書き）
   - 2026-11-30: AWS Generative AI Developer - Professional（AIP-C01）を79問作成・レビュー全問合格し、75問を公開（分野別 23/20/15/9/8、難易度 EASY 7 / MEDIUM 41 / HARD 27、予備4問は下書き）
+  - 2026-12-01: Google Cloud Associate Cloud Engineer（試験ガイドの分野 ~20/~30/~30/~20%）を64問作成・レビュー 62問合格し、60問を公開（分野別 12/18/18/12、難易度 EASY 14 / MEDIUM 32 / HARD 14、予備4問は下書き）
   - 2026-12-01: Azure Solutions Architect Expert（AZ-305、Skills measured as of 2026-04-17）を64問作成・レビュー 63問合格し、60問を公開（分野別 16/14/11/19、難易度 EASY 5 / MEDIUM 27 / HARD 28、予備4問は下書き）
   - 2026-12-01: Azure の AZ-204 は 2026-07-31 に廃止のため、後継の AI-200（Azure AI Cloud Developer Associate）を66問作成・レビュー全問合格し、60問を公開（分野別 14/17/14/15、予備6問は下書き）
   - 2026-12-01: Microsoft Security, Compliance, and Identity Fundamentals（SC-900、Skills measured as of 2026-10-21）を69問作成・レビュー全問合格し、60問を公開（分野別 8/16/23/13、予備9問は下書き）
@@ -145,6 +146,7 @@ npm run test:e2e   # E2E が使える場合
   - 2026-12-01: Azure AI-102 は 2026-06-30 に終了済みのため、後継の AI-103（Azure AI Apps and Agents Developer Associate）で63問作成・レビュー全問合格、60問を公開（分野別 16/20/8/8/8、予備3問は下書き）
   - 2026-12-01: Azure Data Fundamentals（DP-900、Skills measured as of 2026-07-21）を63問作成・レビュー全問合格し、60問を公開（分野別 17/14/11/18、予備3問は下書き）
   - 2026-12-01: Google Cloud Professional Cloud Architect（標準試験、ケーススタディ v6.1）を64問作成・レビュー全問合格し、60問を公開（分野別 15/11/10/9/8/7、難易度 EASY 5 / MEDIUM 27 / HARD 28、予備4問は下書き）
+  - 2026-12-01: OutSystems をベンダーに追加し、Associate Developer を ODC 版（O11 版も併存。ODC 版が入口として案内されている）で67問作成・レビュー全問合格、60問を公開（分野別 9/12/9/12/9/9、予備7問は下書き）。問題数・合格点・配点は非公表のため分野はアプリ独自。OutSystems の無料入門資格
 - 最終段階: 全ベンダーの資格実装が完了したら、`tokeru.dev` の取得と「トケル」へのリブランド公開反映（`src/lib/brand.ts`、SEO・OG・LP 文言、独自ドメイン設定）
 - 並行: 正式公開手続き（法務ページの専門家確認、バーチャルオフィス、税務、Stripe Live、独自ドメイン、バックアップ/PITR 確認、βテスト）— docs/PRODUCTION_LAUNCH_CHECKLIST.md が正本
 

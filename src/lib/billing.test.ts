@@ -22,6 +22,9 @@ describe("billing mock", () => {
     expect(isFreePlanCertification("aws-certified-cloud-practitioner")).toBe(
       true,
     );
+    expect(isFreePlanCertification("outsystems-associate-developer-odc")).toBe(
+      true,
+    );
     expect(
       isFreePlanCertification("salesforce-certified-platform-developer"),
     ).toBe(false);
@@ -34,6 +37,7 @@ describe("billing mock", () => {
         "Cloud Practitioner",
         "AZ-900",
         "Cloud Digital Leader",
+        "OutSystems Associate Developer",
       ])
         expect(value).toContain(name);
   });

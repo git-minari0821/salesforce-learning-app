@@ -12,6 +12,32 @@
 - レビューの軽微な指摘（次回の改訂候補）: Cloud Deploy の問題の誤答 Cloud Source Repositories は新規提供が終了しており古い選択肢／CapEx→OpEx の問題は問題文が正解を言い換えていて易しすぎる（予備で非公開）／bq の問題の誤答 gcloud storage と gsutil がどちらも Cloud Storage 用で重複している。
 - 名称: Dataproc は公式ドキュメント上 **Managed Service for Apache Spark** と表記されているため「Managed Service for Apache Spark（旧 Dataproc）」とした。ほかに Cloud Run functions、Sensitive Data Protection、Google Cloud Migration Center、Direct VPC egress、gcloud storage の現行名を使った。
 - 扱わなかったもの: 試験ガイドの 2.4 / 2.5（Gemini Enterprise Agent Platform による ML ワークフロー、AI API、Model Garden）は、Vertex AI が **Gemini Enterprise Agent Platform** に改称された直後で、Pipelines や Model Garden の現行名と仕様を公式ドキュメントで確認しきれなかったため出題しなかった（AI 関連は Model Armor と Sensitive Data Protection のみ）。Gemini Cloud Assist はプレビュー表記があるため出題しなかった。
+
+## OutSystems Associate Developer は ODC 版で作成し、OutSystems を5番目のベンダーとして追加する（2026-12-01）
+
+- 背景: 第1期の OutSystems 枠（Associate Developer）。OutSystems はベンダーとして未登録だったため、設定に `vendor_outsystems`（slug `outsystems`、sortOrder 50）を追加し、`vendor-cert-ensure.ts` で作成した（公開スクリプトで表示に切り替え）。
+- 公式情報（2026-12-01 確認）: 認定ページ https://www.outsystems.com/certifications/ に **Associate Developer (ODC)** と **Associate Developer (O11)** の2試験が並ぶ。どちらも 120分・200 USD。言語は ODC 版が英語・スペイン語・日本語・ポルトガル語（BR）、O11 版はこれに韓国語が加わる。O11 版の終了告知は見当たらない。
+- 公開されていない情報: 問題数・合格点・出題分野と配点・試験コードは、公開ページに記載がない。試験準備ページ（learn.outsystems.com の "Get ready for the Associate Developer exam"）は中身の閲覧にログインが必要。リンク先の「How to Prepare for the Exam」は Google Drive のファイルで、受験手続きの案内のため読んでいない。検索で見つかった outsystems.com の「Certification Program Overview」PDF は Platform 9/10 時代の資料（Developer / Support Engineer の2系統）で、現行の試験には当てはまらないため使っていない。
+- 決定: **ODC 版で作成する**（slug `outsystems-associate-developer-odc`）。理由: (1) 試験一覧で ODC 版が先頭に並ぶ。(2) 説明文が「OutSystems の認定開発者への最初のステップの1つ」としている。(3) 試験準備ジャーニーは Platform: ODC で、O11 版のカードも同じ ODC のジャーニーへリンクしている。(4) ODC が現行のクラウドネイティブ基盤で、O11 の開発者向けにも ODC への移行ドキュメントが整備されている。
+- アプリの試験形式: 120分、模試は50問、合格 70%（問題数と合格点は非公表のため、アプリの目安）。portalCategory は Associate、資格の sortOrder は 10。
+- 分野と配点（アプリ独自）: 公式の配点がないため、試験の説明（ODC での Web・モバイルアプリ開発の基礎）と ODC 公式ドキュメントの構成に沿って6分野に分けた。ODC のプラットフォーム・アセット・ライフサイクル 15 / データモデリング 20 / データの取得と表示 15 / アプリケーションロジックと例外 20 / 画面・ブロック・UI ライフサイクル 15 / エンドユーザーのロールと REST 連携 15。目標60問は 9/12/9/12/9/9。公式の配点が公開されたら見直す。
+- 無料枠: CLAUDE.md §8 のとおり OutSystems の無料入門資格とし、`FREE_PLAN_CERTIFICATION_SLUGS` と料金ページの表記に追加した。
+- 出典: `isOfficialSourceUrl` の許可リストには success.outsystems.com が既にあったため、テストだけ追加した（www.outsystems.com のフォーラムは許可しない）。全問の sourceUrl は ODC ドキュメント（success.outsystems.com/documentation/outsystems_developer_cloud/）で、各ページを開いて記述を確認した。O11 のドキュメントは出典にしていない。
+- `exam-context.ts` に `outsystems` を追加（API パイプラインは休眠。ODC 前提、O11 だけの概念を ODC の挙動として扱わない）。
+- 作成とレビュー: 67問を作成（分野別 10/13/10/13/10/11、EASY 11 / MEDIUM 40 / HARD 16）。機械チェックは全問合格。別コンテキストのレビュー（1回・全問）で ACCEPTED 61 / ACCEPTED_WITH_NOTES 6 / NEEDS_REVISION 0 で、書き直しはなし。60問を公開（分野別 9/12/9/12/9/9、EASY 11 / MEDIUM 34 / HARD 15、模試有効）、予備7問は下書きのまま。
+- レビューの軽微な指摘（次回の改訂候補）: O11 の「バージョン」が ODC の「リビジョン」に当たるという補足が出典ページにない（Publishing your assets には記載あり）／アプリ間の関係で DB 制約が作られない点は出典を ODC for O11 developers にするとよい／SQL の Max. Records の誤答解説を「Count が全件数を表さなくなるため別クエリが必要」と具体化／集約の非同期実行の根拠は best practices のページ／Refresh Data の問題の誤答「Only on Demand から変更しない」の文が分かりにくい／BinaryData は「計算に使えない」までが記載で、= 比較の可否は明記されていない。
+- 運用メモ: レビュー役のサブエージェントは利用上限で一度中断し、上限のリセット後に再開して全問を書き直した。記録は12件ずつ6回。
+
+## Google Cloud Associate Cloud Engineer を現行の試験ガイドで作成する（2026-12-01）
+
+- 背景: 第1期の Google Cloud 4資格（ACE / PCA / PDE / PMLE）と OutSystems Associate Developer を1資格1セッションで並行追加する。本エントリは Associate Cloud Engineer。
+- 公式の認定ページ（cloud.google.com/learn/certification/cloud-engineer）と試験ガイド（PDF、版・日付の記載なし）を 2026-12-01 に確認。2時間・50〜60問（単一選択・複数選択）・125 USD・日本語あり・有効期間3年・推奨経験は Google Cloud の実務6か月以上。合格点は非公表。分野は Section 1 ~20% / Section 2 ~30% / Section 3 ~30% / Section 4 ~20%。新版・後継の告知なし（短縮版の更新試験 20問・1時間・英語/日本語が別にある）。
+- 決定: **現行の試験ガイドで作成する。** アプリの試験形式は 120分・55問（50〜60問の中央）・合格 70%（目安、公式は非公表）。portalCategory は Associate、sortOrder 41（ベンダー Google Cloud、vendor sortOrder 40）。
+- 目標60問の分野別配分は公式の比率どおり 12/18/18/12。64問を作成（13/19/19/13、EASY 15 / MEDIUM 33 / HARD 16）。執筆後に全 sourceUrl（docs.cloud.google.com）を別のサブエージェントで照合し、次を直した: 課金データの BigQuery エクスポートの遡及範囲（データセットのロケーションで異なるため断定を削除）、アラートのみの予算と上限付き予算の区別、組織のポリシーの制約名（マネージド制約 `compute.managed.vmExternalIpAccess` / `iam.managed.disableServiceAccountKeyCreation` を併記）、GKE のクラスタ種別（「マルチゾーン」はノード配置の設定でありクラスタ種別ではない）、権限借用に必要なのは `iam.serviceAccounts.getAccessToken` 権限であること、請求先アカウントのリンク権限の問題は請求先アカウント ユーザー ロールを問う形に差し替え。
+- 別コンテキストのレビューで ACCEPTED 62 / NEEDS_REVISION 2。60問を公開（EASY 14 / MEDIUM 32 / HARD 14）、予備4問は下書きのまま。
+- NEEDS_REVISION の2問（分野目標を満たせたため書き直さず、下書きのまま公開対象外）: (1) kubectl の接続設定の問題で、誤答 `gcloud container clusters resize my-cluster` の解説が「ノードがすべて削除される」としていた（実際は `--num-nodes` が必須で、指定しなければエラーになる）。(2) 期限付きアクセスの問題で、正解が「閲覧者ロールのバインディングに IAM 条件を設定」としていたが、基本ロール（オーナー・編集者・閲覧者）には IAM 条件を付けられない。
+- 名称: 試験ガイドの現行名に合わせ、Cloud Run functions、Cloud NGFW（ネットワーク ファイアウォール ポリシー、セキュアタグ）、Workforce / Workload Identity Federation、Workload Identity Federation for GKE を使った。
+- 扱わなかったもの: 試験ガイドにある Gemini Enterprise Agent Platform（旧 Vertex AI Agent Engine / Workbench）の Agent Runtime、Gemini Cloud Assist、Gemini CLI、Google Antigravity、Application Design Center、Cloud Hub、Database Center、Fabric FAST、Google Cloud Managed Lustre は、改称・提供開始が新しく、操作や仕様を公式ドキュメントで確かめきれなかったため出題しなかった。GPU / TPU の選び分けも今回は見送った。次回の改訂候補とする。
 - 運用メモ: 取り込みは5問ずつ、レビューの記録は10件ずつ行った。
 
 ## Azure Solutions Architect Expert は AZ-305（Skills measured as of 2026-04-17）で作成する（2026-12-01）

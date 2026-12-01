@@ -253,6 +253,71 @@ const googleCloudDigitalLeader: CertificationPipelineConfig = {
 };
 
 /**
+ * Google Cloud Associate Cloud Engineer。2026-12-01 に公式の認定ページと試験ガイドで確認。
+ * 2時間・50〜60問（単一選択・複数選択）・日本語あり・125 USD・有効期間3年。合格点は非公表。
+ * 分野 ~20 / ~30 / ~30 / ~20%。新版・後継の告知なし（短縮版の更新試験 20問・1時間が別にある）。
+ */
+const googleCloudAssociateCloudEngineer: CertificationPipelineConfig = {
+  vendor: {
+    id: "vendor_google_cloud",
+    slug: "google-cloud",
+    name: "Google Cloud",
+    sortOrder: 40,
+  },
+  outlineVerifiedAt: new Date("2026-12-01T00:00:00.000Z"),
+  certification: {
+    slug: "google-cloud-associate-cloud-engineer",
+    name: "Google Cloud Certified Associate Cloud Engineer",
+    japaneseName: "Google Cloud 認定 Associate Cloud Engineer",
+    portalCategory: "Associate",
+    description:
+      "プロジェクトと請求の準備、Compute Engine・GKE・Cloud Run・ストレージ・ネットワークの構築と運用、監視とロギング、IAM とサービス アカウントを、Google Cloud の実務操作に沿って学ぶアソシエイト資格のコース",
+    examDurationMinutes: 120,
+    // 公式は50〜60問。アプリの模試は中央の55問とする。
+    examQuestionCount: 55,
+    // 合格点は非公表のため、アプリの判定の目安として70%。
+    passingScorePercent: 70,
+    difficultyLevel: 2,
+    recommendedStudyHoursMin: 40,
+    recommendedStudyHoursMax: 80,
+    prerequisiteText: "なし（Google Cloud の実務経験6か月以上を推奨）",
+    releaseName: "Certification exam guide（2026-12-01 確認）",
+    officialUrl: "https://cloud.google.com/learn/certification/cloud-engineer",
+    updateMemo:
+      "Google Cloud 公式の認定ページと試験ガイドを2026-12-01に確認。2時間・50〜60問・日本語あり・分野 ~20/~30/~30/~20%。合格点は非公表。",
+    sortOrder: 41,
+    categories: [
+      ["setup-environment", "Setting up a cloud solution environment", 20],
+      ["plan-implement", "Planning and implementing a cloud solution", 30],
+      [
+        "operations",
+        "Ensuring the successful operation of a cloud solution",
+        30,
+      ],
+      ["access-security", "Configuring access and security", 20],
+    ],
+  },
+  // API パイプラインは休眠。generationPrefix は記録用。
+  generationPrefix: "dormant-api-gcp-ace-v1",
+  reviewVersion: "session-review-v1",
+  target: 60,
+  categoryTargets: [
+    ["setup-environment", 12],
+    ["plan-implement", 18],
+    ["operations", 18],
+    ["access-security", 12],
+  ],
+  difficulties: [
+    ["EASY", 14],
+    ["MEDIUM", 32],
+    ["HARD", 14],
+  ],
+  totalBudgetMicrosUsd: 0,
+  maxApiCalls: 0,
+  initialGeneration: { maxApiCalls: 0, budgetMicrosUsd: 0 },
+};
+
+/**
  * AWS AI Practitioner（AIF-C01）。2026-11-30 に公式の認定ページと Exam Guide v1.2（2026-10-29）で確認。
  * 65問（採点対象50＋採点対象外15）・90分・合格700/1000・日本語あり・100 USD。新版・終了の告知なし
  * （伊・独の言語版のみ 2026-10-15 以降に終了）。
@@ -1289,6 +1354,79 @@ const azureSolutionsArchitectExpert: CertificationPipelineConfig = {
   initialGeneration: { maxApiCalls: 0, budgetMicrosUsd: 0 },
 };
 
+/**
+ * OutSystems Associate Developer（ODC）。2026-12-01 に公式の認定ページ（outsystems.com/certifications）と
+ * 試験準備ページ（learn.outsystems.com）で確認。120分・200 USD・英/西/日/葡（BR）。
+ * O11 版（Associate Developer (O11)）も併存するが、ODC 版を採用（一覧の先頭で、準備ジャーニーは ODC 専用、
+ * 説明文が「認定開発者への最初のステップ」としている。DECISIONS.md 参照）。
+ * 問題数・合格点・出題分野の配点は公開ページに記載がない（準備ジャーニーはログインが必要）。
+ * 分野はODC公式ドキュメントの構成に沿ったアプリ独自の区分で、配点もアプリ独自の目安。
+ */
+const outsystemsAssociateDeveloper: CertificationPipelineConfig = {
+  vendor: {
+    id: "vendor_outsystems",
+    slug: "outsystems",
+    name: "OutSystems",
+    sortOrder: 50,
+  },
+  outlineVerifiedAt: new Date("2026-12-01T00:00:00.000Z"),
+  certification: {
+    slug: "outsystems-associate-developer-odc",
+    name: "OutSystems Associate Developer (ODC)",
+    japaneseName: "OutSystems アソシエイト開発者（ODC）",
+    portalCategory: "Associate",
+    description:
+      "OutSystems Developer Cloud（ODC）でのWeb・モバイルアプリ開発の基礎（データモデル、データ取得、ロジック、画面とブロック、ロール、REST連携、公開とデプロイ）を学ぶ入門資格のコース",
+    examDurationMinutes: 120,
+    // 公式の問題数は公開ページに記載なし。アプリの模試は50問とする。
+    examQuestionCount: 50,
+    // 合格点も公開ページに記載なし。アプリの判定の目安として70%。
+    passingScorePercent: 70,
+    difficultyLevel: 2,
+    recommendedStudyHoursMin: 30,
+    recommendedStudyHoursMax: 60,
+    prerequisiteText:
+      "なし（ODC Studio で簡単なWeb・モバイルアプリを作った経験があると望ましい）",
+    releaseName: "Associate Developer (ODC)（2026-12-01 確認）",
+    officialUrl: "https://www.outsystems.com/certifications/",
+    updateMemo:
+      "OutSystems 公式の認定ページと試験準備ページを2026-12-01に確認。ODC版を採用。120分・200 USD・日本語あり。問題数・合格点・配点は非公表のため、分野と配点はODC公式ドキュメントに沿ったアプリ独自の区分。",
+    sortOrder: 10,
+    categories: [
+      ["odc-platform-lifecycle", "ODC Platform, Assets and Lifecycle", 15],
+      ["data-modeling", "Data Modeling", 20],
+      ["data-fetching", "Fetching and Displaying Data", 15],
+      ["application-logic", "Application Logic and Exceptions", 20],
+      ["reactive-ui", "Screens, Blocks and UI Lifecycle", 15],
+      [
+        "security-integration",
+        "End-User Roles and REST Integration",
+        15,
+      ],
+    ],
+  },
+  // API パイプラインは休眠。generationPrefix は記録用。
+  generationPrefix: "dormant-api-outsystems-ad-odc-v1",
+  reviewVersion: "session-review-v1",
+  target: 60,
+  categoryTargets: [
+    ["odc-platform-lifecycle", 9],
+    ["data-modeling", 12],
+    ["data-fetching", 9],
+    ["application-logic", 12],
+    ["reactive-ui", 9],
+    ["security-integration", 9],
+  ],
+  difficulties: [
+    ["EASY", 11],
+    ["MEDIUM", 34],
+    ["HARD", 15],
+  ],
+  totalBudgetMicrosUsd: 0,
+  maxApiCalls: 0,
+  initialGeneration: { maxApiCalls: 0, budgetMicrosUsd: 0 },
+};
+
 const googleCloudProfessionalCloudArchitect: CertificationPipelineConfig = {
   vendor: {
     id: "vendor_google_cloud",
@@ -1387,8 +1525,10 @@ export const CERTIFICATION_PIPELINE_CONFIGS = [
   azureAiCloudDeveloperAssociate,
   azureSolutionsArchitectExpert,
   googleCloudDigitalLeader,
-  googleCloudProfessionalCloudArchitect,
+  googleCloudAssociateCloudEngineer,
   securityComplianceIdentityFundamentals,
+  googleCloudProfessionalCloudArchitect,
+  outsystemsAssociateDeveloper,
 ] as const;
 
 export function getCertificationPipelineConfig(slug: string) {
