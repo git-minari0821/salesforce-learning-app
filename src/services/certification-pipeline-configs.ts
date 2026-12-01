@@ -1889,6 +1889,81 @@ const ipaInformationSecurityManagement: CertificationPipelineConfig = {
   initialGeneration: { maxApiCalls: 0, budgetMicrosUsd: 0 },
 };
 
+const linucLevel1: CertificationPipelineConfig = {
+  vendor: {
+    id: "vendor_lpi_japan",
+    slug: "lpi-japan",
+    name: "LPI-Japan（LinuC）",
+    sortOrder: 100,
+  },
+  outlineVerifiedAt: new Date("2026-12-01T00:00:00.000Z"),
+  certification: {
+    slug: "linuc-level1",
+    name: "LinuC Level 1 (Exam 101 / 102) Version 11.0",
+    japaneseName: "LinuC レベル1（101試験・102試験）Version 11.0",
+    portalCategory: "Level 1",
+    description:
+      "LPI-Japan の Linux 技術者認定 LinuC レベル1 の101試験（インストール・起動とプロセス・ファイル操作・コマンド・パッケージ・ディスク・オープンソース）と102試験（シェルスクリプト・ネットワーク・システム管理・時刻とログ・セキュリティ・仮想化とクラウド）をまとめて学ぶコース",
+    // 公式は 101・102 とも約60問・90分（アンケート5分を含み、解答は実質85分）。
+    examDurationMinutes: 90,
+    examQuestionCount: 60,
+    // 合格点は非公表（公式 FAQ の目安は正解率65〜75%）。アプリの模試は 65%。
+    passingScorePercent: 65,
+    difficultyLevel: 1,
+    recommendedStudyHoursMin: 40,
+    recommendedStudyHoursMax: 120,
+    prerequisiteText: "なし（受験の前提条件・前提資格なし）",
+    releaseName: "LinuC-1 Version 11.0（2027-01-12 受験開始）",
+    officialUrl: "https://linuc.org/linuc1/",
+    updateMemo:
+      "LinuC 公式の試験概要・101/102 出題範囲・Version 11.0 改訂記事・FAQ を2026-12-01に確認。Version 11.0 は2027-01-12 受験開始、Version 10.0 は2028-01-11 まで受験可。101・102 とも CBT・約60問・90分、2試験の合格（5年以内）で認定。合格点は非公表（目安65〜75%）。分野は主題ごとで、配点は公式の重要度の合計（各試験60）から算出。",
+    sortOrder: 10,
+    categories: [
+      ["linuc101-install-access", "101: 1.01 Linux環境の利用とインストール", 7],
+      ["linuc101-boot-process", "101: 1.02 システムの起動とプロセス管理", 6],
+      ["linuc101-files-permissions", "101: 1.03 ファイル・ディレクトリの操作と管理", 11],
+      ["linuc101-gnu-commands", "101: 1.04 GNUとUnixのコマンド", 12],
+      ["linuc101-packages", "101: 1.05 リポジトリとパッケージ管理", 5],
+      ["linuc101-disks-filesystems", "101: 1.06 ディスクとファイルシステムの構築", 7],
+      ["linuc101-open-source", "101: 1.07 オープンソースの文化", 2],
+      ["linuc102-shell-scripts", "102: 1.08 シェルおよびスクリプト", 7],
+      ["linuc102-networking", "102: 1.09 ネットワークの構成と利用", 12],
+      ["linuc102-system-admin", "102: 1.10 システム管理", 10],
+      ["linuc102-time-logging", "102: 1.11 重要なシステムサービス", 7],
+      ["linuc102-security", "102: 1.12 セキュリティ", 10],
+      ["linuc102-virtualization-cloud", "102: 1.13 仮想化とクラウド環境の基礎", 4],
+    ],
+  },
+  // API パイプラインは休眠。generationPrefix は記録用。
+  generationPrefix: "dormant-api-linuc-level1-v1",
+  reviewVersion: "session-review-v1",
+  target: 60,
+  // 101・102 を各30問。主題ごとの重要度の合計（101: 8/7/13/15/6/9/2、102: 9/14/12/8/12/5）に比例。
+  categoryTargets: [
+    ["linuc101-install-access", 4],
+    ["linuc101-boot-process", 4],
+    ["linuc101-files-permissions", 6],
+    ["linuc101-gnu-commands", 7],
+    ["linuc101-packages", 3],
+    ["linuc101-disks-filesystems", 4],
+    ["linuc101-open-source", 2],
+    ["linuc102-shell-scripts", 5],
+    ["linuc102-networking", 7],
+    ["linuc102-system-admin", 6],
+    ["linuc102-time-logging", 4],
+    ["linuc102-security", 6],
+    ["linuc102-virtualization-cloud", 2],
+  ],
+  difficulties: [
+    ["EASY", 14],
+    ["MEDIUM", 32],
+    ["HARD", 14],
+  ],
+  totalBudgetMicrosUsd: 0,
+  maxApiCalls: 0,
+  initialGeneration: { maxApiCalls: 0, budgetMicrosUsd: 0 },
+};
+
 export const CERTIFICATION_PIPELINE_CONFIGS = [
   awsCloudPractitioner,
   awsAiPractitioner,
@@ -1918,6 +1993,7 @@ export const CERTIFICATION_PIPELINE_CONFIGS = [
   ipaFundamentalInformationTechnologyEngineer,
   ipaInformationSecurityManagement,
   jdlaGKentei,
+  linucLevel1,
 ] as const;
 
 export function getCertificationPipelineConfig(slug: string) {
