@@ -1957,7 +1957,300 @@ const databricksDataEngineerAssociate: CertificationPipelineConfig = {
   initialGeneration: { maxApiCalls: 0, budgetMicrosUsd: 0 },
 };
 
-/** インフラ: Cisco CCNA（200-301 CCNA v2.0。2027-02-03 から出題、v1.1 は 2027-02-02 まで）。Cisco の無料入門資格。 */
+const databricksGenerativeAiEngineerAssociate: CertificationPipelineConfig = {
+  vendor: {
+    id: "vendor_databricks",
+    slug: "databricks",
+    name: "Databricks",
+    sortOrder: 80,
+  },
+  outlineVerifiedAt: new Date("2026-12-01T00:00:00.000Z"),
+  certification: {
+    slug: "databricks-certified-generative-ai-engineer-associate",
+    name: "Databricks Certified Generative AI Engineer Associate",
+    japaneseName: "Databricks 認定 Generative AI Engineer Associate",
+    portalCategory: "Associate",
+    description:
+      "プロンプト設計とチェーン設計、RAG 向けのチャンク分割・文書抽出・再ランキング、AI Search（旧 Vector Search）のインデックスとエンドポイントの選び方、MLflow によるエージェントの記録と Unity Catalog への登録、Model Serving・Foundation Model APIs・ai_query() によるデプロイと推論、ガードレールとライセンスの考え方、MLflow の評価・トレース・推論テーブルによる評価と監視を学ぶアソシエイト資格のコース",
+    examDurationMinutes: 90,
+    // 公式: 採点対象45問（未採点問題が最大10問加わることがある）。
+    examQuestionCount: 45,
+    // 合格点は非公表のため、アプリの判定の目安として70%。
+    passingScorePercent: 70,
+    difficultyLevel: 3,
+    recommendedStudyHoursMin: 40,
+    recommendedStudyHoursMax: 80,
+    prerequisiteText:
+      "なし（推奨: 試験ガイドの生成 AI ソリューション業務の実務経験6か月以上）",
+    releaseName: "Exam guide (Exam Published 2026-03-18)",
+    officialUrl:
+      "https://www.databricks.com/learn/certification/genai-engineer-associate",
+    updateMemo:
+      "Databricks 公式の認定ページと試験ガイド（Exam Published / Exam Guide Updated: 2026-03-18）を2026-12-01に確認。90分・採点対象45問（未採点最大10問）・英語/日本語/ポルトガル語(BR)/韓国語。合格点は非公表。分野 14/14/30/22/8/12%。",
+    sortOrder: 20,
+    categories: [
+      ["dbx-genai-design-applications", "Design Applications", 14],
+      ["dbx-genai-data-preparation", "Data Preparation", 14],
+      ["dbx-genai-application-development", "Application Development", 30],
+      [
+        "dbx-genai-assembling-deploying",
+        "Assembling and Deploying Applications",
+        22,
+      ],
+      ["dbx-genai-governance", "Governance", 8],
+      ["dbx-genai-evaluation-monitoring", "Evaluation and Monitoring", 12],
+    ],
+  },
+  // API パイプラインは休眠。generationPrefix は記録用。
+  generationPrefix: "dormant-api-dbx-genai-v1",
+  reviewVersion: "session-review-v1",
+  // 公式は採点対象45問だが、公開ゲート（1資格60〜120問）に合わせて60問を公開し、模試は45問とする（DECISIONS.md 参照）。
+  target: 60,
+  // 公式の重み（14/14/30/22/8/12%）を60問に最大剰余法で割り当てた配分（同率の端数は先の分野へ）。
+  categoryTargets: [
+    ["dbx-genai-design-applications", 9],
+    ["dbx-genai-data-preparation", 8],
+    ["dbx-genai-application-development", 18],
+    ["dbx-genai-assembling-deploying", 13],
+    ["dbx-genai-governance", 5],
+    ["dbx-genai-evaluation-monitoring", 7],
+  ],
+  difficulties: [
+    ["EASY", 12],
+    ["MEDIUM", 34],
+    ["HARD", 14],
+  ],
+  totalBudgetMicrosUsd: 0,
+  maxApiCalls: 0,
+  initialGeneration: { maxApiCalls: 0, budgetMicrosUsd: 0 },
+};
+
+const databricksDataAnalystAssociate: CertificationPipelineConfig = {
+  vendor: {
+    id: "vendor_databricks",
+    slug: "databricks",
+    name: "Databricks",
+    sortOrder: 80,
+  },
+  outlineVerifiedAt: new Date("2026-12-01T00:00:00.000Z"),
+  certification: {
+    slug: "databricks-certified-data-analyst-associate",
+    name: "Databricks Certified Data Analyst Associate",
+    japaneseName: "Databricks 認定 データアナリスト アソシエイト",
+    portalCategory: "Associate",
+    description:
+      "Databricks Data Intelligence Platform と Unity Catalog によるデータ管理、データの取り込み、Databricks SQL と SQL ウェアハウスでのクエリ実行・分析と最適化、AI/BI ダッシュボードと可視化、AI/BI Genie スペース、データモデリング、データ保護を学ぶデータアナリスト向けのコース",
+    examDurationMinutes: 90,
+    // 公式は採点対象45問（採点対象外が最大10問加わることがある）・90分。アプリの模試は採点対象と同じ45問。
+    examQuestionCount: 45,
+    // 合格点は非公表（統計的に設定）。アプリの判定の目安として70%。
+    passingScorePercent: 70,
+    difficultyLevel: 2,
+    recommendedStudyHoursMin: 30,
+    recommendedStudyHoursMax: 60,
+    prerequisiteText:
+      "なし（関連トレーニングの受講と、試験範囲の作業について6か月以上の実務経験を強く推奨）",
+    releaseName:
+      "Exam Guide August 2026（2026-10-19 用語更新版、2026-12-01 確認）",
+    officialUrl:
+      "https://www.databricks.com/learn/certification/data-analyst-associate",
+    updateMemo:
+      "Databricks 公式の認定ページと Exam Guide（August 2026、Exam Guide 更新 2026-10-08・試験反映 2026-10-19 の用語更新）を2026-12-01に確認。採点対象45問の多肢選択式（採点対象外が最大10問）、90分、英語のみ、オンライン監督または会場、合格点は非公表、有効期間2年。SQL は ANSI SQL、Python は出題なし。",
+    sortOrder: 30,
+    categories: [
+      [
+        "dbx-da-platform",
+        "Understanding of Databricks Data Intelligence Platform",
+        11,
+      ],
+      ["dbx-da-managing-data", "Managing Data", 8],
+      ["dbx-da-importing-data", "Importing Data", 5],
+      [
+        "dbx-da-sql-queries",
+        "Executing queries using Databricks SQL and SQL Warehouses",
+        20,
+      ],
+      ["dbx-da-analyzing-queries", "Analyzing Queries", 15],
+      [
+        "dbx-da-dashboards",
+        "Working with Dashboards and Visualizations",
+        16,
+      ],
+      [
+        "dbx-da-genie",
+        "Developing, Sharing, and Maintaining AI/BI Genie Agents (Genie Spaces)",
+        12,
+      ],
+      ["dbx-da-data-modeling", "Data Modeling with Databricks SQL", 5],
+      ["dbx-da-securing-data", "Securing Data", 8],
+    ],
+  },
+  // API パイプラインは休眠。generationPrefix は記録用。
+  generationPrefix: "dormant-api-databricks-data-analyst-associate-v1",
+  reviewVersion: "session-review-v1",
+  // 本試験は45問だが、公開の品質ゲート（CLAUDE.md §8: 60〜120問）に合わせて60問を公開目標にする。
+  target: 60,
+  categoryTargets: [
+    ["dbx-da-platform", 6],
+    ["dbx-da-managing-data", 5],
+    ["dbx-da-importing-data", 3],
+    ["dbx-da-sql-queries", 12],
+    ["dbx-da-analyzing-queries", 9],
+    ["dbx-da-dashboards", 10],
+    ["dbx-da-genie", 7],
+    ["dbx-da-data-modeling", 3],
+    ["dbx-da-securing-data", 5],
+  ],
+  // 公開した60問の実績。
+  difficulties: [
+    ["EASY", 8],
+    ["MEDIUM", 40],
+    ["HARD", 12],
+  ],
+  totalBudgetMicrosUsd: 0,
+  maxApiCalls: 0,
+  initialGeneration: { maxApiCalls: 0, budgetMicrosUsd: 0 },
+};
+
+const databricksMachineLearningAssociate: CertificationPipelineConfig = {
+  vendor: {
+    id: "vendor_databricks",
+    slug: "databricks",
+    name: "Databricks",
+    sortOrder: 80,
+  },
+  outlineVerifiedAt: new Date("2026-12-01T00:00:00.000Z"),
+  certification: {
+    slug: "databricks-certified-machine-learning-associate",
+    name: "Databricks Certified Machine Learning Associate",
+    japaneseName: "Databricks 認定 Machine Learning Associate",
+    portalCategory: "Associate",
+    description:
+      "Unity Catalog の Feature Engineering と MLflow（トラッキング・Autologging・Unity Catalog のモデルレジストリとエイリアス）、Spark DataFrame での探索・前処理、学習パイプライン・交差検証・Optuna によるチューニングと評価指標・SHAP、Model Serving によるバッチ／リアルタイム／ストリーミング推論とデータプロファイリングによるドリフト監視を学ぶ、Databricks での機械学習の基本を問うアソシエイト資格のコース",
+    examDurationMinutes: 90,
+    // 2026-12-09 からの新試験は採点対象45問（旧試験は48問）。アプリの模試は45問。
+    examQuestionCount: 45,
+    // 合格点は非公表のため、アプリの判定の目安として70%。
+    passingScorePercent: 70,
+    difficultyLevel: 3,
+    recommendedStudyHoursMin: 40,
+    recommendedStudyHoursMax: 80,
+    prerequisiteText:
+      "なし（推奨: 試験ガイドの機械学習タスクを Databricks で6か月以上実践した経験と関連トレーニング）",
+    releaseName: "Exam Guide updated 2026-11-10（新試験 2026-12-09〜）",
+    officialUrl:
+      "https://www.databricks.com/learn/certification/machine-learning-associate",
+    updateMemo:
+      "Databricks 公式の認定ページと試験ガイド（Exam Guide Updated 2026-11-10、Webassessor の新試験は 2026-12-09 から、現行試験は 2026-12-08 まで）を2026-12-01に確認。新試験: 90分・採点対象45問（未採点最大10問）・択一／複数選択、言語は英語（他言語は順次）。現行試験: 48問、英語/日本語/pt-BR/韓国語。合格点は非公表。新試験の分野 36/20/31/13%。",
+    sortOrder: 40,
+    categories: [
+      ["dbxml-databricks-ml", "Databricks Machine Learning", 36],
+      ["dbxml-data-processing", "Data Processing", 20],
+      ["dbxml-model-development", "Model Development", 31],
+      [
+        "dbxml-deployment-monitoring",
+        "Model Deployment and Monitoring",
+        13,
+      ],
+    ],
+  },
+  // API パイプラインは休眠。generationPrefix は記録用。
+  generationPrefix: "dormant-api-dbx-ml-associate-v1",
+  reviewVersion: "session-review-v1",
+  // 試験は45問だが、アプリの公開下限（60問）に合わせて60問とする。
+  target: 60,
+  // 新試験の重み（36/20/31/13%）を60問に最大剰余法で割り当てた配分。
+  categoryTargets: [
+    ["dbxml-databricks-ml", 22],
+    ["dbxml-data-processing", 12],
+    ["dbxml-model-development", 18],
+    ["dbxml-deployment-monitoring", 8],
+  ],
+  difficulties: [
+    ["EASY", 12],
+    ["MEDIUM", 34],
+    ["HARD", 14],
+  ],
+  totalBudgetMicrosUsd: 0,
+  maxApiCalls: 0,
+  initialGeneration: { maxApiCalls: 0, budgetMicrosUsd: 0 },
+};
+
+const linucLevel1: CertificationPipelineConfig = {
+  vendor: {
+    id: "vendor_lpi_japan",
+    slug: "lpi-japan",
+    name: "LPI-Japan（LinuC）",
+    sortOrder: 100,
+  },
+  outlineVerifiedAt: new Date("2026-12-01T00:00:00.000Z"),
+  certification: {
+    slug: "linuc-level1",
+    name: "LinuC Level 1 (Exam 101 / 102) Version 11.0",
+    japaneseName: "LinuC レベル1（101試験・102試験）Version 11.0",
+    portalCategory: "Level 1",
+    description:
+      "LPI-Japan の Linux 技術者認定 LinuC レベル1 の101試験（インストール・起動とプロセス・ファイル操作・コマンド・パッケージ・ディスク・オープンソース）と102試験（シェルスクリプト・ネットワーク・システム管理・時刻とログ・セキュリティ・仮想化とクラウド）をまとめて学ぶコース",
+    // 公式は 101・102 とも約60問・90分（アンケート5分を含み、解答は実質85分）。
+    examDurationMinutes: 90,
+    examQuestionCount: 60,
+    // 合格点は非公表（公式 FAQ の目安は正解率65〜75%）。アプリの模試は 65%。
+    passingScorePercent: 65,
+    difficultyLevel: 1,
+    recommendedStudyHoursMin: 40,
+    recommendedStudyHoursMax: 120,
+    prerequisiteText: "なし（受験の前提条件・前提資格なし）",
+    releaseName: "LinuC-1 Version 11.0（2027-01-12 受験開始）",
+    officialUrl: "https://linuc.org/linuc1/",
+    updateMemo:
+      "LinuC 公式の試験概要・101/102 出題範囲・Version 11.0 改訂記事・FAQ を2026-12-01に確認。Version 11.0 は2027-01-12 受験開始、Version 10.0 は2028-01-11 まで受験可。101・102 とも CBT・約60問・90分、2試験の合格（5年以内）で認定。合格点は非公表（目安65〜75%）。分野は主題ごとで、配点は公式の重要度の合計（各試験60）から算出。",
+    sortOrder: 10,
+    categories: [
+      ["linuc101-install-access", "101: 1.01 Linux環境の利用とインストール", 7],
+      ["linuc101-boot-process", "101: 1.02 システムの起動とプロセス管理", 6],
+      ["linuc101-files-permissions", "101: 1.03 ファイル・ディレクトリの操作と管理", 11],
+      ["linuc101-gnu-commands", "101: 1.04 GNUとUnixのコマンド", 12],
+      ["linuc101-packages", "101: 1.05 リポジトリとパッケージ管理", 5],
+      ["linuc101-disks-filesystems", "101: 1.06 ディスクとファイルシステムの構築", 7],
+      ["linuc101-open-source", "101: 1.07 オープンソースの文化", 2],
+      ["linuc102-shell-scripts", "102: 1.08 シェルおよびスクリプト", 7],
+      ["linuc102-networking", "102: 1.09 ネットワークの構成と利用", 12],
+      ["linuc102-system-admin", "102: 1.10 システム管理", 10],
+      ["linuc102-time-logging", "102: 1.11 重要なシステムサービス", 7],
+      ["linuc102-security", "102: 1.12 セキュリティ", 10],
+      ["linuc102-virtualization-cloud", "102: 1.13 仮想化とクラウド環境の基礎", 4],
+    ],
+  },
+  // API パイプラインは休眠。generationPrefix は記録用。
+  generationPrefix: "dormant-api-linuc-level1-v1",
+  reviewVersion: "session-review-v1",
+  target: 60,
+  // 101・102 を各30問。主題ごとの重要度の合計（101: 8/7/13/15/6/9/2、102: 9/14/12/8/12/5）に比例。
+  categoryTargets: [
+    ["linuc101-install-access", 4],
+    ["linuc101-boot-process", 4],
+    ["linuc101-files-permissions", 6],
+    ["linuc101-gnu-commands", 7],
+    ["linuc101-packages", 3],
+    ["linuc101-disks-filesystems", 4],
+    ["linuc101-open-source", 2],
+    ["linuc102-shell-scripts", 5],
+    ["linuc102-networking", 7],
+    ["linuc102-system-admin", 6],
+    ["linuc102-time-logging", 4],
+    ["linuc102-security", 6],
+    ["linuc102-virtualization-cloud", 2],
+  ],
+  difficulties: [
+    ["EASY", 14],
+    ["MEDIUM", 32],
+    ["HARD", 14],
+  ],
+  totalBudgetMicrosUsd: 0,
+  maxApiCalls: 0,
+  initialGeneration: { maxApiCalls: 0, budgetMicrosUsd: 0 },
+};
+
 const ciscoCcna: CertificationPipelineConfig = {
   vendor: {
     id: "vendor_cisco",
@@ -2046,6 +2339,10 @@ export const CERTIFICATION_PIPELINE_CONFIGS = [
   ipaInformationSecurityManagement,
   jdlaGKentei,
   databricksDataEngineerAssociate,
+  databricksGenerativeAiEngineerAssociate,
+  databricksDataAnalystAssociate,
+  databricksMachineLearningAssociate,
+  linucLevel1,
   ciscoCcna,
 ] as const;
 
