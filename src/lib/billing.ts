@@ -3,6 +3,15 @@ import { PRO_PLAN_NAME } from "@/lib/brand";
 export type UserPlan = "FREE" | "PRO";
 
 export const BILLING_ENFORCEMENT_ENABLED = false;
+
+/**
+ * β公開中は Pro の購入導線を止める（Stripe は Sandbox のまま。課金制御とは別のフラグ）。
+ * true に戻すと料金ページ・アカウントページの購入ボタンと Checkout API が再び有効になる。
+ */
+export const PRO_PURCHASE_AVAILABLE = false;
+export const PRO_PURCHASE_UNAVAILABLE_LABEL = "Proプランは準備中";
+export const PRO_PURCHASE_UNAVAILABLE_NOTE =
+  "β公開中のため、現在はProプランのお申し込みを受け付けていません。";
 export const PRO_MONTHLY_PRICE_YEN = 980;
 export const PRO_PLAN = {
   name: PRO_PLAN_NAME,

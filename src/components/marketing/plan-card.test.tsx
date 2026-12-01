@@ -13,12 +13,12 @@ describe("PlanCard", () => {
     expect(link.className).toContain("bg-background");
   });
 
-  it("keeps the recommended call to action filled", () => {
+  it("shows the Pro call to action as unavailable during the beta", () => {
     render(
       <PlanCard name="Pro" price="¥980" features={["全資格"]} recommended />,
     );
-    const link = screen.getByRole("link", { name: "Proを始める" });
-    expect(link.className).toContain("bg-primary");
-    expect(link.className).toContain("text-primary-foreground");
+    expect(screen.queryByRole("link", { name: "Proを始める" })).toBeNull();
+    const label = screen.getByText("Proプランは準備中");
+    expect(label).toHaveAttribute("aria-disabled", "true");
   });
 });

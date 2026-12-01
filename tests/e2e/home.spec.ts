@@ -112,10 +112,10 @@ test("公開LPと料金・法務導線を表示する", async ({ page }) => {
   ).toBeVisible();
   await expect(page.getByText("実際の請求は発生しません")).toBeVisible();
   await expect(page.getByText(/AI.*質問/)).toHaveCount(0);
-  await expect(page.getByRole("link", { name: "Proを始める" })).toHaveAttribute(
-    "href",
-    "/login?callbackUrl=%2Fpricing",
-  );
+  await expect(
+    page.getByRole("button", { name: "Proプランは準備中" }),
+  ).toBeDisabled();
+  await expect(page.getByRole("link", { name: "Proを始める" })).toHaveCount(0);
   const checkoutResponse = await page.request.post("/api/stripe/checkout");
   expect(checkoutResponse.status()).toBe(401);
   const webhookResponse = await page.request.post("/api/stripe/webhook", {

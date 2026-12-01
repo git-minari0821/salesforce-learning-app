@@ -25,7 +25,20 @@ describe("POST /api/stripe/checkout", () => {
     expect(response.status).toBe(401);
   });
 
-  it("returns only a Checkout URL", async () => {
+  it("refuses purchases while Pro is unavailable (beta)", async () => {
+    getActiveActor.mockResolvedValue({ id: "user-1" });
+    const response = await POST(
+      new Request("http://localhost/api/stripe/checkout", {
+        method: "POST",
+        headers: { origin: "http://localhost" },
+      }),
+    );
+    expect(response.status).toBe(403);
+    expect(await response.json()).toEqual({ error: "PURCHASE_UNAVAILABLE" });
+    expect(createCheckoutSession).not.toHaveBeenCalled();
+  });
+
+  it.skip("returns only a Checkout URL (re-enable with PRO_PURCHASE_AVAILABLE)", async () => {
     getActiveActor.mockResolvedValue({
       id: "user-1",
       email: "user@example.invalid",
@@ -44,7 +57,7 @@ describe("POST /api/stripe/checkout", () => {
     });
   });
 
-  it("does not create a second subscription", async () => {
+  it.skip("does not create a second subscription", async () => {
     getActiveActor.mockResolvedValue({ id: "user-1" });
     createCheckoutSession.mockRejectedValue(new Error("SUBSCRIPTION_EXISTS"));
     const response = await POST(
