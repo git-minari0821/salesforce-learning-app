@@ -5,6 +5,11 @@ import Link from "next/link";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { trackEvent } from "@/lib/analytics";
+import {
+  PRO_PURCHASE_AVAILABLE,
+  PRO_PURCHASE_UNAVAILABLE_LABEL,
+  PRO_PURCHASE_UNAVAILABLE_NOTE,
+} from "@/lib/billing";
 
 export function BillingAction({
   action,
@@ -15,6 +20,17 @@ export function BillingAction({
 }) {
   const [pending, setPending] = useState(false);
   const [error, setError] = useState("");
+  if (action !== "PORTAL" && !PRO_PURCHASE_AVAILABLE)
+    return (
+      <div>
+        <Button className="min-h-11 w-full" disabled aria-disabled="true">
+          {PRO_PURCHASE_UNAVAILABLE_LABEL}
+        </Button>
+        <p className="mt-2 text-xs text-slate-600">
+          {PRO_PURCHASE_UNAVAILABLE_NOTE}
+        </p>
+      </div>
+    );
   if (action === "LOGIN")
     return (
       <Link

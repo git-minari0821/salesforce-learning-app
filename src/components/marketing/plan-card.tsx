@@ -2,6 +2,10 @@ import { Check } from "lucide-react";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { buttonVariants } from "@/components/ui/button";
+import {
+  PRO_PURCHASE_AVAILABLE,
+  PRO_PURCHASE_UNAVAILABLE_LABEL,
+} from "@/lib/billing";
 import { cn } from "@/lib/utils";
 
 export function PlanCard({
@@ -46,22 +50,33 @@ export function PlanCard({
         ))}
       </ul>
       <div className="mt-7">
-        {footer ?? (
-          <Link
-            className={cn(
-              // variant を1回の呼び出しで決める。default と outline を重ねると
-              // default の白文字が残り、白地に白文字で見えなくなる。
-              buttonVariants({
-                size: "lg",
-                variant: recommended ? "default" : "outline",
-              }),
-              "min-h-11 w-full",
-            )}
-            href={recommended ? "/pricing" : "/login"}
-          >
-            {recommended ? "Proを始める" : "無料で始める"}
-          </Link>
-        )}
+        {footer ??
+          (recommended && !PRO_PURCHASE_AVAILABLE ? (
+            <span
+              aria-disabled="true"
+              className={cn(
+                buttonVariants({ size: "lg", variant: "outline" }),
+                "min-h-11 w-full cursor-not-allowed opacity-70",
+              )}
+            >
+              {PRO_PURCHASE_UNAVAILABLE_LABEL}
+            </span>
+          ) : (
+            <Link
+              className={cn(
+                // variant を1回の呼び出しで決める。default と outline を重ねると
+                // default の白文字が残り、白地に白文字で見えなくなる。
+                buttonVariants({
+                  size: "lg",
+                  variant: recommended ? "default" : "outline",
+                }),
+                "min-h-11 w-full",
+              )}
+              href={recommended ? "/pricing" : "/login"}
+            >
+              {recommended ? "Proを始める" : "無料で始める"}
+            </Link>
+          ))}
       </div>
     </article>
   );
