@@ -19,6 +19,70 @@
 - 作成とレビュー: 66問を作成（101 33問・102 33問、EASY 20 / MEDIUM 35 / HARD 11）。機械チェックで正規表現の問題が選択肢の類似で弾かれたため、選択肢を作り直してから取り込んだ。20問のファイルがトランザクションの5秒制限に当たったため、5問ずつに分けて取り込んだ。別コンテキストのレビュー（1回・全66問）は ACCEPTED 62 / ACCEPTED_WITH_NOTES 4 / NEEDS_REVISION 0 で、書き直しはなし。公開スクリプトは1回目が DB の書き込み競合（並行セッション）でロールバックし、再実行で60問を公開した（分野別 4/4/6/7/3/4/2・5/7/6/4/6/2、EASY 19 / MEDIUM 31 / HARD 10、模試有効）。予備6問（kill -9 / FHS の /var / export / sha256sum -c / iconv / /etc/shadow の !）は下書きのまま。
 - レビューの軽微な指摘（次回の改訂候補。いずれも正解には影響しない）: /etc/shadow の問題（予備）で、パスワード欄が空のときにログインできるかは PAM の nullok にも依存する／仮想化の問題で KVM をハイパーバイザー型とする分類は資料により異なる／journalctl -b -1 の問題で dmesg -T は「現在のカーネルリングバッファ」と書く方が正確／ライセンスの問題で GPL が求めるのは改変部分だけでなく派生物全体の対応するソースコード。
 
+## Databricks Certified Machine Learning Associate を 2026-12-09 からの新試験の範囲で作成する（2026-12-01）
+
+- 背景: 最終バッチ（Databricks 4資格・CCNA・LinuC）を1資格1セッションで並行追加する。本エントリは Machine Learning Associate。ベンダーは並行セッションと共通の `vendor_databricks`（slug `databricks`、名称 Databricks、sortOrder 80）。Databricks の出典許可・exam context・無料入門資格（Data Engineer Associate）は PR #43 で追加済み。
+- 公式情報（2026-12-01 確認）:
+  - 認定ページ https://www.databricks.com/learn/certification/machine-learning-associate と試験ガイド（Transition Exam Guide、**Exam Guide Updated 2026-11-10**。Exam Published 2025-03-01）
+  - **Webassessor の新試験は 2026-12-09 から、現行試験は 2026-12-08 まで**。ガイドは両方の出題範囲を併記している。
+  - 新試験: **90分・採点対象45問**（択一／複数選択、未採点問題が最大10問加わる）、言語は**英語のみ（他言語は順次）**。分野は Databricks Machine Learning 36% / Data Processing 20% / Model Development 31% / Model Deployment and Monitoring 13%。
+  - 現行試験: 90分・採点対象48問、英語・日本語・ポルトガル語（ブラジル）・韓国語。分野は 38/19/31/12%。
+  - 共通: 受験料 200 USD、オンライン監督または会場、参考資料不可、前提資格なし（6か月以上の実務経験を推奨）、有効期間2年。**合格点は非公表**（統計的に設定し、試験の更新で変わりうると FAQ に記載）。ML のコードは Python、ML 以外のデータ操作は SQL の場合がある。
+- 決定:
+  - 公開は 2026-12-09 以降の利用が中心になるため、**新試験の出題範囲**で作成した。新試験で外れた AutoML と Hyperopt の fmin は出題せず、新たに加わった Autologging・run の比較・Optuna・ML の適用判断・深層学習との比較・SHAP・特徴量重要度・Lakeflow パイプラインでのストリーミング推論・データプロファイリングによるドリフト検出・カスタムメトリクス・deploy code / deploy model の選択を含めた。
+  - 試験の問題数は45問で固定だが、アプリの公開下限（60問、`certification-pipeline-configs.test.ts`）に合わせて公開目標は60問、模試は試験と同じ45問・90分。合格目安は非公表のため70%。分野配分は新試験の重みを60問に最大剰余法で割り当てた 22/12/18/8。
+  - slug `databricks-certified-machine-learning-associate`、portalCategory「Associate」、資格の sortOrder 40、Pro 限定。
+- ドキュメントで確認した事項（docs.databricks.com、2026-12-01）:
+  - Feature Engineering in Unity Catalog: 主キー制約を持つ Delta テーブルが特徴量テーブルになる。`FeatureEngineeringClient.create_table` / `write_table`（merge）、既存テーブルは `ALTER COLUMN ... SET NOT NULL` → `ADD CONSTRAINT ... PRIMARY KEY`。時系列キーと `timestamp_lookup_key` によるポイントインタイム結合（DATE/TIMESTAMP の主キーを時系列キーにしないと `create_training_set` はエラー）、`fe.log_model` と `score_batch`、`load_df` の結果を変更すると推論時に再現されないこと。Online Feature Store は Lakebase 基盤で、`publish_table` の既定は TRIGGERED（TRIGGERED / CONTINUOUS は Change Data Feed が必要）。新しい推奨の Feature Views は出題していない。
+  - MLflow: Unity Catalog のモデルは3階層名、MLflow 3 の既定レジストリ URI は `databricks-uc`、新しいモデルバージョンにはシグネチャが必要、ステージは非対応でエイリアス（`models:/name@alias`）を使う、タグの set/delete API。Autologging はサーバーレスでは自動で有効にならない。
+  - AutoML は Databricks Runtime 18.0 ML 以降は組み込みライブラリではない。Hyperopt は Runtime ML 16.4 LTS より後に含まれず、Optuna（MLflow 3 の `MlflowStorage` / `MlflowSparkStudy`）か Ray Tune が推奨。
+  - Model Serving: `served_entities`（entity_name / entity_version）、`traffic_config` の routes によるトラフィック分割、`/serving-endpoints/{name}/invocations` と `dataframe_split`（推奨）。データプロファイリング（旧 Lakehouse Monitoring）のベースライン／連続ドリフト、数値列とカテゴリ列のドリフト統計量、カスタムメトリクス（aggregate / derived / drift、結合・サブクエリ不可）。
+  - `dbutils.data.summarize` はパブリックプレビューだが、試験ガイドに明記されているため1問だけ扱った。
+- 作成とレビュー: 67問を作成。別コンテキストのレビュー（1回・全67問）は ACCEPTED 63 / ACCEPTED_WITH_NOTES 3 / NEEDS_REVISION 1 / EXCLUDED 0。NEEDS_REVISION の1問（write_table で一部の行だけを更新する問題）は、正解（mode="merge"）は正しいが、誤答 mode="overwrite" の解説が「全体の上書きになる」となっており、Unity Catalog の `write_table` は merge しか指定できないという API リファレンスと食い違う。同じ分野の予備で目標数を満たすため書き直さず、下書きのまま残した。60問を公開（分野別 22/12/18/8、模試有効）、予備7問は下書き。
+- レビューの軽微な指摘（次回の改訂候補）: deploy code の問題の誤答の解説の「学習コスト」は learning curve の意味で、モデルの学習費用と紛らわしい／標準偏差の外れ値の問題の 47〜53 の選択肢の解説が分かりにくい／`dbutils.data.summarize` はパブリックプレビュー。
+
+## Databricks Certified Data Analyst Associate は現行の Exam Guide（August 2026）で作成し、公開目標は60問、模試は本試験と同じ45問にする（2026-12-01）
+
+- 背景: 最終バッチ（Databricks 4資格・CCNA・LinuC）を1資格1セッションで並行追加する。ベンダーは並行セッションと共通の `vendor_databricks`（slug `databricks`、名称「Databricks」、sortOrder 80）。Databricks の出典許可と `databricks` の試験文脈は PR #43 で追加済み。
+- 公式情報（2026-12-01 確認）:
+  - 認定ページ（https://www.databricks.com/learn/certification/data-analyst-associate）と Exam Guide（https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Data-Analyst-Associate-Exam-Guide-August-2026.pdf）。
+  - 版と日付: Exam Guide **August 2026**。Exam Guide 更新 2026-10-08、試験への反映 2026-10-19（いずれも用語の更新）。次の版の告知はなし。
+  - 形式: 採点対象 **45問**の多肢選択式（採点対象外が最大10問加わることがあり、その分の時間は含まれる）、**90分**、言語は**英語のみ**、オンライン監督または会場、受験料 200 USD、参考資料の持ち込み不可、前提条件なし（関連トレーニングと6か月以上の実務経験を推奨）、有効期間2年（再認定は現行の試験を再受験）。
+  - 合格点: **非公表**（統計的に設定され、変わることがある）。アプリの判定の目安は 70%。
+  - 分野と配点: Databricks Data Intelligence Platform 11% / Managing Data 8% / Importing Data 5% / Executing queries using Databricks SQL and SQL Warehouses 20% / Analyzing Queries 15% / Dashboards and Visualizations 16% / AI/BI Genie Agents（Genie Spaces）12% / Data Modeling 5% / Securing Data 8%。SQL は ANSI SQL、Python は出題なし。
+- 決定:
+  - slug `databricks-certified-data-analyst-associate`、portalCategory「Associate」、資格の sortOrder 30、Pro 限定（Databricks の無料枠は Data Engineer Associate）。
+  - **公開目標は60問**（分野別 6/5/3/12/9/10/7/3/5）。指示は「問題数が固定ならその数」だったが、本試験の45問は CLAUDE.md §8 の品質ゲート（1資格60〜120問）と設定テスト（`target >= 60`）を下回るため、公開目標は60問、**模試の出題数（examQuestionCount）は本試験と同じ45問**とした。他の Databricks 資格（45問の試験）も同じ扱いにすると一貫する（共有ノートに記載）。
+  - 73問を作成し、別コンテキストのレビューで全問合格（ACCEPTED 65 / ACCEPTED_WITH_NOTES 8、修正なし）。公開した60問の難易度は EASY 8 / MEDIUM 40 / HARD 12、予備13問は下書き。
+  - 用語は現行のドキュメントに合わせた: Delta Sharing は「OpenSharing（Delta Sharing）」、Databricks Assistant は「Genie Code（旧 Databricks Assistant）」、Genie スペースは「Genie エージェント（旧 Genie スペース）」。
+- 公式で確認できず書かなかったもの: ワークスペース UI のファイルアップロードで扱える形式の一覧（記事の URL を特定できなかった）、Genie の Microsoft Teams / Slack アプリでの配布、ダッシュボードのテキストウィジェットでの画像表示、SQL ウェアハウスの自動停止の詳細、データプロファイルの列ごとのヒストグラム。データモデリング（スター・スノーフレーク・データボールト）は業界標準の一般論のみで、Databricks 固有の主張はメダリオンのページで確認できる範囲（ゴールドの役割に次元モデリングと集計を含む）に限った。
+- レビューの軽微な指摘（記録のみ）: approx_count_distinct の解説の「誤差 5% 以内」は、正確には既定の相対標準偏差 0.05（公式も「既定で 5% 以内の精度」と表現）。ほかは誤答が弱い・易しすぎる等の指摘6件、可視化の問題で選択肢にない積み上げ棒グラフに触れた解説1件。
+- 影響: 公開資格が1件増える。設定・ドキュメント以外のコード変更なし。
+- 代替案: 公開目標を45問にする（テストと品質ゲートの変更が必要なため不採用）。
+
+## Databricks Certified Generative AI Engineer Associate を 2026-03-18 公開の試験ガイドで作成し、公開60問・模試45問とする（2026-12-01）
+
+- 背景: 最終バッチ（Databricks 4資格・CCNA・LinuC）の1資格。ベンダーは並行セッションと共通の `vendor_databricks`（slug `databricks`、名称 Databricks、sortOrder 80）。
+- 公式情報（2026-12-01 確認）: 認定ページ（https://www.databricks.com/learn/certification/genai-engineer-associate）と試験ガイド PDF（ファイル名は august-2026 だが、表の記載は **Exam Published 2026-03-18 / Exam Guide Updated 2026-03-18**）。**90分・採点対象45問（多肢選択・複数選択）＋未採点最大10問**、受験料 200 USD、オンライン監督付き、**言語は英語・日本語・ポルトガル語(BR)・韓国語**、前提なし（推奨: 実務6か月以上）、有効期間2年。**合格点は非公表**（認定ページの FAQ）。分野は Design Applications 14% / Data Preparation 14% / Application Development 30% / Assembling and Deploying Apps 22% / Governance 8% / Evaluation and Monitoring 12%。ML コードは Python、ML 以外のデータ操作は SQL の場合あり。
+- 決定: slug `databricks-certified-generative-ai-engineer-associate`、portalCategory「Associate」、資格の sortOrder 20、Pro 限定（無料枠ではない）。公式の問題数は45問で固定だが、設定のテスト（1資格60〜120問の公開ゲート、CLAUDE.md §8）に合わせて **target 60（公開数）・examQuestionCount 45（模試＝本番の問題数）** とした。並行の Data Analyst Associate セッションと同じ扱い。分野別の目標は公式の重みを60問に最大剰余法で割り当てた 9/8/18/13/5/7。合格目安はアプリ独自に70%。
+- 現行ドキュメントとの名称差（2026-12-01、docs.databricks.com）: 試験ガイドの「Vector Search」は **Databricks AI Search（旧 Vector Search。API・SDK のパスや DatabricksVectorSearchIndex などの名前は従来のまま）**、「AI Gateway」は **Unity Gateway**、「Genie Spaces」は **Genie エージェント（Genie Agents）** に改称されていた。問題は現行名に「旧 …」を添えて出題した。使用量のシステムテーブルは現行ドキュメントの `system.ai_gateway.usage`。
+- 公式で確認できない・プレビューのため扱わなかった内容: Agent Bricks の Knowledge Assistant / Supervisor Agent は現行ドキュメントで「レガシー、新規には非推奨」、Information Extraction は現行ページに記載がないため出題しなかった。MLflow Prompt Registry（Beta）・本番監視のスコアラー登録（Beta）・Unity Gateway の組み込みガードレール（Beta）・Databricks Apps のユーザーの認可（Public Preview）・ワークスペースの MCP エンドポイント（Public Preview）・`vector_search()` SQL 関数（Public Preview）は製品機能としての出題を避け、ガードレールなどは一般的な考え方として出題した。ai_parse_document は GA/プレビューの表示を確認できず扱わなかった。
+- 作成とレビュー: 70問を作成（機械チェックで選択肢の類似と判定された1問は選択肢を書き直してから取り込み）。別コンテキストのレビュー（1回・全70問）は ACCEPTED 67 / ACCEPTED_WITH_NOTES 3 / NEEDS_REVISION 0 で、書き直しはなし。60問を公開（分野別 9/8/18/13/5/7、EASY 10 / MEDIUM 39 / HARD 11、模試有効）、予備10問は下書きのまま。
+- レビューの軽微な指摘（次回の改訂候補）: ツール実行順の問題の選択肢解説「取得でき」は「取得しようとし」が自然／recall@k とツール実行順の問題は HARD としては易しい／ハイブリッド検索の解説の BM25 は query 側のページには記載がない（AI Search の概要ページに Okapi BM25 の記載があることを執筆側で確認済み）。
+
+## Databricks Certified Data Engineer Associate を 2026-05-04 公開版で作成し、Databricks をベンダーとして追加する（2026-12-01）
+
+- 背景: 最終バッチ（Databricks 4資格・CCNA・LinuC レベル1）を1資格1セッションで並行追加する。本エントリは Databricks の最初の資格で、無料入門資格（slug `databricks-certified-data-engineer-associate`、PR #43 で `billing.ts` に登録済み）。ベンダーは並行セッションと共通の `vendor_databricks`（slug `databricks`、名称「Databricks」、sortOrder 80）。
+- 公式情報（2026-12-01 確認）:
+  - 認定ページ（https://www.databricks.com/learn/certification/data-engineer-associate）と試験ガイド PDF（Exam Guide August 2026）: **Exam Published 2026-05-04、Exam Guide Updated 2026-08-06**。採点対象45問（多肢選択式）＋未採点最大10問、90分、言語は英語・日本語・ポルトガル語（ブラジル）・韓国語、オンライン監督または試験会場、受験料 USD 200、前提条件なし（6か月程度の実務経験と関連トレーニングを推奨）、有効期間2年（Renewal Exam または現行の本試験で再認定）。**合格点は非公表**（統計的に設定）。
+  - 分野と比率: Databricks Intelligence Platform 6% / Data Ingestion and Loading 21% / Data Transformation and Modeling 22% / Working with Lakeflow Jobs 16% / Implementing CI/CD 10% / Troubleshooting, Monitoring, and Optimization 10% / Governance and Security 15%。
+- 決定: portalCategory「Associate」、資格の sortOrder 10。**本試験の問題数は45問で固定だが、公開は品質ゲート（1資格60〜120問、`certification-pipeline-configs.test.ts`）に合わせて60問**とし、模試は本試験と同じ90分・45問にした（examQuestionCount 45 ≤ target 60）。合格の目安は70%（公式は非公表）。分野は公式の7区分そのままで、60問を比率どおり 3/13/13/10/6/6/9 に配分。
+- 用語: 試験ガイドに合わせ、Declarative Automation Bundles（旧 Databricks Asset Bundles）、Databricks Git フォルダー（旧 Repos）、Lakeflow Jobs、Lakeflow パイプラインの現行名を使った。
+- 出題から外したもの（公式ドキュメントで Beta／Preview と表示、または確認できなかったもの）: ABAC の DENY ポリシー・メタストアレベルのポリシー（Beta）、テーブル更新トリガーの複数トリガー併用（Beta）、Git CLI アクセス（Public Preview）、Auto Loader の addNewColumnsWithTypeWidening（Public Preview）、マネージドテーブルの削除後の回復期間の変更（Public Preview）。試験ガイドにある DENY 権限は、Unity Catalog の権限リファレンスで一般的なテーブル権限としての DENY を確認できなかったため出題しない。クラスタ起動失敗・ライブラリ競合・OOM の診断は、該当する公式ページを特定できなかったため今回は扱わない。
+- レビュー: 別コンテキストのレビュー役1名が65問すべてを確認（本体50問を一括、品質ゲート対応の追加13問と分野比率合わせの追加2問を同じレビュー役が続けて確認）。結果は ACCEPTED 59 / ACCEPTED_WITH_NOTES 6 / NEEDS_REVISION 0。軽微な指摘（ストリーミングテーブルへの元データの更新・削除の扱いの説明が簡略、予測最適化の既定有効はアカウント作成時期による、production モードは run_as のサービスプリンシパルを推奨するが必須ではない、MySQL・PostgreSQL コネクタの提供状況の注記、集計の偏りの対策の言い切り、プリンシパル名のバッククォートは特殊文字を含む場合だけ必須）は記録して通した。
+- 影響: 65問作成し60問を公開（難易度 EASY 14 / MEDIUM 32 / HARD 14）、予備5問は下書き。Databricks ベンダーは公開スクリプトで表示に切り替わる。並行セッションの Databricks 資格は同じベンダーを共有する。
+- 代替案: 公開を本試験と同じ45問にする案は、品質ゲート（60問以上）を緩めることになるため採らなかった。
+
 ## IPA 情報セキュリティマネジメント試験（SG）を現行シラバス Ver.4.1 で作成する（2026-12-01）
 
 - 背景: 第1期の国内枠。ITパスポート・基本情報技術者・G検定と1資格1セッションで並行追加する（応用情報技術者は2027年度の再編のためオーナー判断で対象外）。ベンダーは並行セッションと共通の `vendor_ipa`（slug `ipa`、名称「IPA（情報処理技術者試験）」、sortOrder 60）。
