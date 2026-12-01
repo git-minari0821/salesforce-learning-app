@@ -1889,6 +1889,74 @@ const ipaInformationSecurityManagement: CertificationPipelineConfig = {
   initialGeneration: { maxApiCalls: 0, budgetMicrosUsd: 0 },
 };
 
+/** Databricks Certified Data Engineer Associate（2026-05-04 公開版、試験ガイド 2026-08-06 更新）。Databricks の無料入門資格。 */
+const databricksDataEngineerAssociate: CertificationPipelineConfig = {
+  vendor: {
+    id: "vendor_databricks",
+    slug: "databricks",
+    name: "Databricks",
+    sortOrder: 80,
+  },
+  outlineVerifiedAt: new Date("2026-12-01T00:00:00.000Z"),
+  certification: {
+    slug: "databricks-certified-data-engineer-associate",
+    name: "Databricks Certified Data Engineer Associate",
+    japaneseName: "Databricks 認定データエンジニア アソシエイト",
+    portalCategory: "Associate",
+    description:
+      "Databricks Data Intelligence Platform（Delta Lake・Unity Catalog・コンピュート）、Auto Loader・COPY INTO・Lakeflow Connect によるデータ取り込み、PySpark/SQL による変換とメダリオン構成、Lakeflow Jobs のオーケストレーション、Git フォルダーと Declarative Automation Bundles による CI/CD、Spark UI による性能分析と Liquid Clustering、Unity Catalog の権限・行フィルター・列マスクを学ぶ入門資格のコース",
+    // 公式: 採点対象45問（未採点を最大10問含むことがある）・90分・多肢選択式。
+    examDurationMinutes: 90,
+    examQuestionCount: 45,
+    // 合格点は非公表（統計的に設定）。アプリの判定の目安として70%。
+    passingScorePercent: 70,
+    difficultyLevel: 2,
+    recommendedStudyHoursMin: 40,
+    recommendedStudyHoursMax: 80,
+    prerequisiteText:
+      "なし（Databricks での6か月程度の実務経験と関連トレーニングを推奨）",
+    releaseName: "2026-05-04 公開版（試験ガイド 2026-08-06 更新）",
+    officialUrl:
+      "https://www.databricks.com/learn/certification/data-engineer-associate",
+    updateMemo:
+      "Databricks 公式の認定ページと試験ガイド（Exam Published 2026-05-04、Exam Guide Updated 2026-08-06）を2026-12-01に確認。採点対象45問＋未採点最大10問、90分、多肢選択式、英語・日本語・ポルトガル語（ブラジル）・韓国語、オンライン監督または試験会場、有効期間2年。合格点は非公表。分野比率 6/21/22/16/10/10/15%。",
+    sortOrder: 10,
+    categories: [
+      ["dbx-de-platform", "Databricks Intelligence Platform", 6],
+      ["dbx-de-ingestion", "データの取り込みとロード", 21],
+      ["dbx-de-transformation", "データ変換とモデリング", 22],
+      ["dbx-de-lakeflow-jobs", "Lakeflow Jobs の活用", 16],
+      ["dbx-de-cicd", "CI/CD の実装", 10],
+      ["dbx-de-troubleshooting", "トラブルシューティング・監視・最適化", 10],
+      ["dbx-de-governance", "ガバナンスとセキュリティ", 15],
+    ],
+  },
+  // API パイプラインは休眠。generationPrefix は記録用。
+  generationPrefix: "dormant-api-databricks-data-engineer-associate-v1",
+  reviewVersion: "session-review-v1",
+  // 品質ゲート（1資格60〜120問）に合わせて公開は60問。模試は本試験と同じ45問。
+  target: 60,
+  // 公式の分野比率（6/21/22/16/10/10/15%）に合わせた配分。
+  categoryTargets: [
+    ["dbx-de-platform", 3],
+    ["dbx-de-ingestion", 13],
+    ["dbx-de-transformation", 13],
+    ["dbx-de-lakeflow-jobs", 10],
+    ["dbx-de-cicd", 6],
+    ["dbx-de-troubleshooting", 6],
+    ["dbx-de-governance", 9],
+  ],
+  // 公開した60問の実績。
+  difficulties: [
+    ["EASY", 14],
+    ["MEDIUM", 32],
+    ["HARD", 14],
+  ],
+  totalBudgetMicrosUsd: 0,
+  maxApiCalls: 0,
+  initialGeneration: { maxApiCalls: 0, budgetMicrosUsd: 0 },
+};
+
 export const CERTIFICATION_PIPELINE_CONFIGS = [
   awsCloudPractitioner,
   awsAiPractitioner,
@@ -1918,6 +1986,7 @@ export const CERTIFICATION_PIPELINE_CONFIGS = [
   ipaFundamentalInformationTechnologyEngineer,
   ipaInformationSecurityManagement,
   jdlaGKentei,
+  databricksDataEngineerAssociate,
 ] as const;
 
 export function getCertificationPipelineConfig(slug: string) {
