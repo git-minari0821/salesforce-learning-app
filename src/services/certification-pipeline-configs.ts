@@ -1889,6 +1889,142 @@ const ipaInformationSecurityManagement: CertificationPipelineConfig = {
   initialGeneration: { maxApiCalls: 0, budgetMicrosUsd: 0 },
 };
 
+/** Databricks Certified Data Engineer Associate（2026-05-04 公開版、試験ガイド 2026-08-06 更新）。Databricks の無料入門資格。 */
+const databricksDataEngineerAssociate: CertificationPipelineConfig = {
+  vendor: {
+    id: "vendor_databricks",
+    slug: "databricks",
+    name: "Databricks",
+    sortOrder: 80,
+  },
+  outlineVerifiedAt: new Date("2026-12-01T00:00:00.000Z"),
+  certification: {
+    slug: "databricks-certified-data-engineer-associate",
+    name: "Databricks Certified Data Engineer Associate",
+    japaneseName: "Databricks 認定データエンジニア アソシエイト",
+    portalCategory: "Associate",
+    description:
+      "Databricks Data Intelligence Platform（Delta Lake・Unity Catalog・コンピュート）、Auto Loader・COPY INTO・Lakeflow Connect によるデータ取り込み、PySpark/SQL による変換とメダリオン構成、Lakeflow Jobs のオーケストレーション、Git フォルダーと Declarative Automation Bundles による CI/CD、Spark UI による性能分析と Liquid Clustering、Unity Catalog の権限・行フィルター・列マスクを学ぶ入門資格のコース",
+    // 公式: 採点対象45問（未採点を最大10問含むことがある）・90分・多肢選択式。
+    examDurationMinutes: 90,
+    examQuestionCount: 45,
+    // 合格点は非公表（統計的に設定）。アプリの判定の目安として70%。
+    passingScorePercent: 70,
+    difficultyLevel: 2,
+    recommendedStudyHoursMin: 40,
+    recommendedStudyHoursMax: 80,
+    prerequisiteText:
+      "なし（Databricks での6か月程度の実務経験と関連トレーニングを推奨）",
+    releaseName: "2026-05-04 公開版（試験ガイド 2026-08-06 更新）",
+    officialUrl:
+      "https://www.databricks.com/learn/certification/data-engineer-associate",
+    updateMemo:
+      "Databricks 公式の認定ページと試験ガイド（Exam Published 2026-05-04、Exam Guide Updated 2026-08-06）を2026-12-01に確認。採点対象45問＋未採点最大10問、90分、多肢選択式、英語・日本語・ポルトガル語（ブラジル）・韓国語、オンライン監督または試験会場、有効期間2年。合格点は非公表。分野比率 6/21/22/16/10/10/15%。",
+    sortOrder: 10,
+    categories: [
+      ["dbx-de-platform", "Databricks Intelligence Platform", 6],
+      ["dbx-de-ingestion", "データの取り込みとロード", 21],
+      ["dbx-de-transformation", "データ変換とモデリング", 22],
+      ["dbx-de-lakeflow-jobs", "Lakeflow Jobs の活用", 16],
+      ["dbx-de-cicd", "CI/CD の実装", 10],
+      ["dbx-de-troubleshooting", "トラブルシューティング・監視・最適化", 10],
+      ["dbx-de-governance", "ガバナンスとセキュリティ", 15],
+    ],
+  },
+  // API パイプラインは休眠。generationPrefix は記録用。
+  generationPrefix: "dormant-api-databricks-data-engineer-associate-v1",
+  reviewVersion: "session-review-v1",
+  // 品質ゲート（1資格60〜120問）に合わせて公開は60問。模試は本試験と同じ45問。
+  target: 60,
+  // 公式の分野比率（6/21/22/16/10/10/15%）に合わせた配分。
+  categoryTargets: [
+    ["dbx-de-platform", 3],
+    ["dbx-de-ingestion", 13],
+    ["dbx-de-transformation", 13],
+    ["dbx-de-lakeflow-jobs", 10],
+    ["dbx-de-cicd", 6],
+    ["dbx-de-troubleshooting", 6],
+    ["dbx-de-governance", 9],
+  ],
+  // 公開した60問の実績。
+  difficulties: [
+    ["EASY", 14],
+    ["MEDIUM", 32],
+    ["HARD", 14],
+  ],
+  totalBudgetMicrosUsd: 0,
+  maxApiCalls: 0,
+  initialGeneration: { maxApiCalls: 0, budgetMicrosUsd: 0 },
+};
+
+const databricksGenerativeAiEngineerAssociate: CertificationPipelineConfig = {
+  vendor: {
+    id: "vendor_databricks",
+    slug: "databricks",
+    name: "Databricks",
+    sortOrder: 80,
+  },
+  outlineVerifiedAt: new Date("2026-12-01T00:00:00.000Z"),
+  certification: {
+    slug: "databricks-certified-generative-ai-engineer-associate",
+    name: "Databricks Certified Generative AI Engineer Associate",
+    japaneseName: "Databricks 認定 Generative AI Engineer Associate",
+    portalCategory: "Associate",
+    description:
+      "プロンプト設計とチェーン設計、RAG 向けのチャンク分割・文書抽出・再ランキング、AI Search（旧 Vector Search）のインデックスとエンドポイントの選び方、MLflow によるエージェントの記録と Unity Catalog への登録、Model Serving・Foundation Model APIs・ai_query() によるデプロイと推論、ガードレールとライセンスの考え方、MLflow の評価・トレース・推論テーブルによる評価と監視を学ぶアソシエイト資格のコース",
+    examDurationMinutes: 90,
+    // 公式: 採点対象45問（未採点問題が最大10問加わることがある）。
+    examQuestionCount: 45,
+    // 合格点は非公表のため、アプリの判定の目安として70%。
+    passingScorePercent: 70,
+    difficultyLevel: 3,
+    recommendedStudyHoursMin: 40,
+    recommendedStudyHoursMax: 80,
+    prerequisiteText:
+      "なし（推奨: 試験ガイドの生成 AI ソリューション業務の実務経験6か月以上）",
+    releaseName: "Exam guide (Exam Published 2026-03-18)",
+    officialUrl:
+      "https://www.databricks.com/learn/certification/genai-engineer-associate",
+    updateMemo:
+      "Databricks 公式の認定ページと試験ガイド（Exam Published / Exam Guide Updated: 2026-03-18）を2026-12-01に確認。90分・採点対象45問（未採点最大10問）・英語/日本語/ポルトガル語(BR)/韓国語。合格点は非公表。分野 14/14/30/22/8/12%。",
+    sortOrder: 20,
+    categories: [
+      ["dbx-genai-design-applications", "Design Applications", 14],
+      ["dbx-genai-data-preparation", "Data Preparation", 14],
+      ["dbx-genai-application-development", "Application Development", 30],
+      [
+        "dbx-genai-assembling-deploying",
+        "Assembling and Deploying Applications",
+        22,
+      ],
+      ["dbx-genai-governance", "Governance", 8],
+      ["dbx-genai-evaluation-monitoring", "Evaluation and Monitoring", 12],
+    ],
+  },
+  // API パイプラインは休眠。generationPrefix は記録用。
+  generationPrefix: "dormant-api-dbx-genai-v1",
+  reviewVersion: "session-review-v1",
+  // 公式は採点対象45問だが、公開ゲート（1資格60〜120問）に合わせて60問を公開し、模試は45問とする（DECISIONS.md 参照）。
+  target: 60,
+  // 公式の重み（14/14/30/22/8/12%）を60問に最大剰余法で割り当てた配分（同率の端数は先の分野へ）。
+  categoryTargets: [
+    ["dbx-genai-design-applications", 9],
+    ["dbx-genai-data-preparation", 8],
+    ["dbx-genai-application-development", 18],
+    ["dbx-genai-assembling-deploying", 13],
+    ["dbx-genai-governance", 5],
+    ["dbx-genai-evaluation-monitoring", 7],
+  ],
+  difficulties: [
+    ["EASY", 12],
+    ["MEDIUM", 34],
+    ["HARD", 14],
+  ],
+  totalBudgetMicrosUsd: 0,
+  maxApiCalls: 0,
+  initialGeneration: { maxApiCalls: 0, budgetMicrosUsd: 0 },
+};
+
 const databricksDataAnalystAssociate: CertificationPipelineConfig = {
   vendor: {
     id: "vendor_databricks",
@@ -2005,6 +2141,8 @@ export const CERTIFICATION_PIPELINE_CONFIGS = [
   ipaFundamentalInformationTechnologyEngineer,
   ipaInformationSecurityManagement,
   jdlaGKentei,
+  databricksDataEngineerAssociate,
+  databricksGenerativeAiEngineerAssociate,
   databricksDataAnalystAssociate,
 ] as const;
 

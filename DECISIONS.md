@@ -19,6 +19,29 @@
 - 影響: 公開資格が1件増える。設定・ドキュメント以外のコード変更なし。
 - 代替案: 公開目標を45問にする（テストと品質ゲートの変更が必要なため不採用）。
 
+## Databricks Certified Generative AI Engineer Associate を 2026-03-18 公開の試験ガイドで作成し、公開60問・模試45問とする（2026-12-01）
+
+- 背景: 最終バッチ（Databricks 4資格・CCNA・LinuC）の1資格。ベンダーは並行セッションと共通の `vendor_databricks`（slug `databricks`、名称 Databricks、sortOrder 80）。
+- 公式情報（2026-12-01 確認）: 認定ページ（https://www.databricks.com/learn/certification/genai-engineer-associate）と試験ガイド PDF（ファイル名は august-2026 だが、表の記載は **Exam Published 2026-03-18 / Exam Guide Updated 2026-03-18**）。**90分・採点対象45問（多肢選択・複数選択）＋未採点最大10問**、受験料 200 USD、オンライン監督付き、**言語は英語・日本語・ポルトガル語(BR)・韓国語**、前提なし（推奨: 実務6か月以上）、有効期間2年。**合格点は非公表**（認定ページの FAQ）。分野は Design Applications 14% / Data Preparation 14% / Application Development 30% / Assembling and Deploying Apps 22% / Governance 8% / Evaluation and Monitoring 12%。ML コードは Python、ML 以外のデータ操作は SQL の場合あり。
+- 決定: slug `databricks-certified-generative-ai-engineer-associate`、portalCategory「Associate」、資格の sortOrder 20、Pro 限定（無料枠ではない）。公式の問題数は45問で固定だが、設定のテスト（1資格60〜120問の公開ゲート、CLAUDE.md §8）に合わせて **target 60（公開数）・examQuestionCount 45（模試＝本番の問題数）** とした。並行の Data Analyst Associate セッションと同じ扱い。分野別の目標は公式の重みを60問に最大剰余法で割り当てた 9/8/18/13/5/7。合格目安はアプリ独自に70%。
+- 現行ドキュメントとの名称差（2026-12-01、docs.databricks.com）: 試験ガイドの「Vector Search」は **Databricks AI Search（旧 Vector Search。API・SDK のパスや DatabricksVectorSearchIndex などの名前は従来のまま）**、「AI Gateway」は **Unity Gateway**、「Genie Spaces」は **Genie エージェント（Genie Agents）** に改称されていた。問題は現行名に「旧 …」を添えて出題した。使用量のシステムテーブルは現行ドキュメントの `system.ai_gateway.usage`。
+- 公式で確認できない・プレビューのため扱わなかった内容: Agent Bricks の Knowledge Assistant / Supervisor Agent は現行ドキュメントで「レガシー、新規には非推奨」、Information Extraction は現行ページに記載がないため出題しなかった。MLflow Prompt Registry（Beta）・本番監視のスコアラー登録（Beta）・Unity Gateway の組み込みガードレール（Beta）・Databricks Apps のユーザーの認可（Public Preview）・ワークスペースの MCP エンドポイント（Public Preview）・`vector_search()` SQL 関数（Public Preview）は製品機能としての出題を避け、ガードレールなどは一般的な考え方として出題した。ai_parse_document は GA/プレビューの表示を確認できず扱わなかった。
+- 作成とレビュー: 70問を作成（機械チェックで選択肢の類似と判定された1問は選択肢を書き直してから取り込み）。別コンテキストのレビュー（1回・全70問）は ACCEPTED 67 / ACCEPTED_WITH_NOTES 3 / NEEDS_REVISION 0 で、書き直しはなし。60問を公開（分野別 9/8/18/13/5/7、EASY 10 / MEDIUM 39 / HARD 11、模試有効）、予備10問は下書きのまま。
+- レビューの軽微な指摘（次回の改訂候補）: ツール実行順の問題の選択肢解説「取得でき」は「取得しようとし」が自然／recall@k とツール実行順の問題は HARD としては易しい／ハイブリッド検索の解説の BM25 は query 側のページには記載がない（AI Search の概要ページに Okapi BM25 の記載があることを執筆側で確認済み）。
+
+## Databricks Certified Data Engineer Associate を 2026-05-04 公開版で作成し、Databricks をベンダーとして追加する（2026-12-01）
+
+- 背景: 最終バッチ（Databricks 4資格・CCNA・LinuC レベル1）を1資格1セッションで並行追加する。本エントリは Databricks の最初の資格で、無料入門資格（slug `databricks-certified-data-engineer-associate`、PR #43 で `billing.ts` に登録済み）。ベンダーは並行セッションと共通の `vendor_databricks`（slug `databricks`、名称「Databricks」、sortOrder 80）。
+- 公式情報（2026-12-01 確認）:
+  - 認定ページ（https://www.databricks.com/learn/certification/data-engineer-associate）と試験ガイド PDF（Exam Guide August 2026）: **Exam Published 2026-05-04、Exam Guide Updated 2026-08-06**。採点対象45問（多肢選択式）＋未採点最大10問、90分、言語は英語・日本語・ポルトガル語（ブラジル）・韓国語、オンライン監督または試験会場、受験料 USD 200、前提条件なし（6か月程度の実務経験と関連トレーニングを推奨）、有効期間2年（Renewal Exam または現行の本試験で再認定）。**合格点は非公表**（統計的に設定）。
+  - 分野と比率: Databricks Intelligence Platform 6% / Data Ingestion and Loading 21% / Data Transformation and Modeling 22% / Working with Lakeflow Jobs 16% / Implementing CI/CD 10% / Troubleshooting, Monitoring, and Optimization 10% / Governance and Security 15%。
+- 決定: portalCategory「Associate」、資格の sortOrder 10。**本試験の問題数は45問で固定だが、公開は品質ゲート（1資格60〜120問、`certification-pipeline-configs.test.ts`）に合わせて60問**とし、模試は本試験と同じ90分・45問にした（examQuestionCount 45 ≤ target 60）。合格の目安は70%（公式は非公表）。分野は公式の7区分そのままで、60問を比率どおり 3/13/13/10/6/6/9 に配分。
+- 用語: 試験ガイドに合わせ、Declarative Automation Bundles（旧 Databricks Asset Bundles）、Databricks Git フォルダー（旧 Repos）、Lakeflow Jobs、Lakeflow パイプラインの現行名を使った。
+- 出題から外したもの（公式ドキュメントで Beta／Preview と表示、または確認できなかったもの）: ABAC の DENY ポリシー・メタストアレベルのポリシー（Beta）、テーブル更新トリガーの複数トリガー併用（Beta）、Git CLI アクセス（Public Preview）、Auto Loader の addNewColumnsWithTypeWidening（Public Preview）、マネージドテーブルの削除後の回復期間の変更（Public Preview）。試験ガイドにある DENY 権限は、Unity Catalog の権限リファレンスで一般的なテーブル権限としての DENY を確認できなかったため出題しない。クラスタ起動失敗・ライブラリ競合・OOM の診断は、該当する公式ページを特定できなかったため今回は扱わない。
+- レビュー: 別コンテキストのレビュー役1名が65問すべてを確認（本体50問を一括、品質ゲート対応の追加13問と分野比率合わせの追加2問を同じレビュー役が続けて確認）。結果は ACCEPTED 59 / ACCEPTED_WITH_NOTES 6 / NEEDS_REVISION 0。軽微な指摘（ストリーミングテーブルへの元データの更新・削除の扱いの説明が簡略、予測最適化の既定有効はアカウント作成時期による、production モードは run_as のサービスプリンシパルを推奨するが必須ではない、MySQL・PostgreSQL コネクタの提供状況の注記、集計の偏りの対策の言い切り、プリンシパル名のバッククォートは特殊文字を含む場合だけ必須）は記録して通した。
+- 影響: 65問作成し60問を公開（難易度 EASY 14 / MEDIUM 32 / HARD 14）、予備5問は下書き。Databricks ベンダーは公開スクリプトで表示に切り替わる。並行セッションの Databricks 資格は同じベンダーを共有する。
+- 代替案: 公開を本試験と同じ45問にする案は、品質ゲート（60問以上）を緩めることになるため採らなかった。
+
 ## IPA 情報セキュリティマネジメント試験（SG）を現行シラバス Ver.4.1 で作成する（2026-12-01）
 
 - 背景: 第1期の国内枠。ITパスポート・基本情報技術者・G検定と1資格1セッションで並行追加する（応用情報技術者は2027年度の再編のためオーナー判断で対象外）。ベンダーは並行セッションと共通の `vendor_ipa`（slug `ipa`、名称「IPA（情報処理技術者試験）」、sortOrder 60）。
