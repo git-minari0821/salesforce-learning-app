@@ -40,6 +40,18 @@
 - 扱わなかったもの: 試験ガイドにある Gemini Enterprise Agent Platform（旧 Vertex AI Agent Engine / Workbench）の Agent Runtime、Gemini Cloud Assist、Gemini CLI、Google Antigravity、Application Design Center、Cloud Hub、Database Center、Fabric FAST、Google Cloud Managed Lustre は、改称・提供開始が新しく、操作や仕様を公式ドキュメントで確かめきれなかったため出題しなかった。GPU / TPU の選び分けも今回は見送った。次回の改訂候補とする。
 - 運用メモ: 取り込みは5問ずつ、レビューの記録は10件ずつ行った。
 
+## Google Cloud Professional Data Engineer は試験ガイド v4.2 で作成する（2026-12-01）
+
+- 背景: 第1期の Google Cloud 4資格（ACE / PCA / PDE / PMLE）を1資格1セッションで並行追加する。本エントリは PDE。
+- 公式の認定ページ（https://cloud.google.com/learn/certification/data-engineer）と試験ガイド（PDF、v4.2）を 2026-12-01 に確認。**120分・40〜50問（単一選択・複数選択）・日本語あり・200 USD**、有効期間2年、前提資格なし（業界経験3年以上・うち Google Cloud でのデータソリューション設計・管理1年以上を推奨）。合格点は非公表。新版・終了の告知なし。更新試験（60分・20問）は別にあるが対象外。
+- 分野と比率: 1 Designing data processing systems ~22% / 2 Ingesting and processing the data ~25% / 3 Storing the data ~20% / 4 Preparing and using data for analysis ~15% / 5 Maintaining and automating data workloads ~18%。
+- 決定: アプリの試験形式は 120分・50問（公式範囲の上限）・合格 70%（目安）。portalCategory は Professional、sortOrder 51。問題数が固定でないため目標は60問とし、公式比率を按分して 13/15/12/9/11。プロフェッショナル資格のためシナリオ型の HARD を厚くした。
+- 63問を作成（分野別 14/16/13/9/11、EASY 6 / MEDIUM 30 / HARD 27）。sourceUrl は全件 HTTP 200 を確認し、リダイレクトする URL は移転先に差し替えた。主要な事実は公式ドキュメントで確認し、執筆後に別のサブエージェントで sourceUrl と記述を照合して矛盾なし。別コンテキストのレビューで ACCEPTED 60 / ACCEPTED_WITH_NOTES 3 / NEEDS_REVISION 0。公開スクリプトが分野目標どおり60問を公開（EASY 6 / MEDIUM 30 / HARD 24）、HARD の予備3問は下書きのまま。設定の難易度配分は公開結果に合わせた。
+- 名称: docs.cloud.google.com 上で次の改称を確認し、現行名（必要に応じて旧名併記）を使った。Dataproc → **Managed Service for Apache Spark**（クラスタ版・serverless 版）、Dataplex Universal Catalog → **Knowledge Catalog**、Analytics Hub → **BigQuery sharing**、Cloud DLP → **Sensitive Data Protection**。試験ガイド v4.2 は旧名のままのため、問題文では「（旧 Dataproc）」のように併記した。BigQuery editions、Managed Service for Apache Kafka も現行名で出題。
+- レビューの軽微な指摘（次回の改訂候補）: 誤答の解説2問で検索インデックスを「テキスト検索向け」と書いているのは言い過ぎ（等価検索の高速化にも使える）／Memorystore の問題は正解が明らかで HARD は高すぎる（予備で未公開）。照合時のメモ: BigQuery の ML.GENERATE_TEXT / ML.GENERATE_EMBEDDING は現行も使えるが、公式は新しいクエリに AI.GENERATE_TEXT / AI.GENERATE_EMBEDDING を推奨している。長期保存（90日）・許容遅延の問題は sourceUrl のページだけでは記述の一部しか裏付けられない（事実は正しい）。
+- 扱わなかったもの: Gemini in BigQuery などによる LLM のクエリ生成（試験ガイド 1.2）と、プレビュー機能（Knowledge Catalog の軽量プロファイリング、Kafka のスキーマ レジストリなど）は、仕様の変化が速いため出題しなかった。
+- 運用メモ: 問題文・解説に「流出」「ダンプ」を含むと機械チェック（DUMP_LANGUAGE）で弾かれるため「持ち出し」と書いた。取り込みは5問ずつ、レビューの記録は10件ずつ行った。
+
 ## Azure Solutions Architect Expert は AZ-305（Skills measured as of 2026-04-17）で作成する（2026-12-01）
 
 - 背景: 第1期の Azure 6資格（AZ-104 / AZ-204 / AI-102 / DP-900 / SC-900 / AZ-305）を1資格1セッションで並行追加する。本エントリは AZ-305。
