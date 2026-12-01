@@ -15,6 +15,18 @@
 - レビューの軽微な指摘（次回の改訂候補）: O11 の「バージョン」が ODC の「リビジョン」に当たるという補足が出典ページにない（Publishing your assets には記載あり）／アプリ間の関係で DB 制約が作られない点は出典を ODC for O11 developers にするとよい／SQL の Max. Records の誤答解説を「Count が全件数を表さなくなるため別クエリが必要」と具体化／集約の非同期実行の根拠は best practices のページ／Refresh Data の問題の誤答「Only on Demand から変更しない」の文が分かりにくい／BinaryData は「計算に使えない」までが記載で、= 比較の可否は明記されていない。
 - 運用メモ: レビュー役のサブエージェントは利用上限で一度中断し、上限のリセット後に再開して全問を書き直した。記録は12件ずつ6回。
 
+## Google Cloud Associate Cloud Engineer を現行の試験ガイドで作成する（2026-12-01）
+
+- 背景: 第1期の Google Cloud 4資格（ACE / PCA / PDE / PMLE）と OutSystems Associate Developer を1資格1セッションで並行追加する。本エントリは Associate Cloud Engineer。
+- 公式の認定ページ（cloud.google.com/learn/certification/cloud-engineer）と試験ガイド（PDF、版・日付の記載なし）を 2026-12-01 に確認。2時間・50〜60問（単一選択・複数選択）・125 USD・日本語あり・有効期間3年・推奨経験は Google Cloud の実務6か月以上。合格点は非公表。分野は Section 1 ~20% / Section 2 ~30% / Section 3 ~30% / Section 4 ~20%。新版・後継の告知なし（短縮版の更新試験 20問・1時間・英語/日本語が別にある）。
+- 決定: **現行の試験ガイドで作成する。** アプリの試験形式は 120分・55問（50〜60問の中央）・合格 70%（目安、公式は非公表）。portalCategory は Associate、sortOrder 41（ベンダー Google Cloud、vendor sortOrder 40）。
+- 目標60問の分野別配分は公式の比率どおり 12/18/18/12。64問を作成（13/19/19/13、EASY 15 / MEDIUM 33 / HARD 16）。執筆後に全 sourceUrl（docs.cloud.google.com）を別のサブエージェントで照合し、次を直した: 課金データの BigQuery エクスポートの遡及範囲（データセットのロケーションで異なるため断定を削除）、アラートのみの予算と上限付き予算の区別、組織のポリシーの制約名（マネージド制約 `compute.managed.vmExternalIpAccess` / `iam.managed.disableServiceAccountKeyCreation` を併記）、GKE のクラスタ種別（「マルチゾーン」はノード配置の設定でありクラスタ種別ではない）、権限借用に必要なのは `iam.serviceAccounts.getAccessToken` 権限であること、請求先アカウントのリンク権限の問題は請求先アカウント ユーザー ロールを問う形に差し替え。
+- 別コンテキストのレビューで ACCEPTED 62 / NEEDS_REVISION 2。60問を公開（EASY 14 / MEDIUM 32 / HARD 14）、予備4問は下書きのまま。
+- NEEDS_REVISION の2問（分野目標を満たせたため書き直さず、下書きのまま公開対象外）: (1) kubectl の接続設定の問題で、誤答 `gcloud container clusters resize my-cluster` の解説が「ノードがすべて削除される」としていた（実際は `--num-nodes` が必須で、指定しなければエラーになる）。(2) 期限付きアクセスの問題で、正解が「閲覧者ロールのバインディングに IAM 条件を設定」としていたが、基本ロール（オーナー・編集者・閲覧者）には IAM 条件を付けられない。
+- 名称: 試験ガイドの現行名に合わせ、Cloud Run functions、Cloud NGFW（ネットワーク ファイアウォール ポリシー、セキュアタグ）、Workforce / Workload Identity Federation、Workload Identity Federation for GKE を使った。
+- 扱わなかったもの: 試験ガイドにある Gemini Enterprise Agent Platform（旧 Vertex AI Agent Engine / Workbench）の Agent Runtime、Gemini Cloud Assist、Gemini CLI、Google Antigravity、Application Design Center、Cloud Hub、Database Center、Fabric FAST、Google Cloud Managed Lustre は、改称・提供開始が新しく、操作や仕様を公式ドキュメントで確かめきれなかったため出題しなかった。GPU / TPU の選び分けも今回は見送った。次回の改訂候補とする。
+- 運用メモ: 取り込みは5問ずつ、レビューの記録は10件ずつ行った。
+
 ## Azure Solutions Architect Expert は AZ-305（Skills measured as of 2026-04-17）で作成する（2026-12-01）
 
 - 背景: 第1期の Azure 6資格（AZ-104 / AZ-204 / AI-102 / DP-900 / SC-900 / AZ-305）を1資格1セッションで並行追加する。本エントリは AZ-305。

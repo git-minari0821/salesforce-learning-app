@@ -253,6 +253,71 @@ const googleCloudDigitalLeader: CertificationPipelineConfig = {
 };
 
 /**
+ * Google Cloud Associate Cloud Engineer。2026-12-01 に公式の認定ページと試験ガイドで確認。
+ * 2時間・50〜60問（単一選択・複数選択）・日本語あり・125 USD・有効期間3年。合格点は非公表。
+ * 分野 ~20 / ~30 / ~30 / ~20%。新版・後継の告知なし（短縮版の更新試験 20問・1時間が別にある）。
+ */
+const googleCloudAssociateCloudEngineer: CertificationPipelineConfig = {
+  vendor: {
+    id: "vendor_google_cloud",
+    slug: "google-cloud",
+    name: "Google Cloud",
+    sortOrder: 40,
+  },
+  outlineVerifiedAt: new Date("2026-12-01T00:00:00.000Z"),
+  certification: {
+    slug: "google-cloud-associate-cloud-engineer",
+    name: "Google Cloud Certified Associate Cloud Engineer",
+    japaneseName: "Google Cloud 認定 Associate Cloud Engineer",
+    portalCategory: "Associate",
+    description:
+      "プロジェクトと請求の準備、Compute Engine・GKE・Cloud Run・ストレージ・ネットワークの構築と運用、監視とロギング、IAM とサービス アカウントを、Google Cloud の実務操作に沿って学ぶアソシエイト資格のコース",
+    examDurationMinutes: 120,
+    // 公式は50〜60問。アプリの模試は中央の55問とする。
+    examQuestionCount: 55,
+    // 合格点は非公表のため、アプリの判定の目安として70%。
+    passingScorePercent: 70,
+    difficultyLevel: 2,
+    recommendedStudyHoursMin: 40,
+    recommendedStudyHoursMax: 80,
+    prerequisiteText: "なし（Google Cloud の実務経験6か月以上を推奨）",
+    releaseName: "Certification exam guide（2026-12-01 確認）",
+    officialUrl: "https://cloud.google.com/learn/certification/cloud-engineer",
+    updateMemo:
+      "Google Cloud 公式の認定ページと試験ガイドを2026-12-01に確認。2時間・50〜60問・日本語あり・分野 ~20/~30/~30/~20%。合格点は非公表。",
+    sortOrder: 41,
+    categories: [
+      ["setup-environment", "Setting up a cloud solution environment", 20],
+      ["plan-implement", "Planning and implementing a cloud solution", 30],
+      [
+        "operations",
+        "Ensuring the successful operation of a cloud solution",
+        30,
+      ],
+      ["access-security", "Configuring access and security", 20],
+    ],
+  },
+  // API パイプラインは休眠。generationPrefix は記録用。
+  generationPrefix: "dormant-api-gcp-ace-v1",
+  reviewVersion: "session-review-v1",
+  target: 60,
+  categoryTargets: [
+    ["setup-environment", 12],
+    ["plan-implement", 18],
+    ["operations", 18],
+    ["access-security", 12],
+  ],
+  difficulties: [
+    ["EASY", 14],
+    ["MEDIUM", 32],
+    ["HARD", 14],
+  ],
+  totalBudgetMicrosUsd: 0,
+  maxApiCalls: 0,
+  initialGeneration: { maxApiCalls: 0, budgetMicrosUsd: 0 },
+};
+
+/**
  * AWS AI Practitioner（AIF-C01）。2026-11-30 に公式の認定ページと Exam Guide v1.2（2026-10-29）で確認。
  * 65問（採点対象50＋採点対象外15）・90分・合格700/1000・日本語あり・100 USD。新版・終了の告知なし
  * （伊・独の言語版のみ 2026-10-15 以降に終了）。
@@ -1381,6 +1446,7 @@ export const CERTIFICATION_PIPELINE_CONFIGS = [
   azureAiCloudDeveloperAssociate,
   azureSolutionsArchitectExpert,
   googleCloudDigitalLeader,
+  googleCloudAssociateCloudEngineer,
   securityComplianceIdentityFundamentals,
   outsystemsAssociateDeveloper,
 ] as const;
