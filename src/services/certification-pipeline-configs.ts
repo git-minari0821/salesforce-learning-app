@@ -1889,6 +1889,71 @@ const ipaInformationSecurityManagement: CertificationPipelineConfig = {
   initialGeneration: { maxApiCalls: 0, budgetMicrosUsd: 0 },
 };
 
+/** Databricks Certified Machine Learning Associate（2026-12-09 からの新試験の出題範囲に合わせる。DECISIONS.md 参照）。 */
+const databricksMachineLearningAssociate: CertificationPipelineConfig = {
+  vendor: {
+    id: "vendor_databricks",
+    slug: "databricks",
+    name: "Databricks",
+    sortOrder: 80,
+  },
+  outlineVerifiedAt: new Date("2026-12-01T00:00:00.000Z"),
+  certification: {
+    slug: "databricks-certified-machine-learning-associate",
+    name: "Databricks Certified Machine Learning Associate",
+    japaneseName: "Databricks 認定 Machine Learning Associate",
+    portalCategory: "Associate",
+    description:
+      "Unity Catalog の Feature Engineering と MLflow（トラッキング・Autologging・Unity Catalog のモデルレジストリとエイリアス）、Spark DataFrame での探索・前処理、学習パイプライン・交差検証・Optuna によるチューニングと評価指標・SHAP、Model Serving によるバッチ／リアルタイム／ストリーミング推論とデータプロファイリングによるドリフト監視を学ぶ、Databricks での機械学習の基本を問うアソシエイト資格のコース",
+    examDurationMinutes: 90,
+    // 2026-12-09 からの新試験は採点対象45問（旧試験は48問）。アプリの模試は45問。
+    examQuestionCount: 45,
+    // 合格点は非公表のため、アプリの判定の目安として70%。
+    passingScorePercent: 70,
+    difficultyLevel: 3,
+    recommendedStudyHoursMin: 40,
+    recommendedStudyHoursMax: 80,
+    prerequisiteText:
+      "なし（推奨: 試験ガイドの機械学習タスクを Databricks で6か月以上実践した経験と関連トレーニング）",
+    releaseName: "Exam Guide updated 2026-11-10（新試験 2026-12-09〜）",
+    officialUrl:
+      "https://www.databricks.com/learn/certification/machine-learning-associate",
+    updateMemo:
+      "Databricks 公式の認定ページと試験ガイド（Exam Guide Updated 2026-11-10、Webassessor の新試験は 2026-12-09 から、現行試験は 2026-12-08 まで）を2026-12-01に確認。新試験: 90分・採点対象45問（未採点最大10問）・択一／複数選択、言語は英語（他言語は順次）。現行試験: 48問、英語/日本語/pt-BR/韓国語。合格点は非公表。新試験の分野 36/20/31/13%。",
+    sortOrder: 40,
+    categories: [
+      ["dbxml-databricks-ml", "Databricks Machine Learning", 36],
+      ["dbxml-data-processing", "Data Processing", 20],
+      ["dbxml-model-development", "Model Development", 31],
+      [
+        "dbxml-deployment-monitoring",
+        "Model Deployment and Monitoring",
+        13,
+      ],
+    ],
+  },
+  // API パイプラインは休眠。generationPrefix は記録用。
+  generationPrefix: "dormant-api-dbx-ml-associate-v1",
+  reviewVersion: "session-review-v1",
+  // 試験は45問だが、アプリの公開下限（60問）に合わせて60問とする。
+  target: 60,
+  // 新試験の重み（36/20/31/13%）を60問に最大剰余法で割り当てた配分。
+  categoryTargets: [
+    ["dbxml-databricks-ml", 22],
+    ["dbxml-data-processing", 12],
+    ["dbxml-model-development", 18],
+    ["dbxml-deployment-monitoring", 8],
+  ],
+  difficulties: [
+    ["EASY", 12],
+    ["MEDIUM", 34],
+    ["HARD", 14],
+  ],
+  totalBudgetMicrosUsd: 0,
+  maxApiCalls: 0,
+  initialGeneration: { maxApiCalls: 0, budgetMicrosUsd: 0 },
+};
+
 export const CERTIFICATION_PIPELINE_CONFIGS = [
   awsCloudPractitioner,
   awsAiPractitioner,
@@ -1918,6 +1983,7 @@ export const CERTIFICATION_PIPELINE_CONFIGS = [
   ipaFundamentalInformationTechnologyEngineer,
   ipaInformationSecurityManagement,
   jdlaGKentei,
+  databricksMachineLearningAssociate,
 ] as const;
 
 export function getCertificationPipelineConfig(slug: string) {
