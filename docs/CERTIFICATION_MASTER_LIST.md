@@ -27,6 +27,7 @@
    - AI-102（Azure AI Engineer Associate）は 2026-06-30 に終了済みのため、後継の **AI-103（Azure AI Apps and Agents Developer Associate、Skills measured as of 2026-04-16）** で作成し、2026-12-01 に60問で公開済み（63問作成・レビュー全問合格、分野別 16/20/8/8/8、予備3問は下書きのまま）
    - Azure Data Fundamentals（DP-900、Skills measured as of 2026-07-21、終了・後継の告知なし）は 2026-12-01 に60問で公開済み（63問作成・レビュー全問合格、分野別 17/14/11/18、予備3問は下書きのまま）
 3. **Google Cloud**: Associate Cloud Engineer / Professional Cloud Architect / Professional Data Engineer / Professional Machine Learning Engineer
+   - Professional Cloud Architect（標準試験の試験ガイド、ケーススタディ v6.1。120分・50〜60問・日本語あり）は 2026-12-01 に60問で公開済み（64問作成・レビュー全問合格、分野別 15/11/10/9/8/7、予備4問は下書きのまま）。更新用の短縮版（Renewal exam）は対象外
    - Associate Cloud Engineer（2時間・50〜60問・日本語あり、分野 ~20/~30/~30/~20%、後継の告知なし）は 2026-12-01 に60問で公開済み（64問作成・レビュー 62問合格／2問は解説の誤りで下書きのまま、分野別 12/18/18/12、予備4問は下書きのまま）
 4. **Salesforce**: Agentforce Specialist / Data Cloud（Data 360）Consultant
    - Agentforce Specialist は公開済み。現行の試験ガイドとの差分を確認し、改訂として扱う（扱いはオーナーに確認）
@@ -99,7 +100,7 @@
 |---|---|
 | 基礎 | Cloud Digital Leader / Generative AI Leader |
 | アソシエイト | Cloud Engineer **公開済み60問** / Google Workspace Administrator / Data Practitioner |
-| プロフェッショナル | Agentic Architect / Cloud Architect / Cloud Database Engineer / Cloud Developer / Data Engineer / Cloud DevOps Engineer / Cloud Security Engineer / Cloud Network Engineer / Machine Learning Engineer / Security Operations Engineer |
+| プロフェッショナル | Agentic Architect / Cloud Architect **公開済み60問** / Cloud Database Engineer / Cloud Developer / Data Engineer / Cloud DevOps Engineer / Cloud Security Engineer / Cloud Network Engineer / Machine Learning Engineer / Security Operations Engineer |
 
 - 日本語: 公式ページは日本語で提供（試験ごとの日本語可否は要確認）。受験者規模: 非公表。
 
