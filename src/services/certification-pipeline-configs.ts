@@ -1957,6 +1957,65 @@ const databricksDataEngineerAssociate: CertificationPipelineConfig = {
   initialGeneration: { maxApiCalls: 0, budgetMicrosUsd: 0 },
 };
 
+/** インフラ: Cisco CCNA（200-301 CCNA v2.0。2027-02-03 から出題、v1.1 は 2027-02-02 まで）。Cisco の無料入門資格。 */
+const ciscoCcna: CertificationPipelineConfig = {
+  vendor: {
+    id: "vendor_cisco",
+    slug: "cisco",
+    name: "Cisco",
+    sortOrder: 90,
+  },
+  outlineVerifiedAt: new Date("2026-12-01T00:00:00.000Z"),
+  certification: {
+    slug: "cisco-ccna",
+    name: "Cisco Certified Network Associate (CCNA)",
+    japaneseName: "CCNA（Cisco 認定ネットワーク アソシエイト）",
+    portalCategory: "Associate",
+    description:
+      "Cisco の CCNA 試験（200-301 CCNA v2.0、2027-02-03 から出題）の出題範囲に沿って、ネットワーク基盤と接続、スイッチング、IP ルーティング、ネットワークサービスとセキュリティ、AI とネットワーク運用管理を学ぶコース",
+    // 公式: 120分。問題数・合格点は非公表。アプリの模試は独自設定。
+    examDurationMinutes: 120,
+    examQuestionCount: 60,
+    passingScorePercent: 70,
+    difficultyLevel: 2,
+    recommendedStudyHoursMin: 120,
+    recommendedStudyHoursMax: 250,
+    prerequisiteText: "なし（公式の前提条件なし）",
+    releaseName: "200-301 CCNA v2.0（2027-02-03 から出題。2026-12-01 確認）",
+    officialUrl:
+      "https://www.cisco.com/site/us/en/learn/training-certifications/certifications/enterprise/ccna/index.html",
+    updateMemo:
+      "CCNA v2.0（200-301 CCNA v2.0、2027-02-03 から出題。v1.1 は 2027-02-02 まで受験可）を対象に作成。Cisco 公式の CCNA ページと v2.0 Exam Topics を2026-12-01に確認。120分、英語・日本語、問題数と合格点は非公表のため模試はアプリ独自設定。分野と配点は公式の5分野（25/25/20/20/10%）。v2.0 で外れたトピックは扱わない。",
+    sortOrder: 10,
+    categories: [
+      ["network-infrastructure", "ネットワーク基盤と接続", 25],
+      ["switching-network-access", "スイッチングとネットワークアクセス", 25],
+      ["ip-routing", "IP ルーティング", 20],
+      ["network-services-security", "ネットワークサービスとセキュリティ", 20],
+      ["ai-network-operations", "AI とネットワーク運用・管理", 10],
+    ],
+  },
+  // API パイプラインは休眠。generationPrefix は記録用。
+  generationPrefix: "dormant-api-cisco-ccna-v1",
+  reviewVersion: "session-review-v1",
+  target: 60,
+  categoryTargets: [
+    ["network-infrastructure", 15],
+    ["switching-network-access", 15],
+    ["ip-routing", 12],
+    ["network-services-security", 12],
+    ["ai-network-operations", 6],
+  ],
+  difficulties: [
+    ["EASY", 12],
+    ["MEDIUM", 32],
+    ["HARD", 16],
+  ],
+  totalBudgetMicrosUsd: 0,
+  maxApiCalls: 0,
+  initialGeneration: { maxApiCalls: 0, budgetMicrosUsd: 0 },
+};
+
 export const CERTIFICATION_PIPELINE_CONFIGS = [
   awsCloudPractitioner,
   awsAiPractitioner,
@@ -1987,6 +2046,7 @@ export const CERTIFICATION_PIPELINE_CONFIGS = [
   ipaInformationSecurityManagement,
   jdlaGKentei,
   databricksDataEngineerAssociate,
+  ciscoCcna,
 ] as const;
 
 export function getCertificationPipelineConfig(slug: string) {
