@@ -41,6 +41,8 @@
    - G検定（シラバス2024 第1.4版、2026-05-11。G2024#6 から適用。オンライン100分・145問程度、合格基準・配点は非公表）は 2026-12-01 に60問で公開済み（67問作成・レビュー全問合格、分野別 7/10/11/8/6/5/7/6、予備7問は下書きのまま）。JDLA をベンダーに追加。分野はアプリ独自の8区分（DECISIONS.md 参照）
 7. **インフラ**: CCNA（v2.0）/ LinuC レベル1
    - CCNA は v2.0（2027-02-03〜、日本語あり）の注記を Cisco 公式で確認してから着手する
+8. **Databricks**（最終バッチ、オーナー指示で追加）
+   - Generative AI Engineer Associate（試験ガイド Exam Published 2026-03-18。90分・採点対象45問・英語/日本語/ポルトガル語(BR)/韓国語、合格点は非公表）は 2026-12-01 に60問で公開済み（70問作成・レビュー全問合格、分野別 9/8/18/13/5/7、模試は45問、予備10問は下書きのまま）。Pro 限定。Vector Search は現行名「AI Search」、AI Gateway は「Unity Gateway」で出題（DECISIONS.md 参照）
 
 - 第2期以降: 上記以外のすべて。例として AWS の Generative AI Developer - Professional / Security - Specialty（DevOps Engineer - Professional はオーナー指示で前倒しし公開済み）
 - 進め方: **資格ごとに新しいセッションで開始**する（コンテキストを小さく保つため）。各セッションは CLAUDE.md・本リスト・docs/QUESTION_AUTHORING.md を読んでから始める。

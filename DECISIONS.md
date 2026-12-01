@@ -1,5 +1,15 @@
 # Architecture Decision Records
 
+## Databricks Certified Generative AI Engineer Associate を 2026-03-18 公開の試験ガイドで作成し、公開60問・模試45問とする（2026-12-01）
+
+- 背景: 最終バッチ（Databricks 4資格・CCNA・LinuC）の1資格。ベンダーは並行セッションと共通の `vendor_databricks`（slug `databricks`、名称 Databricks、sortOrder 80）。
+- 公式情報（2026-12-01 確認）: 認定ページ（https://www.databricks.com/learn/certification/genai-engineer-associate）と試験ガイド PDF（ファイル名は august-2026 だが、表の記載は **Exam Published 2026-03-18 / Exam Guide Updated 2026-03-18**）。**90分・採点対象45問（多肢選択・複数選択）＋未採点最大10問**、受験料 200 USD、オンライン監督付き、**言語は英語・日本語・ポルトガル語(BR)・韓国語**、前提なし（推奨: 実務6か月以上）、有効期間2年。**合格点は非公表**（認定ページの FAQ）。分野は Design Applications 14% / Data Preparation 14% / Application Development 30% / Assembling and Deploying Apps 22% / Governance 8% / Evaluation and Monitoring 12%。ML コードは Python、ML 以外のデータ操作は SQL の場合あり。
+- 決定: slug `databricks-certified-generative-ai-engineer-associate`、portalCategory「Associate」、資格の sortOrder 20、Pro 限定（無料枠ではない）。公式の問題数は45問で固定だが、設定のテスト（1資格60〜120問の公開ゲート、CLAUDE.md §8）に合わせて **target 60（公開数）・examQuestionCount 45（模試＝本番の問題数）** とした。並行の Data Analyst Associate セッションと同じ扱い。分野別の目標は公式の重みを60問に最大剰余法で割り当てた 9/8/18/13/5/7。合格目安はアプリ独自に70%。
+- 現行ドキュメントとの名称差（2026-12-01、docs.databricks.com）: 試験ガイドの「Vector Search」は **Databricks AI Search（旧 Vector Search。API・SDK のパスや DatabricksVectorSearchIndex などの名前は従来のまま）**、「AI Gateway」は **Unity Gateway**、「Genie Spaces」は **Genie エージェント（Genie Agents）** に改称されていた。問題は現行名に「旧 …」を添えて出題した。使用量のシステムテーブルは現行ドキュメントの `system.ai_gateway.usage`。
+- 公式で確認できない・プレビューのため扱わなかった内容: Agent Bricks の Knowledge Assistant / Supervisor Agent は現行ドキュメントで「レガシー、新規には非推奨」、Information Extraction は現行ページに記載がないため出題しなかった。MLflow Prompt Registry（Beta）・本番監視のスコアラー登録（Beta）・Unity Gateway の組み込みガードレール（Beta）・Databricks Apps のユーザーの認可（Public Preview）・ワークスペースの MCP エンドポイント（Public Preview）・`vector_search()` SQL 関数（Public Preview）は製品機能としての出題を避け、ガードレールなどは一般的な考え方として出題した。ai_parse_document は GA/プレビューの表示を確認できず扱わなかった。
+- 作成とレビュー: 70問を作成（機械チェックで選択肢の類似と判定された1問は選択肢を書き直してから取り込み）。別コンテキストのレビュー（1回・全70問）は ACCEPTED 67 / ACCEPTED_WITH_NOTES 3 / NEEDS_REVISION 0 で、書き直しはなし。60問を公開（分野別 9/8/18/13/5/7、EASY 10 / MEDIUM 39 / HARD 11、模試有効）、予備10問は下書きのまま。
+- レビューの軽微な指摘（次回の改訂候補）: ツール実行順の問題の選択肢解説「取得でき」は「取得しようとし」が自然／recall@k とツール実行順の問題は HARD としては易しい／ハイブリッド検索の解説の BM25 は query 側のページには記載がない（AI Search の概要ページに Okapi BM25 の記載があることを執筆側で確認済み）。
+
 ## IPA 情報セキュリティマネジメント試験（SG）を現行シラバス Ver.4.1 で作成する（2026-12-01）
 
 - 背景: 第1期の国内枠。ITパスポート・基本情報技術者・G検定と1資格1セッションで並行追加する（応用情報技術者は2027年度の再編のためオーナー判断で対象外）。ベンダーは並行セッションと共通の `vendor_ipa`（slug `ipa`、名称「IPA（情報処理技術者試験）」、sortOrder 60）。
