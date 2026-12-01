@@ -1,5 +1,5 @@
 import { ImageResponse } from "next/og";
-import { APP_NAME } from "@/lib/brand";
+import { APP_NAME, APP_NAME_LATIN } from "@/lib/brand";
 
 export const alt = `${APP_NAME} - certification practice, mock exams, review and analytics`;
 export const size = { width: 1200, height: 630 };
@@ -37,7 +37,7 @@ export default function OpenGraphImage() {
             letterSpacing: 4,
           }}
         >
-          IT CERTIFICATION LEARNING
+          {`${APP_NAME_LATIN.toUpperCase()} · IT CERTIFICATION LEARNING`}
         </div>
         <div
           style={{
@@ -47,7 +47,7 @@ export default function OpenGraphImage() {
             marginTop: 30,
           }}
         >
-          Salesforce certification learning,
+          IT certification learning,
         </div>
         <div
           style={{
@@ -78,7 +78,8 @@ export default function OpenGraphImage() {
             marginTop: 34,
           }}
         >
-          Independent learning service · Not affiliated with Salesforce or AWS
+          Independent learning service · Not affiliated with any certification
+          vendor
         </div>
       </div>
     </div>,

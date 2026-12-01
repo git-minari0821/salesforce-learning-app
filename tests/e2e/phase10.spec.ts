@@ -50,7 +50,7 @@ test("ログイン済みLPと学習用ヘッダーを分離する", async ({ pag
   await page.goto("/dashboard", { waitUntil: "networkidle" });
   await expect(
     page.getByRole("link", {
-      name: "Salesforce Learning Platform トップへ",
+      name: "トケル トップへ",
     }),
   ).toHaveAttribute("href", "/");
   await expect(

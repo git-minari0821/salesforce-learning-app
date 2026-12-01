@@ -2,8 +2,8 @@ import { safeJsonLd } from "@/lib/seo";
 
 export const faqItems = [
   [
-    "Salesforce・AWSの公式サービスですか？",
-    "いいえ。Salesforce、AWSなど各資格の提供元とは関係のない非公式の資格学習サービスです。",
+    "各資格の提供元（Salesforce・AWSなど）の公式サービスですか？",
+    "いいえ。Salesforce、AWS、Azure、Google Cloud、OutSystemsなど各資格の提供元とは関係のない非公式の資格学習サービスです。",
   ],
   [
     "無料で利用できますか？",

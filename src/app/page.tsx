@@ -17,12 +17,12 @@ import {
   getPublicLearningStats,
 } from "@/services/public-stats-service";
 import { FaqSection } from "@/components/marketing/faq-section";
+import { APP_NAME, SUPPORTED_VENDORS_TEXT } from "@/lib/brand";
 import { createPublicMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = createPublicMetadata({
-  title: "Salesforce資格学習を、もっと効率的に",
-  description:
-    "オリジナル問題、模試、復習、学習分析を一つにまとめたSalesforce資格学習サービスです。",
+  title: `${APP_NAME} | IT資格学習を、もっと効率的に`,
+  description: `オリジナル問題、模試、復習、学習分析を一つにまとめた、${SUPPORTED_VENDORS_TEXT}のIT資格学習サービスです。`,
   path: "/",
 });
 
@@ -34,6 +34,11 @@ const features = [
   [CalendarDays, "学習カレンダー", "毎日の積み重ねと連続学習を確認"],
   [ShieldCheck, "レビュー済み問題", "独立レビューを通過したオリジナル教材"],
 ] as const;
+
+/** 「3,500問以上」のように、問題数は100問単位で切り捨てて表示する。 */
+function roundDownToHundreds(value: number) {
+  return value >= 100 ? Math.floor(value / 100) * 100 : value;
+}
 
 export default async function Home() {
   const [actor, publicStats] = await Promise.all([
@@ -47,15 +52,21 @@ export default async function Home() {
         <div className="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[1.15fr_.85fr]">
           <div>
             <p className="font-bold tracking-widest text-blue-700 uppercase">
-              Salesforce Certification Learning
+              IT Certification Learning
             </p>
             <h1 className="mt-4 text-4xl font-black tracking-tight text-slate-950 sm:text-6xl">
-              Salesforce資格学習を、
+              IT資格学習を、
               <br />
               もっと効率的に。
             </h1>
             <p className="mt-6 max-w-2xl text-lg leading-8 text-slate-600">
-              公式試験範囲を参考に作成したオリジナル問題、模試、復習、学習分析を一つのサービスで利用できます。
+              {SUPPORTED_VENDORS_TEXT}の
+              {formatPublicCount(publicStats.publishedCertificationCount)}
+              資格・
+              {formatPublicCount(
+                roundDownToHundreds(publicStats.publishedQuestionCount),
+              )}
+              問以上。公式試験範囲を参考に作成したオリジナル問題、模試、復習、学習分析を一つのサービスで利用できます。
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <Link
@@ -127,7 +138,9 @@ export default async function Home() {
         </div>
       </section>
       <section className="bg-slate-50 px-4 py-16 text-center">
-        <h2 className="text-3xl font-black">まずはAdministratorから無料で</h2>
+        <h2 className="text-3xl font-black">
+          まずは各ベンダーの入門資格から無料で
+        </h2>
         <p className="mx-auto mt-4 max-w-2xl text-slate-600">
           現在公開中の資格を確認し、自分に合った学習を始められます。
         </p>
@@ -155,7 +168,8 @@ export default async function Home() {
       <section className="mx-auto max-w-4xl px-4 py-12 text-sm leading-7 text-slate-600">
         <h2 className="font-bold text-slate-900">ご利用前に</h2>
         <p className="mt-2">
-          本サービスはSalesforce、AWSなど各資格の提供元とは無関係の非公式学習サービスです。実際の試験問題や試験ダンプは掲載せず、合格を保証するものではありません。AI生成を含む問題は独立レビューを行っていますが、最終確認には各資格の公式資料をご利用ください。
+          本サービスは{SUPPORTED_VENDORS_TEXT}
+          各資格の提供元とは無関係の非公式学習サービスです。実際の試験問題や試験ダンプは掲載せず、合格を保証するものではありません。AI生成を含む問題は独立レビューを行っていますが、最終確認には各資格の公式資料をご利用ください。
         </p>
       </section>
       <FaqSection />

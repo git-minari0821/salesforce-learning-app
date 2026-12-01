@@ -87,7 +87,7 @@ test("公開LPと料金・法務導線を表示する", async ({ page }) => {
   ).toBeVisible();
   await expect(
     page.getByRole("link", {
-      name: "Salesforce Learning Platform トップへ",
+      name: "トケル トップへ",
     }),
   ).toHaveAttribute("href", "/");
   await expect(
@@ -99,7 +99,7 @@ test("公開LPと料金・法務導線を表示する", async ({ page }) => {
     page.getByRole("link", { name: "料金", exact: true }),
   ).toHaveAttribute("href", "/pricing");
   await expect(page.getByRole("heading", { level: 1 })).toContainText(
-    "Salesforce資格学習",
+    "IT資格学習",
   );
   await page.goto("/pricing");
   await expect(

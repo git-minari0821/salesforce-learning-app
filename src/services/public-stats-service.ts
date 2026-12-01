@@ -4,9 +4,9 @@ import { db } from "@/lib/db";
 
 export const PUBLIC_STATS_REVALIDATE_SECONDS = 1_800;
 export const PUBLIC_STATS_FALLBACK = {
-  publishedCertificationCount: 21,
-  publishedQuestionCount: 2_040,
-  mockExamEnabledCertificationCount: 21,
+  publishedCertificationCount: 45,
+  publishedQuestionCount: 3_565,
+  mockExamEnabledCertificationCount: 45,
   lastUpdatedAt: null,
 } as const;
 

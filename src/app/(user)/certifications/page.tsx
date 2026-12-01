@@ -3,12 +3,12 @@ import { CertificationIndex } from "@/features/certifications/certification-inde
 import { auth } from "@/auth";
 import { listCertificationPortal } from "@/repositories/certification-repository";
 import { Breadcrumb } from "@/components/marketing/breadcrumb";
+import { SUPPORTED_VENDORS_TEXT } from "@/lib/brand";
 import { createPublicMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = createPublicMetadata({
   title: "IT資格一覧・試験対策",
-  description:
-    "対応中のSalesforce・AWS・Azure・Google Cloud・OutSystems認定資格を、ベンダー・カテゴリ別の一覧で問題数や公開状況とあわせて確認できます。",
+  description: `対応中の${SUPPORTED_VENDORS_TEXT}のIT資格を、ベンダー・カテゴリ別の一覧で問題数や公開状況とあわせて確認できます。`,
   path: "/certifications",
 });
 

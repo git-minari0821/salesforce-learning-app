@@ -11,7 +11,7 @@ export default function PrivacyPage() {
     <LegalPage
       path="/privacy"
       title="プライバシーポリシー"
-      lead="取得する情報と利用目的を説明するドラフトです。"
+      lead={`${APP_NAME}（以下「本サービス」）で取得する情報と利用目的を説明するドラフトです。`}
       sections={[
         [
           "取得する情報",
