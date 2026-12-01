@@ -31,6 +31,7 @@
 4. **Salesforce**: Agentforce Specialist / Data Cloud（Data 360）Consultant
    - Agentforce Specialist は公開済み。現行の試験ガイドとの差分を確認し、改訂として扱う（扱いはオーナーに確認）
 5. **OutSystems**: Associate Developer
+   - **ODC 版**（Associate Developer (ODC)。O11 版も併存）で作成し、2026-12-01 に60問で公開済み（67問作成・レビュー全問合格、分野別 9/12/9/12/9/9、予備7問は下書きのまま）。OutSystems の無料入門資格。問題数・合格点・配点は非公表のため、分野はアプリ独自の区分（DECISIONS.md 参照）
 6. **国内**: ITパスポート / 基本情報技術者 / 応用情報技術者（午前のみ）/ 情報セキュリティマネジメント / G検定
    - IPA の4試験は、2027年度の新制度への移行の注記を IPA 公式で確認してから着手する
 7. **インフラ**: CCNA（v2.0）/ LinuC レベル1
@@ -81,9 +82,9 @@
 
 - 77件の内訳: Azure・Microsoft 365・セキュリティ・Power Platform・Dynamics 365・Fabric などの役割別認定 50件（うちベータ2件）、GitHub 7件、Microsoft Office Specialist（MOS）17件、Microsoft Certified Educator ほか。
 - 収録: 役割別認定のうち GA の48件（Fundamentals → Associate → Expert/Specialty の順）。**AZ-900 は公開済み60問**。
-  - Expert: Azure Solutions Architect（AZ-305）**公開済み60問** / DevOps Engineer（AZ-400）/ Cybersecurity Architect（SC-100）/ Microsoft 365 Administrator（MS-102）/ Multi-Agent AI Solutions（AI-500）/ Agentic AI Business Solutions Architect（AB-100）
   - Fundamentals: Azure Fundamentals（AZ-900）**公開済み60問** / Azure AI Fundamentals（**AI-901**。AI-900 の後継）/ Azure Data Fundamentals（DP-900）**公開済み60問** / Security, Compliance, and Identity Fundamentals（SC-900）**公開済み60問** / Power Platform Fundamentals / Microsoft 365 Copilot and Agent Administration Fundamentals など
   - Associate: Azure Administrator（AZ-104）**公開済み60問** / Azure AI Cloud Developer（AI-200、AZ-204 の後継）**公開済み60問** / Azure AI Apps and Agents Developer（AI-103、AI-102 の後継）**公開済み60問** / Azure Network Engineer / Azure Database Administrator / Identity and Access Administrator / Security Operations Analyst / Power BI Data Analyst / Fabric Data Engineer / Dynamics 365 各種 など
+  - Expert: Azure Solutions Architect（AZ-305）**公開済み60問** / DevOps Engineer（AZ-400）/ Cybersecurity Architect（SC-100）/ Microsoft 365 Administrator（MS-102）/ Multi-Agent AI Solutions（AI-500）/ Agentic AI Business Solutions Architect（AB-100）
 - 除外: MOS（アプリを実際に操作する実技試験）、Educator、ベータ2件（Agentic DevOps Engineer Expert、Supply Chain Management AI Consultant）。
 - 日本語: 主要な試験で日本語あり（資格ごとに要確認）。受験者規模: 非公表。
 

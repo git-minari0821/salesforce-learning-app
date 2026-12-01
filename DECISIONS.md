@@ -1,5 +1,20 @@
 # Architecture Decision Records
 
+## OutSystems Associate Developer は ODC 版で作成し、OutSystems を5番目のベンダーとして追加する（2026-12-01）
+
+- 背景: 第1期の OutSystems 枠（Associate Developer）。OutSystems はベンダーとして未登録だったため、設定に `vendor_outsystems`（slug `outsystems`、sortOrder 50）を追加し、`vendor-cert-ensure.ts` で作成した（公開スクリプトで表示に切り替え）。
+- 公式情報（2026-12-01 確認）: 認定ページ https://www.outsystems.com/certifications/ に **Associate Developer (ODC)** と **Associate Developer (O11)** の2試験が並ぶ。どちらも 120分・200 USD。言語は ODC 版が英語・スペイン語・日本語・ポルトガル語（BR）、O11 版はこれに韓国語が加わる。O11 版の終了告知は見当たらない。
+- 公開されていない情報: 問題数・合格点・出題分野と配点・試験コードは、公開ページに記載がない。試験準備ページ（learn.outsystems.com の "Get ready for the Associate Developer exam"）は中身の閲覧にログインが必要。リンク先の「How to Prepare for the Exam」は Google Drive のファイルで、受験手続きの案内のため読んでいない。検索で見つかった outsystems.com の「Certification Program Overview」PDF は Platform 9/10 時代の資料（Developer / Support Engineer の2系統）で、現行の試験には当てはまらないため使っていない。
+- 決定: **ODC 版で作成する**（slug `outsystems-associate-developer-odc`）。理由: (1) 試験一覧で ODC 版が先頭に並ぶ。(2) 説明文が「OutSystems の認定開発者への最初のステップの1つ」としている。(3) 試験準備ジャーニーは Platform: ODC で、O11 版のカードも同じ ODC のジャーニーへリンクしている。(4) ODC が現行のクラウドネイティブ基盤で、O11 の開発者向けにも ODC への移行ドキュメントが整備されている。
+- アプリの試験形式: 120分、模試は50問、合格 70%（問題数と合格点は非公表のため、アプリの目安）。portalCategory は Associate、資格の sortOrder は 10。
+- 分野と配点（アプリ独自）: 公式の配点がないため、試験の説明（ODC での Web・モバイルアプリ開発の基礎）と ODC 公式ドキュメントの構成に沿って6分野に分けた。ODC のプラットフォーム・アセット・ライフサイクル 15 / データモデリング 20 / データの取得と表示 15 / アプリケーションロジックと例外 20 / 画面・ブロック・UI ライフサイクル 15 / エンドユーザーのロールと REST 連携 15。目標60問は 9/12/9/12/9/9。公式の配点が公開されたら見直す。
+- 無料枠: CLAUDE.md §8 のとおり OutSystems の無料入門資格とし、`FREE_PLAN_CERTIFICATION_SLUGS` と料金ページの表記に追加した。
+- 出典: `isOfficialSourceUrl` の許可リストには success.outsystems.com が既にあったため、テストだけ追加した（www.outsystems.com のフォーラムは許可しない）。全問の sourceUrl は ODC ドキュメント（success.outsystems.com/documentation/outsystems_developer_cloud/）で、各ページを開いて記述を確認した。O11 のドキュメントは出典にしていない。
+- `exam-context.ts` に `outsystems` を追加（API パイプラインは休眠。ODC 前提、O11 だけの概念を ODC の挙動として扱わない）。
+- 作成とレビュー: 67問を作成（分野別 10/13/10/13/10/11、EASY 11 / MEDIUM 40 / HARD 16）。機械チェックは全問合格。別コンテキストのレビュー（1回・全問）で ACCEPTED 61 / ACCEPTED_WITH_NOTES 6 / NEEDS_REVISION 0 で、書き直しはなし。60問を公開（分野別 9/12/9/12/9/9、EASY 11 / MEDIUM 34 / HARD 15、模試有効）、予備7問は下書きのまま。
+- レビューの軽微な指摘（次回の改訂候補）: O11 の「バージョン」が ODC の「リビジョン」に当たるという補足が出典ページにない（Publishing your assets には記載あり）／アプリ間の関係で DB 制約が作られない点は出典を ODC for O11 developers にするとよい／SQL の Max. Records の誤答解説を「Count が全件数を表さなくなるため別クエリが必要」と具体化／集約の非同期実行の根拠は best practices のページ／Refresh Data の問題の誤答「Only on Demand から変更しない」の文が分かりにくい／BinaryData は「計算に使えない」までが記載で、= 比較の可否は明記されていない。
+- 運用メモ: レビュー役のサブエージェントは利用上限で一度中断し、上限のリセット後に再開して全問を書き直した。記録は12件ずつ6回。
+
 ## Google Cloud Associate Cloud Engineer を現行の試験ガイドで作成する（2026-12-01）
 
 - 背景: 第1期の Google Cloud 4資格（ACE / PCA / PDE / PMLE）と OutSystems Associate Developer を1資格1セッションで並行追加する。本エントリは Associate Cloud Engineer。
