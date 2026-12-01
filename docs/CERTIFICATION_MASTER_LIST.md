@@ -43,6 +43,7 @@
    - CCNA は v2.0（2027-02-03〜、日本語あり）の注記を Cisco 公式で確認してから着手する
 8. **Databricks**（最終バッチ、2026-12-01 オーナー指示）
    - Machine Learning Associate は 2026-12-09 からの新試験（Exam Guide updated 2026-11-10。90分・採点対象45問、新試験は当面英語のみ。現行試験は 2026-12-08 まで48問・日本語あり）の出題範囲で作成し、2026-12-01 に60問で公開済み（67問作成・レビュー 66問合格／1問は解説の誤りで下書きのまま、分野別 22/12/18/8、予備7問は下書きのまま）。AutoML と Hyperopt の使い方は新試験の範囲から外れたため出題しない。Pro 限定
+   - Generative AI Engineer Associate（試験ガイド Exam Published 2026-03-18。90分・採点対象45問・英語/日本語/ポルトガル語(BR)/韓国語、合格点は非公表）は 2026-12-01 に60問で公開済み（70問作成・レビュー全問合格、分野別 9/8/18/13/5/7、模試は45問、予備10問は下書きのまま）。Pro 限定。Vector Search は現行名「AI Search」、AI Gateway は「Unity Gateway」で出題（DECISIONS.md 参照）
 
 - 第2期以降: 上記以外のすべて。例として AWS の Generative AI Developer - Professional / Security - Specialty（DevOps Engineer - Professional はオーナー指示で前倒しし公開済み）
 - 進め方: **資格ごとに新しいセッションで開始**する（コンテキストを小さく保つため）。各セッションは CLAUDE.md・本リスト・docs/QUESTION_AUTHORING.md を読んでから始める。
@@ -143,7 +144,7 @@
 
 | ベンダー | 公式試験 | 確認状況 |
 |---|---|---|
-| Databricks | あり（監督付き試験、各200 USD）: Data Analyst Associate、Data Engineer Associate・Professional、ML Engineer Associate・Professional、Generative AI Engineer Associate、Context Engineer Associate、Apache Spark Developer Associate | 確認済（日本語の可否は未記載） |
+| Databricks | あり（監督付き試験、各200 USD）: Data Analyst Associate、Data Engineer Associate・Professional、ML Engineer Associate・Professional、Generative AI Engineer Associate、Context Engineer Associate、Apache Spark Developer Associate | 確認済。**Data Engineer Associate**（2026-05-04 公開版・試験ガイド 2026-08-06 更新、45問・90分・日本語あり、合格点非公表）は 2026-12-01 に60問で公開済み（65問作成・レビュー全問合格、分野別 3/13/13/10/6/6/9、模試は45問、予備5問は下書き）。Databricks の無料入門資格 **Data Analyst Associate は 2026-12-01 に60問で公開済み**（Exam Guide August 2026・2026-10-19 用語更新版、採点対象45問・90分・英語のみ・合格点非公表。73問作成・レビュー全問合格、分野別 6/5/3/12/9/10/7/3/5、予備13問は下書き。模試は本試験と同じ45問） |
 | ServiceNow | 要確認（公式サイトへの自動アクセスが拒否された） | 要確認 |
 | Snowflake | 要確認（同上） | 要確認 |
 | SAP | 試験はあるが、一覧は公式ページで取得できず | 要確認 |
