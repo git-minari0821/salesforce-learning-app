@@ -133,6 +133,13 @@ describe("source URLs and failure billing", () => {
     ["https://www.jdla.org/certificate/general/", true],
     ["https://elaws.e-gov.go.jp/document?lawid=415AC0000000057", true],
     ["https://www.ipa.go.jp.evil.example/", false],
+    ["https://docs.databricks.com/aws/en/data-governance/unity-catalog/", true],
+    [
+      "https://www.cisco.com/site/us/en/learn/training-certifications/exams/ccna.html",
+      true,
+    ],
+    ["https://linuc.org/linuc1/range/", true],
+    ["https://man7.org/linux/man-pages/man1/ls.1.html", true],
     ["https://www.outsystems.com/forums/discussion/1/", false],
     ["http://learn.microsoft.com/", false],
     ["https://learn.microsoft.com.evil.example/", false],

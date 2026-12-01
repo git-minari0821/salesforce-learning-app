@@ -34,6 +34,17 @@ export const OFFICIAL_SOURCE_HOSTS = [
   "ppc.go.jp",
   "meti.go.jp",
   "nisc.go.jp",
+  // Databricks（docs.databricks.com・認定ページ）
+  "docs.databricks.com",
+  "databricks.com",
+  // Cisco（CCNA の試験トピック・製品ドキュメント）
+  "cisco.com",
+  // LPI-Japan（LinuC の出題範囲）
+  "linuc.org",
+  "lpi.or.jp",
+  // Linux の公式マニュアル（LinuC の出典）
+  "man7.org",
+  "kernel.org",
 ];
 
 export function isOfficialSourceUrl(value: string) {

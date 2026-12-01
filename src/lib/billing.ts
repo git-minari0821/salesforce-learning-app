@@ -33,11 +33,15 @@ export const FREE_PLAN_CERTIFICATION_SLUGS: readonly string[] = [
   "outsystems-associate-developer-odc",
   // 国内資格の入門枠（2026-12-01 追加。問題の公開は別 PR）
   "ipa-it-passport",
+  // 2026-12-01 追加（問題の公開は各資格の PR）
+  "databricks-certified-data-engineer-associate",
+  "cisco-ccna",
+  "linuc-level1",
 ];
 
 /** 料金ページ・アカウントページで無料枠の資格を案内するときの表示名 */
 export const FREE_PLAN_CERTIFICATION_LABEL =
-  "Salesforce Administrator・AWS Cloud Practitioner・Azure Fundamentals（AZ-900）・Google Cloud Digital Leader・OutSystems Associate Developer・ITパスポート";
+  "Salesforce Administrator・AWS Cloud Practitioner・Azure Fundamentals（AZ-900）・Google Cloud Digital Leader・OutSystems Associate Developer・ITパスポート・Databricks Data Engineer Associate・CCNA・LinuC レベル1";
 
 export function isFreePlanCertification(slug: string) {
   return FREE_PLAN_CERTIFICATION_SLUGS.includes(slug);

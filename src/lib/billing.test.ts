@@ -26,6 +26,12 @@ describe("billing mock", () => {
       true,
     );
     expect(isFreePlanCertification("ipa-it-passport")).toBe(true);
+    for (const slug of [
+      "databricks-certified-data-engineer-associate",
+      "cisco-ccna",
+      "linuc-level1",
+    ])
+      expect(isFreePlanCertification(slug)).toBe(true);
     expect(
       isFreePlanCertification("salesforce-certified-platform-developer"),
     ).toBe(false);

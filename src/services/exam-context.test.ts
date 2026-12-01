@@ -42,6 +42,15 @@ describe("exam context", () => {
     }
   });
 
+  it("has reviewed contexts for Databricks, Cisco and LPI-Japan", () => {
+    for (const vendor of ["databricks", "cisco", "lpi-japan"]) {
+      const text = JSON.stringify(getExamContext(vendor));
+      expect(text).not.toMatch(/Salesforce|Agentforce|Trailhead|Azure/);
+      expect(text).toContain("current exam guide");
+    }
+    expect(JSON.stringify(getExamContext("cisco"))).toContain("v2.0");
+  });
+
   it("rejects vendors without a reviewed context", () => {
     expect(() => getExamContext("oracle")).toThrow(
       "EXAM_CONTEXT_NOT_SUPPORTED:oracle",
