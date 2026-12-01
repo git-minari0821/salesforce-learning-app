@@ -1,5 +1,18 @@
 # Architecture Decision Records
 
+## Databricks Certified Data Engineer Associate を 2026-05-04 公開版で作成し、Databricks をベンダーとして追加する（2026-12-01）
+
+- 背景: 最終バッチ（Databricks 4資格・CCNA・LinuC レベル1）を1資格1セッションで並行追加する。本エントリは Databricks の最初の資格で、無料入門資格（slug `databricks-certified-data-engineer-associate`、PR #43 で `billing.ts` に登録済み）。ベンダーは並行セッションと共通の `vendor_databricks`（slug `databricks`、名称「Databricks」、sortOrder 80）。
+- 公式情報（2026-12-01 確認）:
+  - 認定ページ（https://www.databricks.com/learn/certification/data-engineer-associate）と試験ガイド PDF（Exam Guide August 2026）: **Exam Published 2026-05-04、Exam Guide Updated 2026-08-06**。採点対象45問（多肢選択式）＋未採点最大10問、90分、言語は英語・日本語・ポルトガル語（ブラジル）・韓国語、オンライン監督または試験会場、受験料 USD 200、前提条件なし（6か月程度の実務経験と関連トレーニングを推奨）、有効期間2年（Renewal Exam または現行の本試験で再認定）。**合格点は非公表**（統計的に設定）。
+  - 分野と比率: Databricks Intelligence Platform 6% / Data Ingestion and Loading 21% / Data Transformation and Modeling 22% / Working with Lakeflow Jobs 16% / Implementing CI/CD 10% / Troubleshooting, Monitoring, and Optimization 10% / Governance and Security 15%。
+- 決定: portalCategory「Associate」、資格の sortOrder 10。**本試験の問題数は45問で固定だが、公開は品質ゲート（1資格60〜120問、`certification-pipeline-configs.test.ts`）に合わせて60問**とし、模試は本試験と同じ90分・45問にした（examQuestionCount 45 ≤ target 60）。合格の目安は70%（公式は非公表）。分野は公式の7区分そのままで、60問を比率どおり 3/13/13/10/6/6/9 に配分。
+- 用語: 試験ガイドに合わせ、Declarative Automation Bundles（旧 Databricks Asset Bundles）、Databricks Git フォルダー（旧 Repos）、Lakeflow Jobs、Lakeflow パイプラインの現行名を使った。
+- 出題から外したもの（公式ドキュメントで Beta／Preview と表示、または確認できなかったもの）: ABAC の DENY ポリシー・メタストアレベルのポリシー（Beta）、テーブル更新トリガーの複数トリガー併用（Beta）、Git CLI アクセス（Public Preview）、Auto Loader の addNewColumnsWithTypeWidening（Public Preview）、マネージドテーブルの削除後の回復期間の変更（Public Preview）。試験ガイドにある DENY 権限は、Unity Catalog の権限リファレンスで一般的なテーブル権限としての DENY を確認できなかったため出題しない。クラスタ起動失敗・ライブラリ競合・OOM の診断は、該当する公式ページを特定できなかったため今回は扱わない。
+- レビュー: 別コンテキストのレビュー役1名が65問すべてを確認（本体50問を一括、品質ゲート対応の追加13問と分野比率合わせの追加2問を同じレビュー役が続けて確認）。結果は ACCEPTED 59 / ACCEPTED_WITH_NOTES 6 / NEEDS_REVISION 0。軽微な指摘（ストリーミングテーブルへの元データの更新・削除の扱いの説明が簡略、予測最適化の既定有効はアカウント作成時期による、production モードは run_as のサービスプリンシパルを推奨するが必須ではない、MySQL・PostgreSQL コネクタの提供状況の注記、集計の偏りの対策の言い切り、プリンシパル名のバッククォートは特殊文字を含む場合だけ必須）は記録して通した。
+- 影響: 65問作成し60問を公開（難易度 EASY 14 / MEDIUM 32 / HARD 14）、予備5問は下書き。Databricks ベンダーは公開スクリプトで表示に切り替わる。並行セッションの Databricks 資格は同じベンダーを共有する。
+- 代替案: 公開を本試験と同じ45問にする案は、品質ゲート（60問以上）を緩めることになるため採らなかった。
+
 ## IPA 情報セキュリティマネジメント試験（SG）を現行シラバス Ver.4.1 で作成する（2026-12-01）
 
 - 背景: 第1期の国内枠。ITパスポート・基本情報技術者・G検定と1資格1セッションで並行追加する（応用情報技術者は2027年度の再編のためオーナー判断で対象外）。ベンダーは並行セッションと共通の `vendor_ipa`（slug `ipa`、名称「IPA（情報処理技術者試験）」、sortOrder 60）。

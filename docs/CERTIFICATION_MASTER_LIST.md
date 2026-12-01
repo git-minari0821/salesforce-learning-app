@@ -141,7 +141,7 @@
 
 | ベンダー | 公式試験 | 確認状況 |
 |---|---|---|
-| Databricks | あり（監督付き試験、各200 USD）: Data Analyst Associate、Data Engineer Associate・Professional、ML Engineer Associate・Professional、Generative AI Engineer Associate、Context Engineer Associate、Apache Spark Developer Associate | 確認済（日本語の可否は未記載） |
+| Databricks | あり（監督付き試験、各200 USD）: Data Analyst Associate、Data Engineer Associate・Professional、ML Engineer Associate・Professional、Generative AI Engineer Associate、Context Engineer Associate、Apache Spark Developer Associate | 確認済。**Data Engineer Associate**（2026-05-04 公開版・試験ガイド 2026-08-06 更新、45問・90分・日本語あり、合格点非公表）は 2026-12-01 に60問で公開済み（65問作成・レビュー全問合格、分野別 3/13/13/10/6/6/9、模試は45問、予備5問は下書き）。Databricks の無料入門資格 |
 | ServiceNow | 要確認（公式サイトへの自動アクセスが拒否された） | 要確認 |
 | Snowflake | 要確認（同上） | 要確認 |
 | SAP | 試験はあるが、一覧は公式ページで取得できず | 要確認 |
