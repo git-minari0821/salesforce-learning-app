@@ -1,9 +1,7 @@
 import type { Metadata } from "next";
-import { APP_NAME } from "@/lib/brand";
+import { APP_DESCRIPTION, APP_NAME, APP_TAGLINE } from "@/lib/brand";
 
-export { APP_NAME };
-export const APP_DESCRIPTION =
-  "オリジナル問題、模試、復習、学習分析でSalesforce・AWS認定資格の学習を支援する非公式サービスです。";
+export { APP_DESCRIPTION, APP_NAME, APP_TAGLINE };
 export const DEFAULT_APP_URL = "https://salesforce-learning-app.vercel.app";
 export const PUBLIC_SITEMAP_PATHS = [
   ["/", "daily", 1],
@@ -57,7 +55,7 @@ export function createPublicMetadata({
           url: absoluteUrl("/opengraph-image"),
           width: 1200,
           height: 630,
-          alt: `${APP_NAME} - Salesforce資格対策`,
+          alt: `${APP_NAME} - ${APP_TAGLINE}`,
         },
       ],
     },

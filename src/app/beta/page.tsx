@@ -32,12 +32,16 @@ export default async function BetaPage({
         <p className="font-bold text-blue-700">Free beta</p>
         <h1 className="mt-2 text-3xl font-black">無料β版ユーザー募集</h1>
         <p className="mt-4 leading-7 text-slate-700">
-          正式販売前の品質改善に協力いただける利用者を募集しています。β期間中の課金はなく、本サービスはSalesforce、AWSなど各資格の提供元の公式サービスではありません。試験合格を保証するものではありません。
+          正式販売前の品質改善に協力いただける利用者を募集しています。β期間中の課金はなく、本サービスはSalesforce、AWS、Azure、Google
+          Cloud、OutSystemsなど各資格の提供元の公式サービスではありません。試験合格を保証するものではありません。
         </p>
         <div className="mt-6 rounded-2xl border bg-white p-6">
           <h2 className="text-xl font-bold">対象</h2>
           <ul className="mt-3 list-disc space-y-2 pl-5">
-            <li>Salesforce・AWSなどの資格を学習中または予定している方</li>
+            <li>
+              Salesforce・AWS・Azure・Google
+              Cloud・OutSystemsなどのIT資格を学習中または予定している方
+            </li>
             <li>使いやすさや内容についてフィードバックできる方</li>
             <li>β版の変更・停止可能性を理解いただける方</li>
           </ul>

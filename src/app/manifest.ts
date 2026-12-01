@@ -1,10 +1,11 @@
 import type { MetadataRoute } from "next";
+import { APP_SHORT_NAME } from "@/lib/brand";
 import { APP_DESCRIPTION, APP_NAME } from "@/lib/seo";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
     name: APP_NAME,
-    short_name: "SF Learning",
+    short_name: APP_SHORT_NAME,
     description: APP_DESCRIPTION,
     start_url: "/",
     display: "standalone",

@@ -55,9 +55,9 @@ describe("public learning stats", () => {
   it("formats Japanese thousands separators and exposes safe fallback", () => {
     expect(formatPublicCount(2_040)).toBe("2,040");
     expect(PUBLIC_STATS_FALLBACK).toMatchObject({
-      publishedCertificationCount: 21,
-      publishedQuestionCount: 2_040,
-      mockExamEnabledCertificationCount: 21,
+      publishedCertificationCount: 45,
+      publishedQuestionCount: 3_565,
+      mockExamEnabledCertificationCount: 45,
     });
   });
 });

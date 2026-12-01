@@ -4,9 +4,9 @@
 
 ## 1. プロジェクト概要
 
-- サービス名: **トケル（旧 Salesforce Learning Platform）**（2026-11-29 決定。同日に一度決めた「CertLab」は撤回）
-  - ドメインは `tokeru.dev` を予定。**ドメイン取得とリブランドの公開反映は、全ベンダーの資格実装が完了してから行う**
-  - それまで公開表示（サイト名・メタデータ・OG画像など）は現行の「Salesforce Learning Platform」のまま維持する。表示名の正本は `src/lib/brand.ts`
+- サービス名: **トケル（旧 Salesforce Learning Platform）**（2026-11-29 決定。同日に一度決めた「CertLab」は撤回）。**表示名は 2026-12-01 にオーナー指示で前倒しして「トケル」へ切り替え済み**
+  - ドメインは `tokeru.dev` を予定。**ドメインの取得・接続は後の段階で行う**（それまで URL は https://salesforce-learning-app.vercel.app/ のまま。リポジトリ名・内部識別子も変えない）
+  - 公開表示（サイト名・メタデータ・OG画像・法務ページ・LP 文言）は「トケル」でベンダー中立。表示名・説明文の正本は `src/lib/brand.ts`（DECISIONS.md 2026-12-01 参照）
 - 内容: IT資格の学習プラットフォーム。オリジナル問題の演習・復習・模試・学習分析を提供する
 - 現状（v1.15.0）: Salesforce 21資格 / 2,040問を公開中。本番 https://salesforce-learning-app.vercel.app/
 - 方向性: Salesforce 以外のベンダーへ拡張する（§8）。問題はすべてオリジナル作成で、本試験の流出問題・ダンプは絶対に扱わない
@@ -121,7 +121,7 @@ npm run test:e2e   # E2E が使える場合
 
 - Phase A: 依存関係の再 audit と安全な更新、レート制限の本番必須化、Supabase pause 対策
 - Phase B: UX 修正（Free ボタン、ログイン文言、料金ページの状態説明の一本化）と AIチューター削除（§7）
-- Phase C: Vendor 次元追加＋ポータル2階層化（全ベンダー実装を先行し、リブランド反映は最終段階へ移動）
+- Phase C: Vendor 次元追加＋ポータル2階層化（全ベンダー実装を先行。表示名の切り替えは 2026-12-01 に前倒しで実施）
   - 2026-11-29: Vendor テーブル・ポータル2階層化・ブランド名の `src/lib/brand.ts` 集約まで実装（DECISIONS.md 参照）
 - Phase D: AWS CLF-C02 の資格登録と問題パイプライン実行
   - 2026-11-29: 完了。ベンダー別プロンプト（`exam-context.ts`）を実装し、CLF-C02 を65問で公開（生成費用 2.30 USD、模試有効）
@@ -149,10 +149,11 @@ npm run test:e2e   # E2E が使える場合
   - 2026-12-01: Google Cloud Professional Cloud Architect（標準試験、ケーススタディ v6.1）を64問作成・レビュー全問合格し、60問を公開（分野別 15/11/10/9/8/7、難易度 EASY 5 / MEDIUM 27 / HARD 28、予備4問は下書き）
   - 2026-12-01: OutSystems をベンダーに追加し、Associate Developer を ODC 版（O11 版も併存。ODC 版が入口として案内されている）で67問作成・レビュー全問合格、60問を公開（分野別 9/12/9/12/9/9、予備7問は下書き）。問題数・合格点・配点は非公表のため分野はアプリ独自。OutSystems の無料入門資格
   - 2026-12-01: Google Cloud Professional Machine Learning Engineer（Exam guide as of 2026-06-01、Gemini Enterprise Agent Platform 対応版）を63問作成・レビュー全問合格し、60問を公開（分野別 8/9/12/12/11/8、予備3問は下書き）
-- 最終段階: 全ベンダーの資格実装が完了したら、`tokeru.dev` の取得と「トケル」へのリブランド公開反映（`src/lib/brand.ts`、SEO・OG・LP 文言、独自ドメイン設定）
+- 2026-12-01: オーナー指示で表示名を「トケル」へ前倒しで切り替え（`src/lib/brand.ts`、ヘッダー・フッター・タイトル・メタデータ・OG・manifest・法務ページ・LP/料金/資格一覧の文言をベンダー中立化）。URL・リポジトリ名・内部識別子は変更なし
+- 最終段階: 全ベンダーの資格実装が完了したら、`tokeru.dev` の取得と独自ドメイン設定（canonical・OG の URL 切り替えを含む）
 - 並行: 正式公開手続き（法務ページの専門家確認、バーチャルオフィス、税務、Stripe Live、独自ドメイン、バックアップ/PITR 確認、βテスト）— docs/PRODUCTION_LAUNCH_CHECKLIST.md が正本
 
 ## 11. 未決定事項
 
-- 「トケル」の商標（J-PlatPat）・`tokeru.dev`・SNS ID の空き確認（未実施。リブランド反映の前に行う）
+- 「トケル」の商標（J-PlatPat）・`tokeru.dev`・SNS ID の空き確認（未実施。表示名は先行して切り替えたため、ドメイン接続の前に必ず行う）
 - ベンダー追加順の最終確定（§8 は推奨）

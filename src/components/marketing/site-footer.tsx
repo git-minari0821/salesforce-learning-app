@@ -19,7 +19,8 @@ export function SiteFooter() {
         <div>
           <p className="font-bold text-slate-900">{APP_NAME}</p>
           <p className="mt-2 max-w-xl leading-6">
-            Salesforce、AWSなど各資格の提供元とは関係のない、オリジナル問題による非公式学習サービスです。
+            Salesforce、AWS、Azure、Google
+            Cloud、OutSystemsなど各資格の提供元とは関係のない、オリジナル問題による非公式学習サービスです。
           </p>
           <p className="mt-2">© 2026 {APP_NAME}</p>
         </div>

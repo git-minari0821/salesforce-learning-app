@@ -1,5 +1,14 @@
 # Architecture Decision Records
 
+## サービス表示名を「トケル」へ前倒しで切り替え、Salesforce 固定の文言をベンダー中立にする（2026-12-01）
+
+- 背景: 表示名の切り替えは「全ベンダーの資格実装が完了してからドメイン取得と同時に行う」予定だった（CLAUDE.md §1/§10）。一方で公開中の資格は Salesforce 21 / AWS 11 / Azure 7 / Google Cloud 5 / OutSystems 1 の計45資格・3,500問超となり、「Salesforce Learning Platform」という名前と「Salesforce資格学習」という LP 文言が実態と合わなくなった。
+- 決定（オーナー指示）: **表示名だけを先に「トケル」へ切り替える**。ヘッダー・フッター・タイトル・メタデータ・OG 画像・manifest・法務ページのサービス名と、LP・料金ページ・資格一覧の Salesforce 固定文言をベンダー中立にする。ドメイン（tokeru.dev）の取得・接続は従来どおり後の段階で行い、URL・リポジトリ名・内部識別子は変えない。
+- 実装: 正本は `src/lib/brand.ts`（`APP_NAME` / `APP_SHORT_NAME` / `APP_NAME_LATIN` / `APP_TAGLINE` / `SUPPORTED_VENDORS_TEXT` / `APP_DESCRIPTION`）。`src/lib/seo.ts` は再エクスポートのみ。LP ヒーローの資格数・問題数は既存の公開統計（`getPublicLearningStats`、30分キャッシュ）から表示し、問題数は100問単位で切り捨てて「◯問以上」とする。DB 障害時のフォールバック（`PUBLIC_STATS_FALLBACK`）は 2026-12-01 に本番 DB を読み取り確認した 45資格 / 3,565問 / 模試対応45資格へ更新した（旧値は 2026-07-28 の 21資格 / 2,040問）。OG 画像（next/og）は日本語フォントを読み込んでいないため、ラテン表記 `Tokeru` を使う。
+- 理由: 国内資格（IPA・JDLA）を並行して追加中で、資格が増えるたびに文言を直さずに済むようにするため。非公式サービスであること・各資格の提供元と無関係であることの表記は維持する。
+- 影響: 機能・データ・公開状態・課金設定（β期間の購入停止 `PRO_PURCHASE_AVAILABLE=false`、`BILLING_ENFORCEMENT_ENABLED=false`）は変えない。Pro プランの表示名（`PRO_PLAN_NAME`）は「トケル Pro」になる（Stripe へは送っていない）。料金・無料枠の表記（Salesforce Administrator など実在資格名）はそのまま。商標（J-PlatPat）・SNS ID の空き確認は未実施のまま（§11）。
+- 代替案: 最終段階まで旧名を維持する案は、ベンダー拡張後の実態と表示が乖離し続けるため採らない。OG 画像に日本語フォントを外部取得で埋め込む案は、ビルド・配信時の外部依存が増えるため見送った。
+
 ## Google Cloud Professional Cloud Architect は標準試験の現行ガイド（ケーススタディ v6.1）で作成する（2026-12-01）
 
 - 背景: 第1期の Google Cloud 4資格（ACE / PCA / PDE / PMLE）と OutSystems Associate Developer を1資格1セッションで並行追加する。本エントリは Professional Cloud Architect（PCA）。

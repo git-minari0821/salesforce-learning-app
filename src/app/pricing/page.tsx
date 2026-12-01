@@ -10,14 +10,13 @@ import {
   formatPublicCount,
   getPublicLearningStats,
 } from "@/services/public-stats-service";
-import { createPublicMetadata } from "@/lib/seo";
+import { APP_NAME, createPublicMetadata } from "@/lib/seo";
 import { TrackOnMount } from "@/components/analytics/track-on-mount";
 import { Breadcrumb } from "@/components/marketing/breadcrumb";
 
 export const metadata: Metadata = createPublicMetadata({
   title: "料金プラン",
-  description:
-    "Salesforce・AWS資格学習サービスのFreeプランとProプランを比較できます。",
+  description: `${APP_NAME}（IT資格学習サービス）のFreeプランとProプランを比較できます。`,
   path: "/pricing",
 });
 const comparison = (
@@ -143,7 +142,7 @@ export default async function PricingPage() {
               ],
               [
                 "公式サービスですか？",
-                "いいえ。Salesforce、AWSなど各資格の提供元とは無関係の非公式学習サービスです。",
+                "いいえ。Salesforce、AWS、Azure、Google Cloud、OutSystemsなど各資格の提供元とは無関係の非公式学習サービスです。",
               ],
               [
                 "合格は保証されますか？",
