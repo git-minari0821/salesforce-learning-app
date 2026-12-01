@@ -148,6 +148,7 @@ npm run test:e2e   # E2E が使える場合
   - 2026-12-01: Azure Data Fundamentals（DP-900、Skills measured as of 2026-07-21）を63問作成・レビュー全問合格し、60問を公開（分野別 17/14/11/18、予備3問は下書き）
   - 2026-12-01: Google Cloud Professional Cloud Architect（標準試験、ケーススタディ v6.1）を64問作成・レビュー全問合格し、60問を公開（分野別 15/11/10/9/8/7、難易度 EASY 5 / MEDIUM 27 / HARD 28、予備4問は下書き）
   - 2026-12-01: OutSystems をベンダーに追加し、Associate Developer を ODC 版（O11 版も併存。ODC 版が入口として案内されている）で67問作成・レビュー全問合格、60問を公開（分野別 9/12/9/12/9/9、予備7問は下書き）。問題数・合格点・配点は非公表のため分野はアプリ独自。OutSystems の無料入門資格
+  - 2026-12-01: Google Cloud Professional Machine Learning Engineer（Exam guide as of 2026-06-01、Gemini Enterprise Agent Platform 対応版）を63問作成・レビュー全問合格し、60問を公開（分野別 8/9/12/12/11/8、予備3問は下書き）
 - 最終段階: 全ベンダーの資格実装が完了したら、`tokeru.dev` の取得と「トケル」へのリブランド公開反映（`src/lib/brand.ts`、SEO・OG・LP 文言、独自ドメイン設定）
 - 並行: 正式公開手続き（法務ページの専門家確認、バーチャルオフィス、税務、Stripe Live、独自ドメイン、バックアップ/PITR 確認、βテスト）— docs/PRODUCTION_LAUNCH_CHECKLIST.md が正本
 
