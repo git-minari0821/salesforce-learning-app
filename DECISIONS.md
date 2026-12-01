@@ -83,6 +83,20 @@
 - 影響: 65問作成し60問を公開（難易度 EASY 14 / MEDIUM 32 / HARD 14）、予備5問は下書き。Databricks ベンダーは公開スクリプトで表示に切り替わる。並行セッションの Databricks 資格は同じベンダーを共有する。
 - 代替案: 公開を本試験と同じ45問にする案は、品質ゲート（60問以上）を緩めることになるため採らなかった。
 
+## Cisco CCNA は v2.0（200-301 CCNA v2.0、2027-02-03 から出題）の Exam Topics で作成する（2026-12-01）
+
+- 背景: 第1期の最後のバッチ（Databricks 4資格・CCNA・LinuC レベル1）を1資格1セッションで並行追加する。本エントリは CCNA。オーナー指定で、現行の v1.1 ではなく v2.0 を対象にする。
+- 公式情報（2026-12-01 に cisco.com と learningnetwork.cisco.com で確認）:
+  - CCNA 認定ページ https://www.cisco.com/site/us/en/learn/training-certifications/certifications/enterprise/ccna/index.html : 試験は「200-301 CCNA v2.0」（Implementing and Administering Cisco Solutions）。v2.0 の初回受験日は 2027-02-03、v1.1 は 2027-02-02 まで受験・登録できる。120分、英語・日本語（v1.1 の欄は英語のみ）、US$300、前提条件なし、有効期間3年、合否は通常48時間以内にオンラインで通知。出題形式はパフォーマンスベース・多肢選択・ドラッグアンドドロップ。
+  - v2.0 Exam Topics https://learningnetwork.cisco.com/s/ccna-v2-exam-topics （クライアント描画のため WebFetch では読めず、ブラウザで表示して確認。PDF は learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf）: 1.0 Network Infrastructure and Connectivity 25% / 2.0 Switching and Network Access 25% / 3.0 IP Routing 20% / 4.0 Network Services and Security 20% / 5.0 AI, and Network Operations and Management 10%。
+  - 問題数と合格点は公表されていない。v1.1 と v2.0 の差分を示す公式の比較資料も見当たらなかった。
+- v2.0 で外れた・加わったトピックの扱い: v2.0 の Exam Topics に載っている小項目だけを出題範囲とした。v1.1 にあって v2.0 の一覧にないもの（TCP と UDP の比較、2層/3層・スパイン/リーフなどのトポロジー、NTP、QoS の PHB、TFTP/FTP、REST API・JSON・SDN コントローラー、WLC の GUI 設定など）は扱っていない（TFTP・Telnet・HTTP は誤答の選択肢としてだけ登場する）。v2.0 で加わった・明示されたもの（ハイパーバイザー・コンテナ、Windows/macOS/Linux のクライアント切り分け、DHCPv4 リレー、PoE と仮想化ホストの収容、Rapid PVST+ のルートガード・ループガード、フローティングスタティック、OSPFv3、VRRP、AAA クライアント（TACACS+/RADIUS）、SCP/SFTP、DNS レコード、IPsec のモード、ストームコントロール、RA ガード、エージェント型 AI、生成 AI のプロンプト（データ分類・出力形式・ペルソナ・指示）、IaC、Ansible）は問題にした。
+- 決定: vendor `vendor_cisco`（slug `cisco`、表示名「Cisco」、sortOrder 90）。資格 slug `cisco-ccna`（PR #43 で無料入門資格に設定済み）、portalCategory「Associate」、sortOrder 10。模試は 120分・60問・合格目安70%（問題数と合格点が非公表のためアプリ独自）。分野は公式の5分野で、目標60問を 15/15/12/12/6 に按分。説明文と updateMemo に「v2.0、2027-02-03 から出題」と明記した。
+- 形式: 演習画面は問題文の改行を保持しないため、設定・CLI の問題は1行で読める短いコマンドにとどめた。実技形式（シミュレーション）は再現していない。
+- 出典: sourceUrl は cisco.com（Catalyst 9300 の IOS XE 17.12/26.x 構成ガイドの各章、OSPF DR/BDR の技術資料）と learningnetwork.cisco.com の Exam Topics。構成ガイドの記述どうしが食い違う箇所（ポートセキュリティの shutdown 時のトラップ、RADIUS の既定ポート）に正解が依存する問題は避けた。
+- 作成とレビュー: 68問を作成（分野別 16/16/13/16/7、EASY 11 / MEDIUM 38 / HARD 19）。機械チェックで選択肢の長さの偏りと類似（ip route コマンドの選択肢どうしの文字列が近すぎる）に当たった問題は投入前に直し、フローティングスタティックの問題は AD の値を選ぶ形に変えた。別コンテキストのレビュー（1回・全68問、サブネット・EUI-64・ワイルドカード・DR 選出・最長一致は手で再計算）は ACCEPTED 65 / ACCEPTED_WITH_NOTES 3 / NEEDS_REVISION 0 で、書き直しはなし。60問を公開（分野別 15/15/12/12/6、EASY 9 / MEDIUM 34 / HARD 17）。予備8問（電子レンジの干渉 / BPDU ガード / OSPF ポイントツーポイント / ローカルユーザーの secret / NAT 用語 / IPsec のモード / DAI と ARP ACL / SNMP）は下書きのまま。
+- レビューの軽微な指摘（次回の改訂候補。正解には影響しない）: ゲートウェイが別サブネットの問題で「通常の OS では到達できない」は言い切りすぎで、戻りの経路がない点も書くとよい／電子レンジの問題（予備）は誤答が弱い（Bluetooth・コードレス電話などにする）／BPDU ガードの問題（予備）は、安価なアンマネージドスイッチは BPDU を送らないことが多いため「BPDU を送信するスイッチ」と明記するとよい。
+
 ## IPA 情報セキュリティマネジメント試験（SG）を現行シラバス Ver.4.1 で作成する（2026-12-01）
 
 - 背景: 第1期の国内枠。ITパスポート・基本情報技術者・G検定と1資格1セッションで並行追加する（応用情報技術者は2027年度の再編のためオーナー判断で対象外）。ベンダーは並行セッションと共通の `vendor_ipa`（slug `ipa`、名称「IPA（情報処理技術者試験）」、sortOrder 60）。
