@@ -1,5 +1,27 @@
 # Architecture Decision Records
 
+## Databricks Certified Machine Learning Associate を 2026-12-09 からの新試験の範囲で作成する（2026-12-01）
+
+- 背景: 最終バッチ（Databricks 4資格・CCNA・LinuC）を1資格1セッションで並行追加する。本エントリは Machine Learning Associate。ベンダーは並行セッションと共通の `vendor_databricks`（slug `databricks`、名称 Databricks、sortOrder 80）。Databricks の出典許可・exam context・無料入門資格（Data Engineer Associate）は PR #43 で追加済み。
+- 公式情報（2026-12-01 確認）:
+  - 認定ページ https://www.databricks.com/learn/certification/machine-learning-associate と試験ガイド（Transition Exam Guide、**Exam Guide Updated 2026-11-10**。Exam Published 2025-03-01）
+  - **Webassessor の新試験は 2026-12-09 から、現行試験は 2026-12-08 まで**。ガイドは両方の出題範囲を併記している。
+  - 新試験: **90分・採点対象45問**（択一／複数選択、未採点問題が最大10問加わる）、言語は**英語のみ（他言語は順次）**。分野は Databricks Machine Learning 36% / Data Processing 20% / Model Development 31% / Model Deployment and Monitoring 13%。
+  - 現行試験: 90分・採点対象48問、英語・日本語・ポルトガル語（ブラジル）・韓国語。分野は 38/19/31/12%。
+  - 共通: 受験料 200 USD、オンライン監督または会場、参考資料不可、前提資格なし（6か月以上の実務経験を推奨）、有効期間2年。**合格点は非公表**（統計的に設定し、試験の更新で変わりうると FAQ に記載）。ML のコードは Python、ML 以外のデータ操作は SQL の場合がある。
+- 決定:
+  - 公開は 2026-12-09 以降の利用が中心になるため、**新試験の出題範囲**で作成した。新試験で外れた AutoML と Hyperopt の fmin は出題せず、新たに加わった Autologging・run の比較・Optuna・ML の適用判断・深層学習との比較・SHAP・特徴量重要度・Lakeflow パイプラインでのストリーミング推論・データプロファイリングによるドリフト検出・カスタムメトリクス・deploy code / deploy model の選択を含めた。
+  - 試験の問題数は45問で固定だが、アプリの公開下限（60問、`certification-pipeline-configs.test.ts`）に合わせて公開目標は60問、模試は試験と同じ45問・90分。合格目安は非公表のため70%。分野配分は新試験の重みを60問に最大剰余法で割り当てた 22/12/18/8。
+  - slug `databricks-certified-machine-learning-associate`、portalCategory「Associate」、資格の sortOrder 40、Pro 限定。
+- ドキュメントで確認した事項（docs.databricks.com、2026-12-01）:
+  - Feature Engineering in Unity Catalog: 主キー制約を持つ Delta テーブルが特徴量テーブルになる。`FeatureEngineeringClient.create_table` / `write_table`（merge）、既存テーブルは `ALTER COLUMN ... SET NOT NULL` → `ADD CONSTRAINT ... PRIMARY KEY`。時系列キーと `timestamp_lookup_key` によるポイントインタイム結合（DATE/TIMESTAMP の主キーを時系列キーにしないと `create_training_set` はエラー）、`fe.log_model` と `score_batch`、`load_df` の結果を変更すると推論時に再現されないこと。Online Feature Store は Lakebase 基盤で、`publish_table` の既定は TRIGGERED（TRIGGERED / CONTINUOUS は Change Data Feed が必要）。新しい推奨の Feature Views は出題していない。
+  - MLflow: Unity Catalog のモデルは3階層名、MLflow 3 の既定レジストリ URI は `databricks-uc`、新しいモデルバージョンにはシグネチャが必要、ステージは非対応でエイリアス（`models:/name@alias`）を使う、タグの set/delete API。Autologging はサーバーレスでは自動で有効にならない。
+  - AutoML は Databricks Runtime 18.0 ML 以降は組み込みライブラリではない。Hyperopt は Runtime ML 16.4 LTS より後に含まれず、Optuna（MLflow 3 の `MlflowStorage` / `MlflowSparkStudy`）か Ray Tune が推奨。
+  - Model Serving: `served_entities`（entity_name / entity_version）、`traffic_config` の routes によるトラフィック分割、`/serving-endpoints/{name}/invocations` と `dataframe_split`（推奨）。データプロファイリング（旧 Lakehouse Monitoring）のベースライン／連続ドリフト、数値列とカテゴリ列のドリフト統計量、カスタムメトリクス（aggregate / derived / drift、結合・サブクエリ不可）。
+  - `dbutils.data.summarize` はパブリックプレビューだが、試験ガイドに明記されているため1問だけ扱った。
+- 作成とレビュー: 67問を作成。別コンテキストのレビュー（1回・全67問）は ACCEPTED 63 / ACCEPTED_WITH_NOTES 3 / NEEDS_REVISION 1 / EXCLUDED 0。NEEDS_REVISION の1問（write_table で一部の行だけを更新する問題）は、正解（mode="merge"）は正しいが、誤答 mode="overwrite" の解説が「全体の上書きになる」となっており、Unity Catalog の `write_table` は merge しか指定できないという API リファレンスと食い違う。同じ分野の予備で目標数を満たすため書き直さず、下書きのまま残した。60問を公開（分野別 22/12/18/8、模試有効）、予備7問は下書き。
+- レビューの軽微な指摘（次回の改訂候補）: deploy code の問題の誤答の解説の「学習コスト」は learning curve の意味で、モデルの学習費用と紛らわしい／標準偏差の外れ値の問題の 47〜53 の選択肢の解説が分かりにくい／`dbutils.data.summarize` はパブリックプレビュー。
+
 ## Databricks Certified Data Analyst Associate は現行の Exam Guide（August 2026）で作成し、公開目標は60問、模試は本試験と同じ45問にする（2026-12-01）
 
 - 背景: 最終バッチ（Databricks 4資格・CCNA・LinuC）を1資格1セッションで並行追加する。ベンダーは並行セッションと共通の `vendor_databricks`（slug `databricks`、名称「Databricks」、sortOrder 80）。Databricks の出典許可と `databricks` の試験文脈は PR #43 で追加済み。
