@@ -1772,6 +1772,62 @@ const jdlaGKentei: CertificationPipelineConfig = {
   initialGeneration: { maxApiCalls: 0, budgetMicrosUsd: 0 },
 };
 
+const ipaItPassport: CertificationPipelineConfig = {
+  vendor: {
+    id: "vendor_ipa",
+    slug: "ipa",
+    name: "IPA（情報処理技術者試験）",
+    sortOrder: 60,
+  },
+  outlineVerifiedAt: new Date("2026-12-01T00:00:00.000Z"),
+  certification: {
+    slug: "ipa-it-passport",
+    name: "ITパスポート試験",
+    japaneseName: "ITパスポート試験（iパス）",
+    portalCategory: "国家試験（入門）",
+    description:
+      "企業活動・法務・経営戦略・システム戦略（ストラテジ系）、開発技術・プロジェクトマネジメント・サービスマネジメント・システム監査（マネジメント系）、基礎理論・コンピュータシステム・データベース・ネットワーク・情報セキュリティ（テクノロジ系）を学ぶ、IPA の国家試験の入門資格のコース",
+    examDurationMinutes: 120,
+    // 本試験と同じ100問（本試験は92問で採点、8問は評価用）。
+    examQuestionCount: 100,
+    // 本試験は IRT による1,000点満点で総合600点以上かつ各分野300点以上。アプリの判定は正答率60%で代用する。
+    passingScorePercent: 60,
+    difficultyLevel: 1,
+    recommendedStudyHoursMin: 50,
+    recommendedStudyHoursMax: 180,
+    prerequisiteText: "なし（受験資格の制限なし）",
+    releaseName: "シラバス Ver.6.5（2026-01-08 掲載）",
+    officialUrl: "https://www3.jitec.ipa.go.jp/JitesCbt/html/about/range.html",
+    updateMemo:
+      "IPA 公式の試験内容ページとシラバス Ver.6.5（令和8年1月改訂、下請法を削除し中小受託取引適正化法を追加）を2026-12-01に確認。CBT・120分・四肢択一100問（総合評価92問、分野別はストラテジ32/マネジメント18/テクノロジ42問、残り8問は評価用）。IRTで1,000点満点、総合600点以上かつ各分野300点以上で合格。2027年度春頃に新試験制度（分野をビジネス／テクノロジ／セキュリティ・倫理へ再整理、120分・100問）へ移行予定。",
+    sortOrder: 10,
+    categories: [
+      ["ip-strategy", "ストラテジ系（経営全般）", 35],
+      ["ip-management", "マネジメント系（IT管理）", 20],
+      ["ip-technology", "テクノロジ系（IT技術）", 45],
+    ],
+  },
+  // API パイプラインは休眠。generationPrefix は記録用。
+  generationPrefix: "dormant-api-ipa-it-passport-v1",
+  reviewVersion: "session-review-v1",
+  target: 100,
+  // 公式の出題数（35/20/45問程度）どおりの配分。
+  categoryTargets: [
+    ["ip-strategy", 35],
+    ["ip-management", 20],
+    ["ip-technology", 45],
+  ],
+  // 入門資格のため EASY・MEDIUM を厚くする（公開した100問の実績）。
+  difficulties: [
+    ["EASY", 42],
+    ["MEDIUM", 52],
+    ["HARD", 6],
+  ],
+  totalBudgetMicrosUsd: 0,
+  maxApiCalls: 0,
+  initialGeneration: { maxApiCalls: 0, budgetMicrosUsd: 0 },
+};
+
 export const CERTIFICATION_PIPELINE_CONFIGS = [
   awsCloudPractitioner,
   awsAiPractitioner,
@@ -1797,6 +1853,7 @@ export const CERTIFICATION_PIPELINE_CONFIGS = [
   googleCloudProfessionalDataEngineer,
   googleCloudProfessionalMachineLearningEngineer,
   outsystemsAssociateDeveloper,
+  ipaItPassport,
   ipaFundamentalInformationTechnologyEngineer,
   jdlaGKentei,
 ] as const;
