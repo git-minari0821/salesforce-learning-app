@@ -30,6 +30,7 @@
 4. **Salesforce**: Agentforce Specialist / Data Cloud（Data 360）Consultant
    - Agentforce Specialist は公開済み。現行の試験ガイドとの差分を確認し、改訂として扱う（扱いはオーナーに確認）
 5. **OutSystems**: Associate Developer
+   - **ODC 版**（Associate Developer (ODC)。O11 版も併存）で作成し、2026-12-01 に60問で公開済み（67問作成・レビュー全問合格、分野別 9/12/9/12/9/9、予備7問は下書きのまま）。OutSystems の無料入門資格。問題数・合格点・配点は非公表のため、分野はアプリ独自の区分（DECISIONS.md 参照）
 6. **国内**: ITパスポート / 基本情報技術者 / 応用情報技術者（午前のみ）/ 情報セキュリティマネジメント / G検定
    - IPA の4試験は、2027年度の新制度への移行の注記を IPA 公式で確認してから着手する
 7. **インフラ**: CCNA（v2.0）/ LinuC レベル1

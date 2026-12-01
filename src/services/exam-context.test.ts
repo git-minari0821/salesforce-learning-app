@@ -26,6 +26,13 @@ describe("exam context", () => {
     expect(text).toContain("Microsoft Entra ID");
   });
 
+  it("targets ODC rather than OutSystems 11 for OutSystems", () => {
+    const text = JSON.stringify(getExamContext("outsystems"));
+    expect(text).not.toMatch(/Salesforce|Agentforce|Trailhead|AWS|Azure/);
+    expect(text).toContain("OutSystems Developer Cloud");
+    expect(text).toContain("O11-only");
+  });
+
   it("rejects vendors without a reviewed context", () => {
     expect(() => getExamContext("oracle")).toThrow(
       "EXAM_CONTEXT_NOT_SUPPORTED:oracle",

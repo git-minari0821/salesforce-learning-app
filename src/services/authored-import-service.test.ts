@@ -125,6 +125,11 @@ describe("source URLs and failure billing", () => {
     ["https://learn.microsoft.com/ja-jp/azure/", true],
     ["https://docs.aws.amazon.com/whitepapers/", true],
     ["https://help.salesforce.com/s/articleView", true],
+    [
+      "https://success.outsystems.com/documentation/outsystems_developer_cloud/",
+      true,
+    ],
+    ["https://www.outsystems.com/forums/discussion/1/", false],
     ["http://learn.microsoft.com/", false],
     ["https://learn.microsoft.com.evil.example/", false],
     ["not a url", false],
