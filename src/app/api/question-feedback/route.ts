@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { getActiveActor } from "@/lib/permissions";
+import { checkFeedbackRateLimit } from "@/lib/rate-limit";
 import { questionFeedbackSchema } from "@/schemas/question-feedback";
 import {
   createQuestionFeedback,
@@ -12,6 +13,15 @@ export async function POST(request: Request) {
   const actor = await getActiveActor();
   if (!actor)
     return NextResponse.json({ error: "UNAUTHORIZED" }, { status: 401 });
+  const rate = await checkFeedbackRateLimit(actor.id);
+  if (!rate.allowed)
+    return NextResponse.json(
+      { error: "RATE_LIMITED" },
+      {
+        status: 429,
+        headers: { "Retry-After": String(rate.retryAfterSeconds) },
+      },
+    );
   const parsed = questionFeedbackSchema.safeParse(
     await request.json().catch(() => null),
   );

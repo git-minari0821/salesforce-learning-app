@@ -97,3 +97,117 @@ patch/minorでも認証・Server Action・Prisma生成物に影響するため�
   - `vitest` 4.1.12 への更新は npm 10.9.2 の arborist の不具合（`Cannot read properties of null (reading 'edgesOut')`）で依存解決できず、`npm audit fix`（`--force` なし）も同じエラーで止まった。
   - 対策: ローカルの npm を 11 系へ更新してから再試行する（別途）。テストランナーとdev serverは外部に公開しない。
 - 回帰確認: lint / type-check / test / build。
+
+# Pre-beta security review（2026-12-01、Claude Code）
+
+ベータ公開前の総点検。本番データと課金設定（`BILLING_ENFORCEMENT_ENABLED` / `PRO_PURCHASE_AVAILABLE`）は変更していない。
+
+## 1. 依存関係の脆弱性
+
+- 更新前: `npm audit` Critical 1 / High 9 / Moderate 9（計19）。`npm audit --omit=dev` は Critical 1 / High 6。
+  - Critical は `cross-spawn` 7.0.6（Windows でバッチを起動するときのコマンドインジェクション）。依存元は `eslint`、`prisma` → `@prisma/dev`、`shadcn` → `execa`。すべて CLI 経路で、アプリのリクエスト処理からは呼ばない。
+- 適用した更新（既存 semver 範囲内の patch/minor だけ。`npm audit fix --force`・override・downgrade は使っていない）:
+
+| パッケージ | 更新前 → 更新後 | 種別 / 経路 |
+|---|---|---|
+| `cross-spawn` | 7.0.6 → 7.1.2 | 間接（eslint / Prisma CLI / shadcn CLI） |
+| `systeminformation` | 5.31.17 → 5.33.31 | 間接（shadcn → dotenvx） |
+| `nanoid` | 3.3.16 → 3.3.20 | 間接（postcss、build 時） |
+| `source-map-js` | 1.2.1 → 1.3.0 | 間接（postcss / tailwind、build 時） |
+| `brace-expansion` / `minimatch` / `js-yaml` | patch 更新 | 間接（開発ツール） |
+| `typescript-eslint` 系 | 8.72.x → 8.74.0 | 間接（開発ツール） |
+| `vitest` / `@vitest/mocker` | 4.1.10 → 4.1.12 | 直接 devDependency |
+| `vite` | 8.1.5 → 8.4.0 | 間接（vitest / @vitejs/plugin-react、開発のみ） |
+
+  - `vitest` と `vite` は npm 10.9.2 の arborist 不具合（`edgesOut`）で依存を解決できないため、`npx npm@11` で lockfile だけを更新した。そのうえで npm 10.9.2 の `npm ci` でクリーンインストールできることを確認した（Vercel と同じ条件）。lockfileVersion は 3 のまま。
+- Auth.js 一式はすでに最新: `next-auth` 5.0.0-beta.32 / `@auth/core` 0.41.3 / `@auth/prisma-adapter` 2.11.3（それぞれ npm の beta / latest）。更新対象はない。
+  - 回帰確認として、認証関連の単体テスト（permissions / safe-callback-url / admin・Stripe の route）を実行した。
+  - ローカルの本番 build で `/login` が表示され、「Googleでログイン」から `accounts.google.com` へ遷移することも確認した（サインインは完了させていない）。
+- 更新後: `npm audit` **Critical 0 / High 3 / Moderate 0（計3）**。`npm audit --omit=dev` も High 3。
+- 互換性のある修正版がなく保留する項目（3件とも根本原因は同じ）:
+
+| パッケージ | 経路 | advisory | 到達可能性 | 判断 |
+|---|---|---|---|---|
+| `effect` ≤3.22.0 | `prisma` → `@prisma/config` | GHSA-7589-6fvf-x4pw（`Schema.TemplateLiteral` の ReDoS） | Prisma CLI が `prisma.config.ts` を読むときだけ使われる。アプリの Runtime（`@prisma/client` + adapter-pg）は `@prisma/config` を読み込まず、ユーザー入力も届かない | 保留。audit が提案するのは `prisma@6.12.0`（major downgrade）なので採用しない。Prisma 7.x の修正版を待つ（8.0 は rc） |
+| `@prisma/config` / `prisma` | 同上 | 上記の集約表示 | 同上 | 同上 |
+
+## 2. セキュリティヘッダー（`next.config.ts` / `src/lib/security-headers.ts`）
+
+全ルートに次のヘッダーを付与する:
+
+- `X-Content-Type-Options: nosniff`
+- `Referrer-Policy: strict-origin-when-cross-origin`
+- `Permissions-Policy`: 使っていない機能をすべて `()` にする。対象は camera / microphone / geolocation / payment / usb / serial / hid / bluetooth / midi / 各種センサー / display-capture / autoplay
+- `X-Frame-Options: SAMEORIGIN`
+- 強制 CSP: `frame-ancestors 'self'; base-uri 'self'; object-src 'none'`
+- `X-Powered-By` は出さない（`poweredByHeader: false`）
+- HSTS は Vercel が既定で付与するので、追加していない
+
+**CSP の本体は `Content-Security-Policy-Report-Only` で配信しており、まだ強制していない。** GA4 と Clarity は本番オリジンで Cookie に同意した後にしか読み込まれず、ローカルでは確認できないため。強制に切り替えるときは、`src/lib/security-headers.ts` の `ENFORCE_FULL_CSP` を `true` にする。
+
+- `script-src`: `'self' 'unsafe-inline'`、GA4（googletagmanager）、Clarity、`js.stripe.com`
+  - `'unsafe-inline'` が必要なのは、Next.js の inline script（RSC payload / hydration）と、GA4・Clarity の初期化用 inline script を通すため。
+  - nonce 方式は採用しない。Proxy で毎リクエスト nonce を発行する必要があり、全ページが動的レンダリングになって静的生成と CDN キャッシュを失うため。XSS への主な防御は、これまでどおり React の標準エスケープと Markdown の raw HTML 無効化。
+  - `'unsafe-eval'` と `ws:` は開発時（`NODE_ENV=development`）だけ許可する。
+- `connect-src` / `img-src`: GA4（`*.google-analytics.com` / `*.analytics.google.com`）、Clarity（`*.clarity.ms` / `c.bing.com`）、Stripe
+- `form-action`: `'self' https://accounts.google.com https://checkout.stripe.com https://billing.stripe.com`。JS 無効時のフォーム POST → 302 リダイレクト（Google ログインと、将来の Stripe Checkout / Portal）に対応するため。
+- `frame-src`: `js.stripe.com` / `hooks.stripe.com`（将来の Stripe Elements と 3DS 用）
+- OG 画像は同一オリジンの `opengraph-image` なので、`img-src 'self'` で足りる。Vercel Analytics と Speed Insights は導入されていない。
+- ローカル確認（`npm run build && next start`）:
+  - `/`、`/login`、`/certifications`、`/pricing`、`/certifications/phase28-associate` で、読み込まれたリソースがすべて同一オリジンで、外部 script も iframe もないことを確認した。
+  - `securitypolicyviolation` を監視した状態でログインボタンを押し、違反 0 件のまま `accounts.google.com` へ遷移した。
+  - 監視が機能していることは、許可外の画像を意図的に読ませて違反が検出されることで確かめた。
+- **残作業**: 本番で Cookie 同意（Analyticsを許可）をしたうえで、DevTools Console に `[Report Only]` の違反が出ないことを確認し、`ENFORCE_FULL_CSP = true` に切り替える。違反レポートを収集するエンドポイント（report-to）は設置していない。
+
+## 3. レート制限（本番）
+
+- Vercel Production の環境変数に `UPSTASH_REDIS_REST_URL` / `UPSTASH_REDIS_REST_TOKEN` が登録されていることを確認した（名前だけを確認し、値は参照していない。どちらも sensitive）。
+- 未設定のときの挙動:
+  - `VERCEL_ENV=production` の build では、`assertProductionBuildRequirements` が例外を投げて build が失敗する。既存の正常なデプロイはそのまま残る。
+  - それ以外（ローカル / Preview）では、プロセスメモリにフォールバックする。
+  - 共有ストアの障害時は、課金・生成・問い合わせを fail-closed（拒否）、学習系を fail-open（許可）にする。
+- 適用範囲（キーは SHA-256 でハッシュしてから送信）:
+
+| エンドポイント | ポリシー | キー |
+|---|---|---|
+| `POST /api/admin/ai-questions/generate` | generation 5回 / 10分（fail-closed） | user id |
+| `POST /api/stripe/checkout`・`/api/stripe/portal` | billing 5回 / 10分（fail-closed） | user id |
+| `POST /api/contact-inquiries` | contact 5回 / 10分（fail-closed） | IP とメールの両方 |
+| `POST /api/practice/sessions/[id]/answers` | answer 60回 / 分 | user id |
+| `POST /api/mock-exams/[id]/answers` | mock-exam-answer 120回 / 分 | user id |
+| **追加** `POST /api/practice/sessions`・`/api/practice/review-sessions`・`/api/mock-exams` | session-create 30回 / 10分 | user id |
+| **追加** `POST /api/question-feedback` | question-feedback 20回 / 10分 | user id |
+
+- 制限を付けずに許容しているもの:
+  - `/api/auth/*`: Google OAuth のみで、パスワード総当たりの経路がない
+  - `/api/learning-goal`・`/api/questions/[id]/favorite`: 認証必須で、1ユーザーあたり1行の upsert / toggle
+  - Stripe webhook: 署名を検証している
+  - `/api/health`: 認証不要。DB に `SELECT 1` を発行するだけで、詳細は返さない
+  - Server Action（ベータ申込・問い合わせ返信）: 認証必須で、件数も少ない
+- `x-forwarded-for` の先頭の値は Vercel が上書きするので、偽装されない前提で使っている。
+
+## 4. 認可インベントリ
+
+すべての入口で、サーバー側が DB 上のロールと有効状態を再検証している。Middleware / Proxy はない。`admin/layout.tsx` の `requireEditorOrAdmin()` は補助にすぎず、各入口が個別に検証している。
+
+- 管理画面（`src/app/admin/**/page.tsx`、16件）
+  - `requireEditorOrAdmin()`: `/admin`、`/admin/categories`、`/admin/certifications`、`/admin/questions`、`/admin/questions/new`、`/admin/questions/[id]/edit`
+  - `requireAdmin()`: `/admin/users`、`/admin/subscriptions`、`/admin/inquiries`、`/admin/inquiries/[id]`、`/admin/question-feedback`、`/admin/questions/ai-generate`、`/admin/questions/csv`、`/admin/questions/phase20`、`/admin/questions/phase20/confirm`、`/admin/questions/phase23`
+- 管理 API（`src/app/api/admin/**/route.ts`、11ファイル）: 全ハンドラーが `getActiveActor()` を呼び（未ログイン・無効ユーザーは 401）、ロールを判定する（403）。
+  - ADMIN: ai-questions/generate・save、csv/export・import・preview・template、questions/[id] DELETE、phase20/review、phase23/review、users
+  - EDITOR / ADMIN: questions POST、questions/[id] PUT
+  - さらに service 層の `assertAdmin` / `assertEditor` で二重に検証する（admin-service、ai-generation、csv-question、phase22 / phase24 review）。
+- Server Action
+  - `src/app/admin/actions.ts`: 証明書・カテゴリ・フィードバック・Phase22 系は `requireAdmin()`、問題の保存は `requireEditorOrAdmin()`。service 層の assert も通る。
+  - `src/app/admin/inquiries/actions.ts`: `requireAdmin()`
+  - `src/app/beta/actions.ts`、`src/app/(user)/account/inquiries/actions.ts`: `requireActiveUser()`。問い合わせへの返信は、service が `userId` で所有者を照合する。
+  - ログイン / ログアウト: Auth.js の `signIn` / `signOut`
+- 修正: `admin/actions.ts` の5つのアクションで、ロール検証を入力のパースより前に移した。
+  - 従来は `try/catch` の中で `requireAdmin()` を呼んでいたため、権限不足時の `redirect("/forbidden")` が catch に吸収され、「保存できませんでした」と表示されていた。
+  - 書き込み自体は元々発生していなかったが、検証を先に行う形に統一した。
+- 改善候補（優先度: 低）: `updateQuestionFeedbackStatus` と `updateInquiryByAdmin` は actor id だけを受け取るため、service 層ではロールを再検証していない（呼び出し元の Server Action は `requireAdmin()` 済み）。他の service と同じく actor を受け取って `assertAdmin` を行う形に揃えるとよい。
+
+## 5. その他の所見
+
+- Vercel Production に `OPENAI_API_KEY` / `OPENAI_MODEL` が残っている。AIチューターの削除以降は使われていない。オーナー判断での削除と、OpenAI 側でのキー失効を推奨する（秘密情報の操作にあたるため、本レビューでは触れていない）。
+- 回帰確認: lint / type-check / test / build がすべて成功した。

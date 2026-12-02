@@ -41,6 +41,20 @@ export const rateLimitPolicies = {
     failClosed: true,
   },
   answer: { name: "answer", limit: 60, windowMs: 60_000, failClosed: false },
+  /** 演習・復習・模試セッションの作成（DB 行を作るため上限を設ける）。 */
+  sessionCreate: {
+    name: "session-create",
+    limit: 30,
+    windowMs: 10 * 60_000,
+    failClosed: false,
+  },
+  /** 問題への誤り報告。 */
+  feedback: {
+    name: "question-feedback",
+    limit: 20,
+    windowMs: 10 * 60_000,
+    failClosed: false,
+  },
   mockExamAnswer: {
     name: "mock-exam-answer",
     limit: 120,
@@ -191,6 +205,10 @@ export const checkContactRateLimit = (key: string, now?: number) =>
   checkRateLimit(rateLimitPolicies.contact, key, now);
 export const checkAnswerRateLimit = (key: string, now?: number) =>
   checkRateLimit(rateLimitPolicies.answer, key, now);
+export const checkSessionCreateRateLimit = (key: string, now?: number) =>
+  checkRateLimit(rateLimitPolicies.sessionCreate, key, now);
+export const checkFeedbackRateLimit = (key: string, now?: number) =>
+  checkRateLimit(rateLimitPolicies.feedback, key, now);
 export const checkMockExamAnswerRateLimit = (key: string, now?: number) =>
   checkRateLimit(rateLimitPolicies.mockExamAnswer, key, now);
 
