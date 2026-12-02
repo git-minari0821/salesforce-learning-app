@@ -157,7 +157,8 @@ patch/minorでも認証・Server Action・Prisma生成物に影響するため�
   - `/`、`/login`、`/certifications`、`/pricing`、`/certifications/phase28-associate` で、読み込まれたリソースがすべて同一オリジンで、外部 script も iframe もないことを確認した。
   - `securitypolicyviolation` を監視した状態でログインボタンを押し、違反 0 件のまま `accounts.google.com` へ遷移した。
   - 監視が機能していることは、許可外の画像を意図的に読ませて違反が検出されることで確かめた。
-- **残作業**: 本番で Cookie 同意（Analyticsを許可）をしたうえで、DevTools Console に `[Report Only]` の違反が出ないことを確認し、`ENFORCE_FULL_CSP = true` に切り替える。違反レポートを収集するエンドポイント（report-to）は設置していない。
+- **2026-12-02 に強制へ切り替え（`ENFORCE_FULL_CSP = true`）**: 本番で Cookie 同意（Analyticsを許可）を行い、トップ・資格一覧などで外部オリジンへの読み込みがないこと（同一オリジンのみ）を確認。本番の Vercel には GA4 / Clarity の環境変数（`NEXT_PUBLIC_GA_MEASUREMENT_ID` / `NEXT_PUBLIC_CLARITY_PROJECT_ID`）が未設定のため、現時点で外部の計測スクリプトは読み込まれない（ポリシーでは GTM・GA・Clarity のドメインを許可済み）。Google ログインは `form-action` に accounts.google.com を含み、強制後も本番で OAuth リダイレクトが開始することを確認する。
+- **注意**: 将来 GA4 / Clarity の環境変数を設定したときは、本番で Console に CSP 違反が出ないか再確認すること。違反レポートを収集するエンドポイント（report-to）は設置していない。
 
 ## 3. レート制限（本番）
 

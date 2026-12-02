@@ -10,7 +10,8 @@
  *   静的生成・キャッシュを失うため現時点では採用しない。'unsafe-eval' は開発時のみ許可する。
  */
 
-export const ENFORCE_FULL_CSP = false;
+// 2026-12-02: 本番で Cookie 同意後の動作と Google ログインを確認のうえ強制に切り替え（SECURITY.md 参照）。
+export const ENFORCE_FULL_CSP = true;
 
 type HeaderEntry = { key: string; value: string };
 
